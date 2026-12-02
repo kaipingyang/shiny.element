@@ -3,7 +3,8 @@
 badge <- "document.querySelector('#bdg .el-badge__content').textContent.trim()"
 on <- function(id) {
   sprintf(
-    "document.querySelector('#%s .el-switch').classList.contains('is-checked')",
+    "document.querySelector('#%s .el-switch, [data-shiny-vue-of=\"%s\"].el-switch').classList.contains('is-checked')",
+    id,
     id
   )
 }
@@ -21,7 +22,7 @@ check("the watch set the store", "shinyVue.useStore('app').label === 'count 2'")
 
 cat("== a binding in an overlay, and one outside it, on one store\n")
 act("document.querySelector('#open button').click()", 1)
-act("document.querySelector('#dlg_sw .el-switch').click()", 1)
+act("document.querySelector('[data-shiny-vue-of=\"dlg_sw\"]').click()", 1)
 check("the switch outside follows the one inside", on("main_sw"))
 check(
   "the server hears both",

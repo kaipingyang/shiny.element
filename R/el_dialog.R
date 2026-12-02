@@ -2,9 +2,8 @@
 #'
 #' A modal dialog.
 #'
-#' Rendered as plain markup carrying Element Plus's own classes, driven by a
-#' Shiny input binding rather than a Vue instance, so the body can hold other
-#' components from this package.
+#' Element Plus's own `el-dialog`. The body, the footer and a title of
+#' markup may hold any Shiny UI and this package's components.
 #'
 #' @param id Dialog ID. Auto-generated UUID if `NULL`.
 #' @param title Header text. `""` renders the header bar without a title.
@@ -57,13 +56,10 @@
 #' @section Shiny inputs:
 #' `r .el_events_md("el_dialog")`
 #'
-#' Shiny routes an input binding's messages by element id, so the value is
-#' `input$<id>` itself, as for [el_tabs()] and [el_collapse()].
-#'
 #' @section Element methods:
 #' Callable with [call_el()]: `resetPosition()` puts a dragged dialog back.
 #'
-#' @return An `htmltools` tag.
+#' @return A Shiny UI element.
 #'
 #' @examples
 #' el_dialog(
@@ -122,143 +118,56 @@ el_dialog <- function(
   session = NULL
 ) {
   .el_check_bindings("el_dialog", environment())
-  # what an update can set may follow the page's state: v_bind(),
-  # v_model() (the binding writes the user's change back)
-  bind <- .vue_bound_markup(mget(.el_bindable("el_dialog")), formals(el_dialog))
-  # a bound argument is drawn with its default until its expression is
-  # read in the browser
-  list2env(bind$values, environment())
   if (is.null(id)) {
     id <- .vue_auto_id("el_dialog")
   }
   ns_id <- .vue_ui_id(id, session)
-  visible <- isTRUE(shiny::restoreInput(ns_id, visible))
-  if (is.null(append_to) && isTRUE(append_to_body)) {
-    append_to <- "body"
+  if (!inherits(visible, "vue_binding")) {
+    visible <- isTRUE(shiny::restoreInput(ns_id, visible))
   }
-
-  header <- shiny::tags$header(
-    # Element pads a header with a close button, so a long title clears it
-    class = paste(
-      c("el-dialog__header", if (show_close) "show-close", header_class),
-      collapse = " "
-    ),
-    shiny::tags$span(
-      role = "heading",
-      `aria-level` = header_aria_level,
-      class = "el-dialog__title",
-      title
-    ),
-    # hidden rather than left out, so update_el_dialog() can show it
-    shiny::tags$button(
-      type = "button",
-      `aria-label` = "Close",
-      class = "el-dialog__headerbtn",
-      style = if (!show_close) "display:none",
-      if (is.null(close_icon)) {
-        .el_close_icon("el-dialog__close")
+  .el_overlay_widget(
+    "el-dialog",
+    "el_dialog",
+    ns_id,
+    title = title,
+    content = content,
+    footer = footer,
+    visible = visible,
+    custom_class = custom_class,
+    events = events,
+    props = list(
+      width = width,
+      top = top,
+      fullscreen = fullscreen,
+      modal = modal,
+      close_on_click_modal = close_on_click_modal,
+      close_on_press_escape = close_on_press_escape,
+      show_close = show_close,
+      center = center,
+      lock_scroll = lock_scroll,
+      append_to_body = append_to_body,
+      destroy_on_close = destroy_on_close,
+      before_close = before_close,
+      modal_penetrable = modal_penetrable,
+      close_icon = if (!is.null(close_icon) && !inherits(close_icon, "vue_binding")) {
+        .el_icon_name(close_icon)
       } else {
-        el_icon(.el_icon_name(close_icon), class = "el-dialog__close")
-      }
-    )
-  )
-
-  # Element Plus: the overlay (the mask) holds a full-screen box that holds
-  # the panel; a click on that box, outside the panel, is a click on the mask
-  htmltools::attachDependencies(
-    shiny::tags$div(
-      id = ns_id,
-      class = paste(c("el-overlay", modal_class), collapse = " "),
-      style = paste0(
-        if (!visible) "display:none;",
-        if (!modal) "background-color:transparent;",
-        if (!modal && isTRUE(modal_penetrable)) "pointer-events:none;",
-        if (!is.null(z_index)) sprintf("z-index:%s;", z_index)
-      ),
-      `data-el-overlay` = "dialog",
-      # in a component's template, kept out of Vue's compiling (.vue_islands())
-      `data-shiny-island` = NA,
-      # the events it reports: its defaults and those asked for
-      `data-el-events` = .el_events_attr("el_dialog", events),
-      `data-visible` = tolower(as.character(visible)),
-      `data-shiny-vue-bind` = bind$json,
-      `data-modal` = tolower(as.character(modal)),
-      `data-mask-close` = tolower(as.character(modal && close_on_click_modal)),
-      `data-esc-close` = tolower(as.character(close_on_press_escape)),
-      `data-lock-scroll` = tolower(as.character(lock_scroll)),
-      `data-append-to` = append_to,
-      `data-open-delay` = open_delay,
-      `data-close-delay` = close_delay,
-      `data-z-index` = z_index,
-      `data-transition` = transition,
-      `data-draggable` = if (isTRUE(draggable)) "true",
-      # what a config provider may set, the dialog having left it
-      `data-el-dialog-defaults` = .el_null_names(list(
-        alignCenter = align_center,
-        draggable = draggable,
-        overflow = overflow
-      )),
-      `data-overflow` = if (isTRUE(overflow)) "true",
-      `data-destroy-on-close` = tolower(as.character(destroy_on_close)),
-      `data-before-close` = if (!is.null(before_close)) {
-        as.character(before_close)
+        close_icon
       },
-      shiny::tags$div(
-        class = paste(
-          c(
-            "el-overlay-dialog",
-            if (!modal && isTRUE(modal_penetrable)) {
-              "el-modal-dialog is-penetrable"
-            }
-          ),
-          collapse = " "
-        ),
-        role = "dialog",
-        `aria-modal` = "true",
-        `aria-label` = if (is.character(title)) title,
-        style = if (isTRUE(align_center)) "display:flex;",
-        shiny::tags$div(
-          class = paste(
-            c(
-              "el-dialog",
-              if (fullscreen) "is-fullscreen",
-              if (center) "el-dialog--center",
-              if (isTRUE(align_center)) "is-align-center",
-              if (isTRUE(draggable)) "is-draggable",
-              custom_class
-            ),
-            collapse = " "
-          ),
-          tabindex = "-1",
-          # as Element's use-dialog.ts: a fullscreen dialog takes its size
-          # from is-fullscreen, which an inline width would override
-          style = paste0(
-            if (!fullscreen) sprintf("--el-dialog-width: %s;", width),
-            if (!fullscreen && !isTRUE(align_center)) {
-              sprintf(" --el-dialog-margin-top: %s;", top)
-            },
-            if (!modal && isTRUE(modal_penetrable)) " pointer-events:auto;"
-          ),
-          header,
-          # Hidden rather than removed when closed, so a nested component stays
-          # mounted between openings.
-          shiny::tags$div(
-            class = paste(c("el-dialog__body", body_class), collapse = " "),
-            .el_overlay_content(content, destroy_on_close, visible)
-          ),
-          if (!is.null(footer)) {
-            shiny::tags$footer(
-              class = paste(
-                c("el-dialog__footer", footer_class),
-                collapse = " "
-              ),
-              footer
-            )
-          }
-        )
-      )
-    ),
-    .el_dependencies()
+      align_center = align_center,
+      draggable = draggable,
+      overflow = overflow,
+      modal_class = modal_class,
+      header_class = header_class,
+      body_class = body_class,
+      footer_class = footer_class,
+      append_to = append_to,
+      open_delay = open_delay,
+      close_delay = close_delay,
+      z_index = z_index,
+      header_aria_level = header_aria_level,
+      transition = transition
+    )
   )
 }
 
@@ -268,8 +177,9 @@ el_dialog <- function(
 #' Server-side update for [el_dialog()]: whether it shows, its title and
 #' width, and how it looks and behaves -- `top`, `fullscreen`, `modal`,
 #' `close_on_click_modal`, `close_on_press_escape`, `show_close`, `center`,
-#' `lock_scroll`, `draggable`, `overflow`, `align_center` -- as Element's
-#' props, reactive there.
+#' `lock_scroll`, `draggable`, `overflow`, `align_center`, and every other
+#' of Element's props [el_dialog()] takes (`NA` for Element's default) --
+#' as Element's props, reactive there.
 #'
 #' `update_el_dialog()` is called for its side effect and returns `NULL` invisibly.
 #' @examples
@@ -296,75 +206,170 @@ update_el_dialog <- function(
   lock_scroll = NULL,
   draggable = NULL,
   overflow = NULL,
-  align_center = NULL
+  align_center = NULL,
+  append_to_body = NULL,
+  destroy_on_close = NULL,
+  before_close = NULL,
+  modal_penetrable = NULL,
+  close_icon = NULL,
+  modal_class = NULL,
+  header_class = NULL,
+  body_class = NULL,
+  footer_class = NULL,
+  append_to = NULL,
+  open_delay = NULL,
+  close_delay = NULL,
+  z_index = NULL,
+  header_aria_level = NULL,
+  transition = NULL
 ) {
   .vue_check_session(session)
-  msg <- .el_overlay_flags(list(
-    top = top,
-    fullscreen = fullscreen,
-    modal = modal,
-    close_on_click_modal = close_on_click_modal,
-    close_on_press_escape = close_on_press_escape,
-    show_close = show_close,
-    center = center,
-    lock_scroll = lock_scroll,
-    draggable = draggable,
-    overflow = overflow,
-    align_center = align_center
-  ))
+  .el_overlay_update(
+    session,
+    id,
+    "el_dialog",
+    visible = visible,
+    title = title,
+    props = list(
+      width = width,
+      top = top,
+      fullscreen = fullscreen,
+      modal = modal,
+      close_on_click_modal = close_on_click_modal,
+      close_on_press_escape = close_on_press_escape,
+      show_close = show_close,
+      center = center,
+      lock_scroll = lock_scroll,
+      draggable = draggable,
+      overflow = overflow,
+      align_center = align_center,
+      append_to_body = append_to_body,
+      destroy_on_close = destroy_on_close,
+      before_close = before_close,
+      modal_penetrable = modal_penetrable,
+      close_icon = if (!is.null(close_icon) && !identical(close_icon, NA)) .el_icon_name(close_icon) else close_icon,
+      modal_class = modal_class,
+      header_class = header_class,
+      body_class = body_class,
+      footer_class = footer_class,
+      append_to = append_to,
+      open_delay = open_delay,
+      close_delay = close_delay,
+      z_index = z_index,
+      header_aria_level = header_aria_level,
+      transition = transition
+    )
+  )
+}
+
+#' A dialog or a drawer: Element's own, as a component
+#'
+#' What the overlay holds -- the content, a footer, a title of markup -- is
+#' rendered in its slots: Shiny UI as islands, this package's components as
+#' its children (`.vue_islands()`). Its value, `input$<id>`, is whether it
+#' is open; Element's props are optional props, its events forwarded.
+#'
+#' @param tag `"el-dialog"` or `"el-drawer"`.
+#' @param fn The R function's name, for its events and props.
+#' @param ns_id The namespaced id.
+#' @param title Text, or a tag (Element's `header` slot).
+#' @param content,footer UI.
+#' @param visible Whether it starts open, or a binding.
+#' @param custom_class A class for the panel.
+#' @param events The events asked for.
+#' @param props Element's props, by their R names.
+#' @return A Shiny UI element.
+#' @noRd
+.el_overlay_widget <- function(
+  tag,
+  fn,
+  ns_id,
+  title,
+  content,
+  footer,
+  visible,
+  custom_class,
+  events,
+  props
+) {
+  forwarded <- .el_event_bindings(ns_id, fn, events)
+  # text as it is: not read by Vue as a template ({{ }})
+  text <- function(x) {
+    if (is.character(x)) htmltools::tags$span(`v-pre` = NA, x) else .el_resolve(x)
+  }
+  title_text <- is.null(title) || is.character(title) ||
+    inherits(title, "vue_binding")
+  slots <- list()
+  if (!title_text) {
+    slots <- c(slots, list(.vue_slot(
+      "header",
+      htmltools::tags$span(
+        role = "heading",
+        class = paste0(tag, "__title"),
+        title
+      )
+    )))
+  }
+  if (!is.null(footer)) {
+    slots <- c(slots, list(.vue_slot("footer", text(footer))))
+  }
+  markup <- htmltools::tag(
+    tag,
+    c(
+      list(
+        "v-model" = "visible",
+        ":title" = "title",
+        # Shiny looks again at what it shows, opened: an output held back
+        # while it was hidden is drawn
+        "@opened" = "elShown"
+      ),
+      if (!is.null(custom_class)) list(class = custom_class),
+      forwarded$attrs,
+      if (!is.null(content)) list(text(content)),
+      slots
+    )
+  )
+  el_widget(
+    id = ns_id,
+    markup = markup,
+    props = .el_props(props),
+    data = list(
+      visible = .vue_flag(visible),
+      title = if (title_text) title %||% "" else ""
+    ),
+    methods = c(
+      forwarded$methods,
+      list(elShown = JS(
+        "function() { if (window.jQuery) jQuery(document.body).trigger('shown'); }"
+      ))
+    ),
+    mounted = .vue_mounted_report(stats::setNames("visible", ns_id))
+  )
+}
+
+#' The update of a dialog or a drawer
+#'
+#' @param session,id As for the updaters.
+#' @param fn The R function's name, for its props.
+#' @param visible,title The fields of its own.
+#' @param props Element's props, by their R names; `NULL` left as they are,
+#'   `NA` back to Element's default.
+#' @return `NULL`, invisibly.
+#' @noRd
+.el_overlay_update <- function(session, id, fn, visible, title, props) {
+  msg <- list(id = session$ns(id))
   if (!is.null(visible)) {
-    msg$visible <- visible
+    msg$visible <- isTRUE(visible)
   }
   if (!is.null(title)) {
     msg$title <- title
   }
-  if (!is.null(width)) {
-    msg$width <- width
+  # a dialog's width is its prop, not the mount point's style
+  if (!is.null(props$width)) {
+    msg$width <- props$width
   }
-  session$sendInputMessage(id, msg)
+  props$width <- NULL
+  msg <- c(msg, .el_update_props(fn, Filter(Negate(is.null), props)))
+  .vue_send_update(session, msg)
   invisible(NULL)
-}
-
-#' An overlay's content, kept for re-creation when it is destroyed on close
-#'
-#' With `destroy_on_close`, the content lives in an inert `<template>` and is
-#' instantiated each time the overlay opens -- so its inputs start from their
-#' initial values -- then unbound and removed when it closes. Shown from the
-#' start, a live copy is rendered as well.
-#'
-#' @param content The overlay's content.
-#' @param destroy Whether it is destroyed on close.
-#' @param visible Whether the overlay starts open.
-#' @return Markup.
-#' @noRd
-.el_overlay_content <- function(content, destroy, visible) {
-  if (!isTRUE(destroy)) {
-    return(content)
-  }
-  htmltools::tagList(
-    htmltools::tag("template", list(`data-el-pristine` = "true", content)),
-    if (isTRUE(visible)) shiny::tags$div(`data-el-live` = "true", content)
-  )
-}
-
-
-#' An overlay's settings for its update message
-#'
-#' The dialog's and drawer's behaviours, Element's props all reactive there:
-#' given ones as their camelCase fields, logical ones as `TRUE`/`FALSE`.
-#' @param values Named list; `NULL` ones are left out.
-#' @return A list of fields.
-#' @noRd
-.el_overlay_flags <- function(values) {
-  values <- values[!vapply(values, is.null, logical(1))]
-  out <- lapply(values, function(v) if (is.logical(v)) isTRUE(v) else v)
-  stats::setNames(out, vapply(names(values), .vue_camel, ""))
-}
-
-
-#' The names of the settings left `NULL`, as one attribute
-#' @noRd
-.el_null_names <- function(x) {
-  left <- names(x)[vapply(x, is.null, logical(1))]
-  if (length(left)) paste(left, collapse = " ")
 }

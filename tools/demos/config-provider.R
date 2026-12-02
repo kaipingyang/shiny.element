@@ -141,11 +141,10 @@ el_config_provider(
 ## dialog
 #' The switches set the provider's `dialog` settings through a store's
 #' getter, which the dialog inside takes as its defaults; `overflow` is off
-#' while the dialog cannot be dragged. Element's `transition` setting is not
-#' taken: the dialog is markup and plays Element's own `dialog-fade`.
+#' while the dialog cannot be dragged.
 #| shot_js = c("document.querySelector('#cfg_align .el-switch').click()", "document.querySelector('#cfg_open button').click()")
 #| shot_sel = ".el-overlay"
-#| shot_expect = c("document.querySelector('#cfg_dlg .el-dialog.is-align-center')", "document.querySelector('#cfg_dlg .el-dialog__body').innerText.indexOf('Dialog Content') >= 0")
+#| shot_expect = c("document.querySelector('[data-shiny-vue-of=\"cfg_dlg\"] .el-dialog.is-align-center')", "document.querySelector('[data-shiny-vue-of=\"cfg_dlg\"] .el-dialog__body').innerText.indexOf('Dialog Content') >= 0")
 vue_store(
   "cfg_dialog",
   state = list(

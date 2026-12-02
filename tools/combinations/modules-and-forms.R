@@ -98,11 +98,11 @@ show(
 cat("== a transfer in a drawer\n")
 act("document.getElementById('open_drw').click()", 2)
 act(
-  "document.querySelectorAll('#tr .el-transfer-panel')[0].querySelectorAll('.el-checkbox')[2].click()",
+  "document.querySelectorAll('[data-shiny-vue-of=\"tr\"] .el-transfer-panel')[0].querySelectorAll('.el-checkbox')[2].click()",
   0.5
 )
 act(
-  "document.querySelectorAll('#tr .el-transfer__buttons .el-button')[1].click()",
+  "document.querySelectorAll('[data-shiny-vue-of=\"tr\"] .el-transfer__buttons .el-button')[1].click()",
   1.5
 )
 check(
@@ -110,11 +110,11 @@ check(
   paste0("JSON.stringify(", iv("tr"), ") === '[2]'")
 )
 act(
-  "var i = document.querySelectorAll('#tr .el-transfer-panel__filter input')[0]; i.value = '5'; i.dispatchEvent(new Event('input', {bubbles: true}));",
+  "var i = document.querySelectorAll('[data-shiny-vue-of=\"tr\"] .el-transfer-panel__filter input')[0]; i.value = '5'; i.dispatchEvent(new Event('input', {bubbles: true}));",
   1
 )
 check(
   "transfer filter in a drawer",
-  "document.querySelectorAll('#tr .el-transfer-panel')[0].querySelectorAll('.el-transfer-panel__item').length === 1"
+  "document.querySelectorAll('[data-shiny-vue-of=\"tr\"] .el-transfer-panel')[0].querySelectorAll('.el-transfer-panel__item').length === 1"
 )
 show("dump", "document.getElementById('dump').innerText.replace(/\\n/g, ' ')")

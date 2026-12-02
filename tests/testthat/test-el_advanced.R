@@ -79,12 +79,11 @@ test_that("el_drawer: direction attribute", {
   expect_match(html, "ltr")
 })
 
-test_that("el_drawer: the binding finds it and knows how it may close", {
-  # It was a Vue component with a visible.sync binding; it is now markup
-  # driven by the shared overlay binding. See test-el_overlay.R.
-  html <- render_html(el_drawer("d1"))
-  expect_match(html, 'data-el-overlay="drawer"', fixed = TRUE)
-  expect_match(html, 'data-esc-close="true"', fixed = TRUE)
+test_that("el_drawer: Element's own drawer, and how it may close", {
+  # the rest of it is in test-el_overlay.R
+  d <- vue_spec_of(el_drawer("d1"))$options$data
+  expect_true(d$closeOnPressEscape)
+  expect_true(d$closeOnClickModal)
 })
 
 test_that("el_drawer: content rendered inside drawer", {
@@ -93,12 +92,11 @@ test_that("el_drawer: content rendered inside drawer", {
   expect_match(html, "Hello Drawer")
 })
 
-test_that("update_el_drawer: sends an input message, not a custom message", {
-  # The overlay binding owns the element; Shiny routes the message by id.
+test_that("update_el_drawer: sends an update by id", {
   sent <- NULL
   mock_session <- list(
     ns = function(id) id,
-    sendInputMessage = function(id, msg) sent <<- list(id = id, msg = msg)
+    sendCustomMessage = function(type, msg) sent <<- list(id = msg$id, msg = msg)
   )
   update_el_drawer(
     mock_session,

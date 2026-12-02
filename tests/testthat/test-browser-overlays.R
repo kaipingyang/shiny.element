@@ -60,8 +60,8 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   # ── z-index: from el_page(z_index =), shared with every Element popup
   js("document.getElementById('open_outer').click()")
   Sys.sleep(2.5)
-  z_outer <- as.numeric(js("document.getElementById('outer').style.zIndex"))
-  z_inner <- as.numeric(js("document.getElementById('inner').style.zIndex"))
+  z_outer <- as.numeric(js("document.querySelector('#outer .el-overlay').style.zIndex"))
+  z_inner <- as.numeric(js("document.querySelector('[aria-label=\"Inner\"]').closest('.el-overlay').style.zIndex"))
   expect_gte(z_outer, 3000)
   expect_gt(z_inner, z_outer)
   # opened follows the transition, once
@@ -70,7 +70,7 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   js("document.getElementById('outer_btn').focus()")
   Sys.sleep(0.2)
   expect_true(js(
-    "document.querySelector('#inner .el-dialog').contains(document.activeElement)"
+    "document.querySelector('[aria-label=\"Inner\"] .el-dialog').contains(document.activeElement)"
   ))
   # a select inside the inner dialog opens above it
   js("document.querySelector('#pick2_container .el-select__wrapper').click()")
@@ -83,7 +83,7 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
     var r = dd.getBoundingClientRect();
     var top = document.elementFromPoint(r.left + 10, r.top + 12);
     return !!(top && top.closest('.el-select__popper')) &&
-      +getComputedStyle(dd).zIndex > +document.getElementById('inner').style.zIndex; })()"
+      +getComputedStyle(dd).zIndex > +document.querySelector('[aria-label=\"Inner\"]').closest('.el-overlay').style.zIndex; })()"
   ))
   # Escape closes the topmost only: the dropdown -- whose input stops the
   # key going further, as in Element -- then, from elsewhere, the inner dialog
@@ -97,12 +97,12 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   key("keyDown", 27, "Escape")
   key("keyUp", 27, "Escape")
   Sys.sleep(1)
-  expect_equal(js("document.getElementById('inner').style.display"), "none")
-  expect_equal(js("document.getElementById('outer').style.display"), "")
+  expect_equal(js("document.querySelector('[aria-label=\"Inner\"]').closest('.el-overlay').style.display"), "none")
+  expect_equal(js("document.querySelector('#outer .el-overlay').style.display"), "")
   key("keyDown", 27, "Escape")
   key("keyUp", 27, "Escape")
   Sys.sleep(1)
-  expect_equal(js("document.getElementById('outer').style.display"), "none")
+  expect_equal(js("document.querySelector('#outer .el-overlay').style.display"), "none")
   expect_false(js(
     "document.body.classList.contains('el-popup-parent--hidden')"
   ))
@@ -113,7 +113,8 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   )
   Sys.sleep(2)
   expect_equal(vals()[["drw"]], "TRUE")
-  expect_true(js("document.activeElement.classList.contains('el-drawer')"))
+  # inside the drawer, on Element's own focus start
+  expect_true(js("!!document.activeElement.closest('.el-drawer')"))
   js("document.querySelector('#drw .el-drawer__close-btn').click()")
   Sys.sleep(1.5)
   expect_equal(js("document.activeElement.id"), "open_drawer")
@@ -150,8 +151,7 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   ))
   # a drawer opened over the dialog takes the focus from it
   js(
-    "(function(){ var w = document.getElementById('drw');
-      $(w).data('shiny-input-binding').setValue(w, true); })()"
+    "document.getElementById('drw')._shinyVue.visible = true"
   )
   Sys.sleep(1.5)
   js("document.getElementById('trap_a').focus()")

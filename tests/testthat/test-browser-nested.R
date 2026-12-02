@@ -122,12 +122,14 @@ test_that("a component inside another is its child, and works as on its own", {
   js("document.querySelector('#frm .el-switch').click()")
   Sys.sleep(1.5)
   expect_match(seen(), "later=FALSE", fixed = TRUE)
-  # hidden and shown again, it keeps its state
+  # removed and drawn again, it starts as the server drew it, as a
+  # component under Vue's v-if does, and reports that
   js("document.getElementById('more').click()")
   Sys.sleep(0.5)
   js("document.getElementById('more').click()")
-  Sys.sleep(1)
-  expect_false(js("document.querySelector('#frm .el-switch').classList.contains('is-checked')"))
+  Sys.sleep(1.5)
+  expect_true(js("document.querySelector('#frm .el-switch').classList.contains('is-checked')"))
+  expect_match(seen(), "later=TRUE", fixed = TRUE)
 
   # an Element component in a vue_app() that asks for no component library
   expect_true(js("!!document.querySelector('#plain .el-tag')"))

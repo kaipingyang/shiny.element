@@ -112,7 +112,7 @@ el_dialog(
 )
 
 ## nested-dialog
-#| shot_js = "document.querySelector('#open_container button').click(); setTimeout(function(){ document.querySelector('#inner_open_container button').click(); }, 800);", shot_sel = ".el-dialog", shot_wait = 2
+#| shot_js = "document.querySelector('#open_container button').click(); setTimeout(function(){ document.querySelector('[data-shiny-vue-of=\"inner_open\"]').click(); }, 800);", shot_sel = ".el-dialog", shot_wait = 2
 vue_store("nested", state = list(outer = FALSE, inner = FALSE))
 el_button(
   "open",

@@ -128,7 +128,7 @@ test_that("components work together: folded, provided, drawn later, hidden", {
   click("open", 2)
   expect_gt(
     js(
-      "document.querySelector('#dlg_tabs .el-tabs__active-bar').getBoundingClientRect().width"
+      "document.querySelector('[data-shiny-vue-of=\"dlg_tabs\"] .el-tabs__active-bar').getBoundingClientRect().width"
     ),
     20
   )

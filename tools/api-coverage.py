@@ -328,8 +328,6 @@ def _snake(c):
     return re.sub(r'([a-z0-9])([A-Z])', r'\1_\2', c).lower()
 
 MARKUP = {
-    "el-dialog": ("el_dialog", "el-overlay-binding.js"),
-    "el-drawer": ("el_drawer", "el-overlay-binding.js"),
     "el-row": ("el_row", None), "el-col": ("el_col", None),
     "el-container": ("el_container", None), "el-header": ("el_header", None),
     "el-aside": ("el_aside", None), "el-footer": ("el_footer", None),
@@ -716,10 +714,6 @@ def r_name(slug, tag, kind, name):
                 return f"`input$<id>_{snake}`" if d[name] else f"`input$<id>_{snake}`, with `events = \"{snake}\"`"
         if name in asked: return f"`input$<id>_{snake}`, with `events = \"{snake}\"`"
         if name in fw: return f"`input$<id>_{snake}`"
-        # A container's binding reports its events itself
-        tags_js = {"el-dialog": "el-overlay-binding.js", "el-drawer": "el-overlay-binding.js"}
-        if tag in tags_js and re.search(r"['\"]_" + snake + r"['\"]", _js(tags_js[tag])):
-            return f"`input$<id>_{snake}`"
         if tag == "el-table" and name == "selection-change":
             return "`input$<id>_selection_change`, the rows; `input$<id>_selection_rows`, their numbers"
         if name in ("change", "input"): return "`input$<id>`, the value"

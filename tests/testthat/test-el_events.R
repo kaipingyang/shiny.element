@@ -29,19 +29,10 @@ test_that("every event in the registry is forwarded when asked for", {
       list("x")
     )
     html <- render_html(do.call(get(fn), c(args, list(events = every))))
-    if (fn %in% c("el_dialog", "el_drawer")) {
-      # a container's binding reports what data-el-events lists
-      listed <- regmatches(html, regexpr('data-el-events="[^"]*"', html))
-      expect_setequal(
-        strsplit(sub('data-el-events="([^"]*)"', "\\1", listed), " ")[[1]],
-        gsub("-", "_", every)
-      )
-    } else {
-      expect_true(
-        all(every %in% forwarded_events(html)),
-        info = paste(fn, toString(setdiff(every, forwarded_events(html))))
-      )
-    }
+    expect_true(
+      all(every %in% forwarded_events(html)),
+      info = paste(fn, toString(setdiff(every, forwarded_events(html))))
+    )
   }
 })
 
@@ -53,8 +44,10 @@ test_that("unasked, a component forwards only its defaults", {
   html <- render_html(el_autocomplete("ac"))
   expect_true("select" %in% forwarded_events(html))
   expect_false("focus" %in% forwarded_events(html))
+  # closed is forwarded unasked; opened only runs the dialog's own handler
   dlg <- render_html(el_dialog("d", title = "t", content = "c"))
-  expect_match(dlg, 'data-el-events="closed"', fixed = TRUE)
+  expect_match(dlg, '@closed="svEmitClosed"', fixed = TRUE)
+  expect_false(grepl("svEmitOpened", dlg, fixed = TRUE))
 })
 
 test_that("events takes snake_case or Element's names, and nothing else", {

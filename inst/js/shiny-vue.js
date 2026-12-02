@@ -1160,6 +1160,18 @@
     return holder && holder.hasAttribute('data-shiny-vue-islands') ? holder.parentElement : null;
   }
 
+  // a copy of plain data -- objects and arrays copied, the rest (functions,
+  // a store's refs) kept
+  function fresh(x) {
+    if (Array.isArray(x)) return x.map(fresh);
+    if (x && typeof x === 'object' && Object.getPrototypeOf(x) === Object.prototype) {
+      var o = {};
+      Object.keys(x).forEach(function(k) { o[k] = fresh(x[k]); });
+      return o;
+    }
+    return x;
+  }
+
   // What a host's component is made of, read from its spec once: its
   // options, the listeners of its events, and the app it is rendered in --
   // its own, or the one of the host whose template renders it
@@ -1207,9 +1219,12 @@
     if (spec.state) {
       data = makeState(host, data, spec.state, options);
     }
-    // the same object each time: a nested component its parent hides and
-    // shows again keeps its state, as Shiny UI in an island does
-    options.data = function() { return data; };
+    // A fresh copy for each mounting, as Vue's data() is, of the data as
+    // the server last set it: a component its parent removes and draws
+    // again (v-if, a dialog's destroy-on-close) starts from there, and one
+    // not shown yet takes the server's updates there (sv.update())
+    var served = fresh(data);
+    options.data = function() { return fresh(served); };
     if (options.beforeDestroy) { options.beforeUnmount = options.beforeDestroy; delete options.beforeDestroy; }
     if (options.destroyed) { options.unmounted = options.destroyed; delete options.destroyed; }
     // emits: Vue's own way for a component to send something out. The root
@@ -1264,7 +1279,7 @@
     // the template without its box-less root, for when it is nested
     var bare = host.querySelector(':scope > script[data-shiny-vue-bare]');
     var p = host._svPrepared = { spec: spec, options: options, rootProps: rootProps,
-                                 app: app, globals: globals,
+                                 app: app, globals: globals, data: served,
                                  bare: bare ? bare.textContent : null };
     // the components its template renders as children of its own
     nestedHosts(host).forEach(function(child) {
@@ -1358,6 +1373,31 @@
     feedInputs(host, vm, spec);
     // a binding that subscribed before the component was shown follows it now
     if (host._svCallback) { watchValue(host); host._svCallback(true); }
+    // and what the server sent it meanwhile that its data could not hold
+    var queued = host._svQueued;
+    host._svQueued = null;
+    if (queued) queued.forEach(function(d) { sv.update(host.id, d); });
+  }
+
+  // An update of a nested component not shown: declared fields into the
+  // data it starts from (an input's value too, through .value), the rest
+  // -- edits, labels, method-like keys -- once it mounts
+  function holdUpdate(host, data) {
+    var p = host._svPrepared, served = p.data, rest = {}, field = p.spec.input;
+    unsetOptional(optionalFields(p.spec.optional), data);
+    if (data['.evals']) { revive(data, data['.evals']); delete data['.evals']; }
+    if ('.value' in data && field && /^[A-Za-z_$][\w$]*$/.test(field)) {
+      data[field] = data['.value'];
+      delete data['.value'];
+    }
+    Object.keys(data).forEach(function(k) {
+      if (k === 'id') return;
+      if (k.charAt(0) !== '.' && Object.prototype.hasOwnProperty.call(served, k)) served[k] = fresh(data[k]);
+      else rest[k] = data[k];
+    });
+    if (Object.keys(rest).length) (host._svQueued = host._svQueued || []).push(rest);
+    // the binding reports the value it now starts from
+    if (host._svCallback) host._svCallback(true);
   }
 
   // A component that is not the binding's own any more -- its parent hides
@@ -1403,7 +1443,7 @@
       });
       Vue.onMounted(function() {
         if (!child.value) return;
-        var root = function() { return child.value && child.value.$el; };
+        var root = function() { return child.value && elementOf(child.value); };
         // the element that stands for it here is marked with its id, and
         // takes the id of the root it has on its own, <id>_container,
         // unless the component library gave it one of its own
@@ -1424,6 +1464,15 @@
       };
     }
   };
+  // The element a component stands as: its root, or -- a root that is a
+  // fragment or a teleport's anchor (a dialog) -- the first element it
+  // renders
+  function elementOf(vm) {
+    var n = vm.$el, sub = vm.$.subTree, end = sub && sub.anchor;
+    for (var i = 0; n && n.nodeType !== 1 && n !== end && i < 20; i++) n = n.nextSibling;
+    return n && n.nodeType === 1 ? n : null;
+  }
+
   // shinyjs::hide() and hidden() set display: none on a host, or the class
   // shinyjs-hide: carried over to the element of a nested component, whose
   // host is out of sight in its parent's holder
@@ -1844,7 +1893,24 @@
       sv.hooks['.resolve'](host || null, data['.resolve'], null);
       return;
     }
+    // A nested component its parent does not show yet -- a dialog's body
+    // before it first opens: its fields are set in the data it will start
+    // from, the rest waits for it to mount
+    if (!vm && host && host.hasAttribute('data-shiny-vue-nested') && host._svPrepared) {
+      holdUpdate(host, data);
+      return;
+    }
     if (!vm) { warn('update: no component with id "' + id + '"'); return; }
+    // what the server sets is what a nested component starts from when its
+    // parent draws it again
+    var served = host.hasAttribute('data-shiny-vue-nested') && host._svPrepared && host._svPrepared.data;
+    if (served) {
+      Object.keys(data).forEach(function(k) {
+        if (k.charAt(0) !== '.' && k !== 'id' && Object.prototype.hasOwnProperty.call(served, k)) {
+          served[k] = fresh(data[k]);
+        }
+      });
+    }
     // announced to screen readers, as Shiny's update*Input() does
     if (!host.hasAttribute('aria-live')) host.setAttribute('aria-live', 'polite');
     // NA in R: back to the component library's default
@@ -2123,8 +2189,8 @@
       // a nested component its parent does not show yet: the value it has
       // in its data, which it starts from once shown
       if (!vm) {
-        var p = el._svPrepared, data = p && p.options.data && p.options.data();
-        return data ? reported(getter(field)(data)) : null;
+        var p = el._svPrepared;
+        return p && p.data ? reported(getter(field)(fresh(p.data))) : null;
       }
       return reported(getter(field)(vm));
     },

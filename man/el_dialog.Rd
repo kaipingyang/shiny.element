@@ -59,7 +59,22 @@ update_el_dialog(
   lock_scroll = NULL,
   draggable = NULL,
   overflow = NULL,
-  align_center = NULL
+  align_center = NULL,
+  append_to_body = NULL,
+  destroy_on_close = NULL,
+  before_close = NULL,
+  modal_penetrable = NULL,
+  close_icon = NULL,
+  modal_class = NULL,
+  header_class = NULL,
+  body_class = NULL,
+  footer_class = NULL,
+  append_to = NULL,
+  open_delay = NULL,
+  close_delay = NULL,
+  z_index = NULL,
+  header_aria_level = NULL,
+  transition = NULL
 )
 }
 \arguments{
@@ -146,15 +161,14 @@ once more, with a warning. In \code{update_el_dialog()}, the Shiny session, the
 current one by default, as for \code{\link[shiny:updateTextInput]{shiny::updateTextInput()}}.}
 }
 \value{
-An \code{htmltools} tag.
+A Shiny UI element.
 }
 \description{
 A modal dialog.
 }
 \details{
-Rendered as plain markup carrying Element Plus's own classes, driven by a
-Shiny input binding rather than a Vue instance, so the body can hold other
-components from this package.
+Element Plus's own \code{el-dialog}. The body, the footer and a title of
+markup may hold any Shiny UI and this package's components.
 }
 \section{Shiny inputs}{
 \tabular{lll}{
@@ -170,9 +184,6 @@ components from this package.
 
 
 The same list as \code{el_events("el_dialog")}, which says how an event's arguments travel.
-
-Shiny routes an input binding's messages by element id, so the value is
-\verb{input$<id>} itself, as for \code{\link[=el_tabs]{el_tabs()}} and \code{\link[=el_collapse]{el_collapse()}}.
 }
 
 \section{Element methods}{
@@ -182,7 +193,7 @@ Callable with \code{\link[=call_el]{call_el()}}: \code{resetPosition()} puts a d
 
 \section{Binding}{
 
-Every argument can follow \code{\link[=v_bind]{v_bind()}} or \code{\link[=v_model]{v_model()}} except \code{content}, \code{footer} (content drawn by R); \code{custom_class}, \code{append_to_body}, \code{destroy_on_close}, \code{before_close}, \code{modal_penetrable}, \code{close_icon}, \code{modal_class}, \code{header_class}, \code{body_class}, \code{footer_class}, \code{append_to}, \code{open_delay}, \code{close_delay}, \code{z_index}, \code{header_aria_level}, \code{transition} (set once, as the overlay is drawn).
+Every argument can follow \code{\link[=v_bind]{v_bind()}} or \code{\link[=v_model]{v_model()}} except \code{content}, \code{footer} (content drawn by R); \code{custom_class} (a class on the panel, drawn by R).
 }
 
 \section{Updating from the server}{
@@ -190,8 +201,9 @@ Every argument can follow \code{\link[=v_bind]{v_bind()}} or \code{\link[=v_mode
 Server-side update for \code{\link[=el_dialog]{el_dialog()}}: whether it shows, its title and
 width, and how it looks and behaves -- \code{top}, \code{fullscreen}, \code{modal},
 \code{close_on_click_modal}, \code{close_on_press_escape}, \code{show_close}, \code{center},
-\code{lock_scroll}, \code{draggable}, \code{overflow}, \code{align_center} -- as Element's
-props, reactive there.
+\code{lock_scroll}, \code{draggable}, \code{overflow}, \code{align_center}, and every other
+of Element's props \code{\link[=el_dialog]{el_dialog()}} takes (\code{NA} for Element's default) --
+as Element's props, reactive there.
 
 \code{update_el_dialog()} is called for its side effect and returns \code{NULL} invisibly.
 }

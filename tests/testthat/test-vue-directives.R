@@ -197,7 +197,7 @@ test_that("a badge or a link given a binding gets an instance of its own", {
   expect_true("$vueStore.ui.href" %in% unlist(lapply(s, `[[`, "bound")))
 })
 
-test_that("containers follow state through data-shiny-vue-bind", {
+test_that("containers follow state, as any component does", {
   bound <- function(x) {
     html <- paste(as.character(x), collapse = "")
     m <- regmatches(html, regexpr('data-shiny-vue-bind="[^"]*"', html))
@@ -207,19 +207,18 @@ test_that("containers follow state through data-shiny-vue-bind", {
     json <- gsub("&quot;", '"', sub('^data-shiny-vue-bind="(.*)"$', "\\1", m))
     jsonlite::fromJSON(json, simplifyVector = FALSE)
   }
+  # dialogs and drawers are Vue components: their bindings are their spec's
   d <- el_dialog("dlg", visible = v_model("$vueStore.ui.open"))
   expect_equal(
-    bound(d),
+    vue_spec_of(d)$bound,
     list(visible = list(expr = "$vueStore.ui.open", model = TRUE))
   )
-  # drawn closed, the browser opens it
-  expect_match(paste(as.character(d), collapse = ""), 'data-visible="false"')
   expect_equal(
-    bound(el_drawer(
+    vue_spec_of(el_drawer(
       "dr",
       visible = v_model("$vueStore.ui.drawer"),
       direction = v_bind("$inputs.edge")
-    )),
+    ))$bound,
     list(
       visible = list(expr = "$vueStore.ui.drawer", model = TRUE),
       direction = list(expr = "$inputs.edge")

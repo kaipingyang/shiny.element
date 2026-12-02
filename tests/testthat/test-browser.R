@@ -1011,15 +1011,16 @@ test_that("the dialog starts closed and reports it", {
   skip_if_no_browser()
   expect_equal(bdump()[["dlg"]], "FALSE")
   expect_equal(
-    bev("getComputedStyle(document.getElementById('dlg')).display"),
+    bev("getComputedStyle(document.querySelector('#dlg .el-overlay')).display"),
     "none"
   )
 })
 
 test_that("a component inside a dialog stays connected", {
   skip_if_no_browser()
-  # The body stays in the document while closed, so it is mounted before the
-  # dialog is ever opened.
+  # Element draws a dialog's body when it first opens: the component is
+  # mounted then, and stays mounted
+  bclick("#dlg_open", wait = 2)
   expect_equal(
     bev(
       "(function(){var w=shinyVue.find('#dlg_nested'); return w && w.instance ? 'mounted' : 'MISSING'})()"
@@ -1034,11 +1035,11 @@ test_that("opening the dialog raises the backdrop and locks scrolling", {
   bclick("#dlg_open", wait = 2.5)
   expect_equal(bdump()[["dlg"]], "TRUE")
   expect_equal(
-    bev("getComputedStyle(document.getElementById('dlg')).display"),
+    bev("getComputedStyle(document.querySelector('#dlg .el-overlay')).display"),
     "block"
   )
   expect_match(
-    bev("getComputedStyle(document.getElementById('dlg')).backgroundColor"),
+    bev("getComputedStyle(document.querySelector('#dlg .el-overlay')).backgroundColor"),
     "rgba"
   )
   expect_equal(
@@ -1046,7 +1047,7 @@ test_that("opening the dialog raises the backdrop and locks scrolling", {
     "true"
   )
   # Above the backdrop: both from Element's popup manager
-  expect_true(bev("+document.getElementById('dlg').style.zIndex >= 2000"))
+  expect_true(bev("+document.querySelector('#dlg .el-overlay').style.zIndex >= 2000"))
 })
 
 test_that("Escape closes the dialog and clears the backdrop", {
@@ -1057,7 +1058,7 @@ test_that("Escape closes the dialog and clears the backdrop", {
   Sys.sleep(2)
   expect_equal(bdump()[["dlg"]], "FALSE")
   expect_equal(
-    bev("getComputedStyle(document.getElementById('dlg')).display"),
+    bev("getComputedStyle(document.querySelector('#dlg .el-overlay')).display"),
     "none"
   )
   expect_equal(

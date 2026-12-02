@@ -18,7 +18,7 @@ checked <- function(id) {
     id
   )
 }
-dialog_open <- "document.getElementById('dlg').style.display !== 'none'"
+dialog_open <- "document.querySelector('#dlg .el-overlay').style.display !== 'none'"
 active_tab <- "document.querySelector('#tabs .el-tabs__item.is-active').textContent.trim()"
 state <- "document.querySelector('#state [data-shiny-vue-root]').textContent.trim()"
 
@@ -74,7 +74,7 @@ test_that("bound components follow each other on a page with no Shiny", {
   js("shinyVue.useStore('ui').drawer = true")
   Sys.sleep(0.6)
   expect_true(js("!!document.querySelector('#drw .el-drawer.btt')"))
-  expect_true(js("document.getElementById('drw').style.display !== 'none'"))
+  expect_true(js("document.querySelector('#drw .el-overlay').style.display !== 'none'"))
   js("document.querySelector('#drw .el-drawer__close-btn').click()")
   Sys.sleep(0.6)
   expect_false(js("shinyVue.useStore('ui').drawer"))

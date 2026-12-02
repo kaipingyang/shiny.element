@@ -120,6 +120,10 @@
           var c = {};
           try { c = JSON.parse(s.getAttribute('data-config') || '{}') || {}; } catch (e) {}
           Object.keys(c).forEach(function (k) { if (c[k] !== null && c[k] !== undefined) out[k] = c[k]; });
+          // a dialog's defaults (align-center, draggable, overflow), merged
+          var d = null;
+          try { d = JSON.parse(s.getAttribute('data-dialog') || 'null'); } catch (e) {}
+          if (d) out.dialog = Object.assign({}, out.dialog || {}, d);
         });
         if (typeof out.locale === 'string') out.locale = localeOf(out.locale);
         return out;
@@ -397,9 +401,9 @@
 
 // A config provider's card and dialog settings, for what this package draws
 // as markup inside it: Element's ConfigProvider reaches its own el-card and
-// el-dialog components, but el_card() and el_dialog() are plain markup with
-// a binding. The provider's scope carries the settings as attributes; each
-// card or dialog that left them to Element takes them, as Element's would.
+// el-card components, but el_card() is plain markup. The provider's scope
+// carries the settings as attributes; each card that left them to Element
+// takes them, as Element's would.
 (function () {
   var se = window.shinyElement = window.shinyElement || {};
   // a scope and the providers around it, outermost first
@@ -422,21 +426,13 @@
     (scope._seFollowers || []).forEach(function (f) { f(); });
     // a setting left unset is the outer provider's, as Element's providers
     // merge, and Element's own default only when none sets it
-    var shadow = 'always', dialog = {};
+    var shadow = 'always';
     chain(scope).forEach(function (s) {
       shadow = s.getAttribute('data-card-shadow') || shadow;
-      try { Object.assign(dialog, JSON.parse(s.getAttribute('data-dialog') || '{}') || {}); } catch (e) {}
     });
     own(scope, '.el-card[data-el-shadow-default]').forEach(function (card) {
       card.classList.remove('is-always-shadow', 'is-hover-shadow', 'is-never-shadow');
       card.classList.add('is-' + shadow + '-shadow');
-    });
-    own(scope, '[data-el-overlay=dialog][data-el-dialog-defaults]').forEach(function (el) {
-      var flags = {};
-      el.getAttribute('data-el-dialog-defaults').split(' ').forEach(function (k) {
-        if (k) flags[k] = !!dialog[k];
-      });
-      if (se.applyOverlayFlags) se.applyOverlayFlags(el, flags);
     });
   }
   se.applyProvider = apply;
