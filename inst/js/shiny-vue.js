@@ -151,11 +151,11 @@
   }
   // ── the page's router (vue_router()) ────────────────────────────────────
   //
-  // One vue-router for the page, in every app (mount() installs it). Any
+  // One vue-router for the page, on the root app (rootUse()). Any
   // path is a route -- one catch-all record that renders nothing -- for
   // what the page shows is the server's, from input$<id>: the route's full
   // path, reported on load and after every navigation that succeeds. It is
-  // started in an app of its own, so it runs with no component on the page.
+  // started on the root, so it runs with no component on the page.
   sv.router = null;
   // the router as a binding reads it: reactive, so a v_bind() of $route
   // made before the router follows it once it comes
@@ -248,7 +248,7 @@
     // the bridge, whenever it is there.
     var blind = [];
     Array.prototype.forEach.call(document.querySelectorAll('[data-shiny-vue]'), function(h) {
-      if (h._shinyVueApp && h._shinyVueRoutes) {
+      if (h._shinyVue && h._shinyVueRoutes) {
         blind.push(h.getAttribute('data-shiny-vue-id') || h.id);
       }
     });
@@ -259,8 +259,7 @@
         ', and before any component library that uses the router');
     }
     var start = function() {
-      Vue.createApp({ render: function() { return null; } }).use(router)
-        .mount(document.createElement('div'));
+      rootUse(router);
       // a bookmark's route, when the URL brings none of its own
       var hash = window.location.hash;
       if (config.initial && (config.history === 'memory' || !hash || hash === '#' || hash === '#/')) {
@@ -406,7 +405,7 @@
 
   // The component behind an id, in the browser, as call_el() reaches it
   // from the server: $find('tree').filter(q). Vue's $refs finds a child in
-  // one app; each component here is an app of its own.
+  // one tree; each component here is rendered as a tree of its own.
   sv.findComponent = function(id) {
     var host = byId(String(id));
     if (host && !host.hasAttribute('data-shiny-vue') && host._svMethods) return host._svMethods;
@@ -424,9 +423,9 @@
   };
   // ── the page's state in the browser: v_bind(), v_model(), v_on() ────────
   //
-  // Each component is a Vue app of its own, and a template compiled in the
-  // browser cannot import: the state components share is what every app
-  // sees -- $vueStore.<id> (vue_store()), $inputs.<id> (the values the
+  // Each component is rendered as a tree of its own, and a template compiled
+  // in the browser cannot import: the state components share is what every
+  // host sees -- $vueStore.<id> (vue_store()), $inputs.<id> (the values the
   // page's components report), $route. An argument given v_bind("<expr>")
   // in R follows an expression over them; v_model("<path>") follows a
   // store's field and sets it when the component changes. In a module
@@ -972,6 +971,94 @@
     return {};
   }
 
+  // ── the page's root app ─────────────────────────────────────────────────
+  //
+  // One Vue app for the page, made when the first host mounts and never
+  // mounted itself: the page's Pinia and router are installed on it once,
+  // and a component library's components, which every host registers
+  // through its plugin, are kept in its registry once. Each host is
+  // rendered into its own box with Vue.render() and a context of its own
+  // derived from the root's -- as a component library mounts its message
+  // boxes into a user's app (vnode.appContext) -- so mounting stays
+  // synchronous, as
+  // Shiny reads a host's value right after find(). What a host's app held
+  // of its own before -- globalProperties scoped to a module, the island
+  // component bound to it, its mixins and provides -- its context holds:
+  // read through to the root's, written to its own.
+  var root = null, rootPlugins = [];
+  function theRoot() {
+    if (!root) root = Vue.createApp({ render: function() { return null; } });
+    return root;
+  }
+  // a plugin of the page's (Pinia, the router), installed on the root once
+  function rootUse(plugin) {
+    if (rootPlugins.indexOf(plugin) >= 0) return;
+    rootPlugins.push(plugin);
+    theRoot().use(plugin);
+  }
+  // The app a host's code sees -- its plugins' install(app), its
+  // component's appContext.app: the root's registries read through, its
+  // own written. A component or directive goes to the root's registry
+  // when the root has none of that name (a component library's, which
+  // every host registers, are kept once), to the host's own when the
+  // root's differs (shiny-island, bound to its host).
+  function hostApp(host) {
+    var rc = theRoot()._context;
+    var own = function(o) { return Object.defineProperties({}, Object.getOwnPropertyDescriptors(o)); };
+    // Vue reads a global property only as an own one (hasOwn), so the
+    // root's are copied rather than inherited
+    var config = own(rc.config);
+    config.globalProperties = own(rc.config.globalProperties);
+    var ctx = Object.assign({}, rc, {
+      config: config,
+      mixins: rc.mixins.slice(),
+      components: Object.create(rc.components),
+      directives: Object.create(rc.directives),
+      provides: Object.create(rc.provides),
+      // options are merged with the context's mixins, so cached per context
+      optionsCache: new WeakMap(), propsCache: new WeakMap(), emitsCache: new WeakMap()
+    });
+    var installed = [], unmounts = [];
+    var asset = function(kind) {
+      return function(name, def) {
+        if (def === undefined) return ctx[kind][name];
+        var shared = rc[kind];
+        if (!Object.prototype.hasOwnProperty.call(shared, name)) shared[name] = def;
+        else if (shared[name] !== def) ctx[kind][name] = def;
+        return app;
+      };
+    };
+    // the fields of Vue's own app object, as libraries read them
+    var app = {
+      _uid: -1, _component: null, _props: null, _container: null, _instance: null,
+      _context: ctx,
+      _shinyVueHost: host,
+      version: Vue.version,
+      config: config,
+      use: function(plugin) {
+        if (installed.indexOf(plugin) >= 0) return app;
+        installed.push(plugin);
+        var args = [app].concat(Array.prototype.slice.call(arguments, 1));
+        if (plugin && typeof plugin.install === 'function') plugin.install.apply(plugin, args);
+        else if (typeof plugin === 'function') plugin.apply(null, args);
+        return app;
+      },
+      component: asset('components'),
+      directive: asset('directives'),
+      mixin: function(m) { if (ctx.mixins.indexOf(m) < 0) ctx.mixins.push(m); return app; },
+      provide: function(key, value) { ctx.provides[key] = value; return app; },
+      runWithContext: function(fn) { return fn(); },
+      onUnmount: function(fn) { unmounts.push(fn); },
+      _shinyVueUnmount: function() {
+        unmounts.splice(0).forEach(function(fn) {
+          try { fn(); } catch (e) { warn('"' + host.id + '": ' + e.message); }
+        });
+      }
+    };
+    ctx.app = app;
+    return app;
+  }
+
   function mount(host) {
     if (host._shinyVue) return host._shinyVue;
     var tpl = host.querySelector(':scope > script[data-shiny-vue-template]');
@@ -1020,7 +1107,7 @@
     if (options.beforeDestroy) { options.beforeUnmount = options.beforeDestroy; delete options.beforeDestroy; }
     if (options.destroyed) { options.unmounted = options.destroyed; delete options.destroyed; }
     // emits: Vue's own way for a component to send something out. The root
-    // component's listeners are props of createApp(); each declared event
+    // component's listeners are props of its vnode; each declared event
     // becomes input$<id>_<event>.
     // Its arguments arrive as sv.emit() sends any event's: none is TRUE, one is
     // itself, several an object of arg1, arg2, ...
@@ -1030,7 +1117,12 @@
       var event = ev.replace(/-/g, '_');
       rootProps[name] = function() { sv.emit(host.getAttribute('data-shiny-vue-id') || host.id, event, arguments); };
     });
-    var app = Vue.createApp(options, rootProps);
+    // The page's Pinia, which vue_store()'s stores are made with, and its
+    // router (vue_router()), on the root: every host reaches them from there
+    // (shinyVue.useStore(), $router, $route, <router-link>)
+    if (window.Pinia) rootUse(piniaOf());
+    if (sv.router) rootUse(sv.router);
+    var app = hostApp(host);
     // A template cannot reach window.Shiny: Vue allows only a few globals in
     // its expressions. $setInput(name, value) is Shiny.setInputValue for
     // templates -- a checkbox in a table cell reporting the rows ticked.
@@ -1076,12 +1168,6 @@
     app.config.globalProperties.$optional = optionalProps;
     // fields given v_bind() or v_model(), kept in step with what they follow
     if (spec.bound) app.mixin(bindFields);
-    // The page's router (vue_router()), in every app: vue-router keeps the
-    // apps it is installed in, each with $router, $route, <router-link>
-    if (sv.router) app.use(sv.router);
-    // The page's Pinia, which vue_store()'s stores are made with, in every
-    // app, so a component's setup() can reach them (shinyVue.useStore())
-    if (window.Pinia) app.use(piniaOf());
     // Vue plugins the component asks for (`use`), by their global names --
     // a component library, an i18n plugin: app.use() on each
     // -- a name, or {name, options} for a plugin that takes them
@@ -1101,7 +1187,7 @@
     if (app.config.globalProperties.$optional !== optionalProps && spec.optional) {
       warn('"' + host.id + '": a plugin replaced $optional; its optional props bind through that one');
     }
-    // The app's root goes into a box of its own: Vue 3 owns its container
+    // The component is rendered into a box of its own: Vue owns its container
     var box = document.createElement('div');
     box.setAttribute('data-shiny-vue-root', '');
     box.style.display = 'contents';
@@ -1112,16 +1198,28 @@
     try {
       // the host being mounted, for setup()'s composables (useOutput())
       sv.mountingHost = host;
-      vm = app.mount(box);
+      var vnode = Vue.createVNode(options, rootProps);
+      vnode.appContext = app._context;
+      app._component = options;
+      app._props = rootProps;
+      app._container = box;
+      Vue.render(vnode, box);
+      vm = vnode.component.proxy;
       sv.mountingHost = null;
     } catch (e) {
       sv.mountingHost = null;
       if (window.console) console.error('[shiny-vue] "' + host.id + '" could not be mounted: ' + e.message);
-      try { app.unmount(); } catch (e2) {}
+      try { Vue.render(null, box); } catch (e2) {}
+      app._shinyVueUnmount();
       if (box.parentNode) box.parentNode.removeChild(box);
       return null;
     }
+    // as app.mount() marks its container: vue-router's <router-view> reads
+    // _container, tools look for __vue_app__
+    app._instance = vnode.component;
+    box.__vue_app__ = app;
     host._shinyVueApp = app;
+    host._shinyVueBox = box;
     vm._shinyVueHost = host;
     // a bookmarked value for an input field that setup() defines -- one in
     // data was restored on the server, into the data itself
@@ -1377,7 +1475,12 @@
   function release(host) {
     if (host._shinyVueObserver) host._shinyVueObserver.disconnect();
     dropQuestions(host);
-    if (host._shinyVueApp) host._shinyVueApp.unmount();
+    if (host._shinyVueApp) {
+      try { Vue.render(null, host._shinyVueBox); } catch (e) {
+        warn('"' + host.id + '" could not be unmounted: ' + e.message);
+      }
+      host._shinyVueApp._shinyVueUnmount();
+    }
     // a store goes with its host; drawn again, it starts from its state
     if (host._shinyVueStore) {
       if (storeRegistry) delete storeRegistry[host.id];

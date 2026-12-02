@@ -1331,6 +1331,38 @@ test_that("the page raises no JS exceptions throughout", {
   expect_equal(bjs_errors(), character(0))
 })
 
+test_that("every host renders in a context derived from the root app", {
+  skip_if_no_browser()
+  # One root app for the page; each host's context reads the root's
+  # registries through, so a component library's components -- which each
+  # host's plugin registers -- are kept once, on the root; a host's own is
+  # only its shiny-island, bound to it
+  res <- jsonlite::fromJSON(bev(
+    "(function(){
+      var hosts = Array.from(document.querySelectorAll('[data-shiny-vue]'))
+        .filter(function(h) { return h._shinyVueApp; });
+      var ctx = hosts.map(function(h) { return h._shinyVueApp._context; });
+      var root = Object.getPrototypeOf(ctx[0].components);
+      return JSON.stringify({
+        hosts: hosts.length,
+        shared: ctx.every(function(c) { return Object.getPrototypeOf(c.components) === root; }),
+        own: ctx.filter(function(c) {
+          return Object.keys(c.components).some(function(k) { return k !== 'shiny-island'; });
+        }).length,
+        button: typeof root.ElButton,
+        vnode: hosts.every(function(h) {
+          return h._shinyVue.$.appContext === h._shinyVueApp._context;
+        })
+      });
+    })()"
+  ))
+  expect_gt(res$hosts, 50)
+  expect_true(res$shared)
+  expect_equal(res$own, 0)
+  expect_equal(res$button, "object")
+  expect_true(res$vnode)
+})
+
 test_that("Vue raises no warnings", {
   skip_if_no_browser()
   # The fixture app loads Vue's development build on purpose. With the

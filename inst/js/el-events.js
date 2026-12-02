@@ -14,9 +14,10 @@
   sv.optionalWraps.elDate = function (v) { return this.$elDate(v); };
   sv.optionalWraps.elRef = function (v) { return this.$elRef(v); };
 
-  // Every component is an app of its own in Vue 3, so Element Plus -- with
-  // the page's config: locale, size, z-index -- and its icons are installed
-  // on each. Element's z-index counter is shared between them all.
+  // Every component is rendered with a context of its own (shiny-vue.js's
+  // hostApp()), so Element Plus -- with the page's config: locale, size,
+  // z-index -- and its icons are installed on each; its components are
+  // registered once, on the page's root app. Element's z-index counter is shared between them all.
   // The services -- message, notification, message box, loading -- under
   // the names the feedback handler calls them by
   if (window.ElementPlus && !window.ELEMENT) {
@@ -106,7 +107,7 @@
     if (cfg.size) opts.size = cfg.size;
     if (cfg.zIndex) opts.zIndex = cfg.zIndex;
     // A component drawn inside a config provider after it -- by renderUI()
-    // -- is an app of its own, which the provider's provide() cannot reach:
+    // -- is a tree of its own, which the provider's provide() cannot reach:
     // it takes the provider's settings from its scope, and follows them
     var host = sv.mountingHost;
     var scope = host && host.parentElement && host.parentElement.closest('.el-provider-scope');
