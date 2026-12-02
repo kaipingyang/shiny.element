@@ -70,14 +70,21 @@ test_that("Shiny UI in a template survives v-if: islands", {
   js("document.querySelectorAll('#tb .el-tabs__item')[1].click()")
   Sys.sleep(1)
 
-  # hidden: back in the holder, the outputs suspended
+  # hidden: back in the holder, the outputs suspended; the Element input,
+  # a component of its own rendered as a child, keeps its host there
   js("document.getElementById('tog').click()")
   Sys.sleep(1.5)
   expect_equal(
     js(
       "document.querySelectorAll('#va1 > [data-shiny-vue-islands] > [data-shiny-island-of]').length"
     ),
-    6
+    5
+  )
+  expect_equal(
+    js(
+      "document.querySelectorAll('#va1 > [data-shiny-vue-islands] > [data-shiny-vue-nested]').length"
+    ),
+    1
   )
   expect_true(js(
     "Shiny.shinyapp.$inputValues['.clientdata_output_plt_hidden']"

@@ -3,12 +3,12 @@
 cat("== config provider updated: static and dynamic follow\n")
 check(
   "both small at first",
-  "!!document.querySelector('#static_btn.el-button--small') && !!document.querySelector('#dyn .el-button--small')"
+  "!!document.querySelector('#static_btn_container.el-button--small') && !!document.querySelector('#dyn .el-button--small')"
 )
-act("document.querySelectorAll('#size_pick .el-radio-button')[2].click()", 2)
+act("document.querySelectorAll('[data-shiny-vue-of=\"size_pick\"] .el-radio-button')[2].click()", 2)
 check(
   "static button large",
-  "!!document.querySelector('#static_btn.el-button--large')"
+  "!!document.querySelector('#static_btn_container.el-button--large')"
 )
 check(
   "dynamic button large",
@@ -19,11 +19,11 @@ cat("== call_el on the first of two trees\n")
 act("document.getElementById('check_a').click()", 1.5)
 check(
   "Pear checked in tree A",
-  "Array.from(document.querySelectorAll('#tree_a .el-tree-node.is-checked')).some(function(n){ return /Pear/.test(n.innerText); })"
+  "Array.from(document.querySelectorAll('[data-shiny-vue-of=\"tree_a\"] .el-tree-node.is-checked')).some(function(n){ return /Pear/.test(n.innerText); })"
 )
 check(
   "tree B untouched",
-  "!Array.from(document.querySelectorAll('#tree_b .el-tree-node.is-checked')).some(function(n){ return /Pear/.test(n.innerText); })"
+  "!Array.from(document.querySelectorAll('[data-shiny-vue-of=\"tree_b\"] .el-tree-node.is-checked')).some(function(n){ return /Pear/.test(n.innerText); })"
 )
 check(
   "tree A reports",

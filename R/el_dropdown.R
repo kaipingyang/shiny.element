@@ -71,8 +71,8 @@
 #'   like the `width` argument of a Shiny input.
 #' @param slots Named list of Element slot contents, such as
 #'   `list(title = shiny::tags$b("Bold"))`. A shiny.element component
-#'   given here is absorbed rather than nested. For a scoped slot, write
-#'   the template with [template()].
+#'   given here is rendered in the slot as a component of its own. For a
+#'   scoped slot, write the template with [template()].
 #'
 #' @template events
 #' @template on
@@ -169,14 +169,19 @@ el_dropdown <- function(
     htmltools::tag("el-dropdown-menu", item_tags)
   )
 
-  # A component as the trigger -- el_button() -- is folded into the
-  # dropdown's own Vue instance; nested whole, its host would land inside
-  # the template and break it
-  inner <- if (is.character(trigger_label)) {
-    .el_absorb(NULL)
-  } else {
-    .el_absorb(trigger_label)
+  # A component as the trigger -- el_button() -- is rendered there as a
+  # child of the dropdown (.vue_islands()), its own element the trigger
+  if (!is.character(trigger_label)) {
+    trigger_label <- .el_resolve(trigger_label)
   }
+  is_component <- inherits(trigger_label, "shiny.tag.list") &&
+    any(vapply(
+      trigger_label,
+      function(p) {
+        inherits(p, "shiny.tag") && "data-shiny-vue" %in% names(p$attribs)
+      },
+      logical(1)
+    ))
   dd_attrs <- list(
     ":trigger" = "trigger",
     ":hide-on-click" = "hideOnClick",
@@ -202,29 +207,16 @@ el_dropdown <- function(
     splitButton = split_button,
     count = 0L
   )
-  own <- list(
-    markup = NULL,
-    data = vue_data,
-    methods = c(
-      events$methods,
-      list(
-        handleCommand = JS(sprintf(
-          "function(cmd) { this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('%s', cmd, {priority: 'event'}); window.Shiny && Shiny.setInputValue && Shiny.setInputValue('%s_count', this.count); }",
-          ns_id,
-          ns_id
-        ))
-      )
-    ),
-    watch = list(),
-    computed = list(),
-    mounted = NULL,
-    dependencies = list()
+  methods <- c(
+    events$methods,
+    list(
+      handleCommand = JS(sprintf(
+        "function(cmd) { this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('%s', cmd, {priority: 'event'}); window.Shiny && Shiny.setInputValue && Shiny.setInputValue('%s_count', this.count); }",
+        ns_id,
+        ns_id
+      ))
+    )
   )
-  merged <- .el_absorb_merge(own, inner)
-  if (!is.character(trigger_label) && !is.null(trigger_label)) {
-    # the merge may have renamed the trigger's fields
-    trigger_label <- merged$markups[[2]]
-  }
 
   # Trigger slot content
   trigger_content <- if (!is.null(virtual_ref) && missing(trigger_label)) {
@@ -241,7 +233,7 @@ el_dropdown <- function(
         '<el-icon class="el-icon--right"><arrow-down /></el-icon>'
       )
     )
-  } else if (inherits(trigger_label, "shiny.tag")) {
+  } else if (inherits(trigger_label, "shiny.tag") || is_component) {
     # A tag is the trigger as given -- a button, an icon, an avatar -- with
     # no arrow added, as Element's own examples write it: Element puts its
     # focus and aria attributes on it
@@ -278,13 +270,8 @@ el_dropdown <- function(
       "el-dropdown",
       c(dd_attrs, list(trigger_content, menu_tag))
     ),
-    data = merged$data,
-    absorbed = merged$absorbed,
-    methods = merged$methods,
-    watch = merged$watch,
-    computed = merged$computed,
-    mounted = merged$mounted,
-    dependency = merged$dependencies,
+    data = vue_data,
+    methods = methods,
     width = width,
     slots = slots
   )

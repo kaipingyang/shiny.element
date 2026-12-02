@@ -8,7 +8,8 @@
 #' @param image URL of a picture to use instead of Element's.
 #' @param image_size Width of the picture, in pixels.
 #' @param ... Content under the description -- usually a button that fixes the
-#'   emptiness. A shiny.element component here is absorbed, not nested.
+#'   emptiness. A shiny.element component here is rendered there as a
+#'   component of its own.
 #' @param width Component width, as a CSS unit.
 #' @param slots Named list of Element slot contents: `image`, `description`.
 #' @param session In `el_empty()`, deprecated: inside a module, wrap `id` in
@@ -46,36 +47,22 @@ el_empty <- function(
   }
   ns_id <- .vue_ui_id(id, session)
 
-  own <- list(
-    markup = NULL,
-    data = list(),
-    methods = list(),
-    watch = list(),
-    computed = list(),
-    mounted = NULL,
-    dependencies = list()
-  )
-  inners <- lapply(list(...), .el_absorb)
-  merged <- do.call(.el_absorb_merge, c(list(own), inners))
+  # components in it are rendered there as children of this one
+  # (.vue_islands())
+  content <- lapply(list(...), .el_resolve)
 
   attrs <- list()
 
   el_widget(
+    data = list(),
     props = .el_props(
       list(description = description, image = image, image_size = image_size),
       prefix = "empty"
     ),
     id = ns_id,
-    markup = htmltools::tag("el-empty", c(attrs, merged$markups[-1])),
-    data = merged$data,
-    absorbed = merged$absorbed,
-    methods = merged$methods,
-    watch = merged$watch,
-    computed = merged$computed,
-    mounted = merged$mounted,
+    markup = htmltools::tag("el-empty", c(attrs, unname(content))),
     width = width,
     slots = slots,
-    dependency = merged$dependencies,
     on = on
   )
 }

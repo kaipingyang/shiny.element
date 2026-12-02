@@ -245,10 +245,7 @@ el_table_v2 <- function(
   table <- bound$tag
   props <- bound$props
   filled <- if (length(slots)) {
-    .el_slot_markup(
-      slots,
-      taken = c(names(props$data), names(events$methods), names(methods))
-    )
+    .el_slot_markup(slots)
   }
   table <- .el_append_children(table, filled$markup)
   el_widget(
@@ -257,11 +254,9 @@ el_table_v2 <- function(
       "el-auto-resizer",
       list(htmltools::tag("template", list("v-slot:default" = "size", table)))
     ),
-    data = c(props$data, filled$data),
+    data = props$data,
     props = props,
-    methods = c(events$methods, methods, filled$methods),
-    watch = filled$watch,
-    dependency = filled$dependencies,
+    methods = c(events$methods, methods),
     width = width
   )
 }

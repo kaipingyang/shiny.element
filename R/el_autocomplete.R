@@ -55,8 +55,8 @@
 #'   current one by default, as for [shiny::updateTextInput()].
 #' @param slots Named list of Element slot contents, such as
 #'   `list(title = shiny::tags$b("Bold"))`. A shiny.element component
-#'   given here is absorbed rather than nested. For a scoped slot, write
-#'   the template with [template()].
+#'   given here is rendered in the slot as a component of its own. For a
+#'   scoped slot, write the template with [template()].
 #'
 #' @template events
 #' @template on
@@ -238,8 +238,7 @@ el_autocomplete <- function(
     ),
     methods = c(events$methods, list(fetchSuggestions = fetcher)),
     watch = list(
-      # Kept for when the autocomplete is absorbed into a wrapper and has no
-      # binding; el_widget() strips it otherwise
+      # el_widget() strips this send, which the binding makes
       value = JS(sprintf(
         "function(newVal) { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('%s', newVal); }",
         ns_id

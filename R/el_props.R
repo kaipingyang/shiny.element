@@ -62,26 +62,18 @@
 
 #' Bind optional props on their tag, as one group
 #'
-#' The group is named after the tag (`el-select` -> `select`), or the next
-#' free name when a component folded into the same instance has taken it.
+#' The group is named after the tag (`el-select` -> `select`).
 #'
 #' @param tag The Element tag the props belong to.
 #' @param props Output of `.el_props()`.
-#' @param taken Group names already used in the instance.
 #' @return `list(tag =, props =)`: the tag with its `v-bind`, and the props
 #'   with `groups` (`<group> = <entries>`) in place of `entries`.
 #' @noRd
-.el_bind_props <- function(tag, props, taken = character()) {
+.el_bind_props <- function(tag, props) {
   if (!length(props$entries)) {
     return(list(tag = tag, props = props))
   }
-  base <- sub("^el-", "", tag$name)
-  group <- base
-  k <- 1L
-  while (group %in% taken) {
-    k <- k + 1L
-    group <- paste0(base, "_", k)
-  }
+  group <- sub("^el-", "", tag$name)
   tag$attribs <- .vue_bind_optional(tag$attribs, group)
   props$groups <- c(props$groups, stats::setNames(list(props$entries), group))
   props$entries <- NULL

@@ -40,7 +40,7 @@
 #' @param head Tags to place before the host, such as a `<style>` block.
 #' @param slots Named list of slot contents, one entry per Element slot:
 #'   `list(title = tags$b("Bold"))` fills the `title` slot. A component given
-#'   here is absorbed like any other (`.el_absorb()`). For a scoped slot,
+#'   here is rendered there as a child of this one. For a scoped slot,
 #'   where Element hands the template its own data, write the template with
 #'   [template()] and the value is used as it stands.
 #' @param width Component width, as a CSS unit. Applied to the Element markup
@@ -73,9 +73,6 @@
 #' @param rate How often the value is sent while it changes:
 #'   `list(policy = "debounce", delay = 250)`, as Shiny's `textInput()` does,
 #'   or `"throttle"`. `NULL`, the default, sends every change.
-#' @param absorbed The components folded into this one, by id: their fields
-#'   as named here and the ref on each, so their updates reach them. Built by
-#'   the package's wrappers; leave it `NULL`.
 #' @param props Optional props from `.el_props()`: bound on the root tag of
 #'   `markup` as one group, `v-bind="$optional('<tag>')"`, with their fields
 #'   added to `data`; or already bound on another tag (`.el_bind_props()`),
@@ -129,8 +126,7 @@ el_widget <- function(
   error = NULL,
   show_message = TRUE,
   inline_message = FALSE,
-  props = NULL,
-  absorbed = NULL
+  props = NULL
 ) {
   .vue_check_bindings("el_widget", environment(), .el_arg_widget)
   # the label and the form item around it are drawn in R
@@ -147,14 +143,10 @@ el_widget <- function(
     methods <- c(methods, own$methods)
   }
   # Optional props from .el_props(): bound on the component's own tag, the
-  # root of `markup`, as one group named after it -- not one a component
-  # folded in has taken -- with their fields in the data
-  folded_groups <- unlist(
-    lapply(absorbed, function(e) names(e$optional)),
-    use.names = FALSE
-  )
+  # root of `markup`, as one group named after it, with their fields in the
+  # data
   if (length(props$entries)) {
-    bound <- .el_bind_props(markup, props, taken = folded_groups)
+    bound <- .el_bind_props(markup, props)
     markup <- bound$tag
     props <- bound$props
   }
@@ -164,28 +156,9 @@ el_widget <- function(
   label_position <- match.arg(label_position)
 
   if (length(slots)) {
-    # A component in a slot joins this one's instance: its fields must not
-    # land on this component's own (a progress's `type` on a button in it)
-    filled <- .el_slot_markup(
-      slots,
-      taken = c(names(data), names(methods), names(computed))
-    )
-    markup <- .el_append_children(markup, filled$markup)
-    data <- c(data, filled$data)
-    absorbed <- c(absorbed, filled$absorbed)
-    methods <- c(methods, filled$methods)
-    watch <- c(watch, filled$watch)
-    computed <- c(computed, filled$computed)
-    # a component in a slot reports on load as it would on its own
-    mounted <- .el_join_mounted(list(mounted, filled$mounted))
-    dependency <- c(dependency, filled$dependencies)
+    # a component in a slot is a component of its own, rendered there
+    markup <- .el_append_children(markup, .el_slot_markup(slots)$markup)
   }
-  # as written, with what the slots brought: what .el_absorb() folds into
-  # another component, before the binding's own value is stripped below
-  mounted_given <- mounted
-  methods_given <- methods
-  watch_given <- watch
-
   if (!is.null(width)) {
     markup <- .el_set_width(markup, width)
   }
@@ -271,20 +244,8 @@ el_widget <- function(
     # Element layer's plugin (el-events.js)
     use = .vue_use("shinyElement.plugin")
   )
-  # the components folded into this one, which updates by their ids reach
-  # here (.el_absorb()); their optional props' groups join this one's
-  optional <- c(
-    props$groups,
-    do.call(c, unname(lapply(absorbed, `[[`, "optional")))
-  )
-  if (length(optional)) {
-    spec$optional <- optional
-  }
-  if (length(absorbed)) {
-    spec$absorbed <- lapply(absorbed, function(e) {
-      e$optional <- NULL
-      e
-    })
+  if (length(props$groups)) {
+    spec$optional <- props$groups
   }
   # an id drawn at random (the component was given none): render_vue()
   # does not take a new one for another component
@@ -315,7 +276,8 @@ el_widget <- function(
       c(list(markup), .el_label_attrs(list(), id, label, native))
     )
   }
-  root <- if (is.null(label) && is.null(error) && !isTRUE(required)) {
+  plain_root <- is.null(label) && is.null(error) && !isTRUE(required)
+  root <- if (plain_root) {
     htmltools::tags$div(id = container_id, style = .vue_mount_style(), markup)
   } else {
     .el_labelled(
@@ -334,56 +296,28 @@ el_widget <- function(
     )
   }
   # Shiny's own UI in the markup -- an input, an output, an htmlwidget -- is
-  # kept out of Vue's compiling (.vue_islands()); this package's components
-  # are folded in (.el_absorb()), its containers placed as they are, and
-  # a host it did not fold -- a vue_app() -- is an island
+  # kept out of Vue's compiling (.vue_islands()); a component in it, this
+  # package's or a vue_app(), is rendered as a child of this one, and the
+  # package's containers are placed as they are
   taken <- .vue_islands(root, components = FALSE)
   rendered <- htmltools::renderTags(taken$template)
+  # Rendered inside another component, the root that has no box is left
+  # out: a tooltip's trigger is the button (the bridge gives the element
+  # the root's id)
+  bare <- NULL
+  inner <- if (plain_root) taken$template$children
+  if (length(inner) == 1L && inherits(inner[[1]], "shiny.tag")) {
+    bare <- as.character(htmltools::renderTags(inner[[1]])$html)
+  }
   host <- .vue_host(
     id,
     as.character(rendered$html),
     spec,
-    islands = taken$holder
+    islands = taken$holder,
+    bare = bare
   )
-  # What .el_absorb() needs to fold this component into another: its options
-  # as written, with the hook that reports every one of its fields.
-  # Absorbed, it has no binding: its change handlers report it again, and a
-  # typed value goes out under '<id>:<type>' so Shiny still converts it
-  full <- options
-  if (!is.null(methods_given)) {
-    full$methods <- methods_given
-  }
-  if (!is.null(watch_given)) {
-    full$watch <- watch_given
-  }
-  full$mounted <- mounted_given
-  if (!is.null(init) && !is.null(type) && length(input)) {
-    names(init)[names(init) == id] <- paste0(id, ":", type)
-    full$mounted <- .vue_mounted_report(init)
-  }
-  if (length(input_given)) {
-    # Element's components emit `change` only on the user's action, so the
-    # value is reported on mount as a Shiny input reports it on load
-    every <- .vue_mounted_report(stats::setNames(input, id))
-    full$mounted <- if (is.null(mounted_given)) {
-      every
-    } else {
-      JS(sprintf(
-        "function() { (%s).call(this); (%s).call(this); }",
-        every,
-        mounted_given
-      ))
-    }
-  }
-  attr(host, "el_spec") <- list(
-    options = full,
-    markup = markup,
-    absorbed = absorbed,
-    optional = props$groups
-  )
-
-  # Dependencies the markup carried -- an absorbed component's handler, a
-  # slot's -- come out of the template with it
+  # Dependencies the markup carried -- a nested component's, a slot's --
+  # come out of the template with it
   htmltools::attachDependencies(
     # no NULL in it: shinyjs's hidden() and disabled() walk the list and
     # refuse anything but tags
@@ -442,35 +376,78 @@ el_widget <- function(
 }
 
 
-#' Turn named slot contents into markup, absorbing any components
+#' A component holding other UI
+#'
+#' For Element Plus's containers -- affix, space, scrollbar, watermark and the
+#' like -- whose content is arbitrary UI: a child that is a component is
+#' rendered there as a child of the container's (`.vue_islands()`), the rest
+#' is markup inside its template.
+#'
+#' @param tag The Element Plus tag.
+#' @param ns_id The namespaced id.
+#' @param children A list of UI.
+#' @param props Output of `.el_props()`, or `NULL`.
+#' @param events Output of `.el_event_bindings()`, or `NULL`.
+#' @param on The user's own handlers, for a container that forwards no
+#'   event of Element's: see [el_widget()].
+#' @param attrs Further attributes of the tag.
+#' @param width,slots As for [el_widget()].
+#' @param data Further fields of the container's own.
+#' @param wrap A function given the children's markup, returning the tag
+#'   placed in the container instead: markup of the container's own around
+#'   them, whose bindings name the container's fields.
+#' @return A Shiny UI element.
+#' @noRd
+.el_wrap_widget <- function(
+  tag,
+  ns_id,
+  children,
+  props = NULL,
+  events = NULL,
+  attrs = list(),
+  width = NULL,
+  slots = NULL,
+  data = list(),
+  wrap = NULL,
+  on = NULL
+) {
+  inner <- unname(lapply(Filter(Negate(is.null), children), .el_resolve))
+  if (is.function(wrap)) {
+    inner <- list(wrap(inner))
+  }
+  el_widget(
+    id = ns_id,
+    markup = htmltools::tag(tag, c(attrs, events$attrs, inner)),
+    props = props,
+    data = data,
+    methods = if (!is.null(events)) events$methods,
+    width = width,
+    slots = slots,
+    on = on
+  )
+}
+
+
+#' Turn named slot contents into markup
+#'
+#' A component in a slot stays a component of its own, rendered there as a
+#' child of this one (`.vue_islands()`).
 #'
 #' @param slots Named list of slot contents.
-#' @param taken Field and method names the component itself already uses;
-#'   an absorbed component declaring one of them is renamed.
-#' @return A list of `markup` plus the Vue options its components contribute.
+#' @return A list: `markup`, one slot tag per entry.
 #' @noRd
-.el_slot_markup <- function(slots, taken = character(0)) {
+.el_slot_markup <- function(slots) {
   if (!length(slots) || is.null(names(slots))) {
     stop(
       "`slots` must be a named list, one entry per Element slot.",
       call. = FALSE
     )
   }
-
-  parts <- lapply(slots, .el_absorb)
-  # The component's own names go first, as a part with nothing in it but
-  # them, so the merge renames whatever in a slot would clash
-  taken <- unique(taken[nzchar(taken)])
-  host <- list(
-    markup = NULL,
-    data = stats::setNames(rep(list(NA), length(taken)), taken)
-  )
-  merged <- do.call(.el_absorb_merge, c(list(host), unname(parts)))
-  merged$markups <- merged$markups[-1]
-  merged$data <- merged$data[setdiff(names(merged$data), taken)]
-
   markup <- Map(
     function(name, ui) {
+      # directives (v_if(), v_bind() ...) are their attributes, and a
+      # component given as its specification (el_table()) is drawn
+      ui <- .vue_directives(.el_resolve(ui))
       # A template written with template() already declares its own slot, and
       # a scoped one must, so leave it alone.
       if (inherits(ui, "html") && grepl("^\\s*<template", as.character(ui))) {
@@ -481,19 +458,9 @@ el_widget <- function(
       .vue_slot(gsub("([a-z0-9])([A-Z])", "\\1-\\L\\2", name, perl = TRUE), ui)
     },
     names(slots),
-    merged$markups
+    slots
   )
-
-  list(
-    markup = unname(markup),
-    data = merged$data,
-    methods = merged$methods,
-    watch = merged$watch,
-    computed = merged$computed,
-    mounted = merged$mounted,
-    dependencies = merged$dependencies,
-    absorbed = merged$absorbed
-  )
+  list(markup = unname(markup))
 }
 
 

@@ -25,8 +25,8 @@
 #'   current one by default, as for [shiny::updateTextInput()].
 #' @param slots Named list of Element slot contents, such as
 #'   `list(title = shiny::tags$b("Bold"))`. A shiny.element component
-#'   given here is absorbed rather than nested. For a scoped slot, write
-#'   the template with [template()].
+#'   given here is rendered in the slot as a component of its own. For a
+#'   scoped slot, write the template with [template()].
 #'
 #' @template on
 #' @details In `on`, `load` is the area's own handler -- Element's infinite
@@ -77,9 +77,9 @@ el_infinite_scroll <- function(
   session = NULL
 ) {
   .el_check_bindings("el_infinite_scroll", environment())
-  # Each piece of content is absorbed on its own, so several components
-  # may sit in the same scrolling area.
-  inners <- lapply(list(...), .el_absorb)
+  # components in the scrolling area are rendered there as children of
+  # this one (.vue_islands())
+  content <- lapply(list(...), .el_resolve)
 
   if (is.null(id)) {
     id <- .vue_auto_id("el_infinite_scroll")
@@ -104,10 +104,7 @@ el_infinite_scroll <- function(
         ns_id
       ))
     ),
-    watch = list(),
-    computed = list(),
-    mounted = NULL,
-    dependencies = list()
+    watch = list()
   )
   # Element's infinite scroll is a directive, which emits nothing: a `load`
   # in `on` is the directive's handler, as upstream's
@@ -122,8 +119,6 @@ el_infinite_scroll <- function(
     on$load <- NULL
     if (!length(on)) on <- NULL
   }
-  merged <- do.call(.el_absorb_merge, c(list(own), inners))
-
   el_widget(
     props = .el_props(
       list(delay = delay, distance = distance, immediate = immediate),
@@ -139,16 +134,11 @@ el_infinite_scroll <- function(
       )
     ),
     id = ns_id,
-    markup = htmltools::tag("div", c(attrs, merged$markups[-1])),
-    data = merged$data,
-    absorbed = merged$absorbed,
-    methods = merged$methods,
-    watch = merged$watch,
-    computed = merged$computed,
-    mounted = merged$mounted,
+    markup = htmltools::tag("div", c(attrs, unname(content))),
+    data = own$data,
+    methods = own$methods,
     width = width,
     slots = slots,
-    dependency = merged$dependencies,
     on = on
   )
 }

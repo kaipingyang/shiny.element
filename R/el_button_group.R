@@ -44,34 +44,20 @@ el_button_group <- function(
   if (is.null(id)) {
     id <- .vue_auto_id("el_button_group")
   }
-  own <- list(
-    markup = NULL,
-    data = list(),
-    methods = list(),
-    watch = list(),
-    computed = list(),
-    mounted = NULL,
-    dependencies = list()
-  )
-  parts <- lapply(list(...), .el_absorb)
-  merged <- do.call(.el_absorb_merge, c(list(own), parts))
+  # the buttons are rendered as children of the group, which gives them
+  # its size and type as upstream's does (.vue_islands())
+  content <- lapply(list(...), .el_resolve)
 
   el_widget(
+    data = list(),
     id = id,
-    # Prefixed: the buttons folded in have a size and a type of their own
+    # Prefixed, as the fields of the group's own
     props = .el_props(
       list(size = size, type = type, direction = direction),
       prefix = "bg"
     ),
-    markup = htmltools::tag("el-button-group", unname(merged$markups[-1])),
-    data = merged$data,
-    absorbed = merged$absorbed,
-    methods = merged$methods,
-    watch = merged$watch,
-    computed = merged$computed,
-    mounted = merged$mounted,
+    markup = htmltools::tag("el-button-group", unname(content)),
     width = width,
-    dependency = merged$dependencies,
     on = on
   )
 }

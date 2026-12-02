@@ -63,8 +63,8 @@
 #'   like the `width` argument of a Shiny input.
 #' @param slots Named list of Element slot contents, such as
 #'   `list(title = shiny::tags$b("Bold"))`. A shiny.element component
-#'   given here is absorbed rather than nested. For a scoped slot, write
-#'   the template with [template()].
+#'   given here is rendered in the slot as a component of its own. For a
+#'   scoped slot, write the template with [template()].
 #'
 #' @template on
 #' @return An `htmltools` tagList with a Vue-managed button component.
@@ -199,8 +199,8 @@ el_button <- function(
       state = "ready"
     ),
     methods = list(
-      # The binding reports the count; this send is for when the button is
-      # absorbed into a wrapper and has no binding of its own
+      # The binding reports the count; el_widget() strips this send, kept
+      # for a button drawn with no binding
       handleClick = JS(sprintf(
         paste0(
           "function() { if (this.disabled || this.loading || this.state === 'busy') return; ",

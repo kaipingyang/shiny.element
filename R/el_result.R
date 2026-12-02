@@ -8,8 +8,8 @@
 #' @param title Headline.
 #' @param sub_title Detail under the headline.
 #' @param ... What to do next, shown under the text -- usually buttons. A
-#'   shiny.element component here is absorbed, not nested, and keeps
-#'   reporting its inputs.
+#'   shiny.element component here is rendered there as a component of its
+#'   own.
 #' @param width Component width, as a CSS unit.
 #' @param slots Named list of Element slot contents: `icon`, `title`,
 #'   `sub-title`, `extra`.
@@ -49,42 +49,27 @@ el_result <- function(
   }
   ns_id <- .vue_ui_id(id, session)
 
-  own <- list(
-    markup = NULL,
-    data = list(),
-    methods = list(),
-    watch = list(),
-    computed = list(),
-    mounted = NULL,
-    dependencies = list()
-  )
-  inners <- lapply(list(...), .el_absorb)
-  merged <- do.call(.el_absorb_merge, c(list(own), inners))
+  # components in it are rendered there as children of this one
+  # (.vue_islands())
+  content <- lapply(list(...), .el_resolve)
 
   attrs <- list()
-  extra <- merged$markups[-1]
-  children <- if (length(extra)) {
-    list(.vue_slot("extra", extra))
+  children <- if (length(content)) {
+    list(.vue_slot("extra", unname(content)))
   } else {
     list()
   }
 
   el_widget(
+    data = list(),
     props = .el_props(
       list(icon = icon, title = title, sub_title = sub_title),
       prefix = "result"
     ),
     id = ns_id,
     markup = htmltools::tag("el-result", c(attrs, children)),
-    data = merged$data,
-    absorbed = merged$absorbed,
-    methods = merged$methods,
-    watch = merged$watch,
-    computed = merged$computed,
-    mounted = merged$mounted,
     width = width,
     slots = slots,
-    dependency = merged$dependencies,
     on = on
   )
 }

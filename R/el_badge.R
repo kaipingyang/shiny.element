@@ -69,23 +69,10 @@ el_badge <- function(
     id <- .vue_auto_id("el_badge")
   }
   if (!is.null(id)) {
+    # a component inside is rendered there as a child of the badge
+    # (.vue_islands())
     content <- list(...)
-    inner <- .el_absorb(
-      if (length(content) == 1) content[[1]] else htmltools::tagList(...)
-    )
-    own <- list(
-      markup = NULL,
-      data = list(
-        badgeIsDot = is_dot,
-        badgeHidden = hidden
-      ),
-      methods = list(),
-      watch = list(),
-      computed = list(),
-      mounted = NULL,
-      dependencies = list()
-    )
-    merged <- .el_absorb_merge(own, inner)
+    content <- if (length(content) == 1) content[[1]] else htmltools::tagList(...)
     return(el_widget(
       id = .vue_ui_id(id, NULL),
       props = .el_props(
@@ -108,16 +95,13 @@ el_badge <- function(
             ":is-dot" = "badgeIsDot",
             ":hidden" = "badgeHidden"
           ),
-          list(merged$markups[[2]])
+          list(.el_resolve(content))
         )
       ),
-      data = merged$data,
-      absorbed = merged$absorbed,
-      methods = merged$methods,
-      watch = merged$watch,
-      computed = merged$computed,
-      mounted = merged$mounted,
-      dependency = merged$dependencies,
+      data = list(
+        badgeIsDot = is_dot,
+        badgeHidden = hidden
+      ),
       on = on
     ))
   }

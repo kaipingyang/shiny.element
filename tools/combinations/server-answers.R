@@ -2,7 +2,7 @@
 
 cat("== remote search in a folded select\n")
 act(
-  "var i = document.querySelector('#city, #sp .el-select input'); i = i.tagName === 'INPUT' ? i : i.querySelector('input'); i.focus(); i.value = 'be'; i.dispatchEvent(new Event('input', {bubbles: true}));",
+  "var i = document.querySelector('[data-shiny-vue-of=\"city\"], [data-shiny-vue-of=\"sp\"] .el-select input'); i = i.tagName === 'INPUT' ? i : i.querySelector('input'); i.focus(); i.value = 'be'; i.dispatchEvent(new Event('input', {bubbles: true}));",
   2.5
 )
 show(

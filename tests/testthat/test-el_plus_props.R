@@ -166,29 +166,24 @@ test_that("a message box's message can be JS()", {
   expect_true("message" %in% msg$.functions)
 })
 
-test_that("an absorbed component's directives follow its renamed fields", {
-  # el_table's v-loading="loading" once kept the old name inside a config
-  # provider, which had renamed the field: Vue warned at render
-  html <- html_of(el_config_provider(el_table("t", data = data.frame(x = 1))))
-  loading <- regmatches(html, regexpr('v-loading="[^"]*"', html))
-  field <- sub('v-loading="([^"]*)"', "\\1", loading)
+test_that("a component in a config provider is its child, fields its own", {
   ui <- el_config_provider(el_table("t", data = data.frame(x = 1)))
-  expect_true(field %in% names(vue_payload_of(ui)$data))
+  expect_equal(nested_in(ui), "t")
+  expect_false("loading" %in% names(vue_payload_of(ui)$data))
 })
 
-test_that("a component as a dropdown's trigger is folded in, not nested", {
+test_that("a component as a dropdown's trigger is its child, the trigger", {
   ui <- el_dropdown(
     "d",
     items = list(list(command = "a")),
     trigger_label = el_button("b", "Open")
   )
+  expect_equal(nested_in(ui), "b")
   html <- html_of(ui)
-  # one component on the page: no host of the button's inside the template
-  expect_equal(
-    lengths(regmatches(html, gregexpr("data-shiny-vue-template", html))),
-    1
-  )
-  expect_match(html, "<el-button", fixed = TRUE)
+  # the trigger is the button itself, not a span around it: rendered inside
+  # another, the button's template has no box-less root
+  expect_match(html, '<el-dropdown[^>]*>\\s*<shiny-vue-host of="b">')
+  expect_match(html, '<script type="text/x-template" data-shiny-vue-bare><el-button ')
 })
 
 test_that("a picker's default value and time become Dates in the browser", {

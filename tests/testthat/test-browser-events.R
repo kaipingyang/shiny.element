@@ -96,8 +96,8 @@ test_that("only the events reported unasked or asked for reach the server", {
   # a handler of the user's own: Enter, reported as input$<id>_enter
   focus_and_type("#own_container input", "leek", enter = TRUE)
   expect_equal(sent()[["own_enter"]], "\"leek\"")
-  # folded into a space, the same
-  focus_and_type("input#folded", "pear", enter = TRUE)
+  # inside a space, as its child, the same
+  focus_and_type("#folded_container input", "pear", enter = TRUE)
   expect_equal(sent()[["folded_enter"]], "\"pear\"")
 
   # in a module, under the namespaced id

@@ -7,10 +7,10 @@ check("inner update through the inner session", paste0(iv("o-in-n"), " === 5"))
 act("document.getElementById('o-hello').click()", 1.5)
 check(
   "outer button updated with the inner value",
-  "/n is 5/.test(document.getElementById('o-hello').innerText)"
+  "/n is 5/.test(document.getElementById('o-hello_container').innerText)"
 )
 act(
-  "document.querySelector('[id=\"o-in-tag\"] .el-tag__close, #o-in-tag .el-tag__close, .el-tag .el-tag__close').click()",
+  "document.querySelector('[id=\"o-in-tag\"] .el-tag__close, [data-shiny-vue-of=\"o-in-tag\"] .el-tag__close, .el-tag .el-tag__close').click()",
   1.5
 )
 check("inner tag closed reports", paste0(iv("o-in-tag_close"), " === 1"))
@@ -23,32 +23,32 @@ check(
 act("document.querySelector('#coll .el-collapse-item__header').click()", 1.5)
 check(
   "segmented drawn with its selection",
-  "(function(){ var s = document.querySelector('#frm .el-segmented__item-selected'); return !!s && s.getBoundingClientRect().width > 20; })()"
+  "(function(){ var s = document.querySelector('[data-shiny-vue-of=\"frm\"] .el-segmented__item-selected'); return !!s && s.getBoundingClientRect().width > 20; })()"
 )
 act(
-  "Array.from(document.querySelectorAll('#frm .el-segmented__item')).find(function(i){ return i.innerText.trim() === 'large'; }).click()",
+  "Array.from(document.querySelectorAll('[data-shiny-vue-of=\"frm\"] .el-segmented__item')).find(function(i){ return i.innerText.trim() === 'large'; }).click()",
   2
 )
 check("segmented reports at once", paste0(iv("frm_size"), " === 'large'"))
 show(
   "form classes",
-  "(document.querySelector('#frm.el-form, #frm .el-form, .el-collapse .el-form') || {}).className"
+  "(document.querySelector('[data-shiny-vue-of=\"frm\"].el-form, [data-shiny-vue-of=\"frm\"] .el-form, .el-collapse .el-form') || {}).className"
 )
 check(
   "form resized by the server",
   "!!document.querySelector('.el-collapse .el-form--large')"
 )
 act(
-  "var i = document.querySelector('#frm .el-input-tag input'); i.focus(); i.value = 'red'; i.dispatchEvent(new Event('input', {bubbles: true})); i.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', code: 'Enter', bubbles: true}));",
+  "var i = document.querySelector('[data-shiny-vue-of=\"frm\"] .el-input-tag input'); i.focus(); i.value = 'red'; i.dispatchEvent(new Event('input', {bubbles: true})); i.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', code: 'Enter', bubbles: true}));",
   1
 )
-act("document.querySelector('#frm .el-button--primary').click()", 1.5)
+act("document.querySelector('[data-shiny-vue-of=\"frm\"] .el-button--primary').click()", 1.5)
 check("form invalid without a name", paste0(iv("frm_valid"), " === false"))
 act(
-  "var i = document.querySelector('#frm .el-form-item:nth-child(2) input'); i.value = 'Ada'; i.dispatchEvent(new Event('input', {bubbles: true}));",
+  "var i = document.querySelector('[data-shiny-vue-of=\"frm\"] .el-form-item:nth-child(2) input'); i.value = 'Ada'; i.dispatchEvent(new Event('input', {bubbles: true}));",
   0.5
 )
-act("document.querySelector('#frm .el-button--primary').click()", 1.5)
+act("document.querySelector('[data-shiny-vue-of=\"frm\"] .el-button--primary').click()", 1.5)
 check("form valid", paste0(iv("frm_valid"), " === true"))
 check(
   "model carries the tag and the size",

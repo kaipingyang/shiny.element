@@ -1,6 +1,6 @@
 # Components Element added in 2.15, after this package first bundled 2.13.2
 
-test_that("el_empty renders, and absorbs a component placed in it", {
+test_that("el_empty renders, a component placed in it its child", {
   ui <- el_empty(
     "e",
     description = "Nothing yet",
@@ -9,7 +9,7 @@ test_that("el_empty renders, and absorbs a component placed in it", {
   html <- paste(as.character(ui), collapse = "")
   expect_match(html, "<el-empty")
   expect_equal(vue_data_of(ui)$emptyDescription, "Nothing yet")
-  expect_true("label" %in% names(vue_data_of(ui))) # the button's
+  expect_equal(nested_in(ui), "create")
 })
 
 test_that("content after the id goes to ..., not to the next argument", {

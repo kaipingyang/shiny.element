@@ -29,8 +29,7 @@ el_widget(
   error = NULL,
   show_message = TRUE,
   inline_message = FALSE,
-  props = NULL,
-  absorbed = NULL
+  props = NULL
 )
 }
 \arguments{
@@ -71,7 +70,7 @@ width set on it would do nothing.}
 
 \item{slots}{Named list of slot contents, one entry per Element slot:
 \code{list(title = tags$b("Bold"))} fills the \code{title} slot. A component given
-here is absorbed like any other (\code{.el_absorb()}). For a scoped slot,
+here is rendered there as a child of this one. For a scoped slot,
 where Element hands the template its own data, write the template with
 \code{\link[=template]{template()}} and the value is used as it stands.}
 
@@ -118,10 +117,6 @@ whether beside the component rather than under it. Element's
 \code{markup} as one group, \code{v-bind="$optional('<tag>')"}, with their fields
 added to \code{data}; or already bound on another tag (\code{.el_bind_props()}),
 whose groups are kept.}
-
-\item{absorbed}{The components folded into this one, by id: their fields
-as named here and the ref on each, so their updates reach them. Built by
-the package's wrappers; leave it \code{NULL}.}
 }
 \value{
 A Shiny UI element with its dependencies attached.

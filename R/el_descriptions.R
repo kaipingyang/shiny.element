@@ -6,7 +6,8 @@
 #' @param items The fields, each an [el_descriptions_item()] -- or a
 #'   `list(label =, content =)` -- or a named
 #'   list or vector whose names are the labels. `content` may be any Shiny UI,
-#'   a shiny.element component included, which is absorbed rather than nested.
+#'   a shiny.element component included, rendered there as a component of
+#'   its own.
 #'   An item may also carry Element Plus's item props: `span`, `rowspan`,
 #'   `width`, `min_width`, `label_width`, `align`, `label_align`,
 #'   `class_name` and `label_class_name`. A `label` that is markup rather
@@ -71,20 +72,9 @@ el_descriptions <- function(
 
   items <- .el_descriptions_items(items)
 
-  own <- list(
-    markup = NULL,
-    data = list(),
-    methods = list(),
-    watch = list(),
-    computed = list(),
-    mounted = NULL,
-    dependencies = list()
-  )
-  inners <- lapply(items, function(it) .el_absorb(it$content))
-  merged <- do.call(.el_absorb_merge, c(list(own), inners))
-
   # Items are markup rather than v-for, because each one's content is
-  # arbitrary UI -- which may itself be a component folded in above.
+  # arbitrary UI -- which may itself be a component, rendered there as a
+  # child of this one (.vue_islands()).
   item_tags <- Map(
     function(it, content) {
       # A label may be markup too -- an icon beside the text, say -- which goes
@@ -113,12 +103,13 @@ el_descriptions <- function(
       htmltools::tag("el-descriptions-item", c(attrs, list(content)))
     },
     items,
-    merged$markups[-1]
+    lapply(items, function(it) .el_resolve(it$content))
   )
 
   attrs <- list()
 
   el_widget(
+    data = list(),
     props = .el_props(
       prefix = "d",
       list(
@@ -133,15 +124,8 @@ el_descriptions <- function(
     ),
     id = ns_id,
     markup = htmltools::tag("el-descriptions", c(attrs, unname(item_tags))),
-    data = merged$data,
-    absorbed = merged$absorbed,
-    methods = merged$methods,
-    watch = merged$watch,
-    computed = merged$computed,
-    mounted = merged$mounted,
     width = width,
     slots = slots,
-    dependency = merged$dependencies,
     on = on
   )
 }

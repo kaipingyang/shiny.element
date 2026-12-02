@@ -106,3 +106,19 @@ vue_spec_of <- function(ui) {
 rows_of <- function(x) {
   if (inherits(x, "json")) jsonlite::fromJSON(x, simplifyVector = FALSE) else x
 }
+
+#' The components a UI's templates render as children of their own
+#'
+#' `.vue_islands()` leaves `<shiny-vue-host of="id">` in the parent's
+#' template and keeps the child's host in the holder, marked nested.
+nested_in <- function(ui) {
+  html <- paste(as.character(htmltools::renderTags(ui)$html), collapse = "")
+  of <- regmatches(html, gregexpr('<shiny-vue-host of="[^"]*"', html))[[1]]
+  ids <- sub('.*of="([^"]*)"', "\\1", of)
+  marked <- regmatches(
+    html,
+    gregexpr('<div id="[^"]*" data-shiny-vue [^>]*data-shiny-vue-nested', html)
+  )[[1]]
+  stopifnot(setequal(ids, sub('<div id="([^"]*)".*', "\\1", marked)))
+  ids
+}

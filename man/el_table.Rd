@@ -238,8 +238,8 @@ browser instead of from the server. Needs \code{lazy = TRUE}.}
 
 \item{slots}{Named list of Element slot contents, such as
 \code{list(empty = shiny::tags$b("Nothing yet"))}. A shiny.element component
-given here is absorbed rather than nested. For a scoped slot, write
-the template with \code{\link[=template]{template()}}.}
+given here is rendered in the slot as a component of its own. For a
+scoped slot, write the template with \code{\link[=template]{template()}}.}
 
 \item{loading}{Whether to cover the table with Element's loading mask, as
 its \code{v-loading} does. \code{\link[=update_el_table]{update_el_table()}} turns it on and off around

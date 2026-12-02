@@ -44,16 +44,16 @@ test_that("vue_app() puts the holder in its host, and a component its own", {
   expect_match(html, "data-shiny-vue-islands", fixed = TRUE)
 })
 
-test_that("a vue_app() inside an Element component is an island of it", {
-  # not folded, as the package's own components are: left in the
-  # template, Vue would drop its <script>s and it would never mount
-  html <- render_html(el_scrollbar(
+test_that("a vue_app() inside an Element component is its child", {
+  # left in the template as it is, Vue would drop its <script>s and it
+  # would never mount: its host goes to the holder, marked nested, and the
+  # template renders it in place
+  ui <- el_scrollbar(
     id = "sb",
     max_height = "200px",
     vue_app("inner", htmltools::tags$p("{{ n }}"), data = list(n = 1))
-  ))
-  expect_match(html, "<shiny-island name=", fixed = TRUE)
-  expect_match(html, 'data-shiny-island-of="1"', fixed = TRUE)
-  holder <- sub(".*data-shiny-vue-islands", "", html)
+  )
+  expect_equal(nested_in(ui), "inner")
+  holder <- sub(".*data-shiny-vue-islands", "", render_html(ui))
   expect_match(holder, 'id="inner"', fixed = TRUE)
 })

@@ -298,13 +298,11 @@
     });
     return out;
   }
-  // null -> undefined for the optional ones among `data`'s keys; `nameOf`
-  // maps a key to the field it sets, where the two differ (a folded component)
-  function unsetOptional(fields, data, nameOf) {
+  // null -> undefined for the optional ones among `data`'s keys
+  function unsetOptional(fields, data) {
     if (!data) return;
     Object.keys(data).forEach(function(k) {
-      var f = nameOf ? nameOf(k) : k;
-      if (f && fields[f] && data[k] === null) data[k] = undefined;
+      if (fields[k] && data[k] === null) data[k] = undefined;
     });
   }
   function optionalOf(vm) { return optionalFields(vm && vm.$options && vm.$options.shinyVueOptional); }
@@ -410,14 +408,6 @@
     var host = byId(String(id));
     if (host && !host.hasAttribute('data-shiny-vue') && host._svMethods) return host._svMethods;
     var vm = host && host.hasAttribute('data-shiny-vue') ? mount(host) : null;
-    if (!vm) {
-      var found = absorbedBy(String(id));
-      vm = found ? mount(found.host) : null;
-      if (vm && found.entry.ref) {
-        var t = vm.$refs[found.entry.ref];
-        return Array.isArray(t) ? t[0] : t;
-      }
-    }
     if (!vm) { warn('$find: no component "' + id + '" on the page'); return null; }
     return componentOf(vm) || vm;
   };
@@ -886,32 +876,41 @@
   function islandHolder(host) {
     return host.querySelector(':scope > [data-shiny-vue-islands]');
   }
-  function islandComponent(host) {
-    return {
-      props: ['name'],
-      render: function() {
-        return Vue.h('div', { class: 'shiny-island', style: 'display: contents' });
-      },
-      mounted: function() {
-        var holder = islandHolder(host);
-        var node = holder && holder.querySelector(':scope > [data-shiny-island-of="' + this.name + '"]');
-        if (!node) {
-          warn('"' + host.id + '": Shiny UI number ' + this.name + ' is shown once only -- it is elsewhere already');
-          return;
-        }
-        this.$el.appendChild(node);
-        // Shiny looks again at what is visible: an output held back while
-        // hidden is drawn now
-        if (window.jQuery) jQuery(node).trigger('shown');
-      },
-      beforeUnmount: function() {
-        var holder = islandHolder(host), node = this.$el.firstElementChild;
-        if (!holder || !node) return;
-        holder.appendChild(node);
-        if (window.jQuery) jQuery(node).trigger('hidden');
-      }
-    };
+  // the host whose template an instance was compiled from: the nearest one
+  // its tree provides (a nested host's, then its context's)
+  function ownerHost() {
+    var own = Vue.inject(HOST_KEY, null);
+    if (own) return own.host;
+    var inst = Vue.getCurrentInstance();
+    return (inst && inst.appContext.app._shinyVueHost) || null;
   }
+  var islandComponent = {
+    props: ['name'],
+    setup: function() { return { shinyVueOwner: ownerHost() }; },
+    render: function() {
+      return Vue.h('div', { class: 'shiny-island', style: 'display: contents' });
+    },
+    mounted: function() {
+      var host = this.shinyVueOwner;
+      var holder = host && islandHolder(host);
+      var node = holder && holder.querySelector(':scope > [data-shiny-island-of="' + this.name + '"]');
+      if (!node) {
+        warn('"' + (host && host.id) + '": Shiny UI number ' + this.name + ' is shown once only -- it is elsewhere already');
+        return;
+      }
+      this.$el.appendChild(node);
+      // Shiny looks again at what is visible: an output held back while
+      // hidden is drawn now
+      if (window.jQuery) jQuery(node).trigger('shown');
+    },
+    beforeUnmount: function() {
+      var host = this.shinyVueOwner;
+      var holder = host && islandHolder(host), node = this.$el.firstElementChild;
+      if (!holder || !node) return;
+      holder.appendChild(node);
+      if (window.jQuery) jQuery(node).trigger('hidden');
+    }
+  };
 
   function makeState(host, data, st, options) {
     var kind = st.kind, id = host.id;
@@ -986,8 +985,37 @@
   // component bound to it, its mixins and provides -- its context holds:
   // read through to the root's, written to its own.
   var root = null, rootPlugins = [];
+  // what a host provides its tree: the host, and the page's names as its
+  // scope sees them (hostGlobals())
+  var HOST_KEY = typeof Symbol === 'function' ? Symbol('shinyVueHost') : 'shinyVueHost';
   function theRoot() {
-    if (!root) root = Vue.createApp({ render: function() { return null; } });
+    if (root) return root;
+    root = Vue.createApp({ render: function() { return null; } });
+    var gp = root.config.globalProperties;
+    // A template cannot reach window.Shiny: Vue allows only a few globals in
+    // its expressions. $setInput(name, value) is Shiny.setInputValue for
+    // templates -- a checkbox in a table cell reporting the rows ticked.
+    // An event's value by default, so the same value twice still counts.
+    gp.$setInput = function(name, value, opts) {
+      if (window.Shiny && Shiny.setInputValue) {
+        Shiny.setInputValue(name, plain(value), opts || { priority: 'event' });
+      }
+    };
+    gp.$recalculating = sv.recalculating();
+    gp.$errors = sv.errors();
+    // a getter, so a template reading $busy follows it
+    Object.defineProperty(gp, '$busy', {
+      get: function() { return sv.state().busy; }, enumerable: true, configurable: true
+    });
+    gp.$optional = optionalProps;
+    // Shiny UI taken out of a template, and a component rendered inside
+    // another: one each for the page, reading their host from the tree
+    root.component('shiny-island', islandComponent);
+    root.component('shiny-vue-host', nestedHost);
+    // a component nested in another is rendered in that one's context: the
+    // names its own scope gives the page's state are set on each instance
+    // of its tree, over the context's
+    root.mixin(scopeMixin);
     return root;
   }
   // a plugin of the page's (Pinia, the router), installed on the root once
@@ -1059,8 +1087,66 @@
     return app;
   }
 
-  function mount(host) {
-    if (host._shinyVue) return host._shinyVue;
+  // The page's names as a host's template sees them: narrowed to a module's
+  // when its component was given one (vue_app(ns =)), as Shiny's
+  // conditionalPanel(ns =) narrows `input` -- and to the prefix an
+  // article gives its examples' ids. Strictly: a name outside it is not
+  // reached, as input.x outside a module's conditionalPanel is not.
+  // Properties, to be set on a host's context, or on the instances of a
+  // nested host's tree.
+  function hostGlobals(spec) {
+    var sc = spec.scope || {}, g = {};
+    g.$vueStore = prefixed(sv.stores(), sc.store);
+    g.$vueRef = prefixed(sv.vueRefs(), sc.store);
+    g.$vueReactive = prefixed(sv.vueReactives(), sc.store);
+    g.$vueComputed = prefixed(sv.vueComputeds(), sc.store);
+    g.$find = sc.inputs ? function(id) { return sv.findComponent(sc.inputs + id); } : sv.findComponent;
+    // $store, as 0.3.1 named it: said once; a plugin that sets its own
+    // $store (Vuex) replaces it
+    Object.defineProperty(g, '$store', {
+      get: function() { return prefixed(oldStore(), sc.store); },
+      set: function(v) {
+        Object.defineProperty(this, '$store', { value: v, writable: true, configurable: true, enumerable: true });
+      },
+      enumerable: true, configurable: true
+    });
+    g.$inputs = prefixed(Vue.readonly(sv.inputs()), sc.inputs);
+    return g;
+  }
+  // A nested host's names, on each instance of its tree: an instance's own
+  // properties are read before its context's globalProperties
+  var scopeMixin = {
+    beforeCreate: function() {
+      var own = Vue.inject(HOST_KEY, null), inst = this.$;
+      if (!own || !own.nested || own.host === inst.appContext.app._shinyVueHost) return;
+      var d = Object.getOwnPropertyDescriptors(own.globals);
+      Object.keys(d).forEach(function(k) {
+        d[k].configurable = true;
+        d[k].enumerable = false;
+        Object.defineProperty(inst.ctx, k, d[k]);
+      });
+    }
+  };
+
+  // The hosts a template renders as children of its own (<shiny-vue-host>):
+  // kept in its holder, as .vue_islands() placed them
+  function nestedHosts(host) {
+    var holder = islandHolder(host);
+    return holder ? Array.prototype.slice.call(holder.querySelectorAll(':scope > [data-shiny-vue-nested]')) : [];
+  }
+  // the host whose template renders a nested one: its holder's, as
+  // .vue_islands() placed it
+  function nestParent(host) {
+    if (host._svNestParent) return host._svNestParent;
+    var holder = host.parentElement;
+    return holder && holder.hasAttribute('data-shiny-vue-islands') ? holder.parentElement : null;
+  }
+
+  // What a host's component is made of, read from its spec once: its
+  // options, the listeners of its events, and the app it is rendered in --
+  // its own, or the one of the host whose template renders it
+  function prepare(host, parentApp) {
+    if (host._svPrepared) return host._svPrepared;
     var tpl = host.querySelector(':scope > script[data-shiny-vue-template]');
     var opt = host.querySelector(':scope > script[data-shiny-vue-options]');
     if (!tpl || !opt) return null;
@@ -1103,6 +1189,8 @@
     if (spec.state) {
       data = makeState(host, data, spec.state, options);
     }
+    // the same object each time: a nested component its parent hides and
+    // shows again keeps its state, as Shiny UI in an island does
     options.data = function() { return data; };
     if (options.beforeDestroy) { options.beforeUnmount = options.beforeDestroy; delete options.beforeDestroy; }
     if (options.destroyed) { options.unmounted = options.destroyed; delete options.destroyed; }
@@ -1122,56 +1210,20 @@
     // (shinyVue.useStore(), $router, $route, <router-link>)
     if (window.Pinia) rootUse(piniaOf());
     if (sv.router) rootUse(sv.router);
-    var app = hostApp(host);
-    // A template cannot reach window.Shiny: Vue allows only a few globals in
-    // its expressions. $setInput(name, value) is Shiny.setInputValue for
-    // templates -- a checkbox in a table cell reporting the rows ticked.
-    // An event's value by default, so the same value twice still counts.
-    app.config.globalProperties.$setInput = function(name, value, opts) {
-      if (window.Shiny && Shiny.setInputValue) {
-        Shiny.setInputValue(name, plain(value), opts || { priority: 'event' });
-      }
-    };
-    // Shiny UI taken out of the template (.vue_islands() in R): kept in the
-    // host's hidden holder, moved in while Vue shows its place and back out
-    // -- its bindings and state kept, its outputs suspended -- when Vue
-    // removes it
-    app.component('shiny-island', islandComponent(host));
-    // The page's names, as the template sees them: narrowed to a module's
-    // when its component was given one (vue_app(ns =)), as Shiny's
-    // conditionalPanel(ns =) narrows `input` -- and to the prefix an
-    // article gives its examples' ids. Strictly: a name outside it is not
-    // reached, as input.x outside a module's conditionalPanel is not.
-    var sc = spec.scope || {};
-    var gp = app.config.globalProperties;
-    gp.$vueStore = prefixed(sv.stores(), sc.store);
-    gp.$vueRef = prefixed(sv.vueRefs(), sc.store);
-    gp.$vueReactive = prefixed(sv.vueReactives(), sc.store);
-    gp.$vueComputed = prefixed(sv.vueComputeds(), sc.store);
-    gp.$find = sc.inputs ? function(id) { return sv.findComponent(sc.inputs + id); } : sv.findComponent;
-    // $store, as 0.3.1 named it: said once; a plugin that sets its own
-    // $store (Vuex) replaces it
-    Object.defineProperty(gp, '$store', {
-      get: function() { return prefixed(oldStore(), sc.store); },
-      set: function(v) {
-        Object.defineProperty(this, '$store', { value: v, writable: true, configurable: true, enumerable: true });
-      },
-      configurable: true
-    });
-    app.config.globalProperties.$recalculating = sv.recalculating();
-    app.config.globalProperties.$errors = sv.errors();
-    gp.$inputs = prefixed(Vue.readonly(sv.inputs()), sc.inputs);
-    // a getter, so a template reading $busy follows it
-    Object.defineProperty(app.config.globalProperties, '$busy', {
-      get: function() { return sv.state().busy; }, enumerable: true, configurable: true
-    });
-    app.config.globalProperties.$optional = optionalProps;
+    var app = parentApp || hostApp(host);
+    var globals = hostGlobals(spec);
+    if (!parentApp) {
+      Object.defineProperties(app.config.globalProperties, Object.getOwnPropertyDescriptors(globals));
+      app.provide(HOST_KEY, { host: host, globals: globals, nested: false });
+    }
     // fields given v_bind() or v_model(), kept in step with what they follow
     if (spec.bound) app.mixin(bindFields);
     // Vue plugins the component asks for (`use`), by their global names --
     // a component library, an i18n plugin: app.use() on each
     // -- a name, or {name, options} for a plugin that takes them
-    // the host being mounted, for a plugin to read what is around it
+    // the host being mounted, for a plugin to read what is around it.
+    // A nested component's go on the app it is rendered in: Vue installs a
+    // plugin on an app, and the tree is that app's
     sv.mountingHost = host;
     // -- or a plugin written in R, revived here: {plugin}
     (spec.use || []).forEach(function(p) {
@@ -1187,21 +1239,46 @@
     if (app.config.globalProperties.$optional !== optionalProps && spec.optional) {
       warn('"' + host.id + '": a plugin replaced $optional; its optional props bind through that one');
     }
-    // The component is rendered into a box of its own: Vue owns its container
-    var box = document.createElement('div');
-    box.setAttribute('data-shiny-vue-root', '');
-    box.style.display = 'contents';
-    host.appendChild(box);
+    // what the binding reads, before the component mounts: a nested one is
+    // bound as the page is, whether its parent shows it yet or not
+    host._shinyVueSpec = { input: spec.input || null, type: spec.type || null,
+                           rate: spec.rate || null };
+    // the template without its box-less root, for when it is nested
+    var bare = host.querySelector(':scope > script[data-shiny-vue-bare]');
+    var p = host._svPrepared = { spec: spec, options: options, rootProps: rootProps,
+                                 app: app, globals: globals,
+                                 bare: bare ? bare.textContent : null };
+    // the components its template renders as children of its own
+    nestedHosts(host).forEach(function(child) {
+      child._svNestParent = host;
+      prepare(child, app);
+    });
+    return p;
+  }
+
+  function mount(host) {
+    if (host._shinyVue) return host._shinyVue;
+    // A nested component is its parent's to render: mounted with it, when
+    // the parent's template shows it
+    if (host.hasAttribute('data-shiny-vue-nested')) {
+      var parent = nestParent(host);
+      if (parent) mount(parent);
+      return host._shinyVue || null;
+    }
+    var p = prepare(host);
+    if (!p) return null;
+    var app = p.app;
+    var box = boxOf(host);
     // One component that fails to compile or mount is reported, and the
     // rest of the page carries on
-    var vm;
+    var vm, vnode;
     try {
       // the host being mounted, for setup()'s composables (useOutput())
       sv.mountingHost = host;
-      var vnode = Vue.createVNode(options, rootProps);
+      vnode = Vue.createVNode(p.options, p.rootProps);
       vnode.appContext = app._context;
-      app._component = options;
-      app._props = rootProps;
+      app._component = p.options;
+      app._props = p.rootProps;
       app._container = box;
       Vue.render(vnode, box);
       vm = vnode.component.proxy;
@@ -1211,7 +1288,9 @@
       if (window.console) console.error('[shiny-vue] "' + host.id + '" could not be mounted: ' + e.message);
       try { Vue.render(null, box); } catch (e2) {}
       app._shinyVueUnmount();
+      host._svPrepared = null;
       if (box.parentNode) box.parentNode.removeChild(box);
+      host._shinyVueBox = null;
       return null;
     }
     // as app.mount() marks its container: vue-router's <router-view> reads
@@ -1219,7 +1298,28 @@
     app._instance = vnode.component;
     box.__vue_app__ = app;
     host._shinyVueApp = app;
+    afterMount(host, vm, p, function() { return box; });
+    boxTrigger(host);
+    return vm;
+  }
+
+  // The component is rendered into a box of its own in its host: Vue owns
+  // its container
+  function boxOf(host) {
+    if (host._shinyVueBox) return host._shinyVueBox;
+    var box = document.createElement('div');
+    box.setAttribute('data-shiny-vue-root', '');
+    box.style.display = 'contents';
+    host.appendChild(box);
     host._shinyVueBox = box;
+    return box;
+  }
+
+  // What follows a component's mounting, on the page or in its parent: the
+  // host gets its instance, and what reads it -- shinyjs, the binding,
+  // outputs, reset -- is put in place
+  function afterMount(host, vm, p, root) {
+    var spec = p.spec;
     vm._shinyVueHost = host;
     // a bookmarked value for an input field that setup() defines -- one in
     // data was restored on the server, into the data itself
@@ -1227,20 +1327,106 @@
       vm[spec.input] = spec.restored;
     }
     host._shinyVue = vm;
-    host._shinyVueSpec = { input: spec.input || null, type: spec.type || null,
-                           rate: spec.rate || null };
     watchDisabled(host, vm);
-    forwardClick(host, box);
+    forwardClick(host, root);
     reportFromOutput(host, vm);
     applyPending(host);
-    placeOutputs(host, vm, spec.outputs);
-    boxTrigger(host);
+    // outputs are bound where they are seen: in the host, or -- a nested
+    // component, its host held back -- in the nearest host on the page
+    var shown = host;
+    while (shown.hasAttribute('data-shiny-vue-nested') && nestParent(shown)) shown = nestParent(shown);
+    placeOutputs(shown, vm, spec.outputs);
     host._svInitial = initialValues(host, vm);
     feedInputs(host, vm, spec);
-    return vm;
+    // a binding that subscribed before the component was shown follows it now
+    if (host._svCallback) { watchValue(host); host._svCallback(true); }
   }
 
-  // The component's value, and those of the components folded into it, in
+  // A component that is not the binding's own any more -- its parent hides
+  // it, or the host leaves the page -- stops being followed
+  function detach(host) {
+    if (host._shinyVueUnwatch) { host._shinyVueUnwatch(); host._shinyVueUnwatch = null; }
+    if (host._shinyVueObserver) { host._shinyVueObserver.disconnect(); host._shinyVueObserver = null; }
+    if (host._svHideObserver) { host._svHideObserver.disconnect(); host._svHideObserver = null; }
+    host._shinyVue = null;
+  }
+
+  // <shiny-vue-host of="id">: the component of a host nested in this
+  // template (.vue_islands()), rendered here as a child of this one -- so
+  // what Vue and the component library pass down a tree (provide/inject:
+  // a form's items, a config provider's size) reaches it -- and as the
+  // element it is on its own, from its template without the box-less root
+  // (a tooltip's trigger is the button; a space's or a button group's CSS
+  // for its direct children reaches it), as upstream's DOM. Its host stays
+  // in the holder, hidden: the binding's element, shinyjs's, update_*()'s;
+  // shinyjs::hide() on it hides the component (mirrorHidden()).
+  var nestedHost = {
+    name: 'ShinyVueHost',
+    inheritAttrs: false,
+    props: { of: { type: String, required: true } },
+    setup: function(props, ctx) {
+      var host = document.getElementById(props.of);
+      var p = host && host.hasAttribute('data-shiny-vue-nested') ? host._svPrepared : null;
+      if (!p) {
+        warn('<shiny-vue-host of="' + props.of + '">: no nested component of that id');
+        return function() { return null; };
+      }
+      if (p.bare && !p.inlineDef) p.inlineDef = Object.assign({}, p.options, { template: p.bare });
+      var def = p.inlineDef || p.options;
+      Vue.provide(HOST_KEY, { host: host, globals: p.globals, nested: true });
+      var child = Vue.ref(null), failed = Vue.ref(false);
+      // one that fails to compile or mount is reported, and its parent
+      // carries on; later errors go on as any component's do
+      Vue.onErrorCaptured(function(e) {
+        if (host._shinyVue) return;
+        if (window.console) console.error('[shiny-vue] "' + host.id + '" could not be mounted: ' + e.message);
+        failed.value = true;
+        return false;
+      });
+      Vue.onMounted(function() {
+        if (!child.value) return;
+        var root = function() { return child.value && child.value.$el; };
+        // the element that stands for it here is marked with its id, and
+        // takes the id of the root it has on its own, <id>_container,
+        // unless the component library gave it one of its own
+        var el = root();
+        if (el && el.nodeType === 1) {
+          el.setAttribute('data-shiny-vue-of', host.id);
+          if (p.bare && !el.id) el.id = host.id + '_container';
+        }
+        afterMount(host, child.value, p, root);
+        mirrorHidden(host, root);
+      });
+      Vue.onBeforeUnmount(function() { detach(host); });
+      return function() {
+        if (failed.value) return null;
+        // the attributes and directives the tag it is in gives it -- a
+        // tooltip's listeners and ref -- go on to the component's element
+        return Vue.h(def, Object.assign({ ref: child }, ctx.attrs, p.rootProps));
+      };
+    }
+  };
+  // shinyjs::hide() and hidden() set display: none on a host, or the class
+  // shinyjs-hide: carried over to the element of a nested component, whose
+  // host is out of sight in its parent's holder
+  function mirrorHidden(host, root) {
+    if (typeof MutationObserver === 'undefined') return;
+    var apply = function() {
+      var el = root();
+      if (!el || el.nodeType !== 1) return;
+      var hide = host.style.display === 'none' || host.classList.contains('shinyjs-hide');
+      if (hide && el.style.display !== 'none') { el._svDisplay = el.style.display; el.style.display = 'none'; }
+      else if (!hide && el.style.display === 'none' && el._svDisplay !== undefined) {
+        el.style.display = el._svDisplay; el._svDisplay = undefined;
+      }
+    };
+    apply();
+    if (host._svHideObserver) host._svHideObserver.disconnect();
+    host._svHideObserver = new MutationObserver(apply);
+    host._svHideObserver.observe(host, { attributes: true, attributeFilter: ['style', 'class'] });
+  }
+
+  // The component's value, in
   // $inputs as they change -- before any debounce, and with no Shiny on the
   // page, so another component's v_bind("$inputs.<id>") follows at once
   function feedInputs(host, vm, spec) {
@@ -1252,10 +1438,6 @@
       }, { immediate: true, deep: true });
     };
     if (spec.input) follow(host.getAttribute('data-shiny-vue-id') || host.id, spec.input);
-    Object.keys(spec.absorbed || {}).forEach(function(id) {
-      var e = spec.absorbed[id];
-      if (e && e.input) follow(id, e.input);
-    });
   }
 
   // A component an output renders (render_el_table()) shares the output's
@@ -1279,12 +1461,16 @@
   // component's: the host has no box to be clicked, so it goes to the first
   // thing in the component that takes a click. A user's click lands inside
   // and bubbles up with another target, and is left alone.
-  function forwardClick(host, box) {
+  function forwardClick(host, root) {
+    host._svClickRoot = root;
+    if (host._svClickForward) return;
+    host._svClickForward = true;
+    var sel = 'button, a[href], input, select, textarea, [role="button"], [tabindex]:not([tabindex="-1"])';
     host.addEventListener('click', function(e) {
-      if (e.target !== host) return;
-      var target = box.querySelector(
-        'button, a[href], input, select, textarea, [role="button"], [tabindex]:not([tabindex="-1"])'
-      ) || box.firstElementChild;
+      if (e.target !== host || !host._shinyVue) return;
+      var el = host._svClickRoot && host._svClickRoot();
+      if (!el || el.nodeType !== 1) return;
+      var target = (el.matches(sel) ? el : el.querySelector(sel)) || el.firstElementChild;
       if (target && typeof target.click === 'function') target.click();
     });
   }
@@ -1474,6 +1660,7 @@
   // own -- a table, an alert -- is never bound, so removals are watched for.
   function release(host) {
     if (host._shinyVueObserver) host._shinyVueObserver.disconnect();
+    host._shinyVueObserver = null;
     dropQuestions(host);
     if (host._shinyVueApp) {
       try { Vue.render(null, host._shinyVueBox); } catch (e) {
@@ -1497,6 +1684,8 @@
     }
     host._shinyVueApp = null;
     host._shinyVue = null;
+    // drawn again, it is read again from its spec
+    host._svPrepared = null;
   }
   sv.release = release;
   if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
@@ -1558,35 +1747,12 @@
   // the component instance under a host's: a table's el-table
   sv.componentOf = componentOf;
 
-  // A component folded into another -- a button in a group, a select in an
-  // input's slot -- has no host of its own: the one that took it in lists it
-  // in its spec's `absorbed`, {id: {fields: {name: name as renamed}, ref}},
-  // and its updates and method calls go to that host's instance, under its
-  // fields' names there.
-  function absorbedBy(id) {
-    var hosts = document.querySelectorAll(HOST);
-    for (var i = 0; i < hosts.length; i++) {
-      var h = hosts[i];
-      if (h._svAbsorbed === undefined) {
-        var opt = h.querySelector(':scope > script[data-shiny-vue-options]');
-        var spec = null;
-        try { spec = opt && /"absorbed"/.test(opt.textContent) ? JSON.parse(opt.textContent) : null; }
-        catch (e) { spec = null; }
-        h._svAbsorbed = (spec && spec.absorbed) || null;
-      }
-      if (h._svAbsorbed && Object.prototype.hasOwnProperty.call(h._svAbsorbed, id)) {
-        return { host: h, entry: h._svAbsorbed[id] };
-      }
-    }
-    return null;
-  }
-
   // Changes made in place (update_vue(insert =, replace =, delete =, set =)):
   // `.edit` splices a list field -- rows inserted at a position, replaced or
   // deleted by position, or by a key field's value -- and `.set` assigns
   // by path ("items", 2, "done"), so a long list or a deep object is not
-  // sent whole. `nameOf` gives the field's name in the instance (a folded
-  // component's are renamed), or null. A component that has to know --
+  // sent whole. `nameOf` gives the field's name in the instance, or null.
+  // A component that has to know --
   // a table renumbering its selection -- gets shinyVueEdited(edit).
   function applyEdits(vm, data, nameOf, id) {
     var e = data['.edit'];
@@ -1645,56 +1811,8 @@
     }
   }
 
-  function updateAbsorbed(id, data) {
-    var found = absorbedBy(id);
-    if (!found) return false;
-    var vm = mount(found.host);
-    if (!vm) return false;
-    var fields = found.entry.fields || {};
-    unsetOptional(optionalOf(vm), data, function(k) { return fields[k]; });
-    if (data['.evals']) { revive(data, data['.evals']); delete data['.evals']; }
-    applyEdits(vm, data, function(f) {
-      var n = fields[f];
-      return n && n in vm.$data ? n : null;
-    }, id);
-    var rest = {};
-    Object.keys(data).forEach(function(k) {
-      if (k === 'id') return;
-      if (k === '.value') {
-        // the component's value, whichever field that is
-        if (found.entry.input) rest[found.entry.input] = data[k];
-        else warn('update: "' + id + '" has no value to set');
-      } else if (k === '.resolve' && typeof sv.hooks[k] === 'function') {
-        // an answer to a question it asked: not tied to its host
-        sv.hooks[k](found.host, data[k], vm);
-      } else if (k.charAt(0) === '.') {
-        warn('update: "' + id + '" is folded into "' + found.host.id + '"; its ' + k + ' was ignored');
-      } else {
-        rest[k] = data[k];
-      }
-    });
-    var receive = fields.shinyVueReceive;
-    if (receive && typeof vm[receive] === 'function') rest = vm[receive](rest) || {};
-    Object.keys(rest).forEach(function(k) {
-      var name = fields[k];
-      if (!name || !(name in vm.$data)) {
-        warn('update: "' + k + '" is not a field of "' + id + '"; the update was ignored');
-        return;
-      }
-      var v = rest[k];
-      if (Array.isArray(vm[name]) && v !== null && v !== undefined && !Array.isArray(v) &&
-          typeof v !== 'object') {
-        v = [v];
-      }
-      vm[name] = v;
-    });
-    if (vm._svReport) vm._svReport();
-    return true;
-  }
-
   sv.update = function(id, data) {
     var host = byId(id);
-    if ((!host || !host.hasAttribute('data-shiny-vue')) && updateAbsorbed(id, data)) return;
     var vm = host && host.hasAttribute('data-shiny-vue') ? mount(host) : null;
     // An output not drawn yet -- an update sent while the server renders it,
     // from an observer of an input that reports on load -- gets it once drawn
@@ -1797,7 +1915,12 @@
                                           ' within ' + sv.askTimeout / 1000 + ' s');
         }, sv.askTimeout)
       };
-      Shiny.setInputValue(input, payload, { priority: 'event' });
+      // Shiny drops a value set before its socket is open (a lazy tree
+      // asks for its roots as it mounts, with the page): sent once it is
+      var send = function() { Shiny.setInputValue(input, payload, { priority: 'event' }); };
+      var open = Shiny.shinyapp && Shiny.shinyapp.isConnected && Shiny.shinyapp.isConnected();
+      if (open || !window.jQuery) send();
+      else jQuery(document).one('shiny:connected', send);
     });
   };
   sv.hooks['.resolve'] = function(host, answer) {
@@ -1884,25 +2007,9 @@
       return;
     }
     var vm = host && host.hasAttribute('data-shiny-vue') ? mount(host) : null;
-    var target = null, owner = vm;
-    if (!vm) {
-      // folded into another: its component is the ref it was marked with,
-      // and its fields are found under the names they were given there
-      var found = absorbedBy(msg.id);
-      vm = found ? mount(found.host) : null;
-      if (vm && found.entry.ref) {
-        target = vm.$refs[found.entry.ref];
-        if (Array.isArray(target)) target = target[0];
-      }
-      if (vm) {
-        var fields = found.entry.fields || {};
-        owner = typeof Proxy === 'function' ? new Proxy(vm, {
-          get: function(t, k) { return t[typeof k === 'string' && fields[k] ? fields[k] : k]; }
-        }) : vm;
-      }
-    }
+    var owner = vm;
     if (!vm) { warn('call: no component with id "' + msg.id + '"'); return; }
-    target = target || componentOf(vm, msg.component);
+    var target = componentOf(vm, msg.component);
     // a host with no component under it -- a store -- runs its own: a
     // store's actions are its host's methods
     if (!target && !msg.component && typeof vm[msg.method] === 'function') target = vm;
@@ -1951,23 +2058,6 @@
       sv.router[msg.replace ? 'replace' : 'push'](msg.path);
     });
   }
-  // session$sendInputMessage() reaches only a bound input; a component
-  // folded into another has no binding of its own, so its messages -- bslib's
-  // update_task_button() to a task button in a tooltip -- are taken here
-  if (hasShiny && window.jQuery) {
-    jQuery(document).on('shiny:message', function(e) {
-      var msgs = e.message && e.message.inputMessages;
-      if (!msgs || !msgs.length) return;
-      msgs.forEach(function(m) {
-        if (!m || !m.id) return;
-        // a bound input gets it from Shiny; a folded component keeps only
-        // its id on its markup, unbound
-        var el = document.getElementById(m.id);
-        if (el && el.classList.contains('shiny-bound-input')) return;
-        if (absorbedBy(m.id)) sv.update(m.id, jQuery.extend({}, m.message));
-      });
-    });
-  }
   if (!hasShiny) {
     // A page with no Shiny -- R Markdown, a static site: mount once it is there
     if (document.readyState === 'loading') {
@@ -1979,6 +2069,15 @@
   }
 
   // ── the Shiny binding ───────────────────────────────────────────────────
+
+  // the binding's callback, on every change of the component's value
+  function watchValue(el) {
+    var vm = el._shinyVue, field = el._shinyVueSpec && el._shinyVueSpec.input;
+    if (!vm || !field || !el._svCallback || el._shinyVueUnwatch) return;
+    var get = getter(field), callback = el._svCallback;
+    el._shinyVueUnwatch = vm.$watch(function() { return get(this); },
+                                    function() { callback(true); }, { deep: true });
+  }
 
   var binding = new Shiny.InputBinding();
   jQuery.extend(binding, {
@@ -2002,7 +2101,13 @@
     },
     getValue: function(el) {
       var vm = el._shinyVue, field = el._shinyVueSpec && el._shinyVueSpec.input;
-      if (!vm || !field) return null;
+      if (!field) return null;
+      // a nested component its parent does not show yet: the value it has
+      // in its data, which it starts from once shown
+      if (!vm) {
+        var p = el._svPrepared, data = p && p.options.data && p.options.data();
+        return data ? reported(getter(field)(data)) : null;
+      }
       return reported(getter(field)(vm));
     },
     setValue: function(el, value) {
@@ -2010,17 +2115,18 @@
       var target = field && field.match(/^[A-Za-z_$][\w$]*/);
       if (vm && target && target[0] in vm.$data) vm[target[0]] = value;
     },
+    // A nested component its parent does not show yet is subscribed all
+    // the same, and followed from when it is shown (afterMount())
     subscribe: function(el, callback) {
-      var vm = el._shinyVue, field = el._shinyVueSpec && el._shinyVueSpec.input;
-      if (!vm || !field) return;
-      var get = getter(field);
-      el._shinyVueUnwatch = vm.$watch(function() { return get(this); },
-                                      function() { callback(true); }, { deep: true });
+      el._svCallback = callback;
+      watchValue(el);
     },
     // Leaving the page -- removeUI(), a renderUI() redrawn: the instance goes
     // too, rather than living on over detached DOM.
     unsubscribe: function(el) {
       if (el._shinyVueUnwatch) el._shinyVueUnwatch();
+      el._shinyVueUnwatch = null;
+      el._svCallback = null;
       release(el);
     },
     getRatePolicy: function(el) {

@@ -38,8 +38,8 @@
 #'   current one by default, as for [shiny::updateTextInput()].
 #' @param slots Named list of Element slot contents, such as
 #'   `list(title = shiny::tags$b("Bold"))`. A shiny.element component
-#'   given here is absorbed rather than nested. For a scoped slot, write
-#'   the template with [template()].
+#'   given here is rendered in the slot as a component of its own. For a
+#'   scoped slot, write the template with [template()].
 #'
 #' @template on
 #' @section Shiny inputs:
@@ -98,8 +98,6 @@ el_popconfirm <- function(
 ) {
   .el_check_bindings("el_popconfirm", environment())
   .el_check_choices("el_popconfirm", environment())
-  inner <- .el_absorb(reference)
-
   if (is.null(id)) {
     id <- .vue_auto_id("el_popconfirm")
   }
@@ -113,35 +111,28 @@ el_popconfirm <- function(
     "@cancel" = "handleCancel"
   )
 
-  own <- list(
-    markup = NULL,
-    data = list(),
-    watch = list(),
-    computed = list(),
-    mounted = NULL,
-    dependencies = list(),
-    methods = list(
-      handleConfirm = JS(sprintf(
-        "function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('%s_confirm', true, {priority: 'event'}); }",
-        ns_id
-      )),
-      handleCancel = JS(sprintf(
-        "function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('%s_cancel', true, {priority: 'event'}); }",
-        ns_id
-      ))
-    )
+  methods <- list(
+    handleConfirm = JS(sprintf(
+      "function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('%s_confirm', true, {priority: 'event'}); }",
+      ns_id
+    )),
+    handleCancel = JS(sprintf(
+      "function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('%s_cancel', true, {priority: 'event'}); }",
+      ns_id
+    ))
   )
-  merged <- .el_absorb_merge(own, inner)
-  ref_markup <- merged$markups[[2]]
-  children <- if (is.null(ref_markup)) {
+  # a component given as the reference is rendered there as a child of
+  # this one (.vue_islands())
+  children <- if (is.null(reference)) {
     list()
   } else {
     list(
-      .vue_slot("reference", htmltools::tags$span(ref_markup))
+      .vue_slot("reference", htmltools::tags$span(.el_resolve(reference)))
     )
   }
 
   el_widget(
+    data = list(),
     props = .el_props(
       prefix = "pc",
       list(
@@ -165,15 +156,9 @@ el_popconfirm <- function(
     ),
     id = ns_id,
     markup = htmltools::tag("el-popconfirm", c(attrs, children)),
-    data = merged$data,
-    absorbed = merged$absorbed,
-    methods = merged$methods,
-    watch = merged$watch,
-    computed = merged$computed,
-    mounted = merged$mounted,
+    methods = methods,
     width = width,
     slots = slots,
-    dependency = merged$dependencies,
     on = on
   )
 }

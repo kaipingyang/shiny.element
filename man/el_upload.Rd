@@ -177,8 +177,8 @@ like the \code{width} argument of a Shiny input.}
 \item{slots}{Named list of Element slot contents: \code{default} (the
 trigger, in place of the button), \code{tip}, \code{file} (each file of the list,
 scoped with \code{file}), \code{trigger}. A shiny.element component given here is
-absorbed rather than nested. For a scoped slot, write the template with
-\code{\link[=template]{template()}}.}
+rendered in the slot as a component of its own. For a scoped slot, write
+the template with \code{\link[=template]{template()}}.}
 
 \item{on}{Handlers of your own, for an event not reported or to send
 something else: a named list of \code{\link[=JS]{JS()}} functions, one per event --

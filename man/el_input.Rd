@@ -217,8 +217,8 @@ like the \code{width} argument of a Shiny input.}
 
 \item{slots}{Named list of Element slot contents, such as
 \code{list(title = shiny::tags$b("Bold"))}. A shiny.element component
-given here is absorbed rather than nested. For a scoped slot, write
-the template with \code{\link[=template]{template()}}.}
+given here is rendered in the slot as a component of its own. For a
+scoped slot, write the template with \code{\link[=template]{template()}}.}
 
 \item{events}{Element's events to report besides those reported unasked,
 by name: \code{events = "node_drop"} reports \verb{input$<id>_node_drop}. The

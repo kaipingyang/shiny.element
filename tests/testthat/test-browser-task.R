@@ -84,12 +84,13 @@ test_that("el_button(task = TRUE) works as bslib's task button", {
   Sys.sleep(2.5)
   expect_false(loading("async"))
 
-  # folded into a tooltip, it has no binding: reset all the same
-  js(paste0("(", button("folded"), ").click()"))
+  # in a tooltip, the trigger -- the button itself, <id>_container -- with
+  # its binding, as on its own
+  js(paste0("(", button("folded_container"), ").click()"))
   Sys.sleep(0.3)
-  expect_true(loading("folded"))
+  expect_true(loading("folded_container"))
   Sys.sleep(2)
-  expect_false(loading("folded"))
+  expect_false(loading("folded_container"))
 
   expect_equal(
     js("document.getElementById('log').textContent"),
