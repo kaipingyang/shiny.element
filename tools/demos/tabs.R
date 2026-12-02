@@ -38,7 +38,7 @@ el_tabs(
 #' The radios move the tabs: `tab_position` follows them in the browser,
 #' [v_bind()].
 #| shot_js = "Array.from(document.querySelectorAll('#position .el-radio-button')).find(function(r){ return r.innerText.trim() === 'left'; }).click()"
-#| shot_expect = c("document.querySelector('#tabs_pos.el-tabs--left .el-tabs__header.is-left.el-tabs__header-vertical')", "document.querySelector('#tabs_pos').firstElementChild.classList.contains('el-tabs__header')")
+#| shot_expect = c("document.querySelector('#tabs_pos .el-tabs--left .el-tabs__header.is-left.el-tabs__header-vertical')", "document.querySelector('#tabs_pos .el-tabs').firstElementChild.classList.contains('el-tabs__header')")
 el_radio_group(
   "position",
   choices = c("top", "right", "bottom", "left"),

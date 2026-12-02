@@ -29,7 +29,7 @@ test_that("every event in the registry is forwarded when asked for", {
       list("x")
     )
     html <- render_html(do.call(get(fn), c(args, list(events = every))))
-    if (fn %in% c("el_dialog", "el_drawer", "el_tabs")) {
+    if (fn %in% c("el_dialog", "el_drawer")) {
       # a container's binding reports what data-el-events lists
       listed <- regmatches(html, regexpr('data-el-events="[^"]*"', html))
       expect_setequal(

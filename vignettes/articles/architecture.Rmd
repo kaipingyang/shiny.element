@@ -310,7 +310,7 @@ containers, its theme and locale.
     </div>
     <div class="arch-wire"><code>sendInputMessage</code><div class="line right"></div></div>
     <div class="arch-box js">
-      <h5><code>el-tabs-binding.js</code>, <code>el-collapse-binding.js</code>, <code>el-overlay-binding.js</code></h5>
+      <h5><code>el-overlay-binding.js</code></h5>
       <ul><li>Element's behaviour in plain markup: the active bar, focus trap, Escape,
         Element's z-index counter</li></ul>
     </div>

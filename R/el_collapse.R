@@ -2,11 +2,9 @@
 #'
 #' Collapsible panels. Several can be open at once unless `accordion = TRUE`.
 #'
-#' Rendered as plain markup carrying Element's own classes, driven by a Shiny
-#' input binding rather than a Vue instance. That is what lets a panel hold
-#' other components from this package: a Vue instance mounted here would
-#' rebuild the DOM underneath them, detaching them from the server. See
-#' `.claude/docs/lessons.md`.
+#' Element Plus's own `el-collapse`. A panel may hold any Shiny UI and this
+#' package's components, rendered there as the collapse's children; a closed
+#' panel is hidden, not removed, so what it holds keeps its state.
 #'
 #' @param id Collapse ID. Auto-generated UUID if `NULL`.
 #' @param items A list of panels, each an [el_collapse_item()] -- or a
@@ -31,7 +29,7 @@
 #'   `ns()`, as for any Shiny input; a session given here namespaces `id`
 #'   once more, with a warning. In `update_el_collapse()`, the Shiny session, the
 #'   current one by default, as for [shiny::updateTextInput()].
-#' @return An `htmltools` tag.
+#' @return A Shiny UI element.
 #'
 #' @section Shiny inputs:
 #' `r .el_events_md("el_collapse")`
@@ -71,110 +69,74 @@ el_collapse <- function(
   session = NULL
 ) {
   .el_check_bindings("el_collapse", environment())
-  # what an update can set may follow the page's state: v_bind(),
-  # v_model() (the binding writes the user's change back)
-  bind <- .vue_bound_markup(
-    mget(.el_bindable("el_collapse")),
-    formals(el_collapse)
-  )
-  # a bound argument is drawn with its default until its expression is
-  # read in the browser
-  list2env(bind$values, environment())
   .el_check_items(items, "items", c("name", "title"))
   .el_check_choices("el_collapse", environment())
-  expand_icon_position <- match.arg(expand_icon_position, c("right", "left"))
   if (is.null(id)) {
     id <- .vue_auto_id("el_collapse")
   }
   ns_id <- .vue_ui_id(id, session)
-  value <- shiny::restoreInput(ns_id, value)
-
-  if (accordion && length(value) > 1) {
+  value <- .vue_restore(ns_id, .vue_array(value))
+  if (!inherits(accordion, "vue_binding") && isTRUE(accordion) && length(value) > 1) {
     value <- value[1]
   }
 
+  # Element's own collapse, its panels el-collapse-item: what a panel holds
+  # -- Shiny UI, a component -- is rendered there (.vue_islands()), and a
+  # closed one is hidden by Element's v-show, so what is in it stays
   panels <- lapply(items, function(item) {
-    open <- item$name %in% value
-    disabled <- isTRUE(item$disabled)
-
-    # Element Plus's markup and ARIA: a header button naming the region it
-    # controls, and the region naming it back
-    key <- gsub("[^A-Za-z0-9_-]", "_", item$name)
-    head_id <- paste0(ns_id, "-head-", key)
-    body_id <- paste0(ns_id, "-content-", key)
-    icon <- if (inherits(item$icon, c("shiny.tag", "shiny.tag.list"))) {
-      item$icon
-    } else {
-      el_icon(
-        .el_icon_name(if (is.null(item$icon)) "ArrowRight" else item$icon),
-        class = paste(
-          c("el-collapse-item__arrow", if (open) "is-active"),
-          collapse = " "
-        ),
-        a11y = "none"
-      )
+    text <- function(x) {
+      # text as it is: not read by Vue as a template ({{ }})
+      if (is.character(x)) htmltools::tags$span(`v-pre` = NA, x) else x
     }
-    header <- shiny::tags$div(
-      id = head_id,
-      role = "button",
-      tabindex = if (!disabled) "0",
-      `aria-expanded` = tolower(as.character(open)),
-      `aria-controls` = body_id,
-      `aria-describedby` = body_id,
-      `aria-disabled` = if (disabled) "true",
-      class = paste(
-        c("el-collapse-item__header", if (open) "is-active"),
-        collapse = " "
-      ),
-      shiny::tags$span(class = "el-collapse-item__title", item$title),
-      icon
-    )
-
-    # The wrapper stays in the document when closed: hiding it with a style
-    # keeps any nested component mounted, where removing it would not.
-    body <- shiny::tags$div(
-      id = body_id,
-      role = "region",
-      `aria-hidden` = tolower(as.character(!open)),
-      `aria-labelledby` = head_id,
-      class = "el-collapse-item__wrap",
-      style = if (!open) "display:none",
-      shiny::tags$div(class = "el-collapse-item__content", item$content)
-    )
-
-    shiny::tags$div(
-      class = paste(
-        c(
-          "el-collapse-item",
-          if (open) "is-active",
-          if (disabled) "is-disabled"
-        ),
-        collapse = " "
-      ),
-      `data-el-name` = item$name,
-      header,
-      body
+    attrs <- list(name = item$name)
+    if (isTRUE(item$disabled)) {
+      attrs[[":disabled"]] <- "true"
+    }
+    slots <- list()
+    if (is.character(item$title)) {
+      attrs$title <- item$title
+    } else {
+      slots <- c(slots, list(.vue_slot("title", item$title)))
+    }
+    if (inherits(item$icon, c("shiny.tag", "shiny.tag.list"))) {
+      slots <- c(slots, list(.vue_slot("icon", item$icon)))
+    } else if (!is.null(item$icon)) {
+      attrs$icon <- .el_icon_name(item$icon)
+    }
+    htmltools::tag(
+      "el-collapse-item",
+      c(attrs, slots, list(text(item$content)))
     )
   })
 
-  htmltools::attachDependencies(
-    shiny::tags$div(
-      id = ns_id,
-      class = paste0(
-        "el-collapse el-collapse-icon-position-",
-        expand_icon_position
-      ),
-      `data-el-collapse` = "true",
-      `data-shiny-vue-bind` = bind$json,
-      # in a component's template, kept out of Vue's compiling (.vue_islands())
-      `data-shiny-island` = NA,
-      `data-accordion` = tolower(as.character(accordion)),
-      `data-before-collapse` = if (!is.null(before_collapse)) {
-        as.character(before_collapse)
-      },
-      panels
+  el_widget(
+    id = ns_id,
+    markup = htmltools::tag(
+      "el-collapse",
+      c(
+        list(
+          "v-model" = "value",
+          ":accordion" = "accordion",
+          ":expand-icon-position" = "expandIconPosition",
+          "@change" = "handleChange"
+        ),
+        unname(panels)
+      )
     ),
-    .el_dependencies()
+    props = .el_props(list(before_collapse = before_collapse)),
+    data = list(
+      value = value,
+      accordion = .vue_flag(accordion),
+      expandIconPosition = expand_icon_position
+    ),
+    methods = list(
+      # Shiny looks again at what a panel opened shows: an output held back
+      # while it was hidden is drawn
+      handleChange = JS(
+        "function() { var el = this.$el; this.$nextTick(function() { if (window.jQuery && el) jQuery(el).trigger('shown'); }); }"
+      )
+    ),
+    mounted = .vue_mounted_report(stats::setNames("value", ns_id))
   )
 }
 
@@ -201,9 +163,7 @@ update_el_collapse <- function(
   before_collapse = NULL
 ) {
   .vue_check_session(session)
-  msg <- list()
-  # An input message rather than a custom message: the binding owns this
-  # element, and Shiny routes the message to it by id.
+  msg <- list(id = session$ns(id))
   if (!is.null(value)) {
     msg$value <- as.list(value)
   }
@@ -218,12 +178,11 @@ update_el_collapse <- function(
   }
   # NA: none, every panel toggles
   if (!is.null(before_collapse)) {
-    msg$beforeCollapse <- if (identical(before_collapse, NA)) {
-      ""
-    } else {
-      as.character(before_collapse)
-    }
+    msg <- c(
+      msg,
+      .el_update_props("el_collapse", list(before_collapse = before_collapse))
+    )
   }
-  session$sendInputMessage(id, msg)
+  .vue_send_update(session, msg)
   invisible(NULL)
 }

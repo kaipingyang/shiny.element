@@ -1096,7 +1096,7 @@ test_that("update_el_tabs switches the pane and reports back", {
   expect_equal(bdump()[["tabs"]], "t1")
   expect_equal(
     bev(
-      "(function(){var p=document.querySelector('#tabs .el-tab-pane[data-el-name=\"t1\"]'); return p ? getComputedStyle(p).display : 'NONE'})()"
+      "(function(){var p=document.querySelector('#tabs #pane-t1'); return p ? getComputedStyle(p).display : 'NONE'})()"
     ),
     "block"
   )
@@ -1129,7 +1129,8 @@ test_that("clicking a header opens a panel and reports it", {
     "(function(){var h=document.querySelectorAll('#col .el-collapse-item__header'); h[0].click()})()"
   )
   Sys.sleep(2)
-  expect_equal(bdump()[["col"]], "i1,i2")
+  # in the order they were opened, as Element's collapse keeps them
+  expect_equal(bdump()[["col"]], "i2,i1")
 })
 
 test_that("update_el_collapse replaces the open set and reports back", {

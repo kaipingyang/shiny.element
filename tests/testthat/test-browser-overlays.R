@@ -182,14 +182,14 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   expect_equal(order, "open > close > closed")
 
   # ── tabs: disabled tabs are passed over, cannot be closed; Enter adds
-  js("document.getElementById('tabs2-tab-a').focus()")
+  js("document.querySelector('#tabs2_container #tab-a').focus()")
   key("keyDown", 39, "ArrowRight")
   Sys.sleep(0.8)
   expect_equal(vals()[["tabs2"]], "c")
   expect_false(js(
-    "document.getElementById('tabs2-tab-b').classList.contains('is-closable')"
+    "document.querySelector('#tabs2_container #tab-b').classList.contains('is-closable')"
   ))
-  expect_false(js("!!document.querySelector('#tabs2-tab-b .is-icon-close')"))
+  expect_false(js("!!document.querySelector('#tabs2_container #tab-b .is-icon-close')"))
   js("document.querySelector('#tabs2 .el-tabs__new-tab').focus()")
   key("keyDown", 13, "Enter")
   Sys.sleep(0.8)
@@ -201,47 +201,44 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   ))
   expect_true(js("!!document.querySelector('#tabs .el-tabs__nav-next')"))
   expect_equal(
-    js("document.getElementById('tabs-tab-t1').getAttribute('aria-controls')"),
-    "tabs-pane-t1"
+    js("document.querySelector('#tabs_container #tab-t1').getAttribute('aria-controls')"),
+    "pane-t1"
   )
-  js("document.getElementById('tabs-tab-t1').focus()")
+  js("document.querySelector('#tabs_container #tab-t1').focus()")
   key("keyDown", 39, "ArrowRight")
   Sys.sleep(1)
   expect_equal(vals()[["tabs"]], "t2")
   expect_true(js(
-    "document.getElementById('tabs-tab-t2').classList.contains('is-focus')"
+    "document.querySelector('#tabs_container #tab-t2').classList.contains('is-focus')"
   ))
   key("keyDown", 46, "Delete")
   Sys.sleep(1)
-  expect_false(js("!!document.getElementById('tabs-tab-t2')"))
+  expect_false(js("!!document.querySelector('#tabs_container #tab-t2')"))
   # the last tab, out of view, scrolls in when selected
-  js("document.getElementById('tabs-tab-t1').focus()")
+  js("document.querySelector('#tabs_container #tab-t1').focus()")
   key("keyDown", 37, "ArrowLeft")
   Sys.sleep(1)
   expect_equal(vals()[["tabs"]], "t14")
   expect_true(js(
-    "(function(){ var a = document.getElementById('tabs-tab-t14').getBoundingClientRect();
+    "(function(){ var a = document.querySelector('#tabs_container #tab-t14').getBoundingClientRect();
     var s = document.querySelector('#tabs .el-tabs__nav-scroll').getBoundingClientRect();
     return a.right <= s.right + 1 && a.left >= s.left - 1; })()"
   ))
 
-  # ── collapse: Enter on a focused header opens it, with ARIA to match
-  js("document.getElementById('col-head-b').focus()")
-  key("keyUp", 13, "Enter")
+  # ── collapse: Enter on a focused header opens it, with ARIA to match --
+  # Element's own header, which names the region it controls
+  head <- "document.querySelectorAll('#col .el-collapse-item__header')[1]"
+  region <- sprintf(
+    "document.getElementById(%s.getAttribute('aria-controls'))",
+    head
+  )
+  js(paste0(head, ".focus()"))
+  key("keyDown", 13, "Enter")
   Sys.sleep(1)
   expect_equal(vals()[["col"]], "b")
-  expect_equal(
-    js("document.querySelector('#col-head-b').getAttribute('aria-expanded')"),
-    "true"
-  )
-  expect_equal(
-    js("document.getElementById('col-content-b').getAttribute('aria-hidden')"),
-    "false"
-  )
-  key("keyUp", 32, " ")
+  expect_equal(js(paste0(head, ".getAttribute('aria-expanded')")), "true")
+  expect_equal(js(paste0(region, ".getAttribute('aria-hidden')")), "false")
+  key("keyDown", 32, " ")
   Sys.sleep(1)
-  expect_equal(
-    js("document.getElementById('col-content-b').style.display"),
-    "none"
-  )
+  expect_equal(js(paste0(region, ".style.display")), "none")
 })

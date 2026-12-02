@@ -45,6 +45,8 @@ undeclared_refs <- function(ui) {
   # htmltools writes an attribute's quote as &#39;
   exprs <- gsub("&#39;", "'", exprs, fixed = TRUE)
   exprs <- gsub("&amp;", "&", exprs, fixed = TRUE)
+  exprs <- gsub("&gt;", ">", exprs, fixed = TRUE)
+  exprs <- gsub("&lt;", "<", exprs, fixed = TRUE)
   bare <- gsub("'[^']*'", "", exprs)
   refs <- unique(unlist(lapply(bare, function(e) {
     regmatches(e, gregexpr("[A-Za-z_$][A-Za-z0-9_$]*", e))[[1]]

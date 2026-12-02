@@ -884,6 +884,23 @@
     var inst = Vue.getCurrentInstance();
     return (inst && inst.appContext.app._shinyVueHost) || null;
   }
+  // the island of a name, in any of the host's holders -- the one it was
+  // drawn with, or one the server inserted since (insertUI())
+  function islandOf(host, name) {
+    var esc = window.CSS && CSS.escape ? CSS.escape(String(name)) : String(name).replace(/"/g, '\\"');
+    return host.querySelector(':scope > [data-shiny-vue-islands] > [data-shiny-island-of="' + esc + '"]');
+  }
+  sv.islandOf = islandOf;
+  // drawn and bound the first time it is shown: what an island holds in
+  // <template data-shiny-vue-lazy> (a lazy tab's content)
+  function wake(node) {
+    var tpl = node.querySelector(':scope > template[data-shiny-vue-lazy]');
+    if (!tpl) return;
+    node.appendChild(document.importNode(tpl.content, true));
+    tpl.parentNode.removeChild(tpl);
+    if (window.Shiny && Shiny.bindAll && Shiny.shinyapp) Shiny.bindAll(node);
+    else mountAll(node);
+  }
   var islandComponent = {
     props: ['name'],
     setup: function() { return { shinyVueOwner: ownerHost() }; },
@@ -892,20 +909,21 @@
     },
     mounted: function() {
       var host = this.shinyVueOwner;
-      var holder = host && islandHolder(host);
-      var node = holder && holder.querySelector(':scope > [data-shiny-island-of="' + this.name + '"]');
+      var node = host && islandOf(host, this.name);
       if (!node) {
         warn('"' + (host && host.id) + '": Shiny UI number ' + this.name + ' is shown once only -- it is elsewhere already');
         return;
       }
+      node._svHolder = node.parentNode;
       this.$el.appendChild(node);
+      wake(node);
       // Shiny looks again at what is visible: an output held back while
       // hidden is drawn now
       if (window.jQuery) jQuery(node).trigger('shown');
     },
     beforeUnmount: function() {
-      var host = this.shinyVueOwner;
-      var holder = host && islandHolder(host), node = this.$el.firstElementChild;
+      var node = this.$el.firstElementChild;
+      var holder = node && (node._svHolder || islandHolder(this.shinyVueOwner));
       if (!holder || !node) return;
       holder.appendChild(node);
       if (window.jQuery) jQuery(node).trigger('hidden');
@@ -2227,6 +2245,35 @@
     for (var i = 0; i < lk.length; i++) if (!changes(lk[i], nk[i], vk[i], out)) return false;
     return true;
   }
+  // The components a host holds in its holders -- a tab's content, a
+  // nested one -- are on the page where its template put them, not where
+  // the server's markup has them: found by id, each patched as the host
+  // is. False when anything else there changed, or one has no id of its
+  // own: the output is rendered afresh.
+  function held(host) {
+    return Array.prototype.slice.call(host.querySelectorAll(':scope > [data-shiny-vue-islands] ' + HOST));
+  }
+  function bare(host) {
+    var c = host.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll(':scope > [data-shiny-vue-islands] ' + HOST), function(h) {
+      h.textContent = '';
+    });
+    return c;
+  }
+  function heldChanges(last, next, el, updates) {
+    var lh = held(last), nh = held(next);
+    if (lh.length !== nh.length) return false;
+    if (!lh.length) return true;
+    if (!bare(last).isEqualNode(bare(next))) return false;
+    for (var i = 0; i < nh.length; i++) {
+      var a = hostSpec(lh[i]), b = hostSpec(nh[i]);
+      if (!a || !b || !a.id || a.id !== b.id || a.shape !== b.shape || a.keys !== b.keys) return false;
+      var live = byId(b.id);
+      if (!live || !el.contains(live) || !live._shinyVue) return false;
+      updates.push({ host: live, spec: b });
+    }
+    return true;
+  }
   function parse(html) {
     var holder = document.createElement('div');
     holder.innerHTML = html || '';
@@ -2238,6 +2285,10 @@
     last.forEach(function(h, i) {
       var spec = hostSpec(h);
       if (live[i] && spec) live[i]._svSent = JSON.parse(JSON.stringify(spec.data));
+      held(h).forEach(function(k) {
+        var ks = hostSpec(k), lk = ks && ks.id && byId(ks.id);
+        if (lk && el.contains(lk)) lk._svSent = JSON.parse(JSON.stringify(ks.data));
+      });
     });
   }
   function applyRender(el, content) {
@@ -2251,6 +2302,7 @@
       var a = hostSpec(lastHosts[i]), b = hostSpec(nextHosts[i]), host = liveHosts[i];
       if (!a || !b || a.id !== b.id || a.shape !== b.shape || a.keys !== b.keys || !host._shinyVue) return false;
       updates.push({ host: host, spec: b });
+      if (!heldChanges(lastHosts[i], nextHosts[i], el, updates)) return false;
     }
     // the page's elements: a moved node (a dialog appended to <body>) has
     // left the output, so the walk below finds fewer children and gives up

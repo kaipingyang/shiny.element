@@ -2,11 +2,9 @@
 #'
 #' A tabbed panel.
 #'
-#' Rendered as plain markup carrying Element's own classes, driven by a Shiny
-#' input binding rather than a Vue instance. That is what lets a tab hold other
-#' components from this package: a Vue instance mounted here would rebuild the
-#' DOM underneath them, leaving them rendered but disconnected from the server.
-#'
+#' Element Plus's own `el-tabs`. A tab may hold any Shiny UI and this
+#' package's components; a tab not shown keeps what it holds on the page,
+#' hidden, and a closed tab takes it off the page.
 #'
 #' @param id Tabs ID. Auto-generated UUID if `NULL`.
 #' @param tabs A list of tabs, each an [el_tab_pane()] -- or a named list
@@ -42,7 +40,7 @@
 #'   once more, with a warning. In `update_el_tabs()`, the Shiny session, the
 #'   current one by default, as for [shiny::updateTextInput()].
 #' @template events
-#' @return An `htmltools` tag.
+#' @return A Shiny UI element.
 #'
 #' @section Shiny inputs:
 #' `r .el_events_md("el_tabs")`
@@ -98,207 +96,179 @@ el_tabs <- function(
     editable <- FALSE
   }
   selected <- .vue_alias(selected, value, "selected", "value")
-  # what an update can set may follow the page's state: v_bind(),
-  # v_model() (the binding writes the user's change back)
-  bind <- .vue_bound_markup(mget(.el_bindable("el_tabs")), formals(el_tabs))
-  # a bound argument is drawn with its default until its expression is
-  # read in the browser
-  list2env(bind$values, environment())
   .el_check_items(tabs, "tabs", c("name", "label"))
   .el_check_choices("el_tabs", environment())
   if (is.null(id)) {
     id <- .vue_auto_id("el_tabs")
   }
   ns_id <- .vue_ui_id(id, session)
-  selected <- shiny::restoreInput(ns_id, selected)
-
-  # Element's editable is closable and addable together
   if (isTRUE(editable)) {
     closable <- TRUE
     addable <- TRUE
   }
-
   names_vec <- vapply(tabs, function(t) as.character(t$name), character(1))
-  if (is.null(selected) || !selected %in% names_vec) {
-    selected <- if (length(names_vec)) names_vec[1] else ""
+  if (!inherits(selected, "vue_binding")) {
+    selected <- shiny::restoreInput(ns_id, selected)
+    if (is.null(selected) || !selected %in% names_vec) {
+      selected <- if (length(names_vec)) names_vec[1] else ""
+    }
   }
 
-  pos_class <- paste0("is-", tab_position)
-
-  # Element renders no active bar for the card types; the active tab is shown
-  # by its own border instead.
-  bar <- if (is.null(type)) {
-    shiny::tags$div(class = paste("el-tabs__active-bar", pos_class))
-  }
-
-  items <- lapply(tabs, function(t) {
-    .el_tab_item(
-      ns_id,
-      t,
-      active = identical(as.character(t$name), selected),
-      closable = isTRUE(t$closable) || isTRUE(closable),
-      pos_class = pos_class
+  events <- .el_event_bindings(
+    ns_id,
+    "el_tabs",
+    events,
+    shapes = list(
+      "tab-click" = "function(pane) { return pane.paneName; }",
+      "edit" = "function(name, action) { return {target: name === undefined ? null : name, action: action}; }"
     )
-  })
-  panes <- lapply(tabs, function(t) {
-    .el_tab_pane(ns_id, t, active = identical(as.character(t$name), selected))
-  })
-
-  root_class <- paste(
+  )
+  # Element's own tabs; each tab's content is an island of its own
+  # (.vue_islands()), placed in its pane -- the same for a tab the server
+  # inserts later, and taken off the page with the tab when it is closed
+  markup <- htmltools::tag(
+    "el-tabs",
     c(
-      "el-tabs",
-      paste0("el-tabs--", tab_position),
-      if (!is.null(type)) paste0("el-tabs--", type)
-    ),
-    collapse = " "
-  )
-
-  vertical <- tab_position %in% c("left", "right")
-  new_tab <- if (isTRUE(addable)) {
-    shiny::tags$div(
-      class = paste(
-        c("el-tabs__new-tab", if (vertical) "el-tabs__new-tab-vertical"),
-        collapse = " "
+      list(
+        "v-model" = "selected",
+        ":type" = "type",
+        ":tab-position" = "tabPosition",
+        ":closable" = "closable",
+        ":addable" = "addable",
+        ":stretch" = "stretch",
+        "@tab-remove" = "elRemoveTab"
       ),
-      tabindex = "0",
-      el_icon(
-        if (is.null(add_icon)) "Plus" else .el_icon_name(add_icon),
-        class = "is-icon-plus",
-        a11y = "none"
-      )
-    )
-  }
-
-  header <- shiny::tags$div(
-    class = paste(
-      c(
-        "el-tabs__header",
-        # Element lays a side header's parts out in a column
-        if (vertical) "el-tabs__header-vertical",
-        pos_class
-      ),
-      collapse = " "
-    ),
-    shiny::tags$div(
-      class = paste("el-tabs__nav-wrap", pos_class),
-      shiny::tags$div(
-        class = "el-tabs__nav-scroll",
-        shiny::tags$div(
-          role = "tablist",
-          class = paste(
-            c("el-tabs__nav", pos_class, if (stretch) "is-stretch"),
-            collapse = " "
-          ),
-          bar,
-          items
+      events$attrs,
+      list(
+        htmltools::tag(
+          "el-tab-pane",
+          list(
+            "v-for" = "p in panes",
+            ":key" = "p.name",
+            ":name" = "p.name",
+            ":label" = "p.label || ''",
+            ":disabled" = "!!p.disabled",
+            # unset unless the tab is closable on its own: the tabs' own
+            # closable then decides, as Element's pane does
+            ":closable" = "p.closable || undefined",
+            ":lazy" = "!!p.lazy",
+            htmltools::tag(
+              "template",
+              list(
+                "v-if" = "p.labelHtml",
+                "v-slot:label" = NA,
+                htmltools::tags$span(`v-html` = "p.labelHtml")
+              )
+            ),
+            htmltools::tag("shiny-island", list(":name" = "'tab:' + p.name"))
+          )
         )
+      ),
+      lapply(tabs, .el_tab_content)
+    )
+  )
+  el_widget(
+    id = ns_id,
+    markup = markup,
+    props = .el_props(list(
+      before_leave = before_leave,
+      add_icon = if (!is.null(add_icon) && !inherits(add_icon, "vue_binding")) {
+        .el_icon_name(add_icon)
+      } else {
+        add_icon
+      }
+    )),
+    data = list(
+      selected = selected,
+      type = if (is.null(type)) "" else type,
+      tabPosition = tab_position,
+      closable = .vue_flag(closable),
+      addable = .vue_flag(addable),
+      stretch = .vue_flag(stretch),
+      panes = unname(lapply(tabs, .el_tab_entry))
+    ),
+    methods = c(
+      events$methods,
+      list(
+        # Closing a tab takes it off the page, as the server is told
+        # (input$<id>_tab_remove); a closed selected tab hands the
+        # selection to the first left
+        elRemoveTab = JS(
+          "function(name) { this.elDropPanes([name]); }"
+        ),
+        elDropPanes = JS(paste0(
+          "function(names) { var self = this, host = this._shinyVueHost;",
+          " this.panes = this.panes.filter(function(p) { return names.indexOf(p.name) < 0; });",
+          " if (names.indexOf(this.selected) >= 0) this.selected = this.panes.length ? this.panes[0].name : '';",
+          " this.$nextTick(function() { names.forEach(function(n) {",
+          " var node = host && window.shinyVue.islandOf(host, 'tab:' + n);",
+          " if (!node) return; if (window.Shiny && Shiny.unbindAll) Shiny.unbindAll(node);",
+          " node.parentNode.removeChild(node); }); }); }"
+        )),
+        # remove_el_tab(): the panes deleted by name, and their content
+        shinyVueEdited = JS(paste0(
+          "function(e) { if (e.op === 'delete' && e.field === 'panes' && e.key === 'name') ",
+          "this.elDropPanes([].concat(e.at)); }"
+        ))
       )
     ),
-    new_tab
-  )
-  content <- shiny::tags$div(class = "el-tabs__content", panes)
-
-  htmltools::attachDependencies(
-    shiny::tags$div(
-      id = ns_id,
-      class = root_class,
-      `data-el-tabs` = "true",
-      `data-shiny-vue-bind` = bind$json,
-      # in a component's template, kept out of Vue's compiling (.vue_islands())
-      `data-shiny-island` = NA,
-      # the events it reports: its defaults and those asked for
-      `data-el-events` = .el_events_attr("el_tabs", events),
-      `data-position` = tab_position,
-      `data-carded` = tolower(as.character(!is.null(type))),
-      `data-closable` = tolower(as.character(isTRUE(closable))),
-      # A function's source, turned back into one by the binding
-      `data-before-leave` = if (!is.null(before_leave)) {
-        as.character(before_leave)
-      },
-      # as Element's tabs.tsx: the header holds the nav, then the "+"; it
-      # comes after the panes when the tabs sit at the bottom or right
-      if (tab_position %in% c("bottom", "right")) content,
-      header,
-      if (!tab_position %in% c("bottom", "right")) content
+    watch = list(
+      # Shiny looks again at what the tab shown holds: an output held back
+      # while it was hidden is drawn
+      selected = JS(
+        "function() { var el = this.$el; this.$nextTick(function() { if (window.jQuery && el) jQuery(el).trigger('shown'); }); }"
+      )
     ),
-    .el_dependencies()
+    mounted = .vue_mounted_report(stats::setNames("selected", ns_id))
   )
 }
 
-
-#' One tab's header item
+#' A tab as the tabs' data hold it
 #'
-#' @param ns_id The tabs' namespaced id.
-#' @param t The tab description.
-#' @param active,closable Whether it is selected, and whether it can be closed.
-#' @param pos_class `is-top`, `is-left`, ...
-#' @return A tag.
+#' @param t A tab: `name`, `label` (text or a tag), `closable`, `disabled`,
+#'   `lazy`.
+#' @return A list: the label as text, or as HTML in `labelHtml`.
 #' @noRd
-.el_tab_item <- function(ns_id, t, active, closable, pos_class) {
-  disabled <- isTRUE(t$disabled)
-  # A disabled tab cannot be closed, as in Element Plus's TabNav
-  closable <- closable && !disabled
-  shiny::tags$div(
-    id = paste0(ns_id, "-tab-", t$name),
-    role = "tab",
-    `aria-controls` = paste0(ns_id, "-pane-", t$name),
-    `aria-selected` = if (active) "true",
-    tabindex = if (active) "0" else "-1",
-    class = paste(
-      c(
-        "el-tabs__item",
-        pos_class,
-        if (active) "is-active",
-        if (disabled) "is-disabled",
-        if (closable) "is-closable"
-      ),
-      collapse = " "
-    ),
-    `data-el-name` = t$name,
-    # closable on its own: stays so when the tabs' closable is turned off
-    `data-closable-own` = if (isTRUE(t$closable)) "true",
-    t$label,
-    if (closable) el_icon("Close", class = "is-icon-close", a11y = "none")
+.el_tab_entry <- function(t) {
+  markup <- !is.null(t$label) && !is.character(t$label)
+  list(
+    name = as.character(t$name),
+    label = if (!markup) t$label,
+    labelHtml = if (markup) {
+      as.character(htmltools::renderTags(t$label)$html)
+    },
+    closable = isTRUE(t$closable),
+    disabled = isTRUE(t$disabled),
+    lazy = isTRUE(t$lazy)
   )
 }
 
-
-#' One tab's pane
+#' A tab's content, as the island its pane shows
 #'
-#' A `lazy` tab that is not showing keeps its content in a `<template>`, which
-#' the browser leaves inert: nothing in it renders, binds or runs until the
-#' binding instantiates it the first time the tab is selected.
+#' Named `tab:<name>`; a lazy tab's is drawn and bound the first time it is
+#' shown.
 #'
-#' @param ns_id The tabs' namespaced id.
-#' @param t The tab description.
-#' @param active Whether it is selected.
-#' @return A tag.
+#' @param t A tab.
+#' @param lazy Whether to hold the content back until it is shown.
+#' @return A tag marked `data-shiny-vue-island`.
 #' @noRd
-.el_tab_pane <- function(ns_id, t, active) {
-  content <- if (isTRUE(t$lazy) && !active) {
-    htmltools::tag("template", list(`data-el-lazy` = "true", t$content))
-  } else {
-    t$content
-  }
-  # Hidden rather than removed, so a nested component stays mounted.
-  shiny::tags$div(
-    role = "tabpanel",
-    id = paste0(ns_id, "-pane-", t$name),
-    `aria-labelledby` = paste0(ns_id, "-tab-", t$name),
-    `aria-hidden` = if (!active) "true",
-    class = "el-tab-pane",
-    style = if (!active) "display:none",
-    `data-el-name` = t$name,
-    content
+.el_tab_content <- function(t, lazy = isTRUE(t$lazy)) {
+  htmltools::tags$div(
+    `data-shiny-vue-island` = paste0("tab:", t$name),
+    if (lazy) {
+      htmltools::tag("template", list(`data-shiny-vue-lazy` = NA, t$content))
+    } else {
+      t$content
+    }
   )
 }
-
 
 #' @rdname el_tabs
 #' @section Updating from the server:
 #' Server-side update for [el_tabs()]: the tab selected, and the tabs' look
 #' -- `type` (`NA` for plain), `tab_position`, `closable`, `addable`,
-#' `editable`, `stretch` -- as Element's props, all reactive there.
+#' `editable`, `stretch`, `before_leave` and `add_icon` (`NA` for Element's
+#' defaults) -- as Element's props, all reactive there.
 #'
 #' `update_el_tabs()` is called for its side effect and returns `NULL` invisibly.
 #' @examples
@@ -319,6 +289,8 @@ update_el_tabs <- function(
   addable = NULL,
   editable = NULL,
   stretch = NULL,
+  before_leave = NULL,
+  add_icon = NULL,
   value = NULL
 ) {
   .vue_check_session(session)
@@ -330,7 +302,7 @@ update_el_tabs <- function(
       list(type = if (!identical(type, NA)) type, tab_position = tab_position)
     ))
   )
-  msg <- list()
+  msg <- list(id = session$ns(id))
   if (!is.null(selected)) {
     msg$selected <- selected
   }
@@ -355,7 +327,25 @@ update_el_tabs <- function(
   if (!is.null(stretch)) {
     msg$stretch <- isTRUE(stretch)
   }
-  session$sendInputMessage(id, msg)
+  # NA: Element's defaults (no guard, the plus icon)
+  msg <- c(
+    msg,
+    .el_update_props(
+      "el_tabs",
+      Filter(
+        Negate(is.null),
+        list(
+          before_leave = before_leave,
+          add_icon = if (!is.null(add_icon) && !identical(add_icon, NA)) {
+            .el_icon_name(add_icon)
+          } else {
+            add_icon
+          }
+        )
+      )
+    )
+  )
+  .vue_send_update(session, msg)
   invisible(NULL)
 }
 
@@ -427,33 +417,36 @@ insert_el_tab <- function(
     }
   }
   ns_id <- session$ns(id)
-  # The pane goes in through insertUI, which renders its dependencies and
-  # binds what is inside; the header item is built by the binding, which knows
-  # the tabs' position and closability.
+  # The content goes in through insertUI, which renders its dependencies and
+  # binds what is inside, as an island in a holder of its own beside the
+  # tabs' (.vue_islands()); the tab itself joins the tabs' panes, where its
+  # pane shows that island
   shiny::insertUI(
     # an id may hold a dot or a colon, as Shiny's may: escaped, or `#a.b`
     # would look for an element `a` of class `b`
-    selector = paste0(
-      "#",
-      gsub("([^A-Za-z0-9_-])", "\\\\\\1", ns_id),
-      " > .el-tabs__content"
-    ),
+    selector = paste0("#", gsub("([^A-Za-z0-9_-])", "\\\\\\1", ns_id)),
     where = "beforeEnd",
     immediate = TRUE,
     session = session,
-    ui = .el_tab_pane(
-      ns_id,
-      list(name = name, content = content),
-      active = FALSE
+    ui = htmltools::tags$div(
+      `data-shiny-vue-islands` = NA,
+      style = "display: none",
+      htmltools::tags$div(
+        `data-shiny-island-of` = paste0("tab:", name),
+        style = "display: contents",
+        content
+      )
     )
   )
-  session$sendInputMessage(
-    id,
-    list(
-      add_tab = list(name = name, label = label, closable = closable),
-      selected = if (isTRUE(select)) name
-    )
+  entry <- .el_tab_entry(list(name = name, label = label, closable = closable))
+  msg <- list(
+    id = ns_id,
+    .edit = .vue_edit(list(panes = list(entry)), NULL, NULL, NULL, NULL)
   )
+  if (isTRUE(select)) {
+    msg$selected <- name
+  }
+  .vue_send_update(session, msg)
   invisible(NULL)
 }
 
@@ -465,6 +458,12 @@ remove_el_tab <- function(
   name
 ) {
   .vue_check_session(session)
-  session$sendInputMessage(id, list(remove_tab = name))
+  .vue_send_update(
+    session,
+    list(
+      id = session$ns(id),
+      .edit = .vue_edit(NULL, NULL, list(panes = name), NULL, "name")
+    )
+  )
   invisible(NULL)
 }

@@ -48,8 +48,7 @@ test_that("tabs, collapse, dialog, menu and pager restore too", {
     list(name = "b", label = "B", content = "y")
   )
   restoring(paste0("t=", enc("b")), {
-    html <- paste(as.character(el_tabs("t", tabs = tabs)), collapse = "")
-    expect_match(html, 'is-active" data-el-name="b"', fixed = TRUE)
+    expect_equal(vue_spec_of(el_tabs("t", tabs = tabs))$options$data$selected, "b")
   })
   restoring(paste0("d=", enc(TRUE)), {
     html <- paste(as.character(el_dialog("d", content = "x")), collapse = "")

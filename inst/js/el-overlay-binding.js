@@ -7,8 +7,7 @@
 //
 // One thing to know before changing the input name: Shiny routes
 // sendInputMessage() by looking up the DOM element whose id matches, not by
-// asking bindings for their getId(). The input is the element's own id, as
-// it is for the collapse and the tabs.
+// asking bindings for their getId(). The input is the element's own id.
 //
 // The overlay is Element Plus's markup: the wrapper is the .el-overlay (the
 // mask), holding the panel. Its z-index comes from Element Plus's own

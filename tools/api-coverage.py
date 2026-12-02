@@ -328,10 +328,6 @@ def _snake(c):
     return re.sub(r'([a-z0-9])([A-Z])', r'\1_\2', c).lower()
 
 MARKUP = {
-    "el-tabs": ("el_tabs", "el-tabs-binding.js"),
-    "el-tab-pane": ("el_tabs", "el-tabs-binding.js"),
-    "el-collapse": ("el_collapse", "el-collapse-binding.js"),
-    "el-collapse-item": ("el_collapse", "el-collapse-binding.js"),
     "el-dialog": ("el_dialog", "el-overlay-binding.js"),
     "el-drawer": ("el_drawer", "el-overlay-binding.js"),
     "el-row": ("el_row", None), "el-col": ("el_col", None),
@@ -721,8 +717,7 @@ def r_name(slug, tag, kind, name):
         if name in asked: return f"`input$<id>_{snake}`, with `events = \"{snake}\"`"
         if name in fw: return f"`input$<id>_{snake}`"
         # A container's binding reports its events itself
-        tags_js = {"el-tabs": "el-tabs-binding.js", "el-collapse": "el-collapse-binding.js",
-                   "el-dialog": "el-overlay-binding.js", "el-drawer": "el-overlay-binding.js"}
+        tags_js = {"el-dialog": "el-overlay-binding.js", "el-drawer": "el-overlay-binding.js"}
         if tag in tags_js and re.search(r"['\"]_" + snake + r"['\"]", _js(tags_js[tag])):
             return f"`input$<id>_{snake}`"
         if tag == "el-table" and name == "selection-change":

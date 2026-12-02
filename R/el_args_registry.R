@@ -346,8 +346,6 @@
     width = "markup: the mount point's style"
   ),
   el_tabs = c(
-    add_icon = "markup: drawn by R",
-    before_leave = "markup: set once, as the tabs are drawn",
     editable = "stands:closable,addable",
     tabs = "markup: the panes, drawn by R; panes following state are upstream's v-for in a template, vue_app() with el$tabs and v_for()",
     value = "alias:selected"

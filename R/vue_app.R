@@ -146,7 +146,11 @@
 #'
 #' An island is a tag with a Shiny input's, output's or htmlwidget's class,
 #' a `conditionalPanel()` (`data-display-if`), or a tag marked
-#' `data-shiny-island`.
+#' `data-shiny-island`. A tag marked `data-shiny-vue-island="<name>"` is an
+#' island under that name, left out of the template: the component places
+#' it itself, `<shiny-island :name="...">` (a tab's pane, in a `v-for`). An
+#' island holding `<template data-shiny-vue-lazy>` is drawn and bound the
+#' first time it is shown.
 #'
 #' A component of its own -- a host (`data-shiny-vue`), or a specification
 #' drawn by `as.tags()` -- is not an island but a child: its host goes to
@@ -239,6 +243,18 @@
       node <- htmltools::as.tags(node)
     }
     if (inherits(node, "shiny.tag")) {
+      # an island under a name of its own (`data-shiny-vue-island`), its
+      # place in the template written by the component itself --
+      # <shiny-island :name="..."> in a v-for
+      own <- node$attribs[["data-shiny-vue-island"]]
+      if (!is.null(own)) {
+        islands[[length(islands) + 1L]] <<- htmltools::tags$div(
+          `data-shiny-island-of` = own,
+          style = "display: contents",
+          node$children
+        )
+        return(NULL)
+      }
       if (is_host(node)) {
         return(nest(node))
       }
