@@ -51,7 +51,21 @@
   `[{ label, options: [...] }]`, and options and groups keep the order
   they are given in (ungrouped ones came first).
 
+* `el_message()`, `el_notification()`, `el_message_box()` and
+  `el_loading()` work on any page with a component: their handlers come
+  with every component, as Element Plus does, not only with `el_page()`
+  and `use_element()`.
+
+* `el_table()` warns of two mistakes that drew without an error: a
+  column's `cell` given as a string with tags in it (a string is text, its
+  tags escaped; markup goes in `HTML()` or tags), and `selection = TRUE`
+  beside a column of `type = "selection"` (two checkbox columns).
+
 ## Bug fixes
+
+* `el_input_number()`'s infinite bounds are Element's `Infinity`, not
+  `1e308`, which yyjsonr wrote inexactly on macOS arm64 (the R CMD check
+  failure there); `update_el_input_number(max = Inf)` sent `null`.
 
 * `shinyVue.ask()` waits for Shiny's connection, so a lazy tree's or
   cascader's first question, asked as it mounts, is no longer lost.
@@ -63,6 +77,10 @@
   nested ones, so it lifts when the page has mounted.
 
 ## Documentation
+
+* `el_table()`'s help says that Element's table draws every row again on
+  one changed value, and that `el_table_v2()` suits tables of several
+  hundred rows or more.
 
 * The installed package is smaller: the internal helpers' help pages are
   no longer installed (their docs stay in the source), and VueUse's two

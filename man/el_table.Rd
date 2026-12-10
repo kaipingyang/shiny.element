@@ -158,7 +158,10 @@ as deep as you nest them; each child column takes \code{cell}, \code{header}
 and \code{header_html} as a top-level one does.
 }}
 
-\item{selection}{Enable row selection}
+\item{selection}{Enable row selection: a checkbox column of its own,
+first. Not with a column of \code{type = "selection"} as well, which draws a
+second (a warning says so); that column is for placing the checkboxes
+yourself or giving them \code{selectable}.}
 
 \item{rownames}{Whether to show a data.frame's row names as the first
 column. \code{NULL} (the default) shows them when they carry something --
@@ -333,6 +336,13 @@ placed as it is, with no id.
 
 \code{el_table()} returns the table's specification, drawn when it is placed
 (as an htmlwidget is).
+
+Element's table watches its data deeply and draws every row again when
+one value changes -- an edited cell, an updated row. A few hundred rows
+take a third of a second or more per change, more with a selection
+column or components in the cells, and a thousand several seconds. For
+tables that large, \code{\link[=el_table_v2]{el_table_v2()}}, Element's virtualized table, draws
+only the rows in view.
 }
 \section{Shiny inputs}{
 \tabular{lll}{

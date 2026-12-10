@@ -255,10 +255,25 @@ test_that("el_input_number: precision is bound whether or not it is supplied", {
   expect_true(binds_attr(tag2, "precision"))
 })
 
-test_that("el_input_number: Inf converted to large number", {
+test_that("el_input_number: an infinite bound is Element's Infinity", {
   tag <- el_input_number("n1")
   html <- render_html(tag)
-  expect_match(html, "1e\\+308|1e308")
+  expect_match(html, '"min":"-Infinity"', fixed = TRUE)
+  expect_match(html, '"max":"Infinity"', fixed = TRUE)
+  expect_match(html, "options.data.min", fixed = TRUE)
+  expect_no_match(html, "e308", fixed = TRUE)
+
+  captured <- NULL
+  mock_session <- list(
+    ns = function(id) id,
+    sendCustomMessage = function(type, msg) {
+      captured <<- msg
+    }
+  )
+  update_el_input_number(mock_session, "n1", min = 0, max = Inf)
+  expect_equal(captured$min, 0)
+  expect_s3_class(captured$max, "JS_EVAL")
+  expect_equal(as.character(captured$max), "Infinity")
 })
 
 test_that("update_el_input_number: sends fields", {

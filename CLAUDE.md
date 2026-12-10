@@ -299,8 +299,10 @@ value to the column's type.
   libraries the same way, so a component works on any page and without
   Shiny (static R Markdown); `test-browser-bare-page.R` runs them on a
   `fluidPage()` with neither. htmltools keeps the first copy, so a page
-  that loads Element from the CDN keeps it. The theme, locale, global config
-  and feedback handlers belong to the page: `el_page()` or `use_element()`.
+  that loads Element from the CDN keeps it. The feedback handlers come in the
+  set too (`el_message()` works on any page with a component); the theme,
+  locale and global config belong to the page: `el_page()` or
+  `use_element()`.
 
 ### Shiny UI inside a template: islands
 

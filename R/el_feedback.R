@@ -1,7 +1,8 @@
 #' Show Element Plus Notification
 #'
 #' Server-side function to show a desktop-corner notification popup.
-#' Requires `use_element()` or `el_page()` in the UI to load the JS handler.
+#' The JS handler comes with `el_page()`, `use_element()` and every
+#' component; a page with none of them needs [el_feedback_dependency()].
 #'
 #' @param session Shiny session; the current one by default, as for
 #'   [shiny::updateTextInput()].
@@ -87,7 +88,8 @@ el_notification <- function(
 #' Show Element Plus Message
 #'
 #' Server-side function to show a top-centre message toast.
-#' Requires `use_element()` or `el_page()` in the UI to load the JS handler.
+#' The JS handler comes with `el_page()`, `use_element()` and every
+#' component; a page with none of them needs [el_feedback_dependency()].
 #'
 #' @param session Shiny session; the current one by default, as for
 #'   [shiny::updateTextInput()].

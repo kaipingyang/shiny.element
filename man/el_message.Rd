@@ -67,7 +67,8 @@ A Shiny UI element.
 }
 \description{
 Server-side function to show a top-centre message toast.
-Requires \code{use_element()} or \code{el_page()} in the UI to load the JS handler.
+The JS handler comes with \code{el_page()}, \code{use_element()} and every
+component; a page with none of them needs \code{\link[=el_feedback_dependency]{el_feedback_dependency()}}.
 }
 \examples{
 if (interactive()) {

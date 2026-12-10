@@ -359,6 +359,68 @@
   )
 }
 
+#' Warn of two column mistakes that draw without an error
+#'
+#' A `cell` given as a plain string is text, as htmltools has every
+#' string: tags written in it are escaped and show as text, while
+#' `{{ scope.row.x }}` in it still works. And `selection = TRUE` draws a
+#' checkbox column of its own, so a column of `type = "selection"` beside
+#' it draws a second.
+#'
+#' @param columns The table's columns, as given.
+#' @param selection [el_table()]'s `selection`.
+#' @return `NULL`, invisibly.
+#' @noRd
+.el_table_columns_warn <- function(columns, selection) {
+  flat <- function(cols) {
+    unlist(
+      lapply(cols, function(col) {
+        if (!is.list(col)) {
+          return(NULL)
+        }
+        # a group's children may come as a list of columns
+        if (is.null(names(col))) {
+          return(flat(col))
+        }
+        c(list(col), flat(col$children))
+      }),
+      recursive = FALSE
+    )
+  }
+  cols <- flat(columns)
+  markup <- vapply(
+    cols,
+    function(col) {
+      cell <- col[["cell"]]
+      is.character(cell) &&
+        !inherits(cell, "html") &&
+        any(grepl("<[A-Za-z/]", cell))
+    },
+    logical(1)
+  )
+  if (any(markup)) {
+    warning(
+      "A column's `cell` string is text: the tags in it are escaped and ",
+      "show as text. Give markup as htmltools tags or wrap it in HTML(), ",
+      "as `cell = HTML(\"<b>{{ scope.row.name }}</b>\")`.",
+      call. = FALSE
+    )
+  }
+  ticks <- vapply(
+    cols,
+    function(col) identical(col[["type"]], "selection"),
+    logical(1)
+  )
+  if (isTRUE(selection) && any(ticks)) {
+    warning(
+      "`selection = TRUE` draws a checkbox column of its own, and a column ",
+      "has `type = \"selection\"`: the table shows two. Use one of them.",
+      call. = FALSE
+    )
+  }
+  invisible(NULL)
+}
+
 #' Take the cell templates out of a table's columns
 #'
 #' A column's `cell` is markup, rendered once per row with `scope` -- `row`,
@@ -473,6 +535,13 @@
 #' `el_table()` returns the table's specification, drawn when it is placed
 #' (as an htmlwidget is).
 #'
+#' Element's table watches its data deeply and draws every row again when
+#' one value changes -- an edited cell, an updated row. A few hundred rows
+#' take a third of a second or more per change, more with a selection
+#' column or components in the cells, and a thousand several seconds. For
+#' tables that large, [el_table_v2()], Element's virtualized table, draws
+#' only the rows in view.
+#'
 #' @param id The table's id. Leave it out: in an app the output's id is the
 #'   table's. A table given an id in the UI still reports its inputs, but
 #'   its data is then fixed in the page and `input$<id>_selection_change`
@@ -511,7 +580,10 @@
 #'   column. `NULL` (the default) shows them when they carry something --
 #'   `mtcars`' car names -- and leaves out automatic ones, which only count
 #'   rows.
-#' @param selection Enable row selection
+#' @param selection Enable row selection: a checkbox column of its own,
+#'   first. Not with a column of `type = "selection"` as well, which draws a
+#'   second (a warning says so); that column is for placing the checkboxes
+#'   yourself or giving them `selectable`.
 #' @param border Draw vertical borders between columns and a frame around
 #'   the table. Default `FALSE`, as in Element.
 #' @param allow_drag_last_column Whether to allow drag the last column.
@@ -759,6 +831,7 @@ el_table <- function(
   columns <- args$columns
   rm(args)
   .el_table_sanitize_columns(columns)
+  .el_table_columns_warn(columns, selection)
   .el_events_forwarded("el_table", events)
   .vue_on_bindings("x", on)
   .el_loading_attrs(loading_options)

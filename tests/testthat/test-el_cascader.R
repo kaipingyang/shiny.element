@@ -40,8 +40,10 @@ test_that("el_cascader: loads the shared bridge, not another component's handler
   deps <- htmltools::findDependencies(el_cascader(id = "c1"))
   names <- vapply(deps, function(d) d$name, character(1))
   expect_true("shiny-vue" %in% names)
-  # and no per-component handler at all, its own or another's
-  expect_false(any(grepl("-handler$", names)))
+  # and no per-component handler at all, its own or another's; the feedback
+  # services' handler comes with every component
+  expect_true("el-feedback-handler" %in% names)
+  expect_false(any(grepl("-handler$", setdiff(names, "el-feedback-handler"))))
 })
 
 test_that("el_cascader: binds options and value", {

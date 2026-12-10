@@ -15,6 +15,8 @@ ui <- fluidPage(
 
 server <- function(input, output, session) {
   output$tbl <- render_el_table(el_table(data = head(iris, 2)))
+  # the feedback handlers come with the components
+  observeEvent(input$btn, el_message(message = "from a bare page"))
 }
 
 shinyApp(ui, server)

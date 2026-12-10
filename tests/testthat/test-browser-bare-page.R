@@ -82,5 +82,15 @@ test_that("components work on a page without el_page() or use_element()", {
     ),
     "rgb(64, 158, 255)"
   )
+  # el_message() shows: its handler comes with the components
+  js("document.querySelector('#btn .el-button').click()")
+  Sys.sleep(1.5)
+  expect_match(
+    js(
+      "(document.querySelector('.el-message') || {}).textContent || ''"
+    ),
+    "from a bare page",
+    fixed = TRUE
+  )
   expect_equal(js("window.__w.length"), 0, info = js("window.__w.join('\\n')"))
 })
