@@ -68,8 +68,11 @@ el_table_column(
 
   A template for each cell, drawn once per row: tags or a string, with
   `scope.row`, `scope.column` and `scope.$index` in reach and raw
-  Element tags (`el$tag()`) working. A button in it reports with
-  `rowAction('edit', scope)`; see
+  Element tags (`el$tag()`) working. A plain string is text, as every
+  string in htmltools: `{{ scope.row.x }}` works in it, tags are
+  escaped; markup written as a string goes in
+  [`htmltools::HTML()`](https://rstudio.github.io/htmltools/reference/HTML.html).
+  A button in it reports with `rowAction('edit', scope)`; see
   [`el_table()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_table.md).
 
 - editable:

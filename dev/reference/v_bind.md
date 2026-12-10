@@ -115,7 +115,7 @@ the text is `v_bind("'large'")`, as `:size="'large'"`; `v_bind("1")` the
 number, as `:min="1"`. A
 [`JS()`](https://kaipingyang.github.io/shiny.element/dev/reference/JS.md)
 is a string too, and so is
-[`jsonlite::toJSON()`](https://jeroen.r-universe.dev/jsonlite/reference/fromJSON.html)'s
+[`jsonlite::toJSON()`](https://rdrr.io/pkg/jsonlite/man/fromJSON.html)'s
 result, a JavaScript literal: R's data in a raw template is
 `v_bind(jsonlite::toJSON(df))` (with `auto_unbox = TRUE` for a single
 value).

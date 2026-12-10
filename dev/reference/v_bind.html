@@ -264,7 +264,7 @@ as <code>v-if</code>'s. <code>v_bind("$vueStore.ui.size")</code> is <code>:size=
 <code>v_bind("large")</code> reads a name <code>large</code>, and the text is
 <code>v_bind("'large'")</code>, as <code>:size="'large'"</code>; <code>v_bind("1")</code> the number,
 as <code>:min="1"</code>. A <code><a href="JS.html">JS()</a></code> is a string too, and so is
-<code><a href="https://jeroen.r-universe.dev/jsonlite/reference/fromJSON.html" class="external-link">jsonlite::toJSON()</a></code>'s result, a JavaScript literal: R's data in a
+<code><a href="https://rdrr.io/pkg/jsonlite/man/fromJSON.html" class="external-link">jsonlite::toJSON()</a></code>'s result, a JavaScript literal: R's data in a
 raw template is <code>v_bind(jsonlite::toJSON(df))</code> (with
 <code>auto_unbox = TRUE</code> for a single value).</p>
 <p>A constant needs no binding: an argument takes the R value itself,

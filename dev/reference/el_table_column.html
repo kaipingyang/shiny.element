@@ -229,8 +229,10 @@ is then a group header, <code>el_table_column(label = "Info", el_table_column( "
 <dt id="arg-cell">cell<a class="anchor" aria-label="anchor" href="#arg-cell"></a></dt>
 <dd><p>A template for each cell, drawn once per row: tags or a
 string, with <code>scope.row</code>, <code>scope.column</code> and <code>scope.$index</code> in reach and
-raw Element tags (<code>el$tag()</code>) working. A button in it reports with
-<code>rowAction('edit', scope)</code>; see <code><a href="el_table.html">el_table()</a></code>.</p></dd>
+raw Element tags (<code>el$tag()</code>) working. A plain string is text, as every
+string in htmltools: <code>{{ scope.row.x }}</code> works in it, tags are escaped;
+markup written as a string goes in <code><a href="https://rstudio.github.io/htmltools/reference/HTML.html" class="external-link">htmltools::HTML()</a></code>. A button in it
+reports with <code>rowAction('edit', scope)</code>; see <code><a href="el_table.html">el_table()</a></code>.</p></dd>
 
 
 <dt id="arg-editable">editable<a class="anchor" aria-label="anchor" href="#arg-editable"></a></dt>

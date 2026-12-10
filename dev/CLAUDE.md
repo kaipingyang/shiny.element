@@ -366,8 +366,10 @@ input handler, which converts the value to the column’s type.
   works on any page and without Shiny (static R Markdown);
   `test-browser-bare-page.R` runs them on a `fluidPage()` with neither.
   htmltools keeps the first copy, so a page that loads Element from the
-  CDN keeps it. The theme, locale, global config and feedback handlers
-  belong to the page:
+  CDN keeps it. The feedback handlers come in the set too
+  ([`el_message()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_message.md)
+  works on any page with a component); the theme, locale and global
+  config belong to the page:
   [`el_page()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_page.md)
   or
   [`use_element()`](https://kaipingyang.github.io/shiny.element/dev/reference/use_element.md).

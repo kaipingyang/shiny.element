@@ -1,10 +1,11 @@
 # Show Element Plus Message
 
-Server-side function to show a top-centre message toast. Requires
+Server-side function to show a top-centre message toast. The JS handler
+comes with
+[`el_page()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_page.md),
 [`use_element()`](https://kaipingyang.github.io/shiny.element/dev/reference/use_element.md)
-or
-[`el_page()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_page.md)
-in the UI to load the JS handler.
+and every component; a page with none of them needs
+[`el_feedback_dependency()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_feedback_dependency.md).
 
 ## Usage
 

@@ -1,13 +1,19 @@
 # Feedback Handler Dependency
 
 Loads the JavaScript handlers for
-[`el_notification()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_notification.md)
+[`el_notification()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_notification.md),
+[`el_message()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_message.md),
+[`el_message_box()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_message_box.md)
 and
-[`el_message()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_message.md).
-Automatically included by
-[`use_element()`](https://kaipingyang.github.io/shiny.element/dev/reference/use_element.md)
-and
-[`el_page()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_page.md).
+[`el_loading()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_loading.md).
+Included by
+[`use_element()`](https://kaipingyang.github.io/shiny.element/dev/reference/use_element.md),
+[`el_page()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_page.md)
+and every component; a page with none of them, as a plain
+[`fluidPage()`](https://rdrr.io/pkg/shiny/man/fluidPage.html) calling
+only
+[`el_message()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_message.md),
+needs it in its UI.
 
 ## Usage
 

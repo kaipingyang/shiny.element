@@ -160,12 +160,19 @@
 <h2 class="pkg-version" data-toc-text="development version" id="shinyelement-development-version">shiny.element (development version)<a class="anchor" aria-label="anchor" href="#shinyelement-development-version"></a></h2>
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li><p><code><a href="../reference/el_select.html">el_select()</a></code>’s options are one list, as upstream’s grouped select iterates them: a group is an item with <code>options</code> of its own. So a <code><a href="../reference/v_bind.html">v_bind()</a></code> of <code>choices</code> takes groups too, Element’s <code>[{ label, options: [...] }]</code>, and options and groups keep the order they are given in (ungrouped ones came first).</p></li>
+<li><p><code><a href="../reference/el_message.html">el_message()</a></code>, <code><a href="../reference/el_notification.html">el_notification()</a></code>, <code><a href="../reference/el_message_box.html">el_message_box()</a></code> and <code><a href="../reference/el_loading.html">el_loading()</a></code> work on any page with a component: their handlers come with every component, as Element Plus does, not only with <code><a href="../reference/el_page.html">el_page()</a></code> and <code><a href="../reference/use_element.html">use_element()</a></code>.</p></li>
+<li><p><code><a href="../reference/el_table.html">el_table()</a></code> warns of two mistakes that drew without an error: a column’s <code>cell</code> given as a string with tags in it (a string is text, its tags escaped; markup goes in <code><a href="https://rstudio.github.io/htmltools/reference/HTML.html" class="external-link">HTML()</a></code> or tags), and <code>selection = TRUE</code> beside a column of <code>type = "selection"</code> (two checkbox columns).</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
 <ul><li>
-<code><a href="../reference/el_select.html">el_select()</a></code>’s options are one list, as upstream’s grouped select iterates them: a group is an item with <code>options</code> of its own. So a <code><a href="../reference/v_bind.html">v_bind()</a></code> of <code>choices</code> takes groups too, Element’s <code>[{ label, options: [...] }]</code>, and options and groups keep the order they are given in (ungrouped ones came first).</li>
+<code><a href="../reference/el_input_number.html">el_input_number()</a></code>’s infinite bounds are Element’s <code>Infinity</code>, not <code>1e308</code>, which yyjsonr wrote inexactly on macOS arm64 (the R CMD check failure there); <code>update_el_input_number(max = Inf)</code> sent <code>null</code>.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
-<ul><li>The installed package is smaller: the internal helpers’ help pages are no longer installed (their docs stay in the source), and VueUse’s two files are packed, taken out into <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code> the first time <code><a href="../reference/vueuse_dependency.html">vueuse_dependency()</a></code> is used, as the rarer locales are.</li>
+<ul><li><p><code><a href="../reference/el_table.html">el_table()</a></code>’s help says that Element’s table draws every row again on one changed value, and that <code><a href="../reference/el_table_v2.html">el_table_v2()</a></code> suits tables of several hundred rows or more.</p></li>
+<li><p>The installed package is smaller: the internal helpers’ help pages are no longer installed (their docs stay in the source), and VueUse’s two files are packed, taken out into <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code> the first time <code><a href="../reference/vueuse_dependency.html">vueuse_dependency()</a></code> is used, as the rarer locales are.</p></li>
 </ul></div>
 </div>
     <div class="section level2">
