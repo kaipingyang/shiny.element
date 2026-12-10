@@ -710,8 +710,10 @@ el_option_group <- function(label, ..., disabled = NULL) {
 #'   "name", "Name"), ...)`.
 #' @param cell A template for each cell, drawn once per row: tags or a
 #'   string, with `scope.row`, `scope.column` and `scope.$index` in reach and
-#'   raw Element tags (`el$tag()`) working. A button in it reports with
-#'   `rowAction('edit', scope)`; see [el_table()].
+#'   raw Element tags (`el$tag()`) working. A plain string is text, as every
+#'   string in htmltools: `{{ scope.row.x }}` works in it, tags are escaped;
+#'   markup written as a string goes in [htmltools::HTML()]. A button in it
+#'   reports with `rowAction('edit', scope)`; see [el_table()].
 #' @param editable Whether the column's cells are edited in place, and
 #'   with what: `TRUE` or `"input"` for text, `"number"`, `"select"` or
 #'   `"date"` -- Element's input, input-number, select and date picker. A

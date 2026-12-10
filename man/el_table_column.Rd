@@ -53,8 +53,10 @@ is then a group header, \code{el_table_column(label = "Info", el_table_column( "
 
 \item{cell}{A template for each cell, drawn once per row: tags or a
 string, with \code{scope.row}, \code{scope.column} and \code{scope.$index} in reach and
-raw Element tags (\code{el$tag()}) working. A button in it reports with
-\code{rowAction('edit', scope)}; see \code{\link[=el_table]{el_table()}}.}
+raw Element tags (\code{el$tag()}) working. A plain string is text, as every
+string in htmltools: \code{{{ scope.row.x }}} works in it, tags are escaped;
+markup written as a string goes in \code{\link[htmltools:HTML]{htmltools::HTML()}}. A button in it
+reports with \code{rowAction('edit', scope)}; see \code{\link[=el_table]{el_table()}}.}
 
 \item{editable}{Whether the column's cells are edited in place, and
 with what: \code{TRUE} or \code{"input"} for text, \code{"number"}, \code{"select"} or

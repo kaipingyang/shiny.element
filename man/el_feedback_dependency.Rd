@@ -10,8 +10,10 @@ el_feedback_dependency()
 An htmlDependency object.
 }
 \description{
-Loads the JavaScript handlers for \code{\link[=el_notification]{el_notification()}} and \code{\link[=el_message]{el_message()}}.
-Automatically included by \code{\link[=use_element]{use_element()}} and \code{\link[=el_page]{el_page()}}.
+Loads the JavaScript handlers for \code{\link[=el_notification]{el_notification()}}, \code{\link[=el_message]{el_message()}},
+\code{\link[=el_message_box]{el_message_box()}} and \code{\link[=el_loading]{el_loading()}}. Included by \code{\link[=use_element]{use_element()}},
+\code{\link[=el_page]{el_page()}} and every component; a page with none of them, as a plain
+\code{fluidPage()} calling only \code{el_message()}, needs it in its UI.
 }
 \examples{
 el_feedback_dependency()

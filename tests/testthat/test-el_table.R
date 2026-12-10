@@ -965,3 +965,57 @@ test_that("loading_options become Element's element-loading-* attributes", {
     "loading_options"
   )
 })
+
+test_that("el_table warns of a cell string holding tags", {
+  d <- data.frame(name = "a")
+  expect_warning(
+    el_table(
+      data = d,
+      columns = list(el_table_column(
+        "name",
+        cell = "<b>{{ scope.row.name }}</b>"
+      ))
+    ),
+    "wrap it in HTML()",
+    fixed = TRUE
+  )
+  # text, HTML() and tags draw as meant: no warning
+  expect_no_warning(el_table(
+    data = d,
+    columns = list(
+      el_table_column("name", cell = "{{ scope.row.name }} < 3"),
+      el_table_column("x", cell = htmltools::HTML("<b>x</b>")),
+      el_table_column("y", cell = htmltools::tags$b("y"))
+    )
+  ))
+  # a group header's columns are looked at too
+  expect_warning(
+    el_table(
+      data = d,
+      columns = list(el_table_column(
+        label = "Group",
+        children = list(el_table_column("name", cell = "<i>x</i>"))
+      ))
+    ),
+    "escaped"
+  )
+})
+
+test_that("el_table warns of two selection columns", {
+  d <- data.frame(name = "a")
+  expect_warning(
+    el_table(
+      data = d,
+      selection = TRUE,
+      columns = list(
+        el_table_column(type = "selection"),
+        el_table_column("name")
+      )
+    ),
+    "the table shows two"
+  )
+  expect_no_warning(el_table(
+    data = d,
+    columns = list(el_table_column(type = "selection"), el_table_column("name"))
+  ))
+})

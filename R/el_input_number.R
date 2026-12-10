@@ -117,9 +117,8 @@ el_input_number <- function(
   }
   ns_id <- .vue_ui_id(id, session)
 
-  # Convert R Inf to JS-compatible large numbers
-  js_min <- if (is.infinite(min) && min < 0) -1e308 else min
-  js_max <- if (is.infinite(max) && max > 0) 1e308 else max
+  js_min <- .el_infinity(min)
+  js_max <- .el_infinity(max)
 
   num_attrs <- list(
     "v-model" = "value",
@@ -257,8 +256,8 @@ update_el_input_number <- function(
       Filter(
         Negate(is.null),
         list(
-          min = min,
-          max = max,
+          min = .el_infinity(min),
+          max = .el_infinity(max),
           disabled = disabled,
           step = step,
           step_strictly = step_strictly,
@@ -284,4 +283,20 @@ update_el_input_number <- function(
   )
   .vue_send_update(session, msg)
   invisible(NULL)
+}
+
+#' An R infinity as JavaScript's
+#'
+#' JSON has no infinity: `Inf` written as a number is `null`, or a large
+#' double a writer may not keep exact. Element's own bounds are
+#' `Infinity` and `-Infinity`, so an infinite bound is sent as that code.
+#'
+#' @param x A bound, or `NULL`.
+#' @return `x`, or `JS("Infinity")` / `JS("-Infinity")`.
+#' @noRd
+.el_infinity <- function(x) {
+  if (is.numeric(x) && length(x) == 1 && is.infinite(x)) {
+    return(JS(if (x > 0) "Infinity" else "-Infinity"))
+  }
+  x
 }

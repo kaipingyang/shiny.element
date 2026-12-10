@@ -354,8 +354,10 @@ el_layout_css_dependency <- function() {
 
 #' Feedback Handler Dependency
 #'
-#' Loads the JavaScript handlers for [el_notification()] and [el_message()].
-#' Automatically included by [use_element()] and [el_page()].
+#' Loads the JavaScript handlers for [el_notification()], [el_message()],
+#' [el_message_box()] and [el_loading()]. Included by [use_element()],
+#' [el_page()] and every component; a page with none of them, as a plain
+#' `fluidPage()` calling only `el_message()`, needs it in its UI.
 #'
 #' @return An htmlDependency object.
 #' @examples
@@ -533,9 +535,10 @@ el_locales <- function() {
 #' and htmlwidgets their libraries, so it works on any page; htmltools
 #' keeps one copy, the first, so a page that loads Element from the CDN
 #' (`use_element(offline = FALSE)` before its components) keeps that one.
-#' What belongs to the page -- its theme, locale, global config, the
-#' feedback handlers -- stays with [use_element()] and [el_page()]. Made
-#' once per R session and mode.
+#' The feedback handlers come too, so `el_message()` and its kin work on
+#' any page with a component, as Shiny's notifications do on any page.
+#' What belongs to the page -- its theme, locale, global config -- stays
+#' with [use_element()] and [el_page()]. Made once per R session and mode.
 #'
 #' @return A list of htmlDependency objects.
 #' @noRd
@@ -544,7 +547,7 @@ el_locales <- function() {
     c(
       .vue_host_dependencies(),
       element_plus_dependency(),
-      list(.el_bridge_dependency())
+      list(.el_bridge_dependency(), el_feedback_dependency())
     )
   })
 }
