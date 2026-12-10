@@ -137,15 +137,9 @@ test_that("tour steps and anchor links become Element Plus's child tags", {
   expect_match(anchor, "v-slot:sub-link", fixed = TRUE)
 })
 
-test_that("containers fold this package's components into one instance", {
+test_that("containers render this package's components as children", {
   ui <- el_space(el_input("x"), el_switch("y"))
-  html <- html_of(ui)
-  expect_equal(
-    lengths(regmatches(html, gregexpr("data-shiny-vue ", html, fixed = TRUE))),
-    1L
-  )
-  expect_match(html, "<el-input", fixed = TRUE)
-  expect_match(html, "<el-switch", fixed = TRUE)
+  expect_equal(nested_in(ui), c("x", "y"))
 })
 
 test_that("the remaining services' options travel as Element Plus names them", {
@@ -166,17 +160,15 @@ test_that("the remaining services' options travel as Element Plus names them", {
   expect_equal(sent$svgViewBox, "0 0 1 1")
 })
 
-test_that("a component inside a plain tag is absorbed by its container", {
+test_that("a component inside a plain tag is its container's child", {
   x <- el_space(
     htmltools::tags$span(id = "a", el_button("b1", "One")),
     htmltools::tags$span(id = "b", el_button("b2", "Two"))
   )
+  expect_equal(nested_in(x), c("b1", "b2"))
   h <- as.character(x)
-  # one template: the buttons are folded into the space's, spans kept
-  expect_equal(lengths(regmatches(h, gregexpr("x-template", h))), 1L)
-  expect_match(h, '<span id="a">', fixed = TRUE)
-  expect_match(h, '"One"', fixed = TRUE)
-  expect_match(h, '"Two"', fixed = TRUE)
+  # the spans are kept, each with its button in place
+  expect_match(h, '<span id="a">\\s*<shiny-vue-host of="b1">')
   # plain markup alone is left as it is
   y <- el_space(htmltools::tags$span("text"))
   expect_match(as.character(y), "<span>text</span>", fixed = TRUE)

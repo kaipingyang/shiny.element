@@ -19,7 +19,7 @@ check(
 cat("== markup-like and non-ASCII text\n")
 check(
   "button label shown as text",
-  "document.getElementById('lbl').innerText.indexOf('<script>alert(1)</script>') >= 0"
+  "document.querySelector('[data-shiny-vue-of=\"lbl\"]').innerText.indexOf('<script>alert(1)</script>') >= 0"
 )
 check(
   "no script element made from a label",
@@ -27,15 +27,15 @@ check(
 )
 check(
   "tag label not evaluated as a template",
-  "document.getElementById('tag1').innerText.indexOf('{{ 7 * 6 }}') >= 0"
+  "document.querySelector('[data-shiny-vue-of=\"tag1\"]').innerText.indexOf('{{ 7 * 6 }}') >= 0"
 )
 check(
   "the chosen labels are shown, not only reported",
-  "['weird', 'nums', 'm.1-pick.one'].every(function(id){ var p = document.getElementById(id).closest('.el-select').querySelector('.el-select__placeholder'); return p.getBoundingClientRect().width > 0; })"
+  "['weird', 'nums', 'm.1-pick.one'].every(function(id){ var p = document.getElementById(id + '_container').querySelector('.el-select__placeholder'); return p.getBoundingClientRect().width > 0; })"
 )
-# folded into a space, the select's id is on its <input>, as Element puts it
+# inside a space, as its child, the select is its own element, <id>_container
 act(
-  "document.getElementById('weird').closest('.el-select').querySelector('.el-select__wrapper').click()",
+  "document.getElementById('weird_container').querySelector('.el-select__wrapper').click()",
   1
 )
 check(

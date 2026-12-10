@@ -338,8 +338,10 @@ el_page <- function(
 #' Element's own full-screen loading mask -- its markup, drawn by its
 #' stylesheet in the page's head, so it shows before any script runs and
 #' takes the page's theme and dark mode -- and a script removing it once
-#' every component host on the page has mounted (`[data-shiny-vue-root]`
-#' for each `[data-shiny-vue]`, as the bridge leaves them) and Shiny is
+#' every component host on the page has mounted (a `[data-shiny-vue-root]`
+#' in each `[data-shiny-vue]`, as the bridge leaves them; a component
+#' rendered inside another, `[data-shiny-vue-nested]`, is its parent's to
+#' draw, when it shows it) and Shiny is
 #' connected, or after 10 seconds. A page drawn later, by
 #' [shiny::renderUI()], has its components drawn as it arrives: its mask is
 #' never shown (a rule hides it inside an output, as Shiny runs the
@@ -383,11 +385,13 @@ el_page <- function(
     setTimeout(function() { mask.remove(); }, 300);
   }
   function ready() {
-    var hosts = document.querySelectorAll('[data-shiny-vue]').length;
-    var roots = document.querySelectorAll('[data-shiny-vue-root]').length;
+    var hosts = document.querySelectorAll('[data-shiny-vue]:not([data-shiny-vue-nested])');
+    var drawn = Array.prototype.every.call(hosts, function(h) {
+      return !!h.querySelector(':scope > [data-shiny-vue-root]');
+    });
     var shiny = !window.Shiny ||
       (Shiny.shinyapp && Shiny.shinyapp.isConnected && Shiny.shinyapp.isConnected());
-    return roots >= hosts && shiny;
+    return drawn && shiny;
   }
   function poll() { if (done) return; if (ready()) hide(); else setTimeout(poll, 50); }
   setTimeout(hide, 10000);

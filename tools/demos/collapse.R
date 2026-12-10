@@ -98,7 +98,7 @@ el_collapse(
 #' The switch moves each header's icon: `expand_icon_position` follows it
 #' in the browser, [v_bind()].
 #| shot_js = "document.querySelector('#position .el-switch').click()"
-#| shot_expect = "document.querySelector('#coll_pos.el-collapse-icon-position-right')"
+#| shot_expect = "document.querySelector('#coll_pos .el-collapse.el-collapse-icon-position-right')"
 tags$div(
   style = "display: flex; align-items: center; margin-bottom: 16px",
   tags$span(style = "margin-right: 16px", "expand icon position: "),

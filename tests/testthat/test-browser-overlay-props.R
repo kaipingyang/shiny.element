@@ -48,7 +48,7 @@ test_that("dialogs and drawers behave as their arguments say", {
   Sys.sleep(6)
   shown <- function(id) {
     js(sprintf(
-      "getComputedStyle(document.getElementById('%s')).display !== 'none'",
+      "getComputedStyle(document.querySelector('#%s .el-overlay')).display !== 'none'",
       id
     ))
   }
@@ -69,7 +69,7 @@ test_that("dialogs and drawers behave as their arguments say", {
   }
   backdrop <- function(id) {
     js(sprintf(
-      "(function(){ var t = document.querySelector('#%s .el-overlay-dialog') || document.getElementById('%s'); t.dispatchEvent(new MouseEvent('mousedown', {bubbles: true})); t.dispatchEvent(new MouseEvent('mouseup', {bubbles: true})); t.click(); })()",
+      "(function(){ var t = document.querySelector('#%s .el-overlay-dialog') || document.querySelector('#%s .el-overlay'); t.dispatchEvent(new MouseEvent('mousedown', {bubbles: true})); t.dispatchEvent(new MouseEvent('mouseup', {bubbles: true})); t.click(); })()",
       id,
       id
     ))
@@ -125,7 +125,7 @@ test_that("dialogs and drawers behave as their arguments say", {
   expect_false(shown("d_delay"))
 
   # destroy_on_close: the content goes, and comes back
-  inner <- "!!document.querySelector('#d_destroy #inner input')"
+  inner <- "!!document.querySelector('#d_destroy #inner_container input')"
   show("d_destroy")
   expect_true(js(inner))
   show("d_destroy", FALSE)

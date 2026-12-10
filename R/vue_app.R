@@ -145,16 +145,26 @@
 #' template go to the holder too.
 #'
 #' An island is a tag with a Shiny input's, output's or htmlwidget's class,
-#' a component of its own (`data-shiny-vue`), a `conditionalPanel()`
-#' (`data-display-if`), or a tag marked `data-shiny-island`.
+#' a `conditionalPanel()` (`data-display-if`), or a tag marked
+#' `data-shiny-island`. A tag marked `data-shiny-vue-island="<name>"` is an
+#' island under that name, left out of the template: the component places
+#' it itself, `<shiny-island :name="...">` (a tab's pane, in a `v-for`). An
+#' island holding `<template data-shiny-vue-lazy>` is drawn and bound the
+#' first time it is shown.
+#'
+#' A component of its own -- a host (`data-shiny-vue`), or a specification
+#' drawn by `as.tags()` -- is not an island but a child: its host goes to
+#' the holder marked `data-shiny-vue-nested`, and the template gets
+#' `<shiny-vue-host of="id">`, where the bridge renders the component as a
+#' child of this one's (provide/inject, a tooltip's trigger, a form's
+#' items work as upstream). A host with a `vue_bare` attribute -- its
+#' template without the box-less root it has on the page -- carries it too,
+#' and is rendered from it.
 #'
 #' @param template A tag, or a list of them.
-#' @param components Whether tags marked `data-shiny-island`, and components
-#'   given as specifications, are islands too. A component library that
-#'   folds its components into one another, and places its containers
-#'   itself, leaves them in the template: `FALSE`. A host left in the
-#'   template -- a `vue_app()` the library did not fold -- is an island
-#'   either way, or Vue would drop its template and it would never mount.
+#' @param components Whether tags marked `data-shiny-island` are islands
+#'   too. A component library that places its containers itself leaves
+#'   them in the template: `FALSE`.
 #' @return A list: `template`, with placeholders; `holder`, a tag or `NULL`.
 #' @noRd
 .vue_islands <- function(template, components = TRUE) {
@@ -170,10 +180,37 @@
     cls <- paste(unlist(a[names(a) == "class"]), collapse = " ")
     marks <- c(
       "data-display-if",
-      "data-shiny-vue",
       if (components) "data-shiny-island"
     )
     any(marks %in% names(a)) || grepl(island_class, cls)
+  }
+  # a component's host -- not one an output draws, which is the output's
+  is_host <- function(x) {
+    a <- x$attribs
+    "data-shiny-vue" %in% names(a) && !("data-shiny-vue-id" %in% names(a))
+  }
+  nested <- list()
+  # A component in the template is rendered by this one's as a child of its
+  # own (<shiny-vue-host>), so what Vue passes down a tree reaches it; its
+  # host stays in the holder, where the binding, shinyjs and updates find
+  # it. Its template without the box-less root it has on the page
+  # (`vue_bare`) goes with it: nested, the component is its own element,
+  # as upstream's DOM (a tooltip's trigger, a space's item).
+  nest <- function(node) {
+    bare <- attr(node, "vue_bare")
+    if (!is.null(bare)) {
+      node <- htmltools::tagAppendChild(
+        node,
+        htmltools::tags$script(
+          type = "text/x-template",
+          `data-shiny-vue-bare` = NA,
+          htmltools::HTML(bare)
+        )
+      )
+    }
+    node$attribs[["data-shiny-vue-nested"]] <- NA
+    nested[[length(nested) + 1L]] <<- node
+    htmltools::tag("shiny-vue-host", list(of = node$attribs$id))
   }
   island <- function(node) {
     k <- as.character(length(islands) + 1L)
@@ -191,8 +228,7 @@
     }
     # any other object drawn by as.tags() -- a component's specification
     if (
-      components &&
-        is.object(node) &&
+      is.object(node) &&
         !inherits(
           node,
           c("shiny.tag", "shiny.tag.list", "html", "html_dependency")
@@ -207,6 +243,21 @@
       node <- htmltools::as.tags(node)
     }
     if (inherits(node, "shiny.tag")) {
+      # an island under a name of its own (`data-shiny-vue-island`), its
+      # place in the template written by the component itself --
+      # <shiny-island :name="..."> in a v-for
+      own <- node$attribs[["data-shiny-vue-island"]]
+      if (!is.null(own)) {
+        islands[[length(islands) + 1L]] <<- htmltools::tags$div(
+          `data-shiny-island-of` = own,
+          style = "display: contents",
+          node$children
+        )
+        return(NULL)
+      }
+      if (is_host(node)) {
+        return(nest(node))
+      }
       if (is_island(node)) {
         return(island(node))
       }
@@ -227,11 +278,12 @@
   }
   # v_if(), v_bind() and the rest, as the attributes they stand for
   template <- walk(.vue_directives(template))
-  holder <- if (length(islands) || length(loose)) {
+  holder <- if (length(islands) || length(loose) || length(nested)) {
     htmltools::tags$div(
       `data-shiny-vue-islands` = NA,
       style = "display: none",
       unname(islands),
+      nested,
       loose
     )
   }
@@ -244,6 +296,8 @@
 #' @param template The template, as HTML.
 #' @param spec What the bridge reads: `options`, `input`, `use`, ...
 #' @param dependencies htmlDependencies to attach beside the Vue layer's.
+#' @param bare The template without its box-less root, as HTML, for when
+#'   the component is rendered inside another (`.vue_islands()`), or `NULL`.
 #' @return A tag with its dependencies.
 #' @noRd
 .vue_host <- function(
@@ -251,7 +305,8 @@
   template,
   spec,
   dependencies = list(),
-  islands = NULL
+  islands = NULL,
+  bare = NULL
 ) {
   # fields given v_bind() or v_model(): followed in the browser
   spec <- .vue_bound(spec)
@@ -293,6 +348,14 @@
     ),
     spec = spec
   )
+  if (!is.null(bare)) {
+    attr(host, "vue_bare") <- gsub(
+      "</script",
+      "<\\/script",
+      bare,
+      ignore.case = TRUE
+    )
+  }
   host
 }
 

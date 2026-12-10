@@ -1011,15 +1011,16 @@ test_that("the dialog starts closed and reports it", {
   skip_if_no_browser()
   expect_equal(bdump()[["dlg"]], "FALSE")
   expect_equal(
-    bev("getComputedStyle(document.getElementById('dlg')).display"),
+    bev("getComputedStyle(document.querySelector('#dlg .el-overlay')).display"),
     "none"
   )
 })
 
 test_that("a component inside a dialog stays connected", {
   skip_if_no_browser()
-  # The body stays in the document while closed, so it is mounted before the
-  # dialog is ever opened.
+  # Element draws a dialog's body when it first opens: the component is
+  # mounted then, and stays mounted
+  bclick("#dlg_open", wait = 2)
   expect_equal(
     bev(
       "(function(){var w=shinyVue.find('#dlg_nested'); return w && w.instance ? 'mounted' : 'MISSING'})()"
@@ -1034,11 +1035,13 @@ test_that("opening the dialog raises the backdrop and locks scrolling", {
   bclick("#dlg_open", wait = 2.5)
   expect_equal(bdump()[["dlg"]], "TRUE")
   expect_equal(
-    bev("getComputedStyle(document.getElementById('dlg')).display"),
+    bev("getComputedStyle(document.querySelector('#dlg .el-overlay')).display"),
     "block"
   )
   expect_match(
-    bev("getComputedStyle(document.getElementById('dlg')).backgroundColor"),
+    bev(
+      "getComputedStyle(document.querySelector('#dlg .el-overlay')).backgroundColor"
+    ),
     "rgba"
   )
   expect_equal(
@@ -1046,7 +1049,9 @@ test_that("opening the dialog raises the backdrop and locks scrolling", {
     "true"
   )
   # Above the backdrop: both from Element's popup manager
-  expect_true(bev("+document.getElementById('dlg').style.zIndex >= 2000"))
+  expect_true(bev(
+    "+document.querySelector('#dlg .el-overlay').style.zIndex >= 2000"
+  ))
 })
 
 test_that("Escape closes the dialog and clears the backdrop", {
@@ -1057,7 +1062,7 @@ test_that("Escape closes the dialog and clears the backdrop", {
   Sys.sleep(2)
   expect_equal(bdump()[["dlg"]], "FALSE")
   expect_equal(
-    bev("getComputedStyle(document.getElementById('dlg')).display"),
+    bev("getComputedStyle(document.querySelector('#dlg .el-overlay')).display"),
     "none"
   )
   expect_equal(
@@ -1096,7 +1101,7 @@ test_that("update_el_tabs switches the pane and reports back", {
   expect_equal(bdump()[["tabs"]], "t1")
   expect_equal(
     bev(
-      "(function(){var p=document.querySelector('#tabs .el-tab-pane[data-el-name=\"t1\"]'); return p ? getComputedStyle(p).display : 'NONE'})()"
+      "(function(){var p=document.querySelector('#tabs #pane-t1'); return p ? getComputedStyle(p).display : 'NONE'})()"
     ),
     "block"
   )
@@ -1129,7 +1134,8 @@ test_that("clicking a header opens a panel and reports it", {
     "(function(){var h=document.querySelectorAll('#col .el-collapse-item__header'); h[0].click()})()"
   )
   Sys.sleep(2)
-  expect_equal(bdump()[["col"]], "i1,i2")
+  # in the order they were opened, as Element's collapse keeps them
+  expect_equal(bdump()[["col"]], "i2,i1")
 })
 
 test_that("update_el_collapse replaces the open set and reports back", {
@@ -1329,6 +1335,38 @@ test_that("Element Plus's icons are drawn as SVG, inside components and out", {
 test_that("the page raises no JS exceptions throughout", {
   skip_if_no_browser()
   expect_equal(bjs_errors(), character(0))
+})
+
+test_that("every host renders in a context derived from the root app", {
+  skip_if_no_browser()
+  # One root app for the page; each host's context reads the root's
+  # registries through, so a component library's components -- which each
+  # host's plugin registers -- are kept once, on the root; a host's own is
+  # only its shiny-island, bound to it
+  res <- jsonlite::fromJSON(bev(
+    "(function(){
+      var hosts = Array.from(document.querySelectorAll('[data-shiny-vue]'))
+        .filter(function(h) { return h._shinyVueApp; });
+      var ctx = hosts.map(function(h) { return h._shinyVueApp._context; });
+      var root = Object.getPrototypeOf(ctx[0].components);
+      return JSON.stringify({
+        hosts: hosts.length,
+        shared: ctx.every(function(c) { return Object.getPrototypeOf(c.components) === root; }),
+        own: ctx.filter(function(c) {
+          return Object.keys(c.components).some(function(k) { return k !== 'shiny-island'; });
+        }).length,
+        button: typeof root.ElButton,
+        vnode: hosts.every(function(h) {
+          return h._shinyVue.$.appContext === h._shinyVueApp._context;
+        })
+      });
+    })()"
+  ))
+  expect_gt(res$hosts, 50)
+  expect_true(res$shared)
+  expect_equal(res$own, 0)
+  expect_equal(res$button, "object")
+  expect_true(res$vnode)
 })
 
 test_that("Vue raises no warnings", {

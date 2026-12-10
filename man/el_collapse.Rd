@@ -56,17 +56,15 @@ once more, with a warning. In \code{update_el_collapse()}, the Shiny session, th
 current one by default, as for \code{\link[shiny:updateTextInput]{shiny::updateTextInput()}}.}
 }
 \value{
-An \code{htmltools} tag.
+A Shiny UI element.
 }
 \description{
 Collapsible panels. Several can be open at once unless \code{accordion = TRUE}.
 }
 \details{
-Rendered as plain markup carrying Element's own classes, driven by a Shiny
-input binding rather than a Vue instance. That is what lets a panel hold
-other components from this package: a Vue instance mounted here would
-rebuild the DOM underneath them, detaching them from the server. See
-\code{.claude/docs/lessons.md}.
+Element Plus's own \code{el-collapse}. A panel may hold any Shiny UI and this
+package's components, rendered there as the collapse's children; a closed
+panel is hidden, not removed, so what it holds keeps its state.
 }
 \section{Shiny inputs}{
 \tabular{lll}{

@@ -294,7 +294,7 @@ el_calendar <- function(
   )
   own_cell <- "date-cell" %in% slot_names
   parts <- if (length(slots)) {
-    .el_slot_markup(slots, taken = c(names(vue_data), .el_calendar_methods))
+    .el_slot_markup(slots)
   }
   ours <- slot_names %in% names(.el_calendar_scopes)
   our_slots <- if (any(ours)) {
@@ -337,12 +337,11 @@ el_calendar <- function(
       .el_calendar_detail(our_slots[["event-detail"]]),
       .el_calendar_dialog(our_slots[["event-form"]])
     ),
-    data = c(vue_data, parts$data),
+    data = vue_data,
     # bound on the calendar above, not the markup's root
     props = props,
-    dependency = c(list(.el_calendar_dependency()), parts$dependencies),
+    dependency = list(.el_calendar_dependency()),
     methods = c(
-      parts$methods,
       .el_calendar_event_methods(ns_id),
       list(
         elPick = JS("function(d) { this.value = this.elDay(d); }"),
@@ -359,7 +358,6 @@ el_calendar <- function(
       )
     ),
     watch = c(
-      parts$watch,
       list(
         value = JS(sprintf(
           paste0(

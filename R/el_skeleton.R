@@ -6,7 +6,8 @@
 #'
 #' @param id Component ID. Auto-generated if `NULL`.
 #' @param ... The real content, shown once `loading` is `FALSE`. A
-#'   shiny.element component here is absorbed, not nested.
+#'   shiny.element component here is rendered there as a component of its
+#'   own.
 #' @param loading Whether to show the placeholder. Default `TRUE`.
 #' @param rows Number of placeholder lines. Default `3`.
 #' @param animated Whether the placeholder shimmers.
@@ -65,28 +66,17 @@ el_skeleton <- function(
   }
   ns_id <- .vue_ui_id(id, session)
 
-  own <- list(
-    markup = NULL,
-    data = list(
-      skLoading = loading
-    ),
-    methods = list(),
-    watch = list(),
-    computed = list(),
-    mounted = NULL,
-    dependencies = list()
-  )
-  inners <- lapply(list(...), .el_absorb)
-  merged <- do.call(.el_absorb_merge, c(list(own), inners))
+  # components in it are rendered there as children of this one
+  # (.vue_islands())
+  content <- lapply(list(...), .el_resolve)
 
   attrs <- list(
     ":loading" = "skLoading",
     class = class,
     style = style
   )
-  content <- merged$markups[-1]
   children <- if (length(content)) {
-    list(htmltools::tag("div", content))
+    list(htmltools::tag("div", unname(content)))
   } else {
     list()
   }
@@ -103,15 +93,9 @@ el_skeleton <- function(
     ),
     id = ns_id,
     markup = htmltools::tag("el-skeleton", c(attrs, children)),
-    data = merged$data,
-    absorbed = merged$absorbed,
-    methods = merged$methods,
-    watch = merged$watch,
-    computed = merged$computed,
-    mounted = merged$mounted,
+    data = list(skLoading = loading),
     width = width,
     slots = slots,
-    dependency = merged$dependencies,
     on = on
   )
 }

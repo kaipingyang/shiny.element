@@ -503,10 +503,8 @@ el_locales <- function() {
 #' The package's own scripts for Element, in one dependency, as
 #' shinyWidgets keeps its bindings in one file and bslib its components'
 #' scripts: `el-events.js` (errors and labels drawn on a form item, table
-#' rows, the raw-`<el-*>`-tag warning) and the input bindings of the
-#' components drawn as markup rather than Vue apps -- collapse, tabs, and
-#' the overlays, dialog and drawer -- so that what is inside them stays
-#' mounted.
+#' rows, the raw-`<el-*>`-tag warning, a config provider's settings for
+#' what this package draws as markup).
 #'
 #' @return An htmlDependency object.
 #' @noRd
@@ -516,10 +514,7 @@ el_locales <- function() {
     "1.0.0",
     src = .vue_file("js"),
     script = c(
-      "el-events.js",
-      "el-collapse-binding.js",
-      "el-tabs-binding.js",
-      "el-overlay-binding.js"
+      "el-events.js"
     ),
     all_files = FALSE
   )

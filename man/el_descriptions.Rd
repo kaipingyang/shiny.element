@@ -39,7 +39,8 @@ update_el_descriptions(
 \item{items}{The fields, each an \code{\link[=el_descriptions_item]{el_descriptions_item()}} -- or a
 \code{list(label =, content =)} -- or a named
 list or vector whose names are the labels. \code{content} may be any Shiny UI,
-a shiny.element component included, which is absorbed rather than nested.
+a shiny.element component included, rendered there as a component of
+its own.
 An item may also carry Element Plus's item props: \code{span}, \code{rowspan},
 \code{width}, \code{min_width}, \code{label_width}, \code{align}, \code{label_align},
 \code{class_name} and \code{label_class_name}. A \code{label} that is markup rather

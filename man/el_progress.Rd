@@ -72,8 +72,8 @@ Default \code{126}.}
 
 \item{slots}{Named list of Element slot contents, such as
 \code{list(title = shiny::tags$b("Bold"))}. A shiny.element component
-given here is absorbed rather than nested. For a scoped slot, write
-the template with \code{\link[=template]{template()}}.}
+given here is rendered in the slot as a component of its own. For a
+scoped slot, write the template with \code{\link[=template]{template()}}.}
 
 \item{format}{\code{JS()} function \verb{function(percentage)} returning the text shown.}
 

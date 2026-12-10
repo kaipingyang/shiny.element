@@ -171,12 +171,11 @@ test_that("el_collapse: a panel title survives spaces", {
       content = tags$p("x")
     ))
   ))
-  expect_match(html, "My Title With Spaces", fixed = TRUE)
-  expect_match(html, 'data-el-name="my panel"', fixed = TRUE)
+  expect_match(html, 'title="My Title With Spaces"', fixed = TRUE)
+  expect_match(html, 'name="my panel"', fixed = TRUE)
 })
 
-# el_collapse is no longer a Vue component; the rest of its behaviour is
-# covered in test-el_collapse.R.
+# the rest of el_collapse's behaviour is covered in test-el_collapse.R.
 
 # ── el_rate ───────────────────────────────────────────────────────────────────
 test_that("el_rate: renders component", {

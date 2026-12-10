@@ -45,6 +45,8 @@ undeclared_refs <- function(ui) {
   # htmltools writes an attribute's quote as &#39;
   exprs <- gsub("&#39;", "'", exprs, fixed = TRUE)
   exprs <- gsub("&amp;", "&", exprs, fixed = TRUE)
+  exprs <- gsub("&gt;", ">", exprs, fixed = TRUE)
+  exprs <- gsub("&lt;", "<", exprs, fixed = TRUE)
   bare <- gsub("'[^']*'", "", exprs)
   refs <- unique(unlist(lapply(bare, function(e) {
     regmatches(e, gregexpr("[A-Za-z_$][A-Za-z0-9_$]*", e))[[1]]
@@ -280,42 +282,26 @@ test_that("width accepts what a Shiny input accepts", {
   )
 })
 
-# ── absorbing components into a wrapper ───────────────────────────────────────
+# ── components inside a wrapper ───────────────────────────────────────────────
 
-test_that("a wrapper absorbs a component rather than nesting it", {
+test_that("a wrapper renders a component as its child, fields apart", {
   ui <- el_tooltip("tip", el_button("btn", "Save"), content = "hint")
-  # One instance, carrying both components' markup and both their fields
+  expect_equal(nested_in(ui), "btn")
   html <- paste(as.character(htmltools::renderTags(ui)$html), collapse = "")
-  expect_equal(length(gregexpr("html-widget", html)[[1]]), 1L)
-  expect_match(html, "<el-tooltip[^>]*>\\s*<el-button")
-
+  expect_match(html, '<el-tooltip[^>]*>\\s*<shiny-vue-host of="btn">')
   data <- vue_data_of(ui)
-  expect_true("tipContent" %in% names(data)) # the wrapper's, prefixed
-  expect_true("label" %in% names(data)) # the button's, as they were
+  expect_true("tipContent" %in% names(data)) # the wrapper's own
+  expect_false("label" %in% names(data)) # the button's are the button's
 })
 
-test_that("a second absorbed component has its fields renamed", {
+test_that("two components in a wrapper keep their own fields", {
   # el_button and el_tag both declare label, type, size, disabled and
-  # handleClick
+  # handleClick: each is a component of its own, nothing renamed
   ui <- el_popover("pop", el_button("b", "Open"), body = el_tag("t", "inside"))
-  payload <- vue_payload_of(ui)
-
-  expect_true("label" %in% names(payload$data))
-  expect_true(any(grepl("^el3_", names(payload$data))))
-  expect_true(any(grepl("^el3_", names(payload$methods))))
-
-  # and the markup refers to the renamed fields, not the originals
+  expect_setequal(nested_in(ui), c("b", "t"))
   html <- paste(as.character(ui), collapse = "")
-  expect_match(html, '<el-tag[^>]*:type="el3_type"')
-})
-
-test_that("renaming leaves string literals alone", {
-  # :class="data.isSelected ? 'is-selected' : ''" names a CSS class
-  expr <- ":class=\"data.isSelected ? 'is-selected' : ''\""
-  out <- .el_rewrite_expr(expr, c(isSelected = "x_isSelected"))
-  expect_match(out, "'is-selected'", fixed = TRUE)
-  # a member access is not a field of the instance either
-  expect_match(out, "data.isSelected", fixed = TRUE)
+  expect_match(html, '<el-tag[^>]*:type="type"')
+  expect_false(grepl("el[0-9]+_type", html))
 })
 
 # ── slots ─────────────────────────────────────────────────────────────────────
@@ -331,20 +317,13 @@ test_that("slots fill the component's named slots", {
   expect_match(html, "<b>Bold</b>", fixed = TRUE)
 })
 
-test_that("a component used as slot content is absorbed", {
+test_that("a component used as slot content is its child", {
   ui <- el_alert("a", slots = list(title = el_tag("t", "Live")))
+  expect_equal(nested_in(ui), "t")
   html <- paste(as.character(htmltools::renderTags(ui)$html), collapse = "")
-  # One instance, carrying the tag's fields as well as the alert's
-  expect_equal(length(gregexpr("html-widget", html)[[1]]), 1L)
-  expect_match(html, "<el-tag")
-  # The tag's fields join the alert's; those both declare -- type,
-  # closable, effect -- are the tag's under a prefix, not the alert's
-  # overwritten, which is what happened before
-  d <- vue_data_of(ui)
-  expect_true(any(grepl("label$", names(d))))
-  expect_equal(sum(names(d) == "type"), 1L)
-  expect_true(any(grepl("^el[0-9]+_type$", names(d))))
-  expect_match(html, ':type="el[0-9]+_type')
+  expect_match(html, '<template v-slot:title>\\s*<shiny-vue-host of="t">')
+  # the alert's own type, the tag's its own
+  expect_equal(sum(names(vue_data_of(ui)) == "type"), 1L)
 })
 
 test_that("a scoped slot is passed through as written", {
@@ -533,7 +512,7 @@ test_that("input must name fields the component declares", {
 
 # ── wrappers: their own value through the binding ────────────────────────────
 
-test_that("a carousel's own value goes through the binding, absorbed ones as before", {
+test_that("a carousel's own value goes through the binding, a slide's its own", {
   ui <- el_carousel(
     "car",
     items = list(
@@ -543,30 +522,25 @@ test_that("a carousel's own value goes through the binding, absorbed ones as bef
   )
   spec <- vue_spec_of(ui)
   expect_equal(spec$input, "active")
-  # the slide name and the absorbed switch still report under their own ids
+  # the slide name reports under its own id; the switch is a component of
+  # its own, with its own binding
   expect_match(
     spec$options$mounted,
     'Shiny.setInputValue("car_name"',
     fixed = TRUE
   )
-  expect_match(
-    spec$options$mounted,
-    'Shiny.setInputValue("inner"',
-    fixed = TRUE
-  )
+  expect_no_match(spec$options$mounted, '"inner"', fixed = TRUE)
+  expect_equal(nested_in(ui), "inner")
 })
 
-test_that("a renamed absorbed component reports its renamed field", {
-  # Two switches in one popover clash on every field; the later is renamed
-  # with a prefix, and its report must follow
+test_that("two components of the same kind in a wrapper are two children", {
   ui <- el_popover(
     "pop",
     reference = el_switch("s1", value = TRUE),
     body = el_switch("s2", value = FALSE)
   )
-  m <- vue_payload_of(ui)$mounted
-  expect_match(m, 'Shiny.setInputValue("s1", self.value)', fixed = TRUE)
-  expect_match(m, 'setInputValue[(]"s2", self[.]el[0-9]+_value[)]')
+  expect_setequal(nested_in(ui), c("s1", "s2"))
+  expect_null(vue_payload_of(ui)$mounted)
 })
 
 test_that("the Vue layer's own functions refuse a binding, saying why", {

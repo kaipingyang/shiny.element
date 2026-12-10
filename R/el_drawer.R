@@ -2,9 +2,8 @@
 #'
 #' A panel that slides in from an edge of the viewport.
 #'
-#' Rendered as plain markup carrying Element Plus's own classes, driven by a
-#' Shiny input binding rather than a Vue instance, so the body can hold other
-#' components from this package.
+#' Element Plus's own `el-drawer`. The body, the footer and a title of
+#' markup may hold any Shiny UI and this package's components.
 #'
 #' @param id Drawer ID. Auto-generated UUID if `NULL`.
 #' @param title Header text.
@@ -54,7 +53,7 @@
 #' Callable with [call_el()]: `handleClose()` closes it the way the user
 #' would, through `before_close` (`closeDrawer()`, Element UI's name, too).
 #'
-#' @return An `htmltools` tag.
+#' @return A Shiny UI element.
 #'
 #' @examples
 #' el_drawer("w1", title = "Settings", content = shiny::tags$p("Body"))
@@ -105,103 +104,47 @@ el_drawer <- function(
 ) {
   .el_check_bindings("el_drawer", environment())
   .el_check_choices("el_drawer", environment())
-  # what an update can set may follow the page's state: v_bind(),
-  # v_model() (the binding writes the user's change back)
-  bind <- .vue_bound_markup(mget(.el_bindable("el_drawer")), formals(el_drawer))
-  # a bound argument is drawn with its default until its expression is
-  # read in the browser
-  list2env(bind$values, environment())
   if (is.null(id)) {
     id <- .vue_auto_id("el_drawer")
   }
   ns_id <- .vue_ui_id(id, session)
-  visible <- isTRUE(shiny::restoreInput(ns_id, visible))
-  if (is.null(append_to) && isTRUE(append_to_body)) {
-    append_to <- "body"
+  if (!inherits(visible, "vue_binding")) {
+    visible <- isTRUE(shiny::restoreInput(ns_id, visible))
   }
-
-  vertical <- direction %in% c("ttb", "btt")
-  title_id <- paste0(ns_id, "-title")
-
-  # Hidden rather than left out, so update_el_drawer() can show them
-  header <- shiny::tags$header(
-    class = paste(c("el-drawer__header", header_class), collapse = " "),
-    style = if (!with_header) "display:none",
-    shiny::tags$span(
-      id = title_id,
-      role = "heading",
-      `aria-level` = header_aria_level,
-      class = "el-drawer__title",
-      title
-    ),
-    shiny::tags$button(
-      `aria-label` = paste("close", title),
-      type = "button",
-      class = "el-drawer__close-btn",
-      style = if (!show_close) "display:none",
-      .el_close_icon("el-drawer__close")
+  .el_overlay_widget(
+    "el-drawer",
+    "el_drawer",
+    ns_id,
+    title = title,
+    content = content,
+    footer = footer,
+    visible = visible,
+    custom_class = custom_class,
+    events = events,
+    props = list(
+      direction = direction,
+      size = size,
+      modal = modal,
+      with_header = with_header,
+      show_close = show_close,
+      close_on_press_escape = close_on_press_escape,
+      append_to_body = append_to_body,
+      destroy_on_close = destroy_on_close,
+      before_close = before_close,
+      resizable = resizable,
+      modal_penetrable = modal_penetrable,
+      close_on_click_modal = close_on_click_modal,
+      lock_scroll = lock_scroll,
+      modal_class = modal_class,
+      header_class = header_class,
+      body_class = body_class,
+      footer_class = footer_class,
+      append_to = append_to,
+      open_delay = open_delay,
+      close_delay = close_delay,
+      z_index = z_index,
+      header_aria_level = header_aria_level
     )
-  )
-
-  htmltools::attachDependencies(
-    shiny::tags$div(
-      id = ns_id,
-      class = paste(c("el-overlay", modal_class), collapse = " "),
-      style = paste0(
-        if (!visible) "display:none;",
-        if (!modal) "background-color:transparent;",
-        if (!modal && isTRUE(modal_penetrable)) "pointer-events:none;",
-        if (!is.null(z_index)) sprintf("z-index:%s;", z_index)
-      ),
-      `data-el-overlay` = "drawer",
-      # in a component's template, kept out of Vue's compiling (.vue_islands())
-      `data-shiny-island` = NA,
-      # the events it reports: its defaults and those asked for
-      `data-el-events` = .el_events_attr("el_drawer", events),
-      `data-visible` = tolower(as.character(visible)),
-      `data-shiny-vue-bind` = bind$json,
-      `data-modal` = tolower(as.character(modal)),
-      `data-mask-close` = tolower(as.character(modal && close_on_click_modal)),
-      `data-esc-close` = tolower(as.character(close_on_press_escape)),
-      `data-lock-scroll` = tolower(as.character(lock_scroll)),
-      `data-append-to` = append_to,
-      `data-open-delay` = open_delay,
-      `data-close-delay` = close_delay,
-      `data-z-index` = z_index,
-      `data-resizable` = if (isTRUE(resizable)) "true",
-      `data-destroy-on-close` = tolower(as.character(destroy_on_close)),
-      `data-before-close` = if (!is.null(before_close)) {
-        as.character(before_close)
-      },
-      shiny::tags$div(
-        `aria-modal` = "true",
-        `aria-labelledby` = if (with_header) title_id,
-        `aria-label` = if (is.character(title)) title,
-        role = "dialog",
-        tabindex = "-1",
-        class = paste(
-          c("el-drawer", direction, if (visible) "open", custom_class),
-          collapse = " "
-        ),
-        style = paste0(
-          sprintf("%s: %s;", if (vertical) "height" else "width", size),
-          if (!modal && isTRUE(modal_penetrable)) " pointer-events:auto;"
-        ),
-        if (isTRUE(resizable)) shiny::tags$div(class = "el-drawer__dragger"),
-        header,
-        shiny::tags$div(
-          class = paste(c("el-drawer__body", body_class), collapse = " "),
-          .el_overlay_content(content, destroy_on_close, visible)
-        ),
-        if (!is.null(footer)) {
-          shiny::tags$div(
-            class = paste(c("el-drawer__footer", footer_class), collapse = " "),
-            footer
-          )
-        }
-      )
-    ),
-    .el_dependencies()
   )
 }
 
@@ -211,8 +154,9 @@ el_drawer <- function(
 #' Server-side update for [el_drawer()]: whether it shows, its title, its
 #' size, the edge it slides from (`direction`), and how it behaves -- `modal`,
 #' `with_header`, `show_close`, `close_on_click_modal`,
-#' `close_on_press_escape`, `lock_scroll` -- as Element's props, reactive
-#' there.
+#' `close_on_press_escape`, `lock_scroll`, and every other of Element's
+#' props [el_drawer()] takes (`NA` for Element's default) -- as Element's
+#' props, reactive there.
 #'
 #' `update_el_drawer()` is called for its side effect and returns `NULL` invisibly.
 #' @examples
@@ -235,29 +179,55 @@ update_el_drawer <- function(
   show_close = NULL,
   close_on_click_modal = NULL,
   close_on_press_escape = NULL,
-  lock_scroll = NULL
+  lock_scroll = NULL,
+  append_to_body = NULL,
+  destroy_on_close = NULL,
+  before_close = NULL,
+  resizable = NULL,
+  modal_penetrable = NULL,
+  modal_class = NULL,
+  header_class = NULL,
+  body_class = NULL,
+  footer_class = NULL,
+  append_to = NULL,
+  open_delay = NULL,
+  close_delay = NULL,
+  z_index = NULL,
+  header_aria_level = NULL
 ) {
   .vue_check_session(session)
-  msg <- .el_overlay_flags(list(
-    modal = modal,
-    with_header = with_header,
-    show_close = show_close,
-    close_on_click_modal = close_on_click_modal,
-    close_on_press_escape = close_on_press_escape,
-    lock_scroll = lock_scroll
-  ))
   if (!is.null(direction)) {
-    msg$direction <- match.arg(direction, c("rtl", "ltr", "ttb", "btt"))
+    direction <- match.arg(direction, c("rtl", "ltr", "ttb", "btt"))
   }
-  if (!is.null(visible)) {
-    msg$visible <- visible
-  }
-  if (!is.null(title)) {
-    msg$title <- title
-  }
-  if (!is.null(size)) {
-    msg$size <- size
-  }
-  session$sendInputMessage(id, msg)
-  invisible(NULL)
+  .el_overlay_update(
+    session,
+    id,
+    "el_drawer",
+    visible = visible,
+    title = title,
+    props = list(
+      size = size,
+      direction = direction,
+      modal = modal,
+      with_header = with_header,
+      show_close = show_close,
+      close_on_click_modal = close_on_click_modal,
+      close_on_press_escape = close_on_press_escape,
+      lock_scroll = lock_scroll,
+      append_to_body = append_to_body,
+      destroy_on_close = destroy_on_close,
+      before_close = before_close,
+      resizable = resizable,
+      modal_penetrable = modal_penetrable,
+      modal_class = modal_class,
+      header_class = header_class,
+      body_class = body_class,
+      footer_class = footer_class,
+      append_to = append_to,
+      open_delay = open_delay,
+      close_delay = close_delay,
+      z_index = z_index,
+      header_aria_level = header_aria_level
+    )
+  )
 }

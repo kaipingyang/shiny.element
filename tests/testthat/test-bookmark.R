@@ -48,12 +48,13 @@ test_that("tabs, collapse, dialog, menu and pager restore too", {
     list(name = "b", label = "B", content = "y")
   )
   restoring(paste0("t=", enc("b")), {
-    html <- paste(as.character(el_tabs("t", tabs = tabs)), collapse = "")
-    expect_match(html, 'is-active" data-el-name="b"', fixed = TRUE)
+    expect_equal(
+      vue_spec_of(el_tabs("t", tabs = tabs))$options$data$selected,
+      "b"
+    )
   })
   restoring(paste0("d=", enc(TRUE)), {
-    html <- paste(as.character(el_dialog("d", content = "x")), collapse = "")
-    expect_match(html, 'data-visible="true"', fixed = TRUE)
+    expect_true(vue_spec_of(el_dialog("d", content = "x"))$options$data$visible)
   })
   restoring(paste0("m=", enc("two")), {
     d <- vue_data_of(el_menu(

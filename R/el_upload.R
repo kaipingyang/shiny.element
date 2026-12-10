@@ -254,8 +254,8 @@
 #' @param slots Named list of Element slot contents: `default` (the
 #'   trigger, in place of the button), `tip`, `file` (each file of the list,
 #'   scoped with `file`), `trigger`. A shiny.element component given here is
-#'   absorbed rather than nested. For a scoped slot, write the template with
-#'   [template()].
+#'   rendered in the slot as a component of its own. For a scoped slot, write
+#'   the template with [template()].
 #'
 #' @template on
 #' @section Shiny inputs:

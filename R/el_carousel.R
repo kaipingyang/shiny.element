@@ -36,8 +36,8 @@
 #'   like the `width` argument of a Shiny input.
 #' @param slots Named list of Element slot contents, such as
 #'   `list(title = shiny::tags$b("Bold"))`. A shiny.element component
-#'   given here is absorbed rather than nested. For a scoped slot, write
-#'   the template with [template()].
+#'   given here is rendered in the slot as a component of its own. For a
+#'   scoped slot, write the template with [template()].
 #'
 #' @template on
 #' @section Shiny inputs:
@@ -105,9 +105,8 @@ el_carousel <- function(
 
   # Slides are generated in R rather than with v-for so their content can be
   # any htmltools markup rather than a string.
-  # A component on a slide is folded into the carousel's own Vue instance
-  # rather than nested in it, so it keeps reporting -- see .el_absorb().
-  inners <- lapply(items, function(item) .el_absorb(item$content))
+  # A component on a slide is rendered there as a child of the carousel
+  # (.vue_islands())
 
   carousel_attrs <- list(
     ref = "carousel",
@@ -148,19 +147,7 @@ el_carousel <- function(
     }
   )
 
-  own <- list(
-    markup = NULL,
-    data = vue_data,
-    methods = list(),
-    watch = list(),
-    computed = list(),
-    dependencies = list(),
-    mounted = .vue_mounted_report(stats::setNames(
-      c("active", "activeName"),
-      paste0(ns_id, c("", "_name"))
-    ))
-  )
-  own$methods <- list(
+  handle_change <- list(
     handleChange = JS(sprintf(
       paste0(
         "function(index) { var self = this; self.active = index; ",
@@ -171,7 +158,6 @@ el_carousel <- function(
       ns_id
     ))
   )
-  merged <- do.call(.el_absorb_merge, c(list(own), inners))
 
   item_tags <- Map(
     function(item, content) {
@@ -189,7 +175,7 @@ el_carousel <- function(
       htmltools::tag("el-carousel-item", c(attrs, list(content)))
     },
     items,
-    merged$markups[-1]
+    lapply(items, function(item) .el_resolve(item$content))
   )
 
   el_widget(
@@ -209,11 +195,10 @@ el_carousel <- function(
       "el-carousel",
       c(carousel_attrs, unname(item_tags))
     ),
-    data = merged$data,
-    absorbed = merged$absorbed,
+    data = vue_data,
     # update_el_carousel(active =) moves the carousel rather than set a field
     methods = c(
-      merged$methods,
+      handle_change,
       list(
         shinyVueReceive = JS(paste0(
           "function(d) { if ('active' in d) { ",
@@ -222,13 +207,12 @@ el_carousel <- function(
         ))
       )
     ),
-    watch = merged$watch,
-    computed = merged$computed,
-    # The carousel's own hook and those of any component on a slide
-    mounted = merged$mounted,
+    mounted = .vue_mounted_report(stats::setNames(
+      c("active", "activeName"),
+      paste0(ns_id, c("", "_name"))
+    )),
     width = width,
     slots = slots,
-    dependency = merged$dependencies,
     on = on
   )
 }

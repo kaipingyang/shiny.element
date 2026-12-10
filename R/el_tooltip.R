@@ -75,8 +75,8 @@
 #'   current one by default, as for [shiny::updateTextInput()].
 #' @param slots Named list of Element slot contents, such as
 #'   `list(title = shiny::tags$b("Bold"))`. A shiny.element component
-#'   given here is absorbed rather than nested. For a scoped slot, write
-#'   the template with [template()].
+#'   given here is rendered in the slot as a component of its own. For a
+#'   scoped slot, write the template with [template()].
 #'
 #' @return A Shiny UI element.
 #' @template events
@@ -151,10 +151,6 @@ el_tooltip <- function(
       call. = FALSE
     )
   }
-  # A component handed in here is folded into this one's Vue instance rather
-  # than nested inside it -- see .el_absorb().
-  inner <- .el_absorb(reference)
-
   if (is.null(id)) {
     id <- .vue_auto_id("el_tooltip")
   }
@@ -170,18 +166,8 @@ el_tooltip <- function(
   )
   attrs <- c(attrs, events$attrs)
 
-  own <- list(
-    markup = NULL,
-    data = list(),
-    methods = events$methods,
-    watch = list(),
-    computed = list(),
-    mounted = NULL,
-    dependencies = list()
-  )
-  merged <- .el_absorb_merge(own, inner)
-
   el_widget(
+    data = list(),
     props = .el_props(
       prefix = "tip",
       list(
@@ -215,16 +201,12 @@ el_tooltip <- function(
       )
     ),
     id = ns_id,
-    markup = htmltools::tag("el-tooltip", c(attrs, list(merged$markups[[2]]))),
-    data = merged$data,
-    absorbed = merged$absorbed,
-    methods = merged$methods,
-    watch = merged$watch,
-    computed = merged$computed,
-    mounted = merged$mounted,
+    # a component given as the reference is rendered as the tooltip's
+    # child, its trigger (.vue_islands())
+    markup = htmltools::tag("el-tooltip", c(attrs, list(reference))),
+    methods = events$methods,
     width = width,
-    slots = slots,
-    dependency = merged$dependencies
+    slots = slots
   )
 }
 

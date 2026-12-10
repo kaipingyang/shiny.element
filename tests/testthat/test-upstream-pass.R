@@ -54,21 +54,9 @@ test_that("without an id, a link and a badge are plain markup", {
   expect_equal(spec$type, "shiny.action")
 })
 
-test_that("a badge with an id folds the component it wraps into itself", {
-  html <- paste(
-    as.character(
-      htmltools::renderTags(
-        el_badge(el_button("inbox", "Inbox"), value = 3, id = "unread")
-      )$html
-    ),
-    collapse = ""
-  )
-  # one host, the badge's -- the button absorbed, not nested
-  expect_equal(
-    lengths(regmatches(html, gregexpr("data-shiny-vue ", html, fixed = TRUE))),
-    1
-  )
-  expect_match(html, "<el-button", fixed = TRUE)
+test_that("a badge with an id renders the component it wraps as its child", {
+  ui <- el_badge(el_button("inbox", "Inbox"), value = 3, id = "unread")
+  expect_equal(nested_in(ui), "inbox")
 })
 
 test_that("el_rule takes Element's custom validator and the rest of async-validator", {

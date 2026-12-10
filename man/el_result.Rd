@@ -29,8 +29,8 @@ update_el_result(
 \item{id}{Component ID. Auto-generated if \code{NULL}.}
 
 \item{...}{What to do next, shown under the text -- usually buttons. A
-shiny.element component here is absorbed, not nested, and keeps
-reporting its inputs.}
+shiny.element component here is rendered there as a component of its
+own.}
 
 \item{icon}{\code{"primary"}, \code{"success"}, \code{"warning"}, \code{"info"} or \code{"error"}.}
 

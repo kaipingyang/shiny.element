@@ -130,7 +130,7 @@ test_that("render_vue() keeps the component and the user's state", {
     "['mix_sel', 'mix_tbl', 'tab_in'].forEach(function(id){ document.getElementById(id).__mark = 1; });
      document.getElementById('mix_sel')._shinyVue.value = 'y';"
   )
-  js("document.getElementById('tb-tab-two').click()")
+  js("document.querySelector('#tb_container #tab-two').click()")
   Sys.sleep(0.8)
   js("document.getElementById('tab_in')._shinyVue.value = 'typed';")
   js("Shiny.setInputValue('min_score', 80)")
@@ -157,10 +157,10 @@ test_that("render_vue() keeps the component and the user's state", {
     js("document.querySelector('#mix_tbl .el-table__body').textContent"),
     "90 / 80"
   )
-  # a markup container: the user's tab stays open, the input in it is patched
+  # a container: the user's tab stays open, the input in it is patched
   expect_equal(
-    js("document.querySelector('#tb .el-tabs__item.is-active').id"),
-    "tb-tab-two"
+    js("document.querySelector('#tb_container .el-tabs__item.is-active').id"),
+    "tab-two"
   )
   expect_equal(js("document.getElementById('tab_in').__mark"), 1)
   expect_equal(js("document.getElementById('tab_in')._shinyVue.value"), "typed")

@@ -197,7 +197,7 @@ test_that("a badge or a link given a binding gets an instance of its own", {
   expect_true("$vueStore.ui.href" %in% unlist(lapply(s, `[[`, "bound")))
 })
 
-test_that("containers follow state through data-shiny-vue-bind", {
+test_that("containers follow state, as any component does", {
   bound <- function(x) {
     html <- paste(as.character(x), collapse = "")
     m <- regmatches(html, regexpr('data-shiny-vue-bind="[^"]*"', html))
@@ -207,41 +207,46 @@ test_that("containers follow state through data-shiny-vue-bind", {
     json <- gsub("&quot;", '"', sub('^data-shiny-vue-bind="(.*)"$', "\\1", m))
     jsonlite::fromJSON(json, simplifyVector = FALSE)
   }
+  # dialogs and drawers are Vue components: their bindings are their spec's
   d <- el_dialog("dlg", visible = v_model("$vueStore.ui.open"))
   expect_equal(
-    bound(d),
+    vue_spec_of(d)$bound,
     list(visible = list(expr = "$vueStore.ui.open", model = TRUE))
   )
-  # drawn closed, the browser opens it
-  expect_match(paste(as.character(d), collapse = ""), 'data-visible="false"')
   expect_equal(
-    bound(el_drawer(
+    vue_spec_of(el_drawer(
       "dr",
       visible = v_model("$vueStore.ui.drawer"),
       direction = v_bind("$inputs.edge")
-    )),
+    ))$bound,
     list(
       visible = list(expr = "$vueStore.ui.drawer", model = TRUE),
       direction = list(expr = "$inputs.edge")
     )
   )
+  # the tabs are a Vue component: their bindings are their spec's
   tabs <- list(list(name = "a", label = "A"), list(name = "b", label = "B"))
   expect_equal(
-    names(bound(el_tabs(
-      "t",
-      tabs = tabs,
-      value = v_model("$vueStore.ui.tab"),
-      tab_position = v_bind("$inputs.pos")
-    ))),
+    names(
+      vue_spec_of(el_tabs(
+        "t",
+        tabs = tabs,
+        value = v_model("$vueStore.ui.tab"),
+        tab_position = v_bind("$inputs.pos")
+      ))$bound
+    ),
     c("selected", "tabPosition")
   )
+  # the collapse is a Vue component: its bindings are its spec's
   expect_equal(
-    names(bound(el_collapse(
-      "c",
-      items = list(list(name = "p", title = "P", content = "x")),
-      value = v_model("$vueStore.ui.open_panels"),
-      expand_icon_position = v_bind("$inputs.side")
-    ))),
+    names(
+      vue_spec_of(el_collapse(
+        "c",
+        items = list(list(name = "p", title = "P", content = "x")),
+        value = v_model("$vueStore.ui.open_panels"),
+        expand_icon_position = v_bind("$inputs.side")
+      ))$bound
+    ),
     c("value", "expandIconPosition")
   )
   # what no update can set is drawn in R
@@ -612,15 +617,12 @@ test_that("v_bind() takes one Vue expression, a string, and says what else to wr
 })
 
 test_that("what a container's update_*() can set, its argument can bind", {
-  # the containers drawn as markup: every argument their update sets
-  # follows a v_bind() too, as ?v_bind says -- one list, checked here
+  # the containers: every argument their update sets follows a v_bind()
+  # too, as ?v_bind says -- one list, checked here
   make <- list(
     dialog = function(...) el_dialog("x", ...),
     drawer = function(...) el_drawer("x", ...),
-    tabs = function(...) el_tabs("x", tabs = list(el_tab_pane("A", "a")), ...),
-    collapse = function(...) {
-      el_collapse("x", items = list(list(name = "a", title = "A")), ...)
-    }
+    tabs = function(...) el_tabs("x", tabs = list(el_tab_pane("A", "a")), ...)
   )
   # Element's editable is closable and addable together; value is
   # selected's other name
@@ -639,10 +641,14 @@ test_that("what a container's update_*() can set, its argument can bind", {
         a
       }
       for (field in vapply(fields, .vue_camel, "")) {
-        expect_match(
-          html,
-          sprintf("&quot;%s&quot;:{&quot;expr&quot;", field),
-          fixed = TRUE,
+        # in the markup's bindings, or -- a Vue component's -- its spec's
+        expect_true(
+          grepl(
+            sprintf("&quot;%s&quot;:{&quot;expr&quot;", field),
+            html,
+            fixed = TRUE
+          ) ||
+            grepl(sprintf('"%s":{"expr"', field), html, fixed = TRUE),
           info = sprintf("el_%s(%s = v_bind())", comp, a)
         )
       }

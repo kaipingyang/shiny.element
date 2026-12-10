@@ -9,8 +9,8 @@
 #'   inputs keep reporting. Its `update_el_*()` no longer reaches it.
 #' @param title Title of the card.
 #' @param content Body text. For richer content pass `body`.
-#' @param body Body markup, used instead of `content`. Components are
-#'   absorbed here too.
+#' @param body Body markup, used instead of `content`. A component here is
+#'   rendered there as a component of its own.
 #' @param trigger How it opens: `"click"`, `"focus"`, `"hover"` (default) or
 #'   `"contextmenu"`.
 #' @param placement Where it appears: `"bottom"` (default), `"top"`, `"left"`,
@@ -64,8 +64,8 @@
 #'   current one by default, as for [shiny::updateTextInput()].
 #' @param slots Named list of Element slot contents, such as
 #'   `list(title = shiny::tags$b("Bold"))`. A shiny.element component
-#'   given here is absorbed rather than nested. For a scoped slot, write
-#'   the template with [template()].
+#'   given here is rendered in the slot as a component of its own. For a
+#'   scoped slot, write the template with [template()].
 #'
 #' @template events
 #' @template on
@@ -130,9 +130,6 @@ el_popover <- function(
 ) {
   .el_check_bindings("el_popover", environment())
   .el_check_choices("el_popover", environment())
-  inner_ref <- .el_absorb(reference)
-  inner_body <- .el_absorb(body)
-
   if (is.null(id)) {
     id <- .vue_auto_id("el_popover")
   }
@@ -147,31 +144,20 @@ el_popover <- function(
   )
   attrs <- c(attrs, events$attrs)
 
-  own <- list(
-    markup = NULL,
-    data = list(),
-    methods = events$methods,
-    watch = list(),
-    computed = list(),
-    mounted = NULL,
-    dependencies = list()
-  )
-  merged <- .el_absorb_merge(own, inner_ref, inner_body)
-  # markups keeps the order the parts went in: own, reference, body
-  ref_markup <- merged$markups[[2]]
-  body_markup <- merged$markups[[3]]
-
-  children <- list(body_markup)
-  if (!is.null(ref_markup)) {
+  # components in the reference and the body are rendered there as
+  # children of this one (.vue_islands())
+  children <- list(.el_resolve(body))
+  if (!is.null(reference)) {
     children <- c(
       children,
       list(
-        .vue_slot("reference", htmltools::tags$span(ref_markup))
+        .vue_slot("reference", htmltools::tags$span(.el_resolve(reference)))
       )
     )
   }
 
   el_widget(
+    data = list(),
     props = .el_props(
       prefix = "pop",
       list(
@@ -206,15 +192,9 @@ el_popover <- function(
     ),
     id = ns_id,
     markup = htmltools::tag("el-popover", c(attrs, children)),
-    data = merged$data,
-    absorbed = merged$absorbed,
-    methods = merged$methods,
-    watch = merged$watch,
-    computed = merged$computed,
-    mounted = merged$mounted,
+    methods = events$methods,
     width = width,
-    slots = slots,
-    dependency = merged$dependencies
+    slots = slots
   )
 }
 

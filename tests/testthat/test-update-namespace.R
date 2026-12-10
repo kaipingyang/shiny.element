@@ -64,5 +64,6 @@ test_that("method calls and tab insertion reach the namespaced id in a module", 
 
   sent <- list()
   insert_el_tab(session, "x", "b", content = "b")
-  expect_equal(unlist(sent), c("#mod-x > .el-tabs__content", "mod-x"))
+  # the content into the tabs' host, then the tab into its panes
+  expect_equal(unlist(sent), c("#mod-x", "mod-x"))
 })

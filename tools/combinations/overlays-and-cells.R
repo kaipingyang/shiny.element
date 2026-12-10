@@ -3,12 +3,15 @@
 cat("== config provider updated: static and dynamic follow\n")
 check(
   "both small at first",
-  "!!document.querySelector('#static_btn.el-button--small') && !!document.querySelector('#dyn .el-button--small')"
+  "!!document.querySelector('#static_btn_container.el-button--small') && !!document.querySelector('#dyn .el-button--small')"
 )
-act("document.querySelectorAll('#size_pick .el-radio-button')[2].click()", 2)
+act(
+  "document.querySelectorAll('[data-shiny-vue-of=\"size_pick\"] .el-radio-button')[2].click()",
+  2
+)
 check(
   "static button large",
-  "!!document.querySelector('#static_btn.el-button--large')"
+  "!!document.querySelector('#static_btn_container.el-button--large')"
 )
 check(
   "dynamic button large",
@@ -19,11 +22,11 @@ cat("== call_el on the first of two trees\n")
 act("document.getElementById('check_a').click()", 1.5)
 check(
   "Pear checked in tree A",
-  "Array.from(document.querySelectorAll('#tree_a .el-tree-node.is-checked')).some(function(n){ return /Pear/.test(n.innerText); })"
+  "Array.from(document.querySelectorAll('[data-shiny-vue-of=\"tree_a\"] .el-tree-node.is-checked')).some(function(n){ return /Pear/.test(n.innerText); })"
 )
 check(
   "tree B untouched",
-  "!Array.from(document.querySelectorAll('#tree_b .el-tree-node.is-checked')).some(function(n){ return /Pear/.test(n.innerText); })"
+  "!Array.from(document.querySelectorAll('[data-shiny-vue-of=\"tree_b\"] .el-tree-node.is-checked')).some(function(n){ return /Pear/.test(n.innerText); })"
 )
 check(
   "tree A reports",
@@ -43,27 +46,33 @@ cat("== dialog with tabs, nested dialog, message box\n")
 act("document.getElementById('open_dlg').click()", 2)
 check(
   "tab bar under the first tab has a width",
-  "(function(){ var b = document.querySelector('#dlg_tabs .el-tabs__active-bar'); return !!b && b.getBoundingClientRect().width > 20; })()"
+  "(function(){ var b = document.querySelector('[data-shiny-vue-of=\"dlg_tabs\"] .el-tabs__active-bar'); return !!b && b.getBoundingClientRect().width > 20; })()"
 )
-act("document.querySelectorAll('#dlg_tabs .el-tabs__item')[1].click()", 1.5)
+act(
+  "document.querySelectorAll('[data-shiny-vue-of=\"dlg_tabs\"] .el-tabs__item')[1].click()",
+  1.5
+)
 show(
   "bar vs tab",
-  "(function(){ var b = document.querySelector('#dlg_tabs .el-tabs__active-bar'); var t = document.querySelectorAll('#dlg_tabs .el-tabs__item')[1]; var cs = getComputedStyle(t); return [b.getBoundingClientRect().width, t.getBoundingClientRect().width, cs.paddingLeft, cs.paddingRight, b.style.transform].join(' '); })()"
+  "(function(){ var b = document.querySelector('[data-shiny-vue-of=\"dlg_tabs\"] .el-tabs__active-bar'); var t = document.querySelectorAll('[data-shiny-vue-of=\"dlg_tabs\"] .el-tabs__item')[1]; var cs = getComputedStyle(t); return [b.getBoundingClientRect().width, t.getBoundingClientRect().width, cs.paddingLeft, cs.paddingRight, b.style.transform].join(' '); })()"
 )
 check(
   "tab bar follows the long tab",
-  "(function(){ var b = document.querySelector('#dlg_tabs .el-tabs__active-bar'); var t = document.querySelectorAll('#dlg_tabs .el-tabs__item')[1]; var cs = getComputedStyle(t); return Math.abs(b.getBoundingClientRect().width - (t.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight))) < 2; })()"
+  "(function(){ var b = document.querySelector('[data-shiny-vue-of=\"dlg_tabs\"] .el-tabs__active-bar'); var t = document.querySelectorAll('[data-shiny-vue-of=\"dlg_tabs\"] .el-tabs__item')[1]; var cs = getComputedStyle(t); return Math.abs(b.getBoundingClientRect().width - (t.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight))) < 2; })()"
 )
 check(
   "table in the dialog's tab has width",
   "(function(){ var t = document.querySelector('#dlg .el-table__body'); return !!t && t.getBoundingClientRect().width > 200; })()"
 )
 act("document.getElementById('open_inner').click()", 2)
-check("inner dialog above the outer", paste0(z("#inner"), " > ", z("#dlg")))
+check(
+  "inner dialog above the outer",
+  paste0(z("#inner .el-overlay"), " > ", z("#dlg .el-overlay"))
+)
 act("document.querySelector('#inner .el-dialog__headerbtn').click()", 1.5)
 check(
   "outer still open after closing inner",
-  "document.getElementById('dlg').style.display !== 'none'"
+  "document.querySelector('#dlg .el-overlay').style.display !== 'none'"
 )
 check(
   "body still locked while outer open",
@@ -74,7 +83,7 @@ check(
   "message box above the dialog",
   paste0(
     "(function(){ var m = document.querySelector('.el-message-box'); var o = m && m.closest('.el-overlay'); return !!o && parseInt(getComputedStyle(o).zIndex) > ",
-    z("#dlg"),
+    z("#dlg .el-overlay"),
     "; })()"
   )
 )
@@ -85,7 +94,7 @@ act(
 check("message box answered", paste0(iv("q1"), " === 'confirm'"))
 check(
   "dialog still open after the message box",
-  "document.getElementById('dlg').style.display !== 'none'"
+  "document.querySelector('#dlg .el-overlay').style.display !== 'none'"
 )
 act("document.querySelector('#dlg .el-dialog__headerbtn').click()", 1.5)
 check(

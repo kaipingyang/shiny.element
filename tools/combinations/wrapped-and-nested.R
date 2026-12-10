@@ -14,7 +14,7 @@ check(
 check("module select reports", "Shiny.shinyapp.$inputValues['m1-pick'] === 'x'")
 check(
   "config provider size reaches a wrapped button",
-  "!!document.querySelector('#space1 .el-button--small')"
+  "!!document.querySelector('[data-shiny-vue-of=\"space1\"] .el-button--small')"
 )
 check(
   "config provider size reaches the module's select",
@@ -29,19 +29,19 @@ cat("== update wrapped components by their ids\n")
 act("document.getElementById('upd_wrapped').click()", 2)
 check(
   "second button relabelled",
-  "Array.from(document.querySelectorAll('#space1 .el-button')).map(function(b){return b.innerText.trim()}).join('|') === 'First|Second (updated)'"
+  "Array.from(document.querySelectorAll('[data-shiny-vue-of=\"space1\"] .el-button')).map(function(b){return b.innerText.trim()}).join('|') === 'First|Second (updated)'"
 )
 check(
   "second button now danger",
-  "!!document.querySelector('#space1 .el-button--danger')"
+  "!!document.querySelector('[data-shiny-vue-of=\"space1\"] .el-button--danger')"
 )
 check(
   "first button untouched",
-  "!document.querySelectorAll('#space1 .el-button')[0].classList.contains('el-button--danger')"
+  "!document.querySelectorAll('[data-shiny-vue-of=\"space1\"] .el-button')[0].classList.contains('el-button--danger')"
 )
 check(
   "wrapped input updated and reported",
-  "document.getElementById('in1').value === 'changed' && Shiny.shinyapp.$inputValues.in1 === 'changed'"
+  "document.querySelector('#in1_container input').value === 'changed' && Shiny.shinyapp.$inputValues.in1 === 'changed'"
 )
 check(
   "wrapped switch updated and reported",
@@ -59,7 +59,7 @@ act(
 )
 check(
   "slider handle sits at 77%",
-  "(function(){ var b = document.getElementById('sl_hidden'); return b && Math.round(parseFloat(b.style.left)) === 77; })()"
+  "(function(){ var b = document.querySelector('#sl_hidden_container .el-slider__button-wrapper'); return b && Math.round(parseFloat(b.style.left)) === 77; })()"
 )
 
 cat("== module: click the wrapped button\n")
@@ -76,7 +76,10 @@ check("module select updated", "Shiny.shinyapp.$inputValues['m1-pick'] === 'z'")
 show("module text", "document.getElementById('m1-said').innerText")
 
 cat("== dialog with a form, destroy-on-close\n")
-act("document.querySelectorAll('#tabs .el-tabs__item')[1].click()", 1.5)
+act(
+  "document.querySelectorAll('[data-shiny-vue-of=\"tabs\"] .el-tabs__item')[1].click()",
+  1.5
+)
 check("tab two reported", "Shiny.shinyapp.$inputValues.tabs === 'two'")
 act("document.getElementById('open_dlg').click()", 2)
 check(
@@ -111,7 +114,10 @@ show("dialog inputs", "JSON.stringify({dlg: Shiny.shinyapp.$inputValues.dlg})")
 act("document.querySelector('#dlg .el-dialog__headerbtn').click()", 1)
 
 cat("== popover filtering a table output\n")
-act("document.querySelectorAll('#tabs .el-tabs__item')[2].click()", 2)
+act(
+  "document.querySelectorAll('[data-shiny-vue-of=\"tabs\"] .el-tabs__item')[2].click()",
+  2
+)
 check(
   "table drawn in a tab shown late",
   "document.querySelectorAll('#tbl .el-table__body tr').length === 2"

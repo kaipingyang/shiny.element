@@ -477,7 +477,7 @@ bindCache.el_render_output <- function(x, ..., cache = "app") {
 .el_output_host <- function(component, id) {
   tags <- htmltools::as.tags(component)
   rename <- function(x) {
-    if (inherits(x, "shiny.tag") && !is.null(attr(x, "el_spec"))) {
+    if (inherits(x, "shiny.tag") && "data-shiny-vue" %in% names(x$attribs)) {
       x$attribs$id <- paste0(id, "-el")
       x$attribs[["data-shiny-vue-id"]] <- id
       return(x)

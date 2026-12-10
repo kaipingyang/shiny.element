@@ -34,7 +34,8 @@ update_el_skeleton(
 \item{id}{Component ID. Auto-generated if \code{NULL}.}
 
 \item{...}{The real content, shown once \code{loading} is \code{FALSE}. A
-shiny.element component here is absorbed, not nested.}
+shiny.element component here is rendered there as a component of its
+own.}
 
 \item{loading}{Whether to show the placeholder. Default \code{TRUE}.}
 

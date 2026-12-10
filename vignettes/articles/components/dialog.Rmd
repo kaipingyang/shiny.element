@@ -147,7 +147,7 @@ If a Dialog is nested in another Dialog, `append-to-body` is required.
 
 Normally we do not recommend using nested Dialog. If you need multiple Dialogs rendered on the page, you can simply flat them so that they're siblings to each other. If you must nest a Dialog inside another Dialog, set `append-to-body` of the nested Dialog to true, and it will append to body instead of its parent node, so both Dialogs can be correctly rendered.
 
-```{r nested-dialog, eval = FALSE, shot = TRUE, shot_js = "document.querySelector('#open_container button').click(); setTimeout(function(){ document.querySelector('#inner_open_container button').click(); }, 800);", shot_sel = ".el-dialog", shot_wait = 2}
+```{r nested-dialog, eval = FALSE, shot = TRUE, shot_js = "document.querySelector('#open_container button').click(); setTimeout(function(){ document.querySelector('[data-shiny-vue-of=\"inner_open\"]').click(); }, 800);", shot_sel = ".el-dialog", shot_wait = 2}
 vue_store("nested", state = list(outer = FALSE, inner = FALSE))
 el_button(
   "open",

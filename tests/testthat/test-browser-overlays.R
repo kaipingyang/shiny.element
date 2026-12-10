@@ -60,8 +60,12 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   # ── z-index: from el_page(z_index =), shared with every Element popup
   js("document.getElementById('open_outer').click()")
   Sys.sleep(2.5)
-  z_outer <- as.numeric(js("document.getElementById('outer').style.zIndex"))
-  z_inner <- as.numeric(js("document.getElementById('inner').style.zIndex"))
+  z_outer <- as.numeric(js(
+    "document.querySelector('#outer .el-overlay').style.zIndex"
+  ))
+  z_inner <- as.numeric(js(
+    "document.querySelector('[aria-label=\"Inner\"]').closest('.el-overlay').style.zIndex"
+  ))
   expect_gte(z_outer, 3000)
   expect_gt(z_inner, z_outer)
   # opened follows the transition, once
@@ -70,7 +74,7 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   js("document.getElementById('outer_btn').focus()")
   Sys.sleep(0.2)
   expect_true(js(
-    "document.querySelector('#inner .el-dialog').contains(document.activeElement)"
+    "document.querySelector('[aria-label=\"Inner\"] .el-dialog').contains(document.activeElement)"
   ))
   # a select inside the inner dialog opens above it
   js("document.querySelector('#pick2_container .el-select__wrapper').click()")
@@ -83,7 +87,7 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
     var r = dd.getBoundingClientRect();
     var top = document.elementFromPoint(r.left + 10, r.top + 12);
     return !!(top && top.closest('.el-select__popper')) &&
-      +getComputedStyle(dd).zIndex > +document.getElementById('inner').style.zIndex; })()"
+      +getComputedStyle(dd).zIndex > +document.querySelector('[aria-label=\"Inner\"]').closest('.el-overlay').style.zIndex; })()"
   ))
   # Escape closes the topmost only: the dropdown -- whose input stops the
   # key going further, as in Element -- then, from elsewhere, the inner dialog
@@ -97,12 +101,23 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   key("keyDown", 27, "Escape")
   key("keyUp", 27, "Escape")
   Sys.sleep(1)
-  expect_equal(js("document.getElementById('inner').style.display"), "none")
-  expect_equal(js("document.getElementById('outer').style.display"), "")
+  expect_equal(
+    js(
+      "document.querySelector('[aria-label=\"Inner\"]').closest('.el-overlay').style.display"
+    ),
+    "none"
+  )
+  expect_equal(
+    js("document.querySelector('#outer .el-overlay').style.display"),
+    ""
+  )
   key("keyDown", 27, "Escape")
   key("keyUp", 27, "Escape")
   Sys.sleep(1)
-  expect_equal(js("document.getElementById('outer').style.display"), "none")
+  expect_equal(
+    js("document.querySelector('#outer .el-overlay').style.display"),
+    "none"
+  )
   expect_false(js(
     "document.body.classList.contains('el-popup-parent--hidden')"
   ))
@@ -113,7 +128,8 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   )
   Sys.sleep(2)
   expect_equal(vals()[["drw"]], "TRUE")
-  expect_true(js("document.activeElement.classList.contains('el-drawer')"))
+  # inside the drawer, on Element's own focus start
+  expect_true(js("!!document.activeElement.closest('.el-drawer')"))
   js("document.querySelector('#drw .el-drawer__close-btn').click()")
   Sys.sleep(1.5)
   expect_equal(js("document.activeElement.id"), "open_drawer")
@@ -150,8 +166,7 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   ))
   # a drawer opened over the dialog takes the focus from it
   js(
-    "(function(){ var w = document.getElementById('drw');
-      $(w).data('shiny-input-binding').setValue(w, true); })()"
+    "document.getElementById('drw')._shinyVue.visible = true"
   )
   Sys.sleep(1.5)
   js("document.getElementById('trap_a').focus()")
@@ -182,14 +197,16 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   expect_equal(order, "open > close > closed")
 
   # ── tabs: disabled tabs are passed over, cannot be closed; Enter adds
-  js("document.getElementById('tabs2-tab-a').focus()")
+  js("document.querySelector('#tabs2_container #tab-a').focus()")
   key("keyDown", 39, "ArrowRight")
   Sys.sleep(0.8)
   expect_equal(vals()[["tabs2"]], "c")
   expect_false(js(
-    "document.getElementById('tabs2-tab-b').classList.contains('is-closable')"
+    "document.querySelector('#tabs2_container #tab-b').classList.contains('is-closable')"
   ))
-  expect_false(js("!!document.querySelector('#tabs2-tab-b .is-icon-close')"))
+  expect_false(js(
+    "!!document.querySelector('#tabs2_container #tab-b .is-icon-close')"
+  ))
   js("document.querySelector('#tabs2 .el-tabs__new-tab').focus()")
   key("keyDown", 13, "Enter")
   Sys.sleep(0.8)
@@ -201,47 +218,46 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   ))
   expect_true(js("!!document.querySelector('#tabs .el-tabs__nav-next')"))
   expect_equal(
-    js("document.getElementById('tabs-tab-t1').getAttribute('aria-controls')"),
-    "tabs-pane-t1"
+    js(
+      "document.querySelector('#tabs_container #tab-t1').getAttribute('aria-controls')"
+    ),
+    "pane-t1"
   )
-  js("document.getElementById('tabs-tab-t1').focus()")
+  js("document.querySelector('#tabs_container #tab-t1').focus()")
   key("keyDown", 39, "ArrowRight")
   Sys.sleep(1)
   expect_equal(vals()[["tabs"]], "t2")
   expect_true(js(
-    "document.getElementById('tabs-tab-t2').classList.contains('is-focus')"
+    "document.querySelector('#tabs_container #tab-t2').classList.contains('is-focus')"
   ))
   key("keyDown", 46, "Delete")
   Sys.sleep(1)
-  expect_false(js("!!document.getElementById('tabs-tab-t2')"))
+  expect_false(js("!!document.querySelector('#tabs_container #tab-t2')"))
   # the last tab, out of view, scrolls in when selected
-  js("document.getElementById('tabs-tab-t1').focus()")
+  js("document.querySelector('#tabs_container #tab-t1').focus()")
   key("keyDown", 37, "ArrowLeft")
   Sys.sleep(1)
   expect_equal(vals()[["tabs"]], "t14")
   expect_true(js(
-    "(function(){ var a = document.getElementById('tabs-tab-t14').getBoundingClientRect();
+    "(function(){ var a = document.querySelector('#tabs_container #tab-t14').getBoundingClientRect();
     var s = document.querySelector('#tabs .el-tabs__nav-scroll').getBoundingClientRect();
     return a.right <= s.right + 1 && a.left >= s.left - 1; })()"
   ))
 
-  # ── collapse: Enter on a focused header opens it, with ARIA to match
-  js("document.getElementById('col-head-b').focus()")
-  key("keyUp", 13, "Enter")
+  # ── collapse: Enter on a focused header opens it, with ARIA to match --
+  # Element's own header, which names the region it controls
+  head <- "document.querySelectorAll('#col .el-collapse-item__header')[1]"
+  region <- sprintf(
+    "document.getElementById(%s.getAttribute('aria-controls'))",
+    head
+  )
+  js(paste0(head, ".focus()"))
+  key("keyDown", 13, "Enter")
   Sys.sleep(1)
   expect_equal(vals()[["col"]], "b")
-  expect_equal(
-    js("document.querySelector('#col-head-b').getAttribute('aria-expanded')"),
-    "true"
-  )
-  expect_equal(
-    js("document.getElementById('col-content-b').getAttribute('aria-hidden')"),
-    "false"
-  )
-  key("keyUp", 32, " ")
+  expect_equal(js(paste0(head, ".getAttribute('aria-expanded')")), "true")
+  expect_equal(js(paste0(region, ".getAttribute('aria-hidden')")), "false")
+  key("keyDown", 32, " ")
   Sys.sleep(1)
-  expect_equal(
-    js("document.getElementById('col-content-b').style.display"),
-    "none"
-  )
+  expect_equal(js(paste0(region, ".style.display")), "none")
 })

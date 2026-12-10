@@ -50,7 +50,21 @@ update_el_drawer(
   show_close = NULL,
   close_on_click_modal = NULL,
   close_on_press_escape = NULL,
-  lock_scroll = NULL
+  lock_scroll = NULL,
+  append_to_body = NULL,
+  destroy_on_close = NULL,
+  before_close = NULL,
+  resizable = NULL,
+  modal_penetrable = NULL,
+  modal_class = NULL,
+  header_class = NULL,
+  body_class = NULL,
+  footer_class = NULL,
+  append_to = NULL,
+  open_delay = NULL,
+  close_delay = NULL,
+  z_index = NULL,
+  header_aria_level = NULL
 )
 }
 \arguments{
@@ -125,15 +139,14 @@ once more, with a warning. In \code{update_el_drawer()}, the Shiny session, the
 current one by default, as for \code{\link[shiny:updateTextInput]{shiny::updateTextInput()}}.}
 }
 \value{
-An \code{htmltools} tag.
+A Shiny UI element.
 }
 \description{
 A panel that slides in from an edge of the viewport.
 }
 \details{
-Rendered as plain markup carrying Element Plus's own classes, driven by a
-Shiny input binding rather than a Vue instance, so the body can hold other
-components from this package.
+Element Plus's own \code{el-drawer}. The body, the footer and a title of
+markup may hold any Shiny UI and this package's components.
 }
 \section{Shiny inputs}{
 \tabular{lll}{
@@ -162,7 +175,7 @@ would, through \code{before_close} (\code{closeDrawer()}, Element UI's name, too
 
 \section{Binding}{
 
-Every argument can follow \code{\link[=v_bind]{v_bind()}} or \code{\link[=v_model]{v_model()}} except \code{content}, \code{footer} (content drawn by R); \code{custom_class}, \code{append_to_body}, \code{destroy_on_close}, \code{before_close}, \code{resizable}, \code{modal_penetrable}, \code{modal_class}, \code{header_class}, \code{body_class}, \code{footer_class}, \code{append_to}, \code{open_delay}, \code{close_delay}, \code{z_index}, \code{header_aria_level} (set once, as the overlay is drawn).
+Every argument can follow \code{\link[=v_bind]{v_bind()}} or \code{\link[=v_model]{v_model()}} except \code{content}, \code{footer} (content drawn by R); \code{custom_class} (a class on the panel, drawn by R).
 }
 
 \section{Updating from the server}{
@@ -170,8 +183,9 @@ Every argument can follow \code{\link[=v_bind]{v_bind()}} or \code{\link[=v_mode
 Server-side update for \code{\link[=el_drawer]{el_drawer()}}: whether it shows, its title, its
 size, the edge it slides from (\code{direction}), and how it behaves -- \code{modal},
 \code{with_header}, \code{show_close}, \code{close_on_click_modal},
-\code{close_on_press_escape}, \code{lock_scroll} -- as Element's props, reactive
-there.
+\code{close_on_press_escape}, \code{lock_scroll}, and every other of Element's
+props \code{\link[=el_drawer]{el_drawer()}} takes (\code{NA} for Element's default) -- as Element's
+props, reactive there.
 
 \code{update_el_drawer()} is called for its side effect and returns \code{NULL} invisibly.
 }

@@ -59,23 +59,25 @@ test_that("components work together: folded, provided, drawn later, hidden", {
   }
   checked <- function(tree, label) {
     js(sprintf(
-      "Array.from(document.querySelectorAll('#%s .el-tree-node.is-checked')).some(function(n){ return n.querySelector('.el-tree-node__label').innerText === '%s'; })",
+      "Array.from(document.querySelectorAll('[data-shiny-vue-of=\"%s\"] .el-tree-node.is-checked')).some(function(n){ return n.querySelector('.el-tree-node__label').innerText === '%s'; })",
       tree,
       label
     ))
   }
 
-  # components folded in at different depths keep reporting, and keep
-  # their ids: on the component itself, its host being gone
+  # components inside others at different depths keep reporting; a
+  # tooltip's trigger is the button itself, `<id>_container`
   expect_identical(input("sel"), '"a"')
-  expect_true(js("document.getElementById('tip_btn').tagName === 'BUTTON'"))
+  expect_true(js(
+    "document.getElementById('tip_btn_container').tagName === 'BUTTON'"
+  ))
   # a select in an input's slot, inside a provider, reports on load
   expect_identical(input("kind"), '"n"')
 
   # updates by their own ids reach them
   click("upd")
   expect_identical(
-    js("document.getElementById('tip_btn').innerText.trim()"),
+    js("document.getElementById('tip_btn_container').innerText.trim()"),
     "Updated"
   )
   expect_identical(input("sel"), '"c"')
@@ -84,10 +86,15 @@ test_that("components work together: folded, provided, drawn later, hidden", {
   # a component drawn later inside the provider takes its settings, and
   # follows when they change
   expect_true(js("!!document.querySelector('#dyn .el-button--small')"))
-  js("document.querySelectorAll('#size_pick .el-radio-button')[2].click()")
+  # the radio group is the provider's child, its element marked with its id
+  js(
+    "document.querySelectorAll('[data-shiny-vue-of=\"size_pick\"] .el-radio-button')[2].click()"
+  )
   Sys.sleep(2)
   expect_true(js("!!document.querySelector('#dyn .el-button--large')"))
-  expect_true(js("!!document.querySelector('#tip_btn.el-button--large')"))
+  expect_true(js(
+    "!!document.querySelector('#tip_btn_container.el-button--large')"
+  ))
 
   # two trees in one instance: each method reaches its own, and the checked
   # keys are reported after a method as after a click
@@ -121,7 +128,7 @@ test_that("components work together: folded, provided, drawn later, hidden", {
   click("open", 2)
   expect_gt(
     js(
-      "document.querySelector('#dlg_tabs .el-tabs__active-bar').getBoundingClientRect().width"
+      "document.querySelector('[data-shiny-vue-of=\"dlg_tabs\"] .el-tabs__active-bar').getBoundingClientRect().width"
     ),
     20
   )

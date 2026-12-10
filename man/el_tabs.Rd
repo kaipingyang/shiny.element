@@ -32,6 +32,8 @@ update_el_tabs(
   addable = NULL,
   editable = NULL,
   stretch = NULL,
+  before_leave = NULL,
+  add_icon = NULL,
   value = NULL
 )
 }
@@ -87,16 +89,15 @@ once more, with a warning. In \code{update_el_tabs()}, the Shiny session, the
 current one by default, as for \code{\link[shiny:updateTextInput]{shiny::updateTextInput()}}.}
 }
 \value{
-An \code{htmltools} tag.
+A Shiny UI element.
 }
 \description{
 A tabbed panel.
 }
 \details{
-Rendered as plain markup carrying Element's own classes, driven by a Shiny
-input binding rather than a Vue instance. That is what lets a tab hold other
-components from this package: a Vue instance mounted here would rebuild the
-DOM underneath them, leaving them rendered but disconnected from the server.
+Element Plus's own \code{el-tabs}. A tab may hold any Shiny UI and this
+package's components; a tab not shown keeps what it holds on the page,
+hidden, and a closed tab takes it off the page.
 }
 \section{Shiny inputs}{
 \tabular{lll}{
@@ -115,14 +116,15 @@ The same list as \code{el_events("el_tabs")}, which says how an event's argument
 
 \section{Binding}{
 
-Every argument can follow \code{\link[=v_bind]{v_bind()}} or \code{\link[=v_model]{v_model()}} except \code{tabs} (the panes, drawn by R; panes following state are upstream's v-for in a template, vue_app() with el$tabs and v_for()); \code{before_leave} (set once, as the tabs are drawn); \code{add_icon} (drawn by R).
+Every argument can follow \code{\link[=v_bind]{v_bind()}} or \code{\link[=v_model]{v_model()}} except \code{tabs} (the panes, drawn by R; panes following state are upstream's v-for in a template, vue_app() with el$tabs and v_for()).
 }
 
 \section{Updating from the server}{
 
 Server-side update for \code{\link[=el_tabs]{el_tabs()}}: the tab selected, and the tabs' look
 -- \code{type} (\code{NA} for plain), \code{tab_position}, \code{closable}, \code{addable},
-\code{editable}, \code{stretch} -- as Element's props, all reactive there.
+\code{editable}, \code{stretch}, \code{before_leave} and \code{add_icon} (\code{NA} for Element's
+defaults) -- as Element's props, all reactive there.
 
 \code{update_el_tabs()} is called for its side effect and returns \code{NULL} invisibly.
 }

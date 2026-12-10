@@ -424,9 +424,8 @@ for (f in sort(ui_fns)) {
   # bound. A prop bound conditionally (if (!is.null(x))) shows up in the first
   # but not the second -- and cannot be changed later by update_el_*().
   # call_el() reaches the methods of any component with a Vue instance of
-  # its own -- a host marked data-shiny-vue -- and of the drawer, which is
-  # markup but lists its one method on the element (el-overlay-binding.js)
-  invokable <- grepl("data-shiny-vue", html, fixed = TRUE) || f == "el_drawer"
+  # its own -- a host marked data-shiny-vue
+  invokable <- grepl("data-shiny-vue", html, fixed = TRUE)
 
   # Fields a component reads off each item (t$label, item$disabled), for the
   # components that render their items as markup rather than through Vue

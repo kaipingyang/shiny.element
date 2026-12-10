@@ -175,45 +175,18 @@
     width = "markup: the mount point's style"
   ),
   el_dialog = c(
-    append_to = "markup: set once, as the overlay is drawn",
-    append_to_body = "markup: set once, as the overlay is drawn",
-    before_close = "markup: set once, as the overlay is drawn",
-    body_class = "markup: set once, as the overlay is drawn",
-    close_delay = "markup: set once, as the overlay is drawn",
-    close_icon = "markup: set once, as the overlay is drawn",
     content = "markup: content drawn by R",
-    custom_class = "markup: set once, as the overlay is drawn",
-    destroy_on_close = "markup: set once, as the overlay is drawn",
-    footer = "markup: content drawn by R",
-    footer_class = "markup: set once, as the overlay is drawn",
-    header_aria_level = "markup: set once, as the overlay is drawn",
-    header_class = "markup: set once, as the overlay is drawn",
-    modal_class = "markup: set once, as the overlay is drawn",
-    modal_penetrable = "markup: set once, as the overlay is drawn",
-    open_delay = "markup: set once, as the overlay is drawn",
-    transition = "markup: set once, as the overlay is drawn",
-    z_index = "markup: set once, as the overlay is drawn"
+    custom_class = "markup: a class on the panel, drawn by R",
+    footer = "markup: content drawn by R"
   ),
+
   el_divider = "markup: a divider is drawn as markup by R",
   el_drawer = c(
-    append_to = "markup: set once, as the overlay is drawn",
-    append_to_body = "markup: set once, as the overlay is drawn",
-    before_close = "markup: set once, as the overlay is drawn",
-    body_class = "markup: set once, as the overlay is drawn",
-    close_delay = "markup: set once, as the overlay is drawn",
     content = "markup: content drawn by R",
-    custom_class = "markup: set once, as the overlay is drawn",
-    destroy_on_close = "markup: set once, as the overlay is drawn",
-    footer = "markup: content drawn by R",
-    footer_class = "markup: set once, as the overlay is drawn",
-    header_aria_level = "markup: set once, as the overlay is drawn",
-    header_class = "markup: set once, as the overlay is drawn",
-    modal_class = "markup: set once, as the overlay is drawn",
-    modal_penetrable = "markup: set once, as the overlay is drawn",
-    open_delay = "markup: set once, as the overlay is drawn",
-    resizable = "markup: set once, as the overlay is drawn",
-    z_index = "markup: set once, as the overlay is drawn"
+    custom_class = "markup: a class on the panel, drawn by R",
+    footer = "markup: content drawn by R"
   ),
+
   el_dropdown = c(
     items = "markup: the items, drawn by R",
     trigger_label = "markup: content drawn by R",
@@ -346,8 +319,6 @@
     width = "markup: the mount point's style"
   ),
   el_tabs = c(
-    add_icon = "markup: drawn by R",
-    before_leave = "markup: set once, as the tabs are drawn",
     editable = "stands:closable,addable",
     tabs = "markup: the panes, drawn by R; panes following state are upstream's v-for in a template, vue_app() with el$tabs and v_for()",
     value = "alias:selected"

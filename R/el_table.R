@@ -662,8 +662,8 @@
 #'   attributes.
 #' @param slots Named list of Element slot contents, such as
 #'   `list(empty = shiny::tags$b("Nothing yet"))`. A shiny.element component
-#'   given here is absorbed rather than nested. For a scoped slot, write
-#'   the template with [template()].
+#'   given here is rendered in the slot as a component of its own. For a
+#'   scoped slot, write the template with [template()].
 #' @param width Component width, as a CSS unit. Replaces the table's default
 #'   `width: 100%`. For a fixed header use `height` instead.
 #' @template events

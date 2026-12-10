@@ -67,30 +67,40 @@ test_that("Shiny UI in a template survives v-if: islands", {
     "var i = document.getElementById('txt'); i.value = 'typed';
      i.dispatchEvent(new Event('change', {bubbles: true}));"
   )
-  js("document.querySelectorAll('#tb .el-tabs__item')[1].click()")
+  js("document.querySelectorAll('#tb_container .el-tabs__item')[1].click()")
   Sys.sleep(1)
 
-  # hidden: back in the holder, the outputs suspended
+  # hidden: back in the holder, the outputs suspended; the Element input
+  # and tabs, components of their own rendered as children, keep their
+  # hosts there
   js("document.getElementById('tog').click()")
   Sys.sleep(1.5)
   expect_equal(
     js(
       "document.querySelectorAll('#va1 > [data-shiny-vue-islands] > [data-shiny-island-of]').length"
     ),
-    6
+    4
+  )
+  expect_equal(
+    js(
+      "document.querySelectorAll('#va1 > [data-shiny-vue-islands] > [data-shiny-vue-nested]').length"
+    ),
+    2
   )
   expect_true(js(
     "Shiny.shinyapp.$inputValues['.clientdata_output_plt_hidden']"
   ))
 
-  # shown again: drawn, bound, the user's input and tab kept
+  # shown again: drawn, bound, the user's Shiny input kept; the tabs, a
+  # component of their own under the v-if, start again as the server drew
+  # them, as a Vue component does
   js("document.getElementById('tog').click()")
   Sys.sleep(3)
   shown()
   expect_equal(js("document.getElementById('txt').value"), "typed")
   expect_equal(
     js("document.getElementById('echo').innerText"),
-    "txt: typed elin: el tb: b"
+    "txt: typed elin: el tb: a"
   )
 
   expect_identical(js("JSON.stringify(window.__w)"), "[]")

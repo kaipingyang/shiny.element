@@ -48,7 +48,7 @@ show(
 
 cat("== two trees in one space\n")
 act(
-  "document.querySelectorAll('#tree_a .el-tree-node__content .el-checkbox')[1].click()",
+  "document.querySelectorAll('[data-shiny-vue-of=\"tree_a\"] .el-tree-node__content .el-checkbox')[1].click()",
   1.5
 )
 check(
@@ -58,15 +58,15 @@ check(
 act("document.getElementById('check_b').click()", 1.5)
 check(
   "call_el on tree B checks Leek in B",
-  "(function(){ var b = document.getElementById('tree_b'); var root = b && (b.classList.contains('el-tree') ? b : b.querySelector('.el-tree')); return !!root && Array.from(root.querySelectorAll('.el-tree-node.is-checked')).some(function(n){ return /Leek/.test(n.innerText); }); })()"
+  "(function(){ var b = document.querySelector('[data-shiny-vue-of=\"tree_b\"]'); var root = b && (b.classList.contains('el-tree') ? b : b.querySelector('.el-tree')); return !!root && Array.from(root.querySelectorAll('.el-tree-node.is-checked')).some(function(n){ return /Leek/.test(n.innerText); }); })()"
 )
 check(
   "tree A untouched by the call on B",
-  "(function(){ var a = document.getElementById('tree_a'); var root = a && (a.classList.contains('el-tree') ? a : a.querySelector('.el-tree')); return !!root && !Array.from(root.querySelectorAll('.el-tree-node.is-checked')).some(function(n){ return /Leek/.test(n.innerText); }); })()"
+  "(function(){ var a = document.querySelector('[data-shiny-vue-of=\"tree_a\"]'); var root = a && (a.classList.contains('el-tree') ? a : a.querySelector('.el-tree')); return !!root && !Array.from(root.querySelectorAll('.el-tree-node.is-checked')).some(function(n){ return /Leek/.test(n.innerText); }); })()"
 )
 check(
   "tree select filled by the server",
-  "(function(){ document.querySelector('#tsel .el-select__wrapper, [id=\"tsel\"]').click(); return true; })()"
+  "(function(){ document.querySelector('[data-shiny-vue-of=\"tsel\"] .el-select__wrapper, [id=\"tsel\"]').click(); return true; })()"
 )
 Sys.sleep(1)
 check(
@@ -98,7 +98,10 @@ check(
   "table in drawer reports selection",
   paste0("JSON.stringify(", iv("dtbl_selection_rows"), ") === '[1]'")
 )
-act("document.querySelectorAll('#dtabs .el-tabs__item')[1].click()", 2)
+act(
+  "document.querySelectorAll('[data-shiny-vue-of=dtabs] .el-tabs__item')[1].click()",
+  2
+)
 check(
   "calendar in a late tab drawn",
   "document.querySelectorAll('#dcal .el-calendar-table td').length >= 28"

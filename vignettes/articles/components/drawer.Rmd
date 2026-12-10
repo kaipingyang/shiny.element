@@ -225,7 +225,7 @@ You can also have multiple layer of `Drawer` just like `Dialog`.
 
 If you need multiple Drawer in different layer, you must set the `append-to-body` attribute to **true**
 
-```{r nested-drawer, eval = FALSE, shot = TRUE, shot_js = "document.querySelector('#open_container button').click(); setTimeout(function(){ document.querySelector('#inner_open_container button').click(); }, 800);", shot_sel = ".el-drawer", shot_wait = 2}
+```{r nested-drawer, eval = FALSE, shot = TRUE, shot_js = "document.querySelector('#open_container button').click(); setTimeout(function(){ document.querySelector('[data-shiny-vue-of=\"inner_open\"]').click(); }, 800);", shot_sel = ".el-drawer", shot_wait = 2}
 vue_store("nested_drawers", state = list(outer = FALSE, inner = FALSE))
 el_button(
   "open",

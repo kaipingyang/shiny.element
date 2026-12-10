@@ -28,7 +28,8 @@ update_el_empty(
 \item{id}{Component ID. Auto-generated if \code{NULL}.}
 
 \item{...}{Content under the description -- usually a button that fixes the
-emptiness. A shiny.element component here is absorbed, not nested.}
+emptiness. A shiny.element component here is rendered there as a
+component of its own.}
 
 \item{description}{Text under the picture. \code{NULL} for Element's own
 ("No Data", in the page's locale).}
