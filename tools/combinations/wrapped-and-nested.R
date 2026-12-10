@@ -76,7 +76,10 @@ check("module select updated", "Shiny.shinyapp.$inputValues['m1-pick'] === 'z'")
 show("module text", "document.getElementById('m1-said').innerText")
 
 cat("== dialog with a form, destroy-on-close\n")
-act("document.querySelectorAll('[data-shiny-vue-of=\"tabs\"] .el-tabs__item')[1].click()", 1.5)
+act(
+  "document.querySelectorAll('[data-shiny-vue-of=\"tabs\"] .el-tabs__item')[1].click()",
+  1.5
+)
 check("tab two reported", "Shiny.shinyapp.$inputValues.tabs === 'two'")
 act("document.getElementById('open_dlg').click()", 2)
 check(
@@ -111,7 +114,10 @@ show("dialog inputs", "JSON.stringify({dlg: Shiny.shinyapp.$inputValues.dlg})")
 act("document.querySelector('#dlg .el-dialog__headerbtn').click()", 1)
 
 cat("== popover filtering a table output\n")
-act("document.querySelectorAll('[data-shiny-vue-of=\"tabs\"] .el-tabs__item')[2].click()", 2)
+act(
+  "document.querySelectorAll('[data-shiny-vue-of=\"tabs\"] .el-tabs__item')[2].click()",
+  2
+)
 check(
   "table drawn in a tab shown late",
   "document.querySelectorAll('#tbl .el-table__body tr').length === 2"

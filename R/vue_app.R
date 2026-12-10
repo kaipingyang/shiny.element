@@ -349,7 +349,12 @@
     spec = spec
   )
   if (!is.null(bare)) {
-    attr(host, "vue_bare") <- gsub("</script", "<\\/script", bare, ignore.case = TRUE)
+    attr(host, "vue_bare") <- gsub(
+      "</script",
+      "<\\/script",
+      bare,
+      ignore.case = TRUE
+    )
   }
   host
 }

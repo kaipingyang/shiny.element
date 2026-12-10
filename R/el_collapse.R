@@ -76,7 +76,11 @@ el_collapse <- function(
   }
   ns_id <- .vue_ui_id(id, session)
   value <- .vue_restore(ns_id, .vue_array(value))
-  if (!inherits(accordion, "vue_binding") && isTRUE(accordion) && length(value) > 1) {
+  if (
+    !inherits(accordion, "vue_binding") &&
+      isTRUE(accordion) &&
+      length(value) > 1
+  ) {
     value <- value[1]
   }
 

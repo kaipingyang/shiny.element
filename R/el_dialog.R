@@ -149,7 +149,9 @@ el_dialog <- function(
       destroy_on_close = destroy_on_close,
       before_close = before_close,
       modal_penetrable = modal_penetrable,
-      close_icon = if (!is.null(close_icon) && !inherits(close_icon, "vue_binding")) {
+      close_icon = if (
+        !is.null(close_icon) && !inherits(close_icon, "vue_binding")
+      ) {
         .el_icon_name(close_icon)
       } else {
         close_icon
@@ -247,7 +249,11 @@ update_el_dialog <- function(
       destroy_on_close = destroy_on_close,
       before_close = before_close,
       modal_penetrable = modal_penetrable,
-      close_icon = if (!is.null(close_icon) && !identical(close_icon, NA)) .el_icon_name(close_icon) else close_icon,
+      close_icon = if (!is.null(close_icon) && !identical(close_icon, NA)) {
+        .el_icon_name(close_icon)
+      } else {
+        close_icon
+      },
       modal_class = modal_class,
       header_class = header_class,
       body_class = body_class,
@@ -295,20 +301,28 @@ update_el_dialog <- function(
   forwarded <- .el_event_bindings(ns_id, fn, events)
   # text as it is: not read by Vue as a template ({{ }})
   text <- function(x) {
-    if (is.character(x)) htmltools::tags$span(`v-pre` = NA, x) else .el_resolve(x)
+    if (is.character(x)) {
+      htmltools::tags$span(`v-pre` = NA, x)
+    } else {
+      .el_resolve(x)
+    }
   }
-  title_text <- is.null(title) || is.character(title) ||
+  title_text <- is.null(title) ||
+    is.character(title) ||
     inherits(title, "vue_binding")
   slots <- list()
   if (!title_text) {
-    slots <- c(slots, list(.vue_slot(
-      "header",
-      htmltools::tags$span(
-        role = "heading",
-        class = paste0(tag, "__title"),
-        title
-      )
-    )))
+    slots <- c(
+      slots,
+      list(.vue_slot(
+        "header",
+        htmltools::tags$span(
+          role = "heading",
+          class = paste0(tag, "__title"),
+          title
+        )
+      ))
+    )
   }
   if (!is.null(footer)) {
     slots <- c(slots, list(.vue_slot("footer", text(footer))))
@@ -339,9 +353,11 @@ update_el_dialog <- function(
     ),
     methods = c(
       forwarded$methods,
-      list(elShown = JS(
-        "function() { if (window.jQuery) jQuery(document.body).trigger('shown'); }"
-      ))
+      list(
+        elShown = JS(
+          "function() { if (window.jQuery) jQuery(document.body).trigger('shown'); }"
+        )
+      )
     ),
     mounted = .vue_mounted_report(stats::setNames("visible", ns_id))
   )

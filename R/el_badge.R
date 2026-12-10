@@ -72,7 +72,11 @@ el_badge <- function(
     # a component inside is rendered there as a child of the badge
     # (.vue_islands())
     content <- list(...)
-    content <- if (length(content) == 1) content[[1]] else htmltools::tagList(...)
+    content <- if (length(content) == 1) {
+      content[[1]]
+    } else {
+      htmltools::tagList(...)
+    }
     return(el_widget(
       id = .vue_ui_id(id, NULL),
       props = .el_props(

@@ -5,7 +5,10 @@ check(
   "both small at first",
   "!!document.querySelector('#static_btn_container.el-button--small') && !!document.querySelector('#dyn .el-button--small')"
 )
-act("document.querySelectorAll('[data-shiny-vue-of=\"size_pick\"] .el-radio-button')[2].click()", 2)
+act(
+  "document.querySelectorAll('[data-shiny-vue-of=\"size_pick\"] .el-radio-button')[2].click()",
+  2
+)
 check(
   "static button large",
   "!!document.querySelector('#static_btn_container.el-button--large')"
@@ -45,7 +48,10 @@ check(
   "tab bar under the first tab has a width",
   "(function(){ var b = document.querySelector('[data-shiny-vue-of=\"dlg_tabs\"] .el-tabs__active-bar'); return !!b && b.getBoundingClientRect().width > 20; })()"
 )
-act("document.querySelectorAll('[data-shiny-vue-of=\"dlg_tabs\"] .el-tabs__item')[1].click()", 1.5)
+act(
+  "document.querySelectorAll('[data-shiny-vue-of=\"dlg_tabs\"] .el-tabs__item')[1].click()",
+  1.5
+)
 show(
   "bar vs tab",
   "(function(){ var b = document.querySelector('[data-shiny-vue-of=\"dlg_tabs\"] .el-tabs__active-bar'); var t = document.querySelectorAll('[data-shiny-vue-of=\"dlg_tabs\"] .el-tabs__item')[1]; var cs = getComputedStyle(t); return [b.getBoundingClientRect().width, t.getBoundingClientRect().width, cs.paddingLeft, cs.paddingRight, b.style.transform].join(' '); })()"

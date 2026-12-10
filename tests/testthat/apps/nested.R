@@ -30,8 +30,12 @@ ui <- el_page(
 
 server <- function(input, output, session) {
   output$seen <- renderText(paste0(
-    "name=", input$name, " btn=", input$btn,
-    " later=", if (is.null(input$later)) "NULL" else input$later
+    "name=",
+    input$name,
+    " btn=",
+    input$btn,
+    " later=",
+    if (is.null(input$later)) "NULL" else input$later
   ))
   observeEvent(input$upd, {
     update_el_input(session, "name", value = "Ann")

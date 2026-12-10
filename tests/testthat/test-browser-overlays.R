@@ -60,8 +60,12 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   # ── z-index: from el_page(z_index =), shared with every Element popup
   js("document.getElementById('open_outer').click()")
   Sys.sleep(2.5)
-  z_outer <- as.numeric(js("document.querySelector('#outer .el-overlay').style.zIndex"))
-  z_inner <- as.numeric(js("document.querySelector('[aria-label=\"Inner\"]').closest('.el-overlay').style.zIndex"))
+  z_outer <- as.numeric(js(
+    "document.querySelector('#outer .el-overlay').style.zIndex"
+  ))
+  z_inner <- as.numeric(js(
+    "document.querySelector('[aria-label=\"Inner\"]').closest('.el-overlay').style.zIndex"
+  ))
   expect_gte(z_outer, 3000)
   expect_gt(z_inner, z_outer)
   # opened follows the transition, once
@@ -97,12 +101,23 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   key("keyDown", 27, "Escape")
   key("keyUp", 27, "Escape")
   Sys.sleep(1)
-  expect_equal(js("document.querySelector('[aria-label=\"Inner\"]').closest('.el-overlay').style.display"), "none")
-  expect_equal(js("document.querySelector('#outer .el-overlay').style.display"), "")
+  expect_equal(
+    js(
+      "document.querySelector('[aria-label=\"Inner\"]').closest('.el-overlay').style.display"
+    ),
+    "none"
+  )
+  expect_equal(
+    js("document.querySelector('#outer .el-overlay').style.display"),
+    ""
+  )
   key("keyDown", 27, "Escape")
   key("keyUp", 27, "Escape")
   Sys.sleep(1)
-  expect_equal(js("document.querySelector('#outer .el-overlay').style.display"), "none")
+  expect_equal(
+    js("document.querySelector('#outer .el-overlay').style.display"),
+    "none"
+  )
   expect_false(js(
     "document.body.classList.contains('el-popup-parent--hidden')"
   ))
@@ -189,7 +204,9 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   expect_false(js(
     "document.querySelector('#tabs2_container #tab-b').classList.contains('is-closable')"
   ))
-  expect_false(js("!!document.querySelector('#tabs2_container #tab-b .is-icon-close')"))
+  expect_false(js(
+    "!!document.querySelector('#tabs2_container #tab-b .is-icon-close')"
+  ))
   js("document.querySelector('#tabs2 .el-tabs__new-tab').focus()")
   key("keyDown", 13, "Enter")
   Sys.sleep(0.8)
@@ -201,7 +218,9 @@ test_that("overlays stack with Element's popups, focus returns, keys work", {
   ))
   expect_true(js("!!document.querySelector('#tabs .el-tabs__nav-next')"))
   expect_equal(
-    js("document.querySelector('#tabs_container #tab-t1').getAttribute('aria-controls')"),
+    js(
+      "document.querySelector('#tabs_container #tab-t1').getAttribute('aria-controls')"
+    ),
     "pane-t1"
   )
   js("document.querySelector('#tabs_container #tab-t1').focus()")

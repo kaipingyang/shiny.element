@@ -98,7 +98,10 @@ check(
   "table in drawer reports selection",
   paste0("JSON.stringify(", iv("dtbl_selection_rows"), ") === '[1]'")
 )
-act("document.querySelectorAll('#dtabs .el-tabs__item')[1].click()", 2)
+act(
+  "document.querySelectorAll('[data-shiny-vue-of=dtabs] .el-tabs__item')[1].click()",
+  2
+)
 check(
   "calendar in a late tab drawn",
   "document.querySelectorAll('#dcal .el-calendar-table td').length >= 28"

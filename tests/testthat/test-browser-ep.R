@@ -146,9 +146,13 @@ test_that("the Vue 3 / Element Plus bridge keeps the Shiny contract", {
     "block"
   )
   expect_true(js("document.body.classList.contains('el-popup-parent--hidden')"))
-  z_dlg <- as.numeric(js("document.querySelector('#dlg .el-overlay').style.zIndex"))
+  z_dlg <- as.numeric(js(
+    "document.querySelector('#dlg .el-overlay').style.zIndex"
+  ))
   # a select inside opens above it, from the same counter
-  js("document.querySelector('[data-shiny-vue-of=\"dlg_sel\"] .el-select__wrapper').click()")
+  js(
+    "document.querySelector('[data-shiny-vue-of=\"dlg_sel\"] .el-select__wrapper').click()"
+  )
   Sys.sleep(1)
   z_pop <- as.numeric(js(
     "(function(){var p=[].filter.call(document.querySelectorAll('.el-select__popper'), function(e){return getComputedStyle(e).display!=='none'})[0]; return p ? getComputedStyle(p).zIndex : 0;})()"

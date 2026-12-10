@@ -183,7 +183,10 @@ test_that("a component as a dropdown's trigger is its child, the trigger", {
   # the trigger is the button itself, not a span around it: rendered inside
   # another, the button's template has no box-less root
   expect_match(html, '<el-dropdown[^>]*>\\s*<shiny-vue-host of="b">')
-  expect_match(html, '<script type="text/x-template" data-shiny-vue-bare><el-button ')
+  expect_match(
+    html,
+    '<script type="text/x-template" data-shiny-vue-bare><el-button '
+  )
 })
 
 test_that("a picker's default value and time become Dates in the browser", {

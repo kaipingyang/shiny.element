@@ -96,7 +96,9 @@ test_that("update_el_drawer: sends an update by id", {
   sent <- NULL
   mock_session <- list(
     ns = function(id) id,
-    sendCustomMessage = function(type, msg) sent <<- list(id = msg$id, msg = msg)
+    sendCustomMessage = function(type, msg) {
+      sent <<- list(id = msg$id, msg = msg)
+    }
   )
   update_el_drawer(
     mock_session,

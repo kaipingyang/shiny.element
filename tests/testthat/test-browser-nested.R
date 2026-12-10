@@ -17,7 +17,12 @@ test_that("a component inside another is its child, and works as on its own", {
         helpers = FALSE,
         attach_testthat = FALSE
       )
-      shiny::runApp(app, host = "127.0.0.1", port = port, launch.browser = FALSE)
+      shiny::runApp(
+        app,
+        host = "127.0.0.1",
+        port = port,
+        launch.browser = FALSE
+      )
     },
     args = list(app = app, pkg = pkg, port = port, libs = .libPaths()),
     stdout = log,
@@ -32,19 +37,27 @@ test_that("a component inside another is its child, and works as on its own", {
   b <- chromote::ChromoteSession$new(width = 1000, height = 700)
   on.exit(try(b$close(), silent = TRUE), add = TRUE)
   js <- function(x) {
-    b$Runtime$evaluate(x, returnByValue = TRUE, awaitPromise = TRUE)$result$value
+    b$Runtime$evaluate(
+      x,
+      returnByValue = TRUE,
+      awaitPromise = TRUE
+    )$result$value
   }
   b$Page$enable()
-  b$Page$addScriptToEvaluateOnNewDocument(source = paste0(
-    "window.__w = []; ['warn', 'error'].forEach(function(k) { var o = console[k]; ",
-    "console[k] = function() { __w.push(Array.from(arguments).join(' ')); o.apply(console, arguments); }; });"
-  ))
+  b$Page$addScriptToEvaluateOnNewDocument(
+    source = paste0(
+      "window.__w = []; ['warn', 'error'].forEach(function(k) { var o = console[k]; ",
+      "console[k] = function() { __w.push(Array.from(arguments).join(' ')); o.apply(console, arguments); }; });"
+    )
+  )
   b$Page$navigate(sprintf("http://127.0.0.1:%d", port))
   Sys.sleep(5)
   seen <- function() js("document.getElementById('seen').innerText")
 
   # the input is inside the form item, inside the form, and reports
-  expect_true(js("!!document.querySelector('#frm .el-form .el-form-item .el-input')"))
+  expect_true(js(
+    "!!document.querySelector('#frm .el-form .el-form-item .el-input')"
+  ))
   # the child its parent does not show yet reports the value it starts from
   expect_equal(seen(), "name= btn=0 later=TRUE")
   js(paste0(
@@ -91,7 +104,10 @@ test_that("a component inside another is its child, and works as on its own", {
   js("document.getElementById('upd').click()")
   Sys.sleep(1.5)
   expect_equal(js("document.querySelector('#frm input').value"), "Ann")
-  expect_equal(js("document.querySelector('#tip button').textContent.trim()"), "Went")
+  expect_equal(
+    js("document.querySelector('#tip button').textContent.trim()"),
+    "Went"
+  )
 
   # shinyjs::disable() sets `disabled` on the host
   js("document.getElementById('btn').setAttribute('disabled', '')")
@@ -103,13 +119,17 @@ test_that("a component inside another is its child, and works as on its own", {
   js("document.getElementById('btn').style.display = 'none'")
   Sys.sleep(0.3)
   expect_equal(
-    js("getComputedStyle(document.querySelector('[data-shiny-vue-of=\"btn\"]')).display"),
+    js(
+      "getComputedStyle(document.querySelector('[data-shiny-vue-of=\"btn\"]')).display"
+    ),
     "none"
   )
   js("document.getElementById('btn').style.display = ''")
   Sys.sleep(0.3)
   expect_false(identical(
-    js("getComputedStyle(document.querySelector('[data-shiny-vue-of=\"btn\"]')).display"),
+    js(
+      "getComputedStyle(document.querySelector('[data-shiny-vue-of=\"btn\"]')).display"
+    ),
     "none"
   ))
 
@@ -128,7 +148,9 @@ test_that("a component inside another is its child, and works as on its own", {
   Sys.sleep(0.5)
   js("document.getElementById('more').click()")
   Sys.sleep(1.5)
-  expect_true(js("document.querySelector('#frm .el-switch').classList.contains('is-checked')"))
+  expect_true(js(
+    "document.querySelector('#frm .el-switch').classList.contains('is-checked')"
+  ))
   expect_match(seen(), "later=TRUE", fixed = TRUE)
 
   # an Element component in a vue_app() that asks for no component library

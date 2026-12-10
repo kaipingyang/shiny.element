@@ -1,12 +1,66 @@
 # shiny.element (development version)
 
+## Breaking changes
+
+* The page has one root Vue app, with Pinia and the router installed on
+  it once; each host is rendered with `Vue.render()` in a context made
+  from the root's, as Element mounts its message boxes. A component
+  library's components a plugin registers through `use =` are now
+  registered once, on the root, so every host on the page sees them;
+  `globalProperties`, mixins and provides stay the host's own.
+
+* A component placed in another (a button in a tooltip, an input in a
+  form item, anything in a slot) is a real Vue child of the outer one,
+  no longer folded into its instance. `el_widget(absorbed =)` is gone.
+  The child's element in the page is `#<id>_container`, also marked
+  `[data-shiny-vue-of=<id>]`; its host stays hidden and carries the
+  binding, so `update_el_*()` and shinyjs reach it as before.
+
+* `el_collapse()`, `el_tabs()`, `el_dialog()` and `el_drawer()` render
+  Element's own components instead of markup with a Shiny binding of
+  their own (the three binding scripts are deleted). What changes in the
+  page and in what they report:
+  * a dialog's or drawer's overlay is `#<id> .el-overlay`, and its body
+    is drawn on first open, as Element's `rendered`. The components in
+    it are bound from the start: they report their value, and an update
+    sent before the first open is shown once it opens;
+  * a tab's and a pane's ids are Element's, `tab-<name>` and
+    `pane-<name>`, with its keyboard (arrows, Delete);
+  * `input$<collapse>` lists the open panels in the order they were
+    opened, as Element's `activeNames` does, no longer in the panels'
+    order.
+
 ## New features
+
+* `update_el_dialog()` and `update_el_drawer()` set every Element prop
+  (`NA` for Element's default), not only those the binding knew; a title
+  of markup goes in Element's `header` slot.
+
+* `update_el_tabs()` sets `before_leave` and `add_icon`, Element's props.
+
+* What Vue and Element pass down a tree reaches a nested component: a
+  form validates its items, a config provider's size and a form's
+  `disabled` reach them, a tooltip's trigger is the button itself.
+
+* A closed collapse panel or tab holding a plot or an htmlwidget draws it
+  when opened.
 
 * `el_select()`'s options are one list, as upstream's grouped select
   iterates them: a group is an item with `options` of its own. So a
   `v_bind()` of `choices` takes groups too, Element's
   `[{ label, options: [...] }]`, and options and groups keep the order
   they are given in (ungrouped ones came first).
+
+## Bug fixes
+
+* `shinyVue.ask()` waits for Shiny's connection, so a lazy tree's or
+  cascader's first question, asked as it mounts, is no longer lost.
+
+* `render_vue()` patches a component held in a host's holder by id,
+  rather than leaving it stale.
+
+* `el_page(loading = TRUE)`'s mask counts the hosts on the page, not the
+  nested ones, so it lifts when the page has mounted.
 
 ## Documentation
 

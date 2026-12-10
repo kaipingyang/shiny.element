@@ -227,22 +227,26 @@ test_that("containers follow state, as any component does", {
   # the tabs are a Vue component: their bindings are their spec's
   tabs <- list(list(name = "a", label = "A"), list(name = "b", label = "B"))
   expect_equal(
-    names(vue_spec_of(el_tabs(
-      "t",
-      tabs = tabs,
-      value = v_model("$vueStore.ui.tab"),
-      tab_position = v_bind("$inputs.pos")
-    ))$bound),
+    names(
+      vue_spec_of(el_tabs(
+        "t",
+        tabs = tabs,
+        value = v_model("$vueStore.ui.tab"),
+        tab_position = v_bind("$inputs.pos")
+      ))$bound
+    ),
     c("selected", "tabPosition")
   )
   # the collapse is a Vue component: its bindings are its spec's
   expect_equal(
-    names(vue_spec_of(el_collapse(
-      "c",
-      items = list(list(name = "p", title = "P", content = "x")),
-      value = v_model("$vueStore.ui.open_panels"),
-      expand_icon_position = v_bind("$inputs.side")
-    ))$bound),
+    names(
+      vue_spec_of(el_collapse(
+        "c",
+        items = list(list(name = "p", title = "P", content = "x")),
+        value = v_model("$vueStore.ui.open_panels"),
+        expand_icon_position = v_bind("$inputs.side")
+      ))$bound
+    ),
     c("value", "expandIconPosition")
   )
   # what no update can set is drawn in R
@@ -639,7 +643,11 @@ test_that("what a container's update_*() can set, its argument can bind", {
       for (field in vapply(fields, .vue_camel, "")) {
         # in the markup's bindings, or -- a Vue component's -- its spec's
         expect_true(
-          grepl(sprintf("&quot;%s&quot;:{&quot;expr&quot;", field), html, fixed = TRUE) ||
+          grepl(
+            sprintf("&quot;%s&quot;:{&quot;expr&quot;", field),
+            html,
+            fixed = TRUE
+          ) ||
             grepl(sprintf('"%s":{"expr"', field), html, fixed = TRUE),
           info = sprintf("el_%s(%s = v_bind())", comp, a)
         )

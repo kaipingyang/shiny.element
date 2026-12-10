@@ -42,13 +42,19 @@ act(
   "var i = document.querySelector('[data-shiny-vue-of=\"frm\"] .el-input-tag input'); i.focus(); i.value = 'red'; i.dispatchEvent(new Event('input', {bubbles: true})); i.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', code: 'Enter', bubbles: true}));",
   1
 )
-act("document.querySelector('[data-shiny-vue-of=\"frm\"] .el-button--primary').click()", 1.5)
+act(
+  "document.querySelector('[data-shiny-vue-of=\"frm\"] .el-button--primary').click()",
+  1.5
+)
 check("form invalid without a name", paste0(iv("frm_valid"), " === false"))
 act(
   "var i = document.querySelector('[data-shiny-vue-of=\"frm\"] .el-form-item:nth-child(2) input'); i.value = 'Ada'; i.dispatchEvent(new Event('input', {bubbles: true}));",
   0.5
 )
-act("document.querySelector('[data-shiny-vue-of=\"frm\"] .el-button--primary').click()", 1.5)
+act(
+  "document.querySelector('[data-shiny-vue-of=\"frm\"] .el-button--primary').click()",
+  1.5
+)
 check("form valid", paste0(iv("frm_valid"), " === true"))
 check(
   "model carries the tag and the size",

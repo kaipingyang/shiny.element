@@ -1039,7 +1039,9 @@ test_that("opening the dialog raises the backdrop and locks scrolling", {
     "block"
   )
   expect_match(
-    bev("getComputedStyle(document.querySelector('#dlg .el-overlay')).backgroundColor"),
+    bev(
+      "getComputedStyle(document.querySelector('#dlg .el-overlay')).backgroundColor"
+    ),
     "rgba"
   )
   expect_equal(
@@ -1047,7 +1049,9 @@ test_that("opening the dialog raises the backdrop and locks scrolling", {
     "true"
   )
   # Above the backdrop: both from Element's popup manager
-  expect_true(bev("+document.querySelector('#dlg .el-overlay').style.zIndex >= 2000"))
+  expect_true(bev(
+    "+document.querySelector('#dlg .el-overlay').style.zIndex >= 2000"
+  ))
 })
 
 test_that("Escape closes the dialog and clears the backdrop", {

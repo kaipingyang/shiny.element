@@ -20,7 +20,10 @@ test_that("el_dialog and el_drawer are Element's own, open as their value", {
   for (f in list(el_dialog, el_drawer)) {
     ui <- f("o", title = "T", content = shiny::tags$p("body"))
     tpl <- template_of(ui)
-    expect_match(tpl, '<el-(dialog|drawer) [^>]*v-model="visible" :title="title"')
+    expect_match(
+      tpl,
+      '<el-(dialog|drawer) [^>]*v-model="visible" :title="title"'
+    )
     expect_match(tpl, "<p>body</p>", fixed = TRUE)
     spec <- vue_spec_of(ui)
     expect_equal(spec$input, "visible")
@@ -61,8 +64,16 @@ test_that("Element's props travel as props, under Element's names", {
   expect_equal(d$transition, "fade")
   expect_equal(spec$optional$dialog$`close-on-click-modal`, "closeOnClickModal")
   # left NULL: Element's default, or a config provider's
-  expect_true(is.null(data_of(el_dialog("d"))$alignCenter) || is.na(data_of(el_dialog("d"))$alignCenter))
-  d <- data_of(el_drawer("dr", direction = "ttb", size = "40%", resizable = TRUE))
+  expect_true(
+    is.null(data_of(el_dialog("d"))$alignCenter) ||
+      is.na(data_of(el_dialog("d"))$alignCenter)
+  )
+  d <- data_of(el_drawer(
+    "dr",
+    direction = "ttb",
+    size = "40%",
+    resizable = TRUE
+  ))
   expect_equal(d$direction, "ttb")
   expect_equal(d$size, "40%")
   expect_true(d$resizable)
@@ -74,7 +85,10 @@ test_that("a title of markup is Element's header slot, a footer its own", {
     title = shiny::tags$b("Bold"),
     footer = el_button("ok", "OK")
   ))
-  expect_match(tpl, '<template v-slot:header>\\s*<span role="heading" class="el-dialog__title">\\s*<b>Bold</b>')
+  expect_match(
+    tpl,
+    '<template v-slot:header>\\s*<span role="heading" class="el-dialog__title">\\s*<b>Bold</b>'
+  )
   expect_match(tpl, '<template v-slot:footer>\\s*<shiny-vue-host of="ok">')
   expect_equal(data_of(el_dialog("d", title = shiny::tags$b("Bold")))$title, "")
   tpl <- template_of(el_drawer("dr", title = shiny::tags$i("I")))
@@ -96,11 +110,17 @@ test_that("text is shown as it is; components are children, Shiny UI islands", {
 })
 
 test_that("custom_class is the panel's class", {
-  expect_match(template_of(el_dialog("d", custom_class = "mine")), '<el-dialog [^>]*class="mine"')
+  expect_match(
+    template_of(el_dialog("d", custom_class = "mine")),
+    '<el-dialog [^>]*class="mine"'
+  )
 })
 
 test_that("before_close is Element's prop, a function", {
-  spec <- vue_spec_of(el_dialog("d", before_close = JS("function(done) { done(); }")))
+  spec <- vue_spec_of(el_dialog(
+    "d",
+    before_close = JS("function(done) { done(); }")
+  ))
   expect_match(spec$options$data$beforeClose, "done()", fixed = TRUE)
   expect_true("options.data.beforeClose" %in% spec$evals)
 })
@@ -123,8 +143,18 @@ test_that("a binding of visible is the spec's, as any component's", {
 
 test_that("update_el_dialog / update_el_drawer: fields and props by id", {
   sent <- NULL
-  s <- list(ns = function(x) x, sendCustomMessage = function(type, msg) sent <<- list(type = type, msg = msg))
-  update_el_dialog(s, "d", visible = TRUE, title = "New", width = "80%", draggable = NA, close_icon = "CircleClose")
+  s <- list(ns = function(x) x, sendCustomMessage = function(type, msg) {
+    sent <<- list(type = type, msg = msg)
+  })
+  update_el_dialog(
+    s,
+    "d",
+    visible = TRUE,
+    title = "New",
+    width = "80%",
+    draggable = NA,
+    close_icon = "CircleClose"
+  )
   expect_equal(sent$type, "shinyVueUpdate")
   expect_equal(sent$msg$id, "d")
   expect_true(sent$msg$visible)

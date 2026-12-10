@@ -52,7 +52,9 @@ test_that("el_collapse: accordion mode caps the open set at one", {
   ))
   expect_true(spec$options$data$accordion)
   expect_equal(spec$options$data$value, list("p1"))
-  expect_false(vue_spec_of(el_collapse("c1", items = demo_items))$options$data$accordion)
+  expect_false(
+    vue_spec_of(el_collapse("c1", items = demo_items))$options$data$accordion
+  )
 })
 
 test_that("el_collapse: disabled panels, titles as markup, icons", {
@@ -66,16 +68,28 @@ test_that("el_collapse: disabled panels, titles as markup, icons", {
     expand_icon_position = "left"
   ))
   expect_match(tpl, "<template v-slot:title>\\s*<b>Bold</b>")
-  expect_match(tpl, 'name="b" :disabled="true" title="B" icon="CaretRight"', fixed = TRUE)
+  expect_match(
+    tpl,
+    'name="b" :disabled="true" title="B" icon="CaretRight"',
+    fixed = TRUE
+  )
   expect_match(tpl, '<template v-slot:icon>\\s*<i class="mine"></i>')
-  spec <- vue_spec_of(el_collapse("c1", items = demo_items, expand_icon_position = "left"))
+  spec <- vue_spec_of(el_collapse(
+    "c1",
+    items = demo_items,
+    expand_icon_position = "left"
+  ))
   expect_equal(spec$options$data$expandIconPosition, "left")
 })
 
 test_that("el_collapse: text is shown as it is, not read as a template", {
   tpl <- template_of(el_collapse(
     "c1",
-    items = list(list(name = "a", title = "{{ 1 + 1 }}", content = "{{ 7 * 6 }}"))
+    items = list(list(
+      name = "a",
+      title = "{{ 1 + 1 }}",
+      content = "{{ 7 * 6 }}"
+    ))
   ))
   # the title is an attribute, which Vue does not interpolate; text content
   # is in a v-pre span
@@ -98,7 +112,11 @@ test_that("el_collapse: a component in a panel is the collapse's child", {
 test_that("el_collapse: Shiny UI in a panel is an island", {
   html <- render_html(el_collapse(
     "c1",
-    items = list(list(name = "a", title = "A", content = shiny::textInput("t", "T")))
+    items = list(list(
+      name = "a",
+      title = "A",
+      content = shiny::textInput("t", "T")
+    ))
   ))
   expect_match(html, '<shiny-island name="1"></shiny-island>', fixed = TRUE)
   expect_match(html, 'data-shiny-island-of="1"', fixed = TRUE)
@@ -127,7 +145,9 @@ test_that("update_el_collapse: the open panels and the rest, by id", {
   sent <- NULL
   session <- list(
     ns = function(x) x,
-    sendCustomMessage = function(type, msg) sent <<- list(type = type, msg = msg)
+    sendCustomMessage = function(type, msg) {
+      sent <<- list(type = type, msg = msg)
+    }
   )
   update_el_collapse(
     session,
@@ -152,7 +172,11 @@ test_that("update_el_collapse: before_collapse is set, and NA unsets it", {
     ns = function(x) x,
     sendCustomMessage = function(type, msg) sent <<- msg
   )
-  update_el_collapse(session, "c1", before_collapse = JS("function() { return false; }"))
+  update_el_collapse(
+    session,
+    "c1",
+    before_collapse = JS("function() { return false; }")
+  )
   expect_match(sent$beforeCollapse, "return false", fixed = TRUE)
   expect_true("beforeCollapse" %in% sent$.evals)
   update_el_collapse(session, "c1", before_collapse = NA)
