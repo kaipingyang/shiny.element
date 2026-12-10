@@ -37,6 +37,7 @@ el_table_v2(
   scrollbar_always_on = NULL,
   sort_by = NULL,
   sort_state = NULL,
+  selection = FALSE,
   width = NULL,
   slots = NULL,
   methods = NULL,
@@ -76,7 +77,13 @@ update_el_table_v2(
   h_scrollbar_size = NULL,
   v_scrollbar_size = NULL,
   scrollbar_always_on = NULL,
-  sort_state = NULL
+  sort_state = NULL,
+  selection = NULL,
+  selected = NULL,
+  insert = NULL,
+  replace = NULL,
+  delete = NULL,
+  at = NULL
 )
 }
 \arguments{
@@ -177,6 +184,15 @@ instead of when mouse is placed above the table. Element Plus's
 
 \item{sort_state}{Multiple sort indicator. Element Plus's \code{sort-state}.}
 
+\item{selection}{\code{TRUE} for a checkbox column first, as Element's own
+table-v2 example draws one: rows ticked by their \code{row_key} (Element's
+default \code{id}), the header's checkbox ticking every row. With tree data
+(\code{children}), a parent ticks and unticks its rows and shows them all or
+some ticked. The ticked keys are reported as
+\verb{input$<id>_selection_change} -- a parent whose rows are all ticked
+among them, as Element's tree reports checked keys -- and stay ticked
+when \code{data} is replaced; \code{update_el_table_v2(selected =)} sets them.}
+
 \item{width}{Component width, as a CSS unit.}
 
 \item{slots}{Named list of Element slot contents: \code{cell}, \code{header},
@@ -205,6 +221,17 @@ is called with \code{report} and the event's arguments; \code{report(name, value
 
 \item{session}{Shiny session; the current one by default, as for
 \code{\link[shiny:updateTextInput]{shiny::updateTextInput()}}.}
+
+\item{selected}{The keys of the rows to tick, with \code{selection = TRUE};
+\code{character(0)} unticks them all.}
+
+\item{insert, replace}{Rows, as for \code{data}: a data.frame, a list of rows,
+or one row as a named list.}
+
+\item{delete}{The keys of the rows to delete.}
+
+\item{at}{For \code{replace}, the keys of the rows it changes, one for each
+row; for \code{insert}, the key of the row the new rows go before.}
 }
 \value{
 A Shiny UI element.
@@ -215,6 +242,8 @@ A table drawing only the rows and columns in view, for very large data.
 \section{Shiny inputs}{
 \tabular{lll}{
    Input \tab Reported \tab Value \cr
+   \verb{input$<id>_selection_change} \tab unasked \tab with \code{selection = TRUE}, the ticked rows' keys (\code{row_key}); a parent whose rows are all ticked is among them \cr
+   \verb{input$<id>_cell_edit} \tab unasked \tab an edited cell: \code{list(row, column, value, old)}, \code{row} the row's key \cr
    \verb{input$<id>_column_sort} \tab unasked \tab Invoked when column sorted \cr
    \verb{input$<id>_expanded_rows_change} \tab \code{events = "expanded_rows_change"} \tab Invoked when expanded rows changed \cr
    \verb{input$<id>_end_reached} \tab unasked \tab Invoked when the end of the table is reached. The callback contain the remain distance, it is the usually the scrollbar height. \cr
@@ -247,6 +276,13 @@ is; \code{NA} returns a prop to Element's default. Rows are given as for
 \code{auto_resize} and \code{default_expanded_row_keys}, which Element reads only
 when the table is created, are not here.
 
+Rows change in place by their \code{row_key}, as the table keeps no copy of
+the data on the server: \code{insert} adds rows (at the end, or before the row
+whose key is \code{at}), \code{replace} changes the rows whose keys are \code{at} --
+only the columns it gives, the others kept, so \code{replace = list(title = old)} puts back one refused edit -- and \code{delete} takes the
+keys of the rows to remove. A row is looked for among the children of
+tree data too. One of \code{data}, \code{insert}, \code{replace} and \code{delete} at a time.
+
 \code{update_el_table_v2()} is called for its side effect and returns \code{NULL} invisibly.
 }
 
@@ -256,6 +292,15 @@ el_table_v2(
   data = data.frame(x = 1:10000, y = rnorm(10000)),
   width = 600,
   height = 400
+)
+
+# cells edited in place, rows ticked by their key
+el_table_v2(
+  "tfl",
+  data = data.frame(key = c("a", "b"), title = c("One", "Two")),
+  row_key = "key",
+  selection = TRUE,
+  columns = list(el_table_v2_column("title", "Title", editable = TRUE))
 )
 if (interactive()) {
   # inside a server function

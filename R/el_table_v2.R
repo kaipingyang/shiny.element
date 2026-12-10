@@ -71,6 +71,14 @@
 #'   `scrollbar-always-on`.
 #' @param sort_by Sort indicator. Element Plus's `sort-by`.
 #' @param sort_state Multiple sort indicator. Element Plus's `sort-state`.
+#' @param selection `TRUE` for a checkbox column first, as Element's own
+#'   table-v2 example draws one: rows ticked by their `row_key` (Element's
+#'   default `id`), the header's checkbox ticking every row. With tree data
+#'   (`children`), a parent ticks and unticks its rows and shows them all or
+#'   some ticked. The ticked keys are reported as
+#'   `input$<id>_selection_change` -- a parent whose rows are all ticked
+#'   among them, as Element's tree reports checked keys -- and stay ticked
+#'   when `data` is replaced; `update_el_table_v2(selected =)` sets them.
 #' @param width Component width, as a CSS unit.
 #' @param slots Named list of Element slot contents: `cell`, `header`,
 #'   `header-cell`, `row`, `footer`, `empty`, `overlay`. A scoped slot is
@@ -96,6 +104,15 @@
 #'   data = data.frame(x = 1:10000, y = rnorm(10000)),
 #'   width = 600,
 #'   height = 400
+#' )
+#'
+#' # cells edited in place, rows ticked by their key
+#' el_table_v2(
+#'   "tfl",
+#'   data = data.frame(key = c("a", "b"), title = c("One", "Two")),
+#'   row_key = "key",
+#'   selection = TRUE,
+#'   columns = list(el_table_v2_column("title", "Title", editable = TRUE))
 #' )
 #' @section Binding:
 #' `r .el_args_md("el_table_v2")`
@@ -133,6 +150,7 @@ el_table_v2 <- function(
   scrollbar_always_on = NULL,
   sort_by = NULL,
   sort_state = NULL,
+  selection = FALSE,
   width = NULL,
   slots = NULL,
   methods = NULL,
@@ -218,13 +236,42 @@ el_table_v2 <- function(
     ),
     rename = c(table_v2_width = "width")
   )
+  # The selection column and editable columns (inst/js/el-table-v2.js):
+  # the columns Element is given are the user's, drawn through
+  # shinyElementColumns, bound after the optional props so it wins; the
+  # ticked keys and the cell being edited are the component's own.
+  attrs <- c(attrs, list(":columns" = "shinyElementColumns"))
+  own <- list(
+    selection = .vue_flag(selection),
+    selectedKeys = list(),
+    editing = NULL
+  )
+  computed <- list(
+    shinyElementColumns = JS(sprintf(
+      "function() { return window.shinyElement.tableV2Columns(this, this.columns, '%s'); }",
+      ns_id
+    ))
+  )
+  receive <- list(
+    # the field update_el_table_v2()'s rows are found by
+    shinyVueRowKey = JS("function() { return this.rowKey || 'id'; }"),
+    shinyVueReceive = JS(sprintf(
+      paste0(
+        "function(data) { if ('selected' in data) { ",
+        "window.shinyElement.tableV2Select(this, data.selected, '%s'); ",
+        "delete data.selected; } return data; }"
+      ),
+      ns_id
+    ))
+  )
   if (!isTRUE(auto_resize)) {
     return(el_widget(
       id = ns_id,
       markup = htmltools::tag("el-table-v2", attrs),
-      data = list(),
+      data = own,
       props = props,
-      methods = c(events$methods, methods),
+      methods = c(events$methods, methods, receive),
+      computed = computed,
       width = width,
       slots = slots
     ))
@@ -257,9 +304,10 @@ el_table_v2 <- function(
       "el-auto-resizer",
       list(htmltools::tag("template", list("v-slot:default" = "size", table)))
     ),
-    data = c(props$data, filled$data),
+    data = c(props$data, filled$data, own),
     props = props,
-    methods = c(events$methods, methods, filled$methods),
+    methods = c(events$methods, methods, filled$methods, receive),
+    computed = computed,
     watch = filled$watch,
     dependency = filled$dependencies,
     width = width
@@ -277,7 +325,22 @@ el_table_v2 <- function(
 #' `auto_resize` and `default_expanded_row_keys`, which Element reads only
 #' when the table is created, are not here.
 #'
+#' Rows change in place by their `row_key`, as the table keeps no copy of
+#' the data on the server: `insert` adds rows (at the end, or before the row
+#' whose key is `at`), `replace` changes the rows whose keys are `at` --
+#' only the columns it gives, the others kept, so `replace =
+#' list(title = old)` puts back one refused edit -- and `delete` takes the
+#' keys of the rows to remove. A row is looked for among the children of
+#' tree data too. One of `data`, `insert`, `replace` and `delete` at a time.
+#'
 #' `update_el_table_v2()` is called for its side effect and returns `NULL` invisibly.
+#' @param selected The keys of the rows to tick, with `selection = TRUE`;
+#'   `character(0)` unticks them all.
+#' @param insert,replace Rows, as for `data`: a data.frame, a list of rows,
+#'   or one row as a named list.
+#' @param delete The keys of the rows to delete.
+#' @param at For `replace`, the keys of the rows it changes, one for each
+#'   row; for `insert`, the key of the row the new rows go before.
 #' @param session Shiny session; the current one by default, as for
 #'   [shiny::updateTextInput()].
 #' @examples
@@ -321,9 +384,16 @@ update_el_table_v2 <- function(
   h_scrollbar_size = NULL,
   v_scrollbar_size = NULL,
   scrollbar_always_on = NULL,
-  sort_state = NULL
+  sort_state = NULL,
+  selection = NULL,
+  selected = NULL,
+  insert = NULL,
+  replace = NULL,
+  delete = NULL,
+  at = NULL
 ) {
   .vue_check_session(session)
+  edit <- .el_table_v2_edit(data, insert, replace, delete, at)
   props <- mget(
     c(
       "cache",
@@ -378,6 +448,79 @@ update_el_table_v2 <- function(
     # an array in Element Plus, even of one key: jsonlite would write "a"
     msg$expandedRowKeys <- as.list(expanded_row_keys)
   }
+  if (!is.null(selection)) {
+    msg$selection <- .vue_flag(selection)
+  }
+  if (!is.null(selected)) {
+    msg$selected <- as.list(selected)
+  }
+  if (!is.null(edit)) {
+    msg[[".edit"]] <- edit
+  }
   .vue_send_update(session, msg)
   invisible(NULL)
+}
+
+#' An update's rows, changed by key
+#'
+#' Checks `update_el_table_v2()`'s `insert`, `replace`, `delete` and `at`
+#' and makes the bridge's `.edit` of them: by the table's `row_key`, in the
+#' tree under `children`, a replaced row merged into the one it changes.
+#' The key field is the table's own `rowKey`, known in the browser: `key =
+#' TRUE` asks the component for it (`shinyVueRowKey()`), and `atKeys` says
+#' `at` holds keys, not positions.
+#'
+#' @param data,insert,replace,delete,at As [update_el_table_v2()] takes them.
+#' @return The `.edit`, or `NULL`.
+#' @noRd
+.el_table_v2_edit <- function(data, insert, replace, delete, at) {
+  given <- c(
+    insert = !is.null(insert),
+    replace = !is.null(replace),
+    delete = !is.null(delete)
+  )
+  if (!any(given)) {
+    if (!is.null(at)) {
+      stop("`at` goes with `insert` or `replace`.", call. = FALSE)
+    }
+    return(NULL)
+  }
+  if (sum(given) > 1L || !is.null(data)) {
+    stop(
+      "Give one of `data`, `insert`, `replace` and `delete` at a time.",
+      call. = FALSE
+    )
+  }
+  op <- names(given)[given]
+  rows <- switch(op, insert = insert, replace = replace, delete = NULL)
+  if (!is.null(rows)) {
+    if (is.data.frame(rows)) {
+      rows <- .vue_rows(rows)
+    } else if (is.list(rows) && !is.null(names(rows))) {
+      rows <- list(rows)
+    }
+  }
+  if (op == "replace" && length(at) != length(rows)) {
+    stop(
+      "`replace` has ",
+      length(rows),
+      " rows for ",
+      length(at),
+      " keys in `at`.",
+      call. = FALSE
+    )
+  }
+  if (op == "insert" && length(at) > 1L) {
+    stop("`at` is one key: the row the new rows go before.", call. = FALSE)
+  }
+  list(
+    op = op,
+    field = "data",
+    rows = rows,
+    at = I(as.list(if (op == "delete") delete else at)),
+    key = TRUE,
+    atKeys = TRUE,
+    merge = op == "replace",
+    children = "children"
+  )
 }

@@ -517,6 +517,7 @@ el_locales <- function() {
     src = .vue_file("js"),
     script = c(
       "el-events.js",
+      "el-table-v2.js",
       "el-collapse-binding.js",
       "el-tabs-binding.js",
       "el-overlay-binding.js"

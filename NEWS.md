@@ -2,6 +2,18 @@
 
 ## New features
 
+* `el_table_v2()` edits cells, ticks rows and changes rows by key, as
+  Element's own table-v2 examples build them with cell renderers, so they
+  need no JavaScript: `el_table_v2_column(editable =, editor =)` (as
+  `el_table_column()`'s, reported as `input$<id>_cell_edit` by the row's
+  key), `selection = TRUE` (the ticked keys in
+  `input$<id>_selection_change`, kept when the data is replaced; with tree
+  data a parent ticks its rows and shows them half ticked, and is reported
+  when all are, as Element's tree), and `update_el_table_v2(insert =,
+  replace =, delete =, at =, selected =)` by `row_key` -- `replace`
+  changing only the columns it gives, in a tree too. At 5000 rows an edit,
+  a tick or a row from the server takes 13 to 94 ms.
+
 * `el_select()`'s options are one list, as upstream's grouped select
   iterates them: a group is an item with `options` of its own. So a
   `v_bind()` of `choices` takes groups too, Element's

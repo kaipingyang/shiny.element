@@ -1485,6 +1485,11 @@
   // sent whole. `nameOf` gives the field's name in the instance (a folded
   // component's are renamed), or null. A component that has to know --
   // a table renumbering its selection -- gets shinyVueEdited(edit).
+  // By key, an edit may also say `merge` (a replaced row's fields go into
+  // the row, the rest kept), `children` (the field holding a row's rows: a
+  // tree, searched through), `atKeys` (`at` holds keys, not positions), and
+  // `key: true` (the field the component keys its rows by, from its
+  // shinyVueRowKey()).
   function applyEdits(vm, data, nameOf, id) {
     var e = data['.edit'];
     if (e) {
@@ -1494,6 +1499,10 @@
         warn('update: "' + e.field + '" is not a list of "' + id + '"; the edit was ignored');
       } else {
         var rows = e.rows || [], at = e.at === null || e.at === undefined ? [] : [].concat(e.at);
+        // key: true -- the field the component keys its rows by, as it says
+        if (e.key === true) {
+          e.key = (typeof vm.shinyVueRowKey === 'function' && vm.shinyVueRowKey(e.field)) || 'id';
+        }
         var find = function(v) {
           for (var i = 0; i < list.length; i++) {
             if (list[i] && String(list[i][e.key]) === String(v)) return i;
@@ -1501,8 +1510,52 @@
           return -1;
         };
         if (e.op === 'insert') {
-          var i0 = at.length ? at[0] - 1 : list.length;
+          // before the row with the key `at`, or at a position
+          var i0 = !at.length ? list.length : e.atKeys ? find(at[0]) : at[0] - 1;
+          if (i0 < 0) i0 = list.length;
           list.splice.apply(list, [i0, 0].concat(rows));
+        } else if (e.key && (e.merge || e.children) && e.op !== 'insert') {
+          // by key, in a tree (`children` names the rows under a row), and
+          // merged (only the fields given change): the row is replaced by
+          // a copy, and each row above it by a copy holding the new rows,
+          // so no list or row the component was given is changed in place
+          var pathOf = function(rs, v) {
+            for (var i = 0; i < rs.length; i++) {
+              if (rs[i] && String(rs[i][e.key]) === String(v)) return [i];
+              var sub = e.children && rs[i] && rs[i][e.children];
+              var p = Array.isArray(sub) ? pathOf(sub, v) : null;
+              if (p) return [i].concat(p);
+            }
+            return null;
+          };
+          // the rows at the end of the path: replaced by `by`, [] deletes
+          var rebuild = function(rs, p, by) {
+            var out = rs.slice(), old = rs[p[0]];
+            if (p.length === 1) {
+              out.splice.apply(out, [p[0], 1].concat(by(old)));
+              return out;
+            }
+            var copy = Object.assign({}, old);
+            copy[e.children] = rebuild(old[e.children], p.slice(1), by);
+            out.splice(p[0], 1, copy);
+            return out;
+          };
+          var targets = e.op === 'delete' ? at : rows;
+          targets.forEach(function(r, k) {
+            // a replaced row's key: `at`'s, or its own
+            var v = e.op === 'delete' ? r : at.length ? at[k] : r[e.key], path = pathOf(list, v);
+            if (!path) {
+              if (e.op === 'replace' && !e.merge) list.push(r);
+              else warn('update: no row of "' + id + '" has ' + e.key + ' ' + v + '; the row was not changed');
+              return;
+            }
+            var next = rebuild(list, path, function(old) {
+              return e.op === 'delete' ? [] : [e.merge ? Object.assign({}, old, r) : r];
+            });
+            // only the top row on the path changed: splice that one
+            if (next.length < list.length) list.splice(path[0], 1);
+            else list.splice(path[0], 1, next[path[0]]);
+          });
         } else if (e.op === 'replace') {
           rows.forEach(function(r, k) {
             if (e.key) {

@@ -155,7 +155,9 @@ SPEC = {
             "header-contextmenu": "`list(column, label)`",
             "header-dragend": "`list(column, width, previous_width)`",
             "scroll": "`list(scroll_left, scroll_top)`, at most every 200 ms"}),
-    "el_table_v2": ("table-v2", "TableV2", {},
+    "el_table_v2": ("table-v2", "TableV2", {
+        "selection_change": "with `selection = TRUE`, the ticked rows' keys (`row_key`); a parent whose rows are all ticked is among them",
+        "cell_edit": "an edited cell: `list(row, column, value, old)`, `row` the row's key"},
                     ["column-sort", "expanded-rows-change", "end-reached", "scroll", "rows-rendered",
                      "row-expand"], ["column-sort", "end-reached"], {
                         "scroll": "at most every 200 ms", "rows-rendered": "at most every 200 ms"}),

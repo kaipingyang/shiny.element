@@ -21,7 +21,9 @@ el_table_v2_column(
   header_class = NULL,
   style = NULL,
   cell_renderer = NULL,
-  header_cell_renderer = NULL
+  header_cell_renderer = NULL,
+  editable = NULL,
+  editor = NULL
 )
 }
 \arguments{
@@ -53,6 +55,18 @@ yours to reorder.}
 
 \item{cell_renderer, header_cell_renderer}{\code{\link[=JS]{JS()}} functions drawing a cell
 and the header cell, returning Vue's \code{h()}.}
+
+\item{editable}{Whether the column's cells are edited in place, and with
+what: \code{TRUE} or \code{"input"} for text, \code{"number"}, \code{"select"} or \code{"date"}
+-- Element's input, input-number, select and date picker, as
+\code{\link[=el_table_column]{el_table_column()}}'s. A double-click opens the editor; Enter, leaving
+it or a choice commits, Escape cancels. The edit shows at once and is
+reported as \verb{input$<id>_cell_edit}, \code{list(row, column, value, old)},
+\code{row} being the row's \code{row_key}; to refuse it, put the old value back
+with \code{update_el_table_v2(replace =, at =)}. Not with \code{cell_renderer}.}
+
+\item{editor}{The editor's props, under Element's names in snake_case:
+\code{list(min = 0, precision = 2)} for a number, \code{list(choices = c("a", "b"))} for a select.}
 }
 \value{
 A column, for \code{el_table_v2(columns =)}.
