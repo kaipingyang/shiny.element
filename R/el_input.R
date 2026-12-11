@@ -9,7 +9,8 @@
 #' @param placeholder Placeholder text. `NULL` means no placeholder attribute.
 #' @param type Input type: `"text"` (default), `"textarea"`, `"password"`.
 #' @param size Size: `"large"`, `"default"` or `"small"`; `NULL` follows the form or the page.
-#' @param disabled Whether the input is disabled. Default `FALSE`.
+#' @param disabled Whether the input is disabled. `NULL`, the default, leaves it
+#'   to Element: not disabled, or the enclosing form's `disabled`.
 #' @param readonly Whether the input is read-only. Default `FALSE`.
 #' @param clearable Whether to show a clear button. Default `FALSE`.
 #' @param show_password Whether to show the password toggle icon.
@@ -124,7 +125,7 @@ el_input <- function(
   placeholder = NULL,
   type = "text",
   size = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   readonly = FALSE,
   clearable = FALSE,
   show_password = FALSE,
@@ -178,7 +179,6 @@ el_input <- function(
   input_attrs <- list(
     "v-model" = "value",
     ":type" = "type",
-    ":disabled" = "disabled",
     ":readonly" = "readonly",
     ":clearable" = "clearable",
     ":show-password" = "showPassword",
@@ -203,7 +203,6 @@ el_input <- function(
   vue_data <- list(
     value = value,
     type = type,
-    disabled = disabled,
     readonly = readonly,
     clearable = clearable,
     showPassword = show_password,
@@ -216,6 +215,7 @@ el_input <- function(
   # Conditional data fields (only add when not NULL)
   el_widget(
     props = .el_props(list(
+      disabled = disabled,
       size = size,
       placeholder = placeholder,
       maxlength = maxlength,

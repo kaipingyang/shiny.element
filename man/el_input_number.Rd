@@ -14,7 +14,7 @@ el_input_number(
   step_strictly = FALSE,
   precision = NULL,
   size = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   controls = TRUE,
   controls_position = "",
   placeholder = NULL,
@@ -92,7 +92,8 @@ auto.}
 
 \item{size}{Size: \code{"large"}, \code{"default"} or \code{"small"}; \code{NULL} follows the form or the page.}
 
-\item{disabled}{Whether the component is disabled. Default \code{FALSE}.}
+\item{disabled}{Whether the component is disabled. \code{NULL}, the default,
+leaves it to Element: not disabled, or the enclosing form's \code{disabled}.}
 
 \item{controls}{Whether to show the +/- control buttons. Default \code{TRUE}.}
 

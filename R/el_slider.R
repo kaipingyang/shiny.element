@@ -11,7 +11,8 @@
 #' @param max Maximum value. Default `100`.
 #' @param step Step size. Default `1`.
 #' @param range Whether to enable range selection. Default `FALSE`.
-#' @param disabled Whether the slider is disabled. Default `FALSE`.
+#' @param disabled Whether the slider is disabled. `NULL`, the default, leaves
+#'   it to Element: not disabled, or the enclosing form's `disabled`.
 #' @param show_input Whether to display a numeric input box beside the slider
 #'   (non-range mode only). Default `FALSE`.
 #' @param show_stops Whether to display stop markers at each step. Default `FALSE`.
@@ -102,7 +103,7 @@ el_slider <- function(
   max = 100,
   step = 1,
   range = FALSE,
-  disabled = FALSE,
+  disabled = NULL,
   show_input = FALSE,
   show_stops = FALSE,
   show_tooltip = TRUE,
@@ -154,7 +155,6 @@ el_slider <- function(
     ":max" = "max",
     ":step" = "step",
     ":range" = "range",
-    ":disabled" = "disabled",
     ":show-input" = "showInput",
     ":show-stops" = "showStops",
     ":show-tooltip" = "showTooltip",
@@ -188,7 +188,6 @@ el_slider <- function(
     max = max,
     step = step,
     range = range,
-    disabled = disabled,
     showInput = show_input,
     showStops = show_stops,
     showTooltip = show_tooltip,
@@ -197,6 +196,7 @@ el_slider <- function(
 
   el_widget(
     props = .el_props(list(
+      disabled = disabled,
       # a vertical slider needs a height; Element has none of its own
       height = if (!is.null(height)) {
         height

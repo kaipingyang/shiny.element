@@ -11,7 +11,7 @@ el_input(
   placeholder = NULL,
   type = "text",
   size = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   readonly = FALSE,
   clearable = FALSE,
   show_password = FALSE,
@@ -106,7 +106,8 @@ update_el_input(
 
 \item{size}{Size: \code{"large"}, \code{"default"} or \code{"small"}; \code{NULL} follows the form or the page.}
 
-\item{disabled}{Whether the input is disabled. Default \code{FALSE}.}
+\item{disabled}{Whether the input is disabled. \code{NULL}, the default, leaves it
+to Element: not disabled, or the enclosing form's \code{disabled}.}
 
 \item{readonly}{Whether the input is read-only. Default \code{FALSE}.}
 

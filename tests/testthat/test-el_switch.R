@@ -91,10 +91,10 @@ test_that("el_switch: @change binding present", {
   expect_match(html, '@change')
 })
 
-test_that("el_switch: :disabled binding present", {
-  sw <- el_switch("sw1", session = NULL)
-  html <- render_html(sw)
-  expect_match(html, ':disabled')
+test_that("el_switch: disabled is Element's optional prop, unset by default", {
+  spec <- vue_spec_of(el_switch("sw1"))
+  expect_equal(spec$optional$switch$disabled, "disabled")
+  expect_null(spec$options$data$disabled)
 })
 
 test_that("el_switch: :active-text binding present", {

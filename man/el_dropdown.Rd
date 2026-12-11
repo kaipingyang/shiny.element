@@ -15,7 +15,7 @@ el_dropdown(
   split_button = FALSE,
   hide_on_click = TRUE,
   placement = "bottom-end",
-  disabled = FALSE,
+  disabled = NULL,
   show_timeout = NULL,
   hide_timeout = NULL,
   tabindex = NULL,
@@ -102,7 +102,8 @@ Default \code{TRUE}.}
 \item{placement}{Dropdown placement: \code{"bottom-end"} (default), \code{"bottom"},
 \code{"bottom-start"}, \code{"top"}, \code{"top-start"}, \code{"top-end"}.}
 
-\item{disabled}{Whether the entire dropdown is disabled. Default \code{FALSE}.}
+\item{disabled}{Whether the entire dropdown is disabled. \code{NULL}, the default,
+leaves it to Element: not disabled.}
 
 \item{show_timeout}{Delay in ms before the menu appears, for \code{trigger = "hover"}.}
 

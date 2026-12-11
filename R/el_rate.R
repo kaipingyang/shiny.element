@@ -5,7 +5,8 @@
 #' @param id Rate ID. Auto-generated UUID if `NULL`.
 #' @param value Initial rating value. Default `0`.
 #' @param max Maximum number of stars. Default `5`.
-#' @param disabled Read-only display mode. Default `FALSE`.
+#' @param disabled Read-only display mode. `NULL`, the default, leaves it to
+#'   Element: not disabled, or the enclosing form's `disabled`.
 #' @param allow_half Whether to allow half-star selection. Default `FALSE`.
 #' @param show_text Whether to show descriptive text beside the stars. Uses the
 #'   `texts` vector. Default `FALSE`.
@@ -68,7 +69,7 @@ el_rate <- function(
   id = NULL,
   value = 0,
   max = 5L,
-  disabled = FALSE,
+  disabled = NULL,
   allow_half = FALSE,
   show_text = FALSE,
   show_score = FALSE,
@@ -109,7 +110,6 @@ el_rate <- function(
   rate_attrs <- list(
     "v-model" = "value",
     ":max" = "max",
-    ":disabled" = "disabled",
     ":allow-half" = "allowHalf",
     ":show-text" = "showText",
     ":show-score" = "showScore",
@@ -125,6 +125,7 @@ el_rate <- function(
 
   el_widget(
     props = .el_props(list(
+      disabled = disabled,
       texts = texts,
       colors = colors,
       void_color = void_color,
@@ -152,7 +153,6 @@ el_rate <- function(
     data = list(
       value = value,
       max = max,
-      disabled = disabled,
       allowHalf = allow_half,
       showText = show_text,
       showScore = show_score,

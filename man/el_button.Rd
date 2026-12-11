@@ -15,7 +15,7 @@ el_button(
   circle = FALSE,
   loading = FALSE,
   task = FALSE,
-  disabled = FALSE,
+  disabled = NULL,
   icon = NULL,
   native_type = "button",
   autofocus = FALSE,
@@ -89,7 +89,8 @@ bound to an \link[shiny:ExtendedTask]{shiny::ExtendedTask} with \code{\link[bsli
 until the task is. \verb{input$<id>} counts the clicks, as for any button.
 Default \code{FALSE}.}
 
-\item{disabled}{Whether the button is disabled. Default \code{FALSE}.}
+\item{disabled}{Whether the button is disabled. \code{NULL}, the default, leaves
+it to Element: not disabled, or the enclosing form's \code{disabled}.}
 
 \item{icon}{Either an Element icon class name such as \code{"el-icon-search"},
 which Element renders itself and \code{\link[=update_el_button]{update_el_button()}} can change, or a tag

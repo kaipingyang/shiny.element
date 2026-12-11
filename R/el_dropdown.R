@@ -26,7 +26,8 @@
 #'   Default `TRUE`.
 #' @param placement Dropdown placement: `"bottom-end"` (default), `"bottom"`,
 #'   `"bottom-start"`, `"top"`, `"top-start"`, `"top-end"`.
-#' @param disabled Whether the entire dropdown is disabled. Default `FALSE`.
+#' @param disabled Whether the entire dropdown is disabled. `NULL`, the default,
+#'   leaves it to Element: not disabled.
 #' @param append_to Which element the dropdown CONTENT appends to. Element
 #'   Plus's `append-to` (CSSSelector / HTMLElement).
 #' @param button_props Props for the button component, refer to Button
@@ -110,7 +111,7 @@ el_dropdown <- function(
   split_button = FALSE,
   hide_on_click = TRUE,
   placement = "bottom-end",
-  disabled = FALSE,
+  disabled = NULL,
   show_timeout = NULL,
   hide_timeout = NULL,
   tabindex = NULL,
@@ -186,7 +187,6 @@ el_dropdown <- function(
     ":trigger" = "trigger",
     ":hide-on-click" = "hideOnClick",
     ":placement" = "placement",
-    ":disabled" = "disabled",
     ":split-button" = "splitButton",
     "@command" = "handleCommand"
   )
@@ -203,7 +203,6 @@ el_dropdown <- function(
     trigger = trigger,
     hideOnClick = hide_on_click,
     placement = placement,
-    disabled = disabled,
     splitButton = split_button,
     count = 0L
   )
@@ -245,6 +244,7 @@ el_dropdown <- function(
 
   el_widget(
     props = .el_props(list(
+      disabled = disabled,
       type = type,
       size = size,
       show_timeout = show_timeout,

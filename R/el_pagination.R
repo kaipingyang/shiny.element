@@ -13,7 +13,8 @@
 #'   Default `"total, sizes, prev, pager, next, jumper"`.
 #' @param background Whether to use background colour on page buttons. Default `FALSE`.
 #' @param small Whether to use compact (small) mode. Default `FALSE`.
-#' @param disabled Whether the pagination is disabled. Default `FALSE`.
+#' @param disabled Whether the pagination is disabled. `NULL`, the default,
+#'   leaves it to Element: not disabled.
 #' @param pager_count Number of pager buttons to show. Default `7`.
 #' @param append_size_to Which element the size dropdown appends to. Element
 #'   Plus's `append-size-to` (string).
@@ -99,7 +100,7 @@ el_pagination <- function(
   layout = "total, sizes, prev, pager, next, jumper",
   background = FALSE,
   small = FALSE,
-  disabled = FALSE,
+  disabled = NULL,
   pager_count = 7,
   prev_text = NULL,
   next_text = NULL,
@@ -138,7 +139,6 @@ el_pagination <- function(
     ":layout" = "layout",
     ":background" = "background",
     ":small" = "small",
-    ":disabled" = "disabled",
     ":pager-count" = "pagerCount",
     "@current-change" = "handlePageChange",
     "@size-change" = "handleSizeChange"
@@ -168,12 +168,12 @@ el_pagination <- function(
     layout = layout,
     background = background,
     small = small,
-    disabled = disabled,
     pagerCount = pager_count
   )
 
   el_widget(
     props = .el_props(list(
+      disabled = disabled,
       prev_text = prev_text,
       next_text = next_text,
       hide_on_single_page = hide_on_single_page,

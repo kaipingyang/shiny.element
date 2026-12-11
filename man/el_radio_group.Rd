@@ -9,7 +9,7 @@ el_radio_group(
   id = NULL,
   choices = NULL,
   selected = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   size = NULL,
   button = FALSE,
   fill = NULL,
@@ -68,7 +68,8 @@ Or \code{\link[=v_bind]{v_bind()}} of an expression giving Element's records, \v
 \code{selected} is Shiny's name, \code{value} Element's (its \code{v-model}); give
 either.}
 
-\item{disabled}{Whether the entire group is disabled. Default \code{FALSE}.}
+\item{disabled}{Whether the entire group is disabled. \code{NULL}, the default,
+leaves it to Element: not disabled, or the enclosing form's \code{disabled}.}
 
 \item{size}{Size: \code{"large"}, \code{"default"} or \code{"small"}; \code{NULL} follows the form or the page.
 Only affects button-style radios (\code{button = TRUE}).}

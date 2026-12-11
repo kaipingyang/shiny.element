@@ -1678,11 +1678,29 @@
   // shinyjs::disable() sets `disabled` on the element it is given, which is
   // the host. A component's own `disabled` field is what it draws from, so
   // carry the attribute over.
+  // Enabled again, the field goes back to what it was before -- often unset,
+  // so that the component follows what is around it again (a form's
+  // disabled, which an explicit false would override) -- not to
+  // false. Kept on the host, which outlives a nested component's instance.
   function watchDisabled(host, vm) {
     if (typeof MutationObserver === 'undefined' || !('disabled' in vm.$data)) return;
+    var apply = function() {
+      var on = host.hasAttribute('disabled');
+      if (on && !host._svDisabledByAttr) {
+        host._svDisabledByAttr = true;
+        host._svDisabledBefore = vm.disabled;
+        vm.disabled = true;
+      } else if (!on && host._svDisabledByAttr) {
+        host._svDisabledByAttr = false;
+        vm.disabled = host._svDisabledBefore;
+      }
+    };
     // disabled before it mounted -- shinyjs::disabled() in the UI
-    if (host.hasAttribute('disabled')) vm.disabled = true;
-    var obs = new MutationObserver(function() { vm.disabled = host.hasAttribute('disabled'); });
+    if (host.hasAttribute('disabled')) {
+      if (host._svDisabledByAttr) vm.disabled = true;
+      else apply();
+    }
+    var obs = new MutationObserver(apply);
     obs.observe(host, { attributes: true, attributeFilter: ['disabled'] });
     host._shinyVueObserver = obs;
   }

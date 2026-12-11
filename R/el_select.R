@@ -22,7 +22,8 @@
 #'   (its `v-model`); give either.
 #' @param multiple Whether multiple items can be selected. Default `FALSE`.
 #' @param placeholder Placeholder text shown when nothing is selected.
-#' @param disabled Whether the select is disabled. Default `FALSE`.
+#' @param disabled Whether the select is disabled. `NULL`, the default, leaves
+#'   it to Element: not disabled, or the enclosing form's `disabled`.
 #' @param clearable Whether to show a clear button. Default `FALSE`.
 #' @param filterable Whether typing filters the options. Default `FALSE`.
 #' @param size Size: `"large"`, `"default"` or `"small"`; `NULL` follows the form or the page.
@@ -195,7 +196,7 @@ el_select <- function(
   selected = NULL,
   multiple = FALSE,
   placeholder = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   clearable = FALSE,
   filterable = FALSE,
   size = NULL,
@@ -322,7 +323,6 @@ el_select <- function(
   select_attrs <- list(
     "v-model" = "value",
     ":multiple" = "multiple",
-    ":disabled" = "disabled",
     ":clearable" = "clearable",
     ":filterable" = "filterable",
     ":multiple-limit" = "multipleLimit",
@@ -362,7 +362,6 @@ el_select <- function(
     },
     options = if (bound_choices) choices else .el_select_choices(choices),
     multiple = multiple,
-    disabled = disabled,
     clearable = clearable,
     filterable = filterable,
     multipleLimit = multiple_limit,
@@ -371,6 +370,7 @@ el_select <- function(
   vue_data$remoteMethod <- .vue_or_na(remote_method)
   el_widget(
     props = .el_props(list(
+      disabled = disabled,
       placeholder = placeholder,
       size = size,
       value_key = value_key,

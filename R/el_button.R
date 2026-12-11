@@ -24,7 +24,8 @@
 #'   bound to an [shiny::ExtendedTask] with [bslib::bind_task_button()],
 #'   until the task is. `input$<id>` counts the clicks, as for any button.
 #'   Default `FALSE`.
-#' @param disabled Whether the button is disabled. Default `FALSE`.
+#' @param disabled Whether the button is disabled. `NULL`, the default, leaves
+#'   it to Element: not disabled, or the enclosing form's `disabled`.
 #' @param icon Either an Element icon class name such as `"el-icon-search"`,
 #'   which Element renders itself and [update_el_button()] can change, or a tag
 #'   (for example from [el_icon()]), which is inserted as button content.
@@ -107,7 +108,7 @@ el_button <- function(
   circle = FALSE,
   loading = FALSE,
   task = FALSE,
-  disabled = FALSE,
+  disabled = NULL,
   icon = NULL,
   native_type = "button",
   autofocus = FALSE,
@@ -147,7 +148,6 @@ el_button <- function(
     ":circle" = "circle",
     # a task button is loading from the click until the server is done
     ":loading" = if (isTRUE(task)) "loading || state === 'busy'" else "loading",
-    ":disabled" = "disabled",
     ":native-type" = "native_type",
     "@click" = "handleClick",
     class = class,
@@ -169,6 +169,7 @@ el_button <- function(
 
   el_widget(
     props = .el_props(list(
+      disabled = disabled,
       size = size,
       icon = if (is.character(icon)) icon,
       autofocus = autofocus,
@@ -191,7 +192,6 @@ el_button <- function(
       label = label,
       circle = circle,
       loading = loading,
-      disabled = disabled,
       native_type = native_type,
       count = 0L,
       # a task button's: "busy" from the click until the server says

@@ -8,7 +8,7 @@
 el_color_picker(
   id = NULL,
   value = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   size = NULL,
   show_alpha = FALSE,
   color_format = NULL,
@@ -68,7 +68,8 @@ update_el_color_picker(
 
 \item{value}{Initial colour value (CSS hex/rgb string). \code{NULL} for empty.}
 
-\item{disabled}{Whether the picker is disabled. Default \code{FALSE}.}
+\item{disabled}{Whether the picker is disabled. \code{NULL}, the default, leaves
+it to Element: not disabled, or the enclosing form's \code{disabled}.}
 
 \item{size}{Size: \code{"large"}, \code{"default"} or \code{"small"}; \code{NULL} follows the form or the page.}
 

@@ -15,7 +15,7 @@ el_upload(
   show_file_list = TRUE,
   list_type = "text",
   auto_upload = TRUE,
-  disabled = FALSE,
+  disabled = NULL,
   name = NULL,
   tip = NULL,
   action = NULL,
@@ -97,7 +97,8 @@ them, e.g. \code{".csv,.tsv"} or \code{"image/*"}.}
 
 \item{auto_upload}{Start uploading as soon as files are chosen.}
 
-\item{disabled}{Disable the control.}
+\item{disabled}{Whether the upload is disabled. \code{NULL}, the default, leaves
+it to Element: not disabled, or the enclosing form's \code{disabled}.}
 
 \item{name}{Field name Element posts the file under. Only meaningful with
 \code{action}, where it names the multipart field; it defaults to \code{"file"}

@@ -214,7 +214,8 @@
 #' @param show_file_list Show the list of chosen files.
 #' @param list_type `"text"` (default), `"picture"` or `"picture-card"`.
 #' @param auto_upload Start uploading as soon as files are chosen.
-#' @param disabled Disable the control.
+#' @param disabled Whether the upload is disabled. `NULL`, the default, leaves
+#'   it to Element: not disabled, or the enclosing form's `disabled`.
 #' @param name Field name Element posts the file under. Only meaningful with
 #'   `action`, where it names the multipart field; it defaults to `"file"`
 #'   there. Without `action` the field has no name: Shiny's own file-input
@@ -331,7 +332,7 @@ el_upload <- function(
   show_file_list = TRUE,
   list_type = "text",
   auto_upload = TRUE,
-  disabled = FALSE,
+  disabled = NULL,
   name = NULL,
   tip = NULL,
   action = NULL,
@@ -391,7 +392,6 @@ el_upload <- function(
     ":show-file-list" = "showFileList",
     ":list-type" = "listType",
     ":auto-upload" = "autoUpload",
-    ":disabled" = "disabled",
     # on-success and on-error are props taking a function, not events, so
     # they bind with : rather than @. Written as events they simply never run.
     ":on-success" = "handleSuccess",
@@ -460,7 +460,6 @@ el_upload <- function(
     showFileList = show_file_list,
     listType = list_type,
     autoUpload = auto_upload,
-    disabled = disabled,
     succeeded = list(),
     failed = ""
   )
@@ -499,6 +498,7 @@ el_upload <- function(
   el_widget(
     props = .el_props(
       list(
+        disabled = disabled,
         accept = accept,
         limit = limit,
         data = data,

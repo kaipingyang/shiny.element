@@ -13,7 +13,8 @@
 #'   [el_config_provider(link =)][el_config_provider].
 #' @param target Where the link opens, as an `<a>`'s `target`. Default
 #'   `"_self"`.
-#' @param disabled Whether the link is disabled. Default `FALSE`.
+#' @param disabled Whether the link is disabled. `NULL`, the default, leaves it
+#'   to Element: not disabled.
 #' @param icon Icon class string (e.g. `"el-icon-edit"`). Placed before the
 #'   label. `NULL` for none.
 #' @param id Give the link an id and it reports its clicks, as
@@ -44,7 +45,7 @@ el_link <- function(
   href = NULL,
   type = NULL,
   underline = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   icon = NULL,
   id = NULL,
   ...,
@@ -74,6 +75,7 @@ el_link <- function(
     ns_id <- .vue_ui_id(id, NULL)
     return(el_widget(
       props = .el_props(list(
+        disabled = disabled,
         href = href,
         type = type,
         underline = underline,
@@ -84,7 +86,6 @@ el_link <- function(
         "el-link",
         list(
           ":target" = "target",
-          ":disabled" = "disabled",
           "@click" = "handleClick",
           "{{ text }}"
         )
@@ -92,7 +93,6 @@ el_link <- function(
       data = list(
         text = label,
         target = target,
-        disabled = disabled,
         count = 0L
       ),
       methods = list(
@@ -115,15 +115,15 @@ el_link <- function(
   link_classes <- c(
     "el-link",
     paste0("el-link--", type),
-    if (disabled) "is-disabled",
+    if (isTRUE(disabled)) "is-disabled",
     if (underline == "always") "is-underline",
-    if (underline == "hover" && !disabled) "is-hover-underline"
+    if (underline == "hover" && !isTRUE(disabled)) "is-hover-underline"
   )
 
   a_attrs <- list(
     class = paste(link_classes, collapse = " "),
-    href = if (!disabled && !is.null(href)) href else NULL,
-    target = if (!disabled && !is.null(href)) target else NULL,
+    href = if (!isTRUE(disabled) && !is.null(href)) href else NULL,
+    target = if (!isTRUE(disabled) && !is.null(href)) target else NULL,
     ...
   )
 

@@ -11,7 +11,7 @@ el_select(
   selected = NULL,
   multiple = FALSE,
   placeholder = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   clearable = FALSE,
   filterable = FALSE,
   size = NULL,
@@ -156,7 +156,8 @@ multiple selection. \code{selected} is Shiny's name, \code{value} Element's
 
 \item{placeholder}{Placeholder text shown when nothing is selected.}
 
-\item{disabled}{Whether the select is disabled. Default \code{FALSE}.}
+\item{disabled}{Whether the select is disabled. \code{NULL}, the default, leaves
+it to Element: not disabled, or the enclosing form's \code{disabled}.}
 
 \item{clearable}{Whether to show a clear button. Default \code{FALSE}.}
 

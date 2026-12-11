@@ -13,7 +13,8 @@
 #' @param selected,value Character vector of initially checked values; none
 #'   by default. `selected` is Shiny's name, `value` Element's (its
 #'   `v-model`); give either.
-#' @param disabled Whether the entire group is disabled. Default `FALSE`.
+#' @param disabled Whether the entire group is disabled. `NULL`, the default,
+#'   leaves it to Element: not disabled, or the enclosing form's `disabled`.
 #' @param size `"large"`, `"default"` or `"small"`.
 #' @param min Minimum number of checked items.
 #' @param max Maximum number of checked items.
@@ -79,7 +80,7 @@ el_checkbox_group <- function(
   id = NULL,
   choices = NULL,
   selected = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   size = NULL,
   min = NULL,
   max = NULL,
@@ -145,7 +146,6 @@ el_checkbox_group <- function(
 
   group_attrs <- list(
     "v-model" = "value",
-    ":disabled" = "disabled",
     "@change" = "handleChange"
   )
   group_tag <- htmltools::tag(
@@ -155,11 +155,11 @@ el_checkbox_group <- function(
 
   vue_data <- list(
     value = .vue_array(selected),
-    options = choices,
-    disabled = disabled
+    options = choices
   )
   el_widget(
     props = .el_props(list(
+      disabled = disabled,
       min = min,
       max = max,
       size = size,

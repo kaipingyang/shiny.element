@@ -20,7 +20,8 @@
 #' @param selected,value Initially selected value; nothing by default.
 #'   `selected` is Shiny's name, `value` Element's (its `v-model`); give
 #'   either.
-#' @param disabled Whether the entire group is disabled. Default `FALSE`.
+#' @param disabled Whether the entire group is disabled. `NULL`, the default,
+#'   leaves it to Element: not disabled, or the enclosing form's `disabled`.
 #' @param size Size: `"large"`, `"default"` or `"small"`; `NULL` follows the form or the page.
 #'   Only affects button-style radios (`button = TRUE`).
 #' @param button Whether to render as `<el-radio-button>` (pill/button style)
@@ -94,7 +95,7 @@ el_radio_group <- function(
   id = NULL,
   choices = NULL,
   selected = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   size = NULL,
   button = FALSE,
   fill = NULL,
@@ -154,17 +155,16 @@ el_radio_group <- function(
   # Build el-radio-group attributes
   group_attrs <- list(
     "v-model" = "value",
-    ":disabled" = "disabled",
     "@change" = "handleChange"
   )
   # Build Vue data
   vue_data <- list(
     value = if (is.null(selected)) "" else selected,
-    options = choices,
-    disabled = disabled
+    options = choices
   )
   el_widget(
     props = .el_props(list(
+      disabled = disabled,
       size = size,
       fill = fill,
       text_color = text_color,

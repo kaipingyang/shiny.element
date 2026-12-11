@@ -12,7 +12,8 @@
 #' @param precision Decimal precision (non-negative integer). `NULL` for
 #'   auto.
 #' @param size Size: `"large"`, `"default"` or `"small"`; `NULL` follows the form or the page.
-#' @param disabled Whether the component is disabled. Default `FALSE`.
+#' @param disabled Whether the component is disabled. `NULL`, the default,
+#'   leaves it to Element: not disabled, or the enclosing form's `disabled`.
 #' @param controls Whether to show the +/- control buttons. Default `TRUE`.
 #' @param controls_position Button layout: `""` (default, left-right) or
 #'   `"right"` (both on the right).
@@ -81,7 +82,7 @@ el_input_number <- function(
   step_strictly = FALSE,
   precision = NULL,
   size = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   controls = TRUE,
   controls_position = "",
   placeholder = NULL,
@@ -126,7 +127,6 @@ el_input_number <- function(
     ":max" = "max",
     ":step" = "step",
     ":step-strictly" = "stepStrictly",
-    ":disabled" = "disabled",
     ":controls" = "controls",
     ":controls-position" = "controlsPosition",
     "@change" = "handleChange"
@@ -146,12 +146,12 @@ el_input_number <- function(
     max = js_max,
     step = step,
     stepStrictly = step_strictly,
-    disabled = disabled,
     controls = controls,
     controlsPosition = controls_position
   )
   el_widget(
     props = .el_props(list(
+      disabled = disabled,
       size = size,
       precision = precision,
       placeholder = placeholder,

@@ -9,7 +9,7 @@ el_rate(
   id = NULL,
   value = 0,
   max = 5L,
-  disabled = FALSE,
+  disabled = NULL,
   allow_half = FALSE,
   show_text = FALSE,
   show_score = FALSE,
@@ -74,7 +74,8 @@ update_el_rate(
 
 \item{max}{Maximum number of stars. Default \code{5}.}
 
-\item{disabled}{Read-only display mode. Default \code{FALSE}.}
+\item{disabled}{Read-only display mode. \code{NULL}, the default, leaves it to
+Element: not disabled, or the enclosing form's \code{disabled}.}
 
 \item{allow_half}{Whether to allow half-star selection. Default \code{FALSE}.}
 

@@ -8,7 +8,7 @@
 el_switch(
   id = NULL,
   value = FALSE,
-  disabled = FALSE,
+  disabled = NULL,
   label = NULL,
   label_position = c("top", "left", "right"),
   label_width = NULL,
@@ -75,7 +75,8 @@ update_el_switch(
 
 \item{value}{Initial switch state. Default \code{FALSE}.}
 
-\item{disabled}{Whether the switch is disabled. Default \code{FALSE}.}
+\item{disabled}{Whether the switch is disabled. \code{NULL}, the default, leaves
+it to Element: not disabled, or the enclosing form's \code{disabled}.}
 
 \item{label}{A label shown with the component, as Shiny's inputs have:
 text or a tag. \code{NULL}, the default, shows none. It is the component's

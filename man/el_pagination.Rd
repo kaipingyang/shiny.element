@@ -14,7 +14,7 @@ el_pagination(
   layout = "total, sizes, prev, pager, next, jumper",
   background = FALSE,
   small = FALSE,
-  disabled = FALSE,
+  disabled = NULL,
   pager_count = 7,
   prev_text = NULL,
   next_text = NULL,
@@ -80,7 +80,8 @@ Default \code{"total, sizes, prev, pager, next, jumper"}.}
 
 \item{small}{Whether to use compact (small) mode. Default \code{FALSE}.}
 
-\item{disabled}{Whether the pagination is disabled. Default \code{FALSE}.}
+\item{disabled}{Whether the pagination is disabled. \code{NULL}, the default,
+leaves it to Element: not disabled.}
 
 \item{pager_count}{Number of pager buttons to show. Default \code{7}.}
 

@@ -218,10 +218,14 @@ test_that("el_input: :type binding present", {
   expect_match(html, ":type")
 })
 
-test_that("el_input: :disabled binding present", {
-  inp <- el_input("inp1", session = NULL)
-  html <- render_html(inp)
-  expect_match(html, ":disabled")
+test_that("el_input: disabled is Element's optional prop, unset by default", {
+  # unset, Element's input follows an enclosing form's disabled
+  spec <- vue_spec_of(el_input("inp1"))
+  expect_equal(spec$optional$input$disabled, "disabled")
+  expect_null(spec$options$data$disabled)
+  expect_true(
+    vue_spec_of(el_input("inp1", disabled = TRUE))$options$data$disabled
+  )
 })
 
 test_that("el_input: :clearable binding present", {

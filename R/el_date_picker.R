@@ -21,7 +21,8 @@
 #' @param start_placeholder Placeholder for the start input in range types.
 #' @param end_placeholder Placeholder for the end input in range types.
 #' @param clearable Whether to show the clear button. Default `TRUE`.
-#' @param disabled Whether the picker is disabled. Default `FALSE`.
+#' @param disabled Whether the picker is disabled. `NULL`, the default, leaves
+#'   it to Element: not disabled, or the enclosing form's `disabled`.
 #' @param editable Whether the user can type directly in the input. Default `TRUE`.
 #' @param readonly Whether the picker is read-only. Default `FALSE`.
 #' @param range_separator Separator string displayed between start and end in
@@ -160,7 +161,7 @@ el_date_picker <- function(
   start_placeholder = NULL,
   end_placeholder = NULL,
   clearable = TRUE,
-  disabled = FALSE,
+  disabled = NULL,
   editable = TRUE,
   readonly = FALSE,
   range_separator = "-",
@@ -242,7 +243,6 @@ el_date_picker <- function(
     ":type" = "type",
     ":value-format" = "valueFormat",
     ":clearable" = "clearable",
-    ":disabled" = "disabled",
     ":editable" = "editable",
     ":readonly" = "readonly",
     ":range-separator" = "rangeSeparator",
@@ -263,7 +263,6 @@ el_date_picker <- function(
     type = type,
     valueFormat = value_format,
     clearable = clearable,
-    disabled = disabled,
     editable = editable,
     readonly = readonly,
     rangeSeparator = range_separator
@@ -271,6 +270,7 @@ el_date_picker <- function(
   el_widget(
     props = .el_props(
       list(
+        disabled = disabled,
         # Dates in Element Plus, text from R: .el_props() has $elDate
         # (el-events.js) convert them
         default_value = default_value,

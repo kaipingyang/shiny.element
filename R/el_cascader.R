@@ -16,7 +16,8 @@
 #'   the server loads each column: see "Shiny inputs".
 #' @param clearable Whether clearable
 #' @param filterable Whether filterable (searchable)
-#' @param disabled Whether disabled
+#' @param disabled Whether the cascader is disabled. `NULL`, the default, leaves
+#'   it to Element: not disabled, or the enclosing form's `disabled`.
 #' @param size Size of cascader: `"large"`, `"default"` or `"small"`.
 #' @param show_all_levels Whether to show all levels in input
 #' @param collapse_tags Whether to collapse tags in multiple mode
@@ -186,7 +187,7 @@ el_cascader <- function(
   props = NULL,
   clearable = FALSE,
   filterable = FALSE,
-  disabled = FALSE,
+  disabled = NULL,
   size = NULL,
   show_all_levels = TRUE,
   collapse_tags = FALSE,
@@ -244,7 +245,6 @@ el_cascader <- function(
     ":placeholder" = "placeholder",
     ":clearable" = "clearable",
     ":filterable" = "filterable",
-    ":disabled" = "disabled",
     ":show-all-levels" = "showAllLevels",
     ":collapse-tags" = "collapseTags",
     ":separator" = "separator",
@@ -272,7 +272,6 @@ el_cascader <- function(
     placeholder = placeholder,
     clearable = clearable,
     filterable = filterable,
-    disabled = disabled,
     showAllLevels = show_all_levels,
     collapseTags = collapse_tags,
     separator = separator,
@@ -281,6 +280,7 @@ el_cascader <- function(
   vue_data$props <- .vue_or_na(props)
   el_widget(
     props = .el_props(list(
+      disabled = disabled,
       size = size,
       popper_class = popper_class,
       filter_method = filter_method,

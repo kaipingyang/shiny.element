@@ -63,6 +63,19 @@
 
 ## Bug fixes
 
+* `disabled` is unset by default in `el_button()`, `el_cascader()`,
+  `el_checkbox_group()`, `el_color_picker()`, `el_date_picker()`,
+  `el_dropdown()`, `el_input()`, `el_input_number()`, `el_link()`,
+  `el_pagination()`, `el_radio_group()`, `el_rate()`, `el_select()`,
+  `el_slider()`, `el_switch()` and `el_upload()`, as Element's
+  `default: undefined` and the other components already had it: a
+  disabled Element form now disables them, where the `false` each sent
+  overrode it. One given `disabled = FALSE` keeps it, as the prop wins
+  upstream. `update_el_*(disabled = NA)` unsets it again, and
+  `shinyjs::enable()` puts back what `disable()` found rather than
+  `false`. A loading `el_switch()` is drawn disabled, as Element's is: the
+  `false` it sent had kept it clickable.
+
 * `el_input_number()`'s infinite bounds are Element's `Infinity`, not
   `1e308`, which yyjsonr wrote inexactly on macOS arm64 (the R CMD check
   failure there); `update_el_input_number(max = Inf)` sent `null`.

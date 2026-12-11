@@ -15,7 +15,7 @@ el_date_picker(
   start_placeholder = NULL,
   end_placeholder = NULL,
   clearable = TRUE,
-  disabled = FALSE,
+  disabled = NULL,
   editable = TRUE,
   readonly = FALSE,
   range_separator = "-",
@@ -141,7 +141,8 @@ a datetime, \code{"YYYY-MM"} for a month, \code{"YYYY"} for a year, and so on.}
 
 \item{clearable}{Whether to show the clear button. Default \code{TRUE}.}
 
-\item{disabled}{Whether the picker is disabled. Default \code{FALSE}.}
+\item{disabled}{Whether the picker is disabled. \code{NULL}, the default, leaves
+it to Element: not disabled, or the enclosing form's \code{disabled}.}
 
 \item{editable}{Whether the user can type directly in the input. Default \code{TRUE}.}
 

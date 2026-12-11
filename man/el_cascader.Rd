@@ -13,7 +13,7 @@ el_cascader(
   props = NULL,
   clearable = FALSE,
   filterable = FALSE,
-  disabled = FALSE,
+  disabled = NULL,
   size = NULL,
   show_all_levels = TRUE,
   collapse_tags = FALSE,
@@ -123,7 +123,8 @@ the server loads each column: see "Shiny inputs".}
 
 \item{filterable}{Whether filterable (searchable)}
 
-\item{disabled}{Whether disabled}
+\item{disabled}{Whether the cascader is disabled. \code{NULL}, the default, leaves
+it to Element: not disabled, or the enclosing form's \code{disabled}.}
 
 \item{size}{Size of cascader: \code{"large"}, \code{"default"} or \code{"small"}.}
 

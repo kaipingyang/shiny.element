@@ -4,7 +4,8 @@
 #'
 #' @param id Color picker ID. Auto-generated UUID if `NULL`.
 #' @param value Initial colour value (CSS hex/rgb string). `NULL` for empty.
-#' @param disabled Whether the picker is disabled. Default `FALSE`.
+#' @param disabled Whether the picker is disabled. `NULL`, the default, leaves
+#'   it to Element: not disabled, or the enclosing form's `disabled`.
 #' @param size Size: `"large"`, `"default"` or `"small"`; `NULL` follows the form or the page.
 #' @param show_alpha Whether to show an alpha channel slider. Default `FALSE`.
 #'   When `TRUE`, the returned value is an `rgba(...)` string.
@@ -65,7 +66,7 @@
 el_color_picker <- function(
   id = NULL,
   value = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   size = NULL,
   show_alpha = FALSE,
   color_format = NULL,
@@ -104,7 +105,6 @@ el_color_picker <- function(
 
   cp_attrs <- list(
     "v-model" = "value",
-    ":disabled" = "disabled",
     ":show-alpha" = "showAlpha",
     "@change" = "handleChange"
   )
@@ -121,12 +121,12 @@ el_color_picker <- function(
   cp_attrs <- c(cp_attrs, events$attrs)
   vue_data <- list(
     value = value,
-    disabled = disabled,
     showAlpha = show_alpha
   )
 
   el_widget(
     props = .el_props(list(
+      disabled = disabled,
       predefine = predefine,
       size = size,
       color_format = color_format,

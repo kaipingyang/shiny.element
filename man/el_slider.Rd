@@ -12,7 +12,7 @@ el_slider(
   max = 100,
   step = 1,
   range = FALSE,
-  disabled = FALSE,
+  disabled = NULL,
   show_input = FALSE,
   show_stops = FALSE,
   show_tooltip = TRUE,
@@ -91,7 +91,8 @@ bound is set to \code{max}.}
 
 \item{range}{Whether to enable range selection. Default \code{FALSE}.}
 
-\item{disabled}{Whether the slider is disabled. Default \code{FALSE}.}
+\item{disabled}{Whether the slider is disabled. \code{NULL}, the default, leaves
+it to Element: not disabled, or the enclosing form's \code{disabled}.}
 
 \item{show_input}{Whether to display a numeric input box beside the slider
 (non-range mode only). Default \code{FALSE}.}

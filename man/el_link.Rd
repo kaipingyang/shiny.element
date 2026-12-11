@@ -10,7 +10,7 @@ el_link(
   href = NULL,
   type = NULL,
   underline = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   icon = NULL,
   id = NULL,
   ...,
@@ -43,7 +43,8 @@ update_el_link(
 \code{"hover"}, or for a link with an \code{id} a config provider's
 \link[=el_config_provider]{el_config_provider(link =)}.}
 
-\item{disabled}{Whether the link is disabled. Default \code{FALSE}.}
+\item{disabled}{Whether the link is disabled. \code{NULL}, the default, leaves it
+to Element: not disabled.}
 
 \item{icon}{Icon class string (e.g. \code{"el-icon-edit"}). Placed before the
 label. \code{NULL} for none.}

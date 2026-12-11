@@ -4,7 +4,8 @@
 #'
 #' @param id Switch ID. Auto-generated UUID if `NULL`.
 #' @param value Initial switch state. Default `FALSE`.
-#' @param disabled Whether the switch is disabled. Default `FALSE`.
+#' @param disabled Whether the switch is disabled. `NULL`, the default, leaves
+#'   it to Element: not disabled, or the enclosing form's `disabled`.
 #' @inheritParams el_widget
 #' @param width Switch width in pixels (integer).
 #' @param active_text Text displayed when switch is on.
@@ -90,7 +91,7 @@
 el_switch <- function(
   id = NULL,
   value = FALSE,
-  disabled = FALSE,
+  disabled = NULL,
   label = NULL,
   label_position = c("top", "left", "right"),
   label_width = NULL,
@@ -132,7 +133,6 @@ el_switch <- function(
 
   switch_attrs <- list(
     "v-model" = "value",
-    ":disabled" = "disabled",
     ":active-text" = "activeText",
     ":inactive-text" = "inactiveText",
     # Element Plus 2.x dropped the colour props for its CSS variables
@@ -149,7 +149,6 @@ el_switch <- function(
 
   vue_data <- list(
     value = value,
-    disabled = disabled,
     activeText = if (is.null(active_text)) "" else active_text,
     inactiveText = if (is.null(inactive_text)) "" else inactive_text,
     activeColor = if (is.null(active_color)) "" else active_color,
@@ -159,6 +158,7 @@ el_switch <- function(
   )
   el_widget(
     props = .el_props(list(
+      disabled = disabled,
       width = width,
       name = name,
       validate_event = validate_event,
