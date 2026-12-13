@@ -6,9 +6,8 @@
 #'
 #' @param id Container ID. Auto-generated if `NULL`.
 #' @param ... Content of the scrolling area. Any Shiny UI, including
-#'   shiny.element components -- those are folded into this container's Vue
-#'   instance rather than nested inside it, so their inputs keep reporting.
-#'   Their `update_el_*()` no longer reaches them, though.
+#'   shiny.element components, rendered there as this one's children, each
+#'   keeping its own id and `update_el_*()`.
 #' @param height Height of the area, as a CSS unit. Needed for it to scroll at
 #'   all. Default `"300px"`.
 #' @param disabled Whether loading is suspended. Set it from the server while

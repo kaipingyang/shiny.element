@@ -78,10 +78,7 @@ test_that("every argument binds, or refuses with the registry's reason", {
             as.character(htmltools::renderTags(htmltools::as.tags(x))$html),
             collapse = ""
           )
-          if (
-            grepl('"bound"', html, fixed = TRUE) ||
-              grepl("data-shiny-vue-bind", html, fixed = TRUE)
-          ) {
+          if (grepl('"bound"', html, fixed = TRUE)) {
             # a data argument's shape, from the registry, travels with it
             if (
               k$kind == "data" &&

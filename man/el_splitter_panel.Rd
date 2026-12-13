@@ -29,8 +29,8 @@ update_el_splitter_panel(
 )
 }
 \arguments{
-\item{...}{Its content: any Shiny UI. Components of this package are folded
-into this one's Vue instance, as \code{\link[=el_button_group]{el_button_group()}} folds its buttons.}
+\item{...}{Its content: any Shiny UI. Components of this package are rendered
+there as its children, each keeping its own id and \verb{update_el_*()}.}
 
 \item{id}{Component ID. Auto-generated if \code{NULL}.}
 
@@ -81,8 +81,8 @@ Every argument can follow \code{\link[=v_bind]{v_bind()}} or \code{\link[=v_mode
 \section{Updating from the server}{
 
 \code{update_el_splitter_panel()} changes a panel's settings: one inside an
-\code{\link[=el_splitter]{el_splitter()}} is folded into the splitter's instance and still answers
-to its own \code{id}. One left \code{NULL} stays as it is; \code{NA} returns it to
+\code{\link[=el_splitter]{el_splitter()}} is rendered as the splitter's child and answers to its
+own \code{id}. One left \code{NULL} stays as it is; \code{NA} returns it to
 Element's default.
 
 \code{update_el_splitter_panel()} is called for its side effect and returns

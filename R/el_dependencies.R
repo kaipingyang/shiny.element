@@ -136,9 +136,9 @@ el_locale_dependency <- function(locale = NULL) {
       all_files = FALSE
     )),
     .el_dayjs_locale_dependency(code),
-    # Every component is an app of its own, given the locale as it installs
-    # Element Plus; this hands it over, and sets Day.js's. It runs after the
-    # locale files.
+    # Every host installs Element Plus on its context, given the locale as it
+    # does; this hands it over, and sets Day.js's. It runs after the locale
+    # files.
     list(htmltools::htmlDependency(
       name = paste0("element-plus-locale-apply-", code),
       version = "2.14.7",

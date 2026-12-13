@@ -98,7 +98,9 @@ A tag, with its dependencies.
 \description{
 \code{vue_app()} writes a Vue 3 component in R and places it on the page: the
 arguments are Vue's own options, under Vue's own names, and the browser
-creates and mounts it with \code{Vue.createApp()}. Three things are added, as
+mounts it as \code{Vue.createApp()} would -- in the page's one root app's
+context, so the page's plugins, stores and router reach it, and a
+component placed in another is its child. Three things are added, as
 Shiny needs them: \code{id}, where it goes and what the server calls it;
 \code{input}, the field that is \verb{input$<id>}; and \code{dependencies}. \code{use} is
 Vue's \code{app.use()}.

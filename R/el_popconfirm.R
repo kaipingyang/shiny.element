@@ -5,9 +5,8 @@
 #'
 #' @param id Popconfirm ID. Auto-generated if `NULL`.
 #' @param reference The element that opens the prompt. Any Shiny UI,
-#'   including another shiny.element component -- that component is folded
-#'   into this one's Vue instance rather than nested inside it, so its inputs
-#'   keep reporting. Its `update_el_*()` no longer reaches it, though.
+#'   including another shiny.element component, rendered there as this one's
+#'   child, keeping its own id and `update_el_*()`.
 #' @param title The question.
 #' @param confirm_button_text,cancel_button_text Button labels.
 #' @param confirm_button_type,cancel_button_type Button types, as in

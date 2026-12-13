@@ -49,8 +49,8 @@ update_el_carousel(
 with \code{content} (a tag,
 tagList or string) and optionally \code{name}, used as the value reported when
 that slide is showing, and \code{label}, shown on its indicator. A slide's
-content may hold this package's components: they are folded into the
-carousel's own Vue instance and keep reporting their inputs.}
+content may hold this package's components: they are rendered there as
+the carousel's children, each keeping its own id and \verb{update_el_*()}.}
 
 \item{height}{Slide height, e.g. \code{"300px"}.}
 

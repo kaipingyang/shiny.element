@@ -244,23 +244,6 @@ print.el_events <- function(x, ...) {
   )
 }
 
-#' The events a container reports, for its binding
-#'
-#' Tabs, collapse, dialog and drawer are markup driven by a Shiny binding of
-#' their own, which reports an event only when its name is in the
-#' container's `data-el-events`.
-#'
-#' @param fn The component's function name.
-#' @param asked The user's `events`.
-#' @return The events' input suffixes, space-separated.
-#' @noRd
-.el_events_attr <- function(fn, asked) {
-  paste(
-    gsub("-", "_", .el_events_forwarded(fn, asked), fixed = TRUE),
-    collapse = " "
-  )
-}
-
 #' Forward Element Plus events to Shiny inputs
 #'
 #' The component's entry in [el_events()] -- the events on by default, and

@@ -3,8 +3,8 @@
 #' Panels side by side, or one above the other, resized by dragging the bars
 #'   between them. Give it [el_splitter_panel()]s.
 #'
-#' @param ... Its content: any Shiny UI. Components of this package are folded
-#'   into this one's Vue instance, as [el_button_group()] folds its buttons.
+#' @param ... Its content: any Shiny UI. Components of this package are rendered
+#'   there as its children, each keeping its own id and `update_el_*()`.
 #' @param id Component ID. Auto-generated if `NULL`.
 #' @param layout Layout direction of the splitter. Element Plus's `layout`
 #'   ('horizontal' | 'vertical').

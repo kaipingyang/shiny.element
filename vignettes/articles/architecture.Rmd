@@ -71,7 +71,7 @@ function that writes it to the browser and back to the server.
     <div class="arch-layer l-vue">
       <b>Vue layer &mdash; <code>R/vue_*.R</code>, <code>inst/js/shiny-vue.js</code></b>
       Any Vue 3 component as a Shiny input, output or both, knowing no component library
-      &mdash; to become the shiny.vue package.
+      &mdash; to become the shinyvue package.
       <div class="chips">
         <span class="arch-chip">vue_app()</span><span class="arch-chip">vue_component()</span>
         <span class="arch-chip">vue_store()</span><span class="arch-chip">render_vue()</span>
@@ -117,7 +117,11 @@ function that writes it to the browser and back to the server.
       <h5>The host, mounted</h5>
       <ul>
         <li><code>&lt;script type="text/x-template"&gt;</code>, options JSON, the islands' holder</li>
-        <li><code>Vue.createApp()</code> on its own box; <code>app.use()</code> each plugin</li>
+        <li>one root app for the page; each host rendered on its own box with
+          <code>Vue.render()</code> in a context made from the root's (as Element
+          mounts its message boxes), its plugins installed there</li>
+        <li>a component placed in another rendered as its child
+          (<code>&lt;shiny-vue-host&gt;</code>), its host kept hidden for its id</li>
         <li>globals: <code>$setInput</code> <code>$vueStore</code> <code>$inputs</code>
           <code>$errors</code> <code>$busy</code> <code>$recalculating</code>;
           <code>&lt;shiny-island&gt;</code> moves Shiny UI in and out</li>
@@ -159,7 +163,8 @@ function that writes it to the browser and back to the server.
     <div class="arch-box js">
       <h5><code>sv.update()</code>, <code>sv.call()</code></h5>
       <ul>
-        <li>host by id, bound or not; a component folded into another through its wrapper</li>
+        <li>host by id, bound or not, nested or not; a nested one not shown yet
+          keeps the update for when it is</li>
         <li><code>.edit</code> / <code>.set</code>, hooks, <code>shinyVueReceive()</code>,
           then declared fields; a method's result as <code>input$&lt;id&gt;_&lt;method&gt;</code></li>
       </ul>
@@ -278,7 +283,6 @@ containers, its theme and locale.
       <h5>The component's Vue instance</h5>
       <ul>
         <li><code>@&lt;event&gt;="svEmit..."</code> on Element's tag</li>
-        <li>containers report what <code>data-el-events</code> lists</li>
         <li>task buttons speak bslib's <code>bslib.taskbutton</code></li>
       </ul>
     </div>
@@ -297,7 +301,8 @@ containers, its theme and locale.
     <div class="arch-box js">
       <h5><code>shinyElement.plugin</code> (<code>el-events.js</code>)</h5>
       <ul>
-        <li>installs Element Plus and its icons on each app; <code>$elRef</code>, <code>$elDate</code></li>
+        <li>installs Element Plus on each host's context, its components and icons
+          registered once on the root; <code>$elRef</code>, <code>$elDate</code></li>
         <li>labels and errors (<code>.label</code>, <code>.error</code>, shinyvalidate)</li>
         <li>config providers, nested, for components drawn later too</li>
       </ul>

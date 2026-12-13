@@ -7,8 +7,8 @@
 #'   with `content` (a tag,
 #'   tagList or string) and optionally `name`, used as the value reported when
 #'   that slide is showing, and `label`, shown on its indicator. A slide's
-#'   content may hold this package's components: they are folded into the
-#'   carousel's own Vue instance and keep reporting their inputs.
+#'   content may hold this package's components: they are rendered there as
+#'   the carousel's children, each keeping its own id and `update_el_*()`.
 #' @param height Slide height, e.g. `"300px"`.
 #' @param initial_index Index of the slide shown first, 0-based.
 #' @param autoplay Cycle through the slides on a timer.

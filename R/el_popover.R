@@ -4,9 +4,8 @@
 #'
 #' @param id Popover ID. Auto-generated if `NULL`.
 #' @param reference The element the popover hangs off. Any Shiny UI,
-#'   including another shiny.element component -- that component is folded
-#'   into the popover's Vue instance rather than nested inside it, so its
-#'   inputs keep reporting. Its `update_el_*()` no longer reaches it.
+#'   including another shiny.element component, rendered there as the
+#'   popover's child, keeping its own id and `update_el_*()`.
 #' @param title Title of the card.
 #' @param content Body text. For richer content pass `body`.
 #' @param body Body markup, used instead of `content`. A component here is

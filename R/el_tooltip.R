@@ -3,17 +3,16 @@
 #' A hint shown when the pointer rests on something.
 #'
 #' @details
-#' A component passed as `reference` becomes part of the tooltip's Vue instance
-#' rather than a separate one, which is what lets it survive being compiled
-#' into the tooltip's markup. It reports its inputs as usual, but it no longer
-#' has a host of its own, so its `update_el_*()` cannot find it -- drive it
-#' through [update_vue()] on the tooltip's id instead.
+#' A component passed as `reference` is rendered as the tooltip's Vue child,
+#' as its own element -- a button is the tooltip's trigger itself, the tip
+#' placed beside it. It keeps its id: it reports `input$<id>`, and its
+#' `update_el_*()`, `call_el()` and shinyjs reach it. In the page that element
+#' is `#<id>_container`, marked `[data-shiny-vue-of="<id>"]`; `#<id>` is its
+#' host, kept hidden, which carries the binding.
 #'
 #' @param id Tooltip ID. Auto-generated if `NULL`.
 #' @param reference The element the tooltip describes. Any Shiny UI, including
-#'   another shiny.element component -- that component is folded into the
-#'   tooltip's own Vue instance rather than nested inside it, so its inputs
-#'   keep reporting. Its `update_el_*()` no longer reaches it, though; see
+#'   another shiny.element component, rendered as the tooltip's child: see
 #'   Details.
 #' @param content Text of the hint.
 #' @param trigger How it opens: `"hover"` (default), `"click"`, `"focus"` or

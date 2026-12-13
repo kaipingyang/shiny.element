@@ -44,10 +44,7 @@ for (fn in fns) {
           as.character(htmltools::renderTags(htmltools::as.tags(x))$html),
           collapse = ""
         )
-        if (
-          grepl('"bound"', html, fixed = TRUE) ||
-            grepl("data-shiny-vue-bind", html, fixed = TRUE)
-        ) {
+        if (grepl('"bound"', html, fixed = TRUE)) {
           "bound"
         } else {
           "DROPPED"

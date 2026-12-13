@@ -423,8 +423,7 @@
   // $inputs.size is the module's input, $vueStore.ui its store -- as
   // input$size is inside moduleServer(). A bound field stays in the
   // component's data -- its template, $optional, updates and its input as
-  // they were -- kept in step by two watchers (bindFields); containers,
-  // which are not Vue apps, by sv.bindElement().
+  // they were -- kept in step by two watchers (bindFields).
   //
   // $store was $vueStore's name until 0.3.1: kept a version, said once.
   var storeRenamed = false;
@@ -687,40 +686,6 @@
     var fn = f(names);
     return typeof fn === 'function' ? fn.apply(null, args || []) : undefined;
   };
-  // An element of a binding of its own -- a component drawn as markup --
-  // following the bindings in its `data-shiny-vue-bind`, {"<field>":
-  // {expr, model, scope}}: `apply({field: value})` takes each value as an
-  // update of that field would, the first at once (none while what it reads
-  // is not on the page yet). `state` is {field, get} for the element's
-  // value: `changed()`, called when its user has changed it, writes get()
-  // back where a v_model() says. Returns null when nothing is bound.
-  sv.bindElement = function(el, apply, state) {
-    var spec = el.getAttribute('data-shiny-vue-bind');
-    if (!spec) return null;
-    var map;
-    try { map = JSON.parse(spec); } catch (e) { warn('"' + spec + '" is not a map of bindings'); return null; }
-    var stops = [], model = null;
-    Object.keys(map).forEach(function(field) {
-      var b = map[field], read = reader(b);
-      var isState = state && field === state.field;
-      if (isState && b.model) model = { read: read, write: writer(b) };
-      stops.push(Vue.watch(read, function(v) {
-        if (v === undefined || (isState && same(v, state.get()))) return;
-        var d = {};
-        d[field] = v;
-        apply(d);
-      }, { immediate: true, deep: true }));
-    });
-    return {
-      changed: function() {
-        if (!model) return;
-        var v = state.get();
-        if (!same(v, model.read())) model.write(v);
-      },
-      stop: function() { stops.forEach(function(s) { s(); }); }
-    };
-  };
-
   // Run when an instance is created, before its first render: each bound
   // field takes its binding's value and follows it, and -- for v_model() --
   // writes the field back when it changes (the component's user, an update)

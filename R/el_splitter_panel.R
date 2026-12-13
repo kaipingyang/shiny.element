@@ -2,8 +2,8 @@
 #'
 #' One panel of an [el_splitter()].
 #'
-#' @param ... Its content: any Shiny UI. Components of this package are folded
-#'   into this one's Vue instance, as [el_button_group()] folds its buttons.
+#' @param ... Its content: any Shiny UI. Components of this package are rendered
+#'   there as its children, each keeping its own id and `update_el_*()`.
 #' @param id Component ID. Auto-generated if `NULL`.
 #' @param size Size of the panel (in pixels or percentage). Element Plus's
 #'   `size` (string / number).
@@ -72,8 +72,8 @@ el_splitter_panel <- function(
 #' @rdname el_splitter_panel
 #' @section Updating from the server:
 #' `update_el_splitter_panel()` changes a panel's settings: one inside an
-#' [el_splitter()] is folded into the splitter's instance and still answers
-#' to its own `id`. One left `NULL` stays as it is; `NA` returns it to
+#' [el_splitter()] is rendered as the splitter's child and answers to its
+#' own `id`. One left `NULL` stays as it is; `NA` returns it to
 #' Element's default.
 #'
 #' `update_el_splitter_panel()` is called for its side effect and returns

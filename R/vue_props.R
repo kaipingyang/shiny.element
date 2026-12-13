@@ -26,8 +26,9 @@
 #'   R arguments are; `NULL` for unset.
 #' @param group The group's name, as the template reads it: usually the
 #'   tag's, `"select"`.
-#' @param prefix A prefix for the fields' names, keeping a folded
-#'   component's fields apart from its host's (`tipPlacement`), or `NULL`.
+#' @param prefix A prefix for the fields' names (`tipPlacement`), or `NULL`.
+#'   It kept a wrapper's fields apart from those of a component folded into
+#'   it, which no component is any more.
 #' @param rename `c(<argument> = "<prop-kebab>")` for an argument named apart
 #'   from the prop it stands for.
 #' @param wrap `c(<argument> = "<wrap>")`: the value goes through

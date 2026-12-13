@@ -17,9 +17,8 @@
 #' @param badge_style,badge_class Extra CSS -- a string or a named list -- and
 #'   class names for the badge.
 #' @param id Give the badge an id and [update_el_badge()] can change it -- a
-#'   count of unread messages, say. A component inside is then folded into
-#'   the badge's Vue instance, as for [el_tooltip()]: it keeps reporting, but
-#'   is reached through [update_vue()] on the badge's id.
+#'   count of unread messages, say. A component inside is then rendered as
+#'   the badge's child, keeping its own id and `update_el_*()`.
 #'
 #' @template on
 #' @return An `htmltools` tag, or with an `id` a Shiny UI element.

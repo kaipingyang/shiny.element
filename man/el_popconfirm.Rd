@@ -41,9 +41,8 @@ update_el_popconfirm(
 \item{id}{Popconfirm ID. Auto-generated if \code{NULL}.}
 
 \item{reference}{The element that opens the prompt. Any Shiny UI,
-including another shiny.element component -- that component is folded
-into this one's Vue instance rather than nested inside it, so its inputs
-keep reporting. Its \verb{update_el_*()} no longer reaches it, though.}
+including another shiny.element component, rendered there as this one's
+child, keeping its own id and \verb{update_el_*()}.}
 
 \item{title}{The question.}
 

@@ -3,8 +3,8 @@
 #' Content that stays fixed to the top or bottom of the viewport once scrolled
 #'   to it.
 #'
-#' @param ... Its content: any Shiny UI. Components of this package are folded
-#'   into this one's Vue instance, as [el_button_group()] folds its buttons.
+#' @param ... Its content: any Shiny UI. Components of this package are rendered
+#'   there as its children, each keeping its own id and `update_el_*()`.
 #' @param id Component ID. Auto-generated if `NULL`.
 #' @param offset Offset distance. Element Plus's `offset` (number).
 #' @param position Position of affix. Element Plus's `position` ('top' |

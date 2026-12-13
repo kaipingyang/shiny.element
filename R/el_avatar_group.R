@@ -2,8 +2,8 @@
 #'
 #' Avatars overlapping in a row, the overflow collapsed into a count.
 #'
-#' @param ... Its content: any Shiny UI. Components of this package are folded
-#'   into this one's Vue instance, as [el_button_group()] folds its buttons.
+#' @param ... Its content: any Shiny UI. Components of this package are rendered
+#'   there as its children, each keeping its own id and `update_el_*()`.
 #' @param id Component ID. Auto-generated if `NULL`.
 #' @param size Control the size of avatars in this avatar-group. Element
 #'   Plus's `size` (number / 'large' | 'default' | 'small').

@@ -91,6 +91,12 @@
 
 ## Documentation
 
+* The Shiny guide's "Nesting components" and the articles on combinations,
+  limitations and the architecture describe a component placed in another
+  as its Vue child, and the containers as Element's own components; the
+  help pages that said a component is folded into a wrapper and loses its
+  `update_el_*()` are corrected.
+
 * `el_table()`'s help says that Element's table draws every row again on
   one changed value, and that `el_table_v2()` suits tables of several
   hundred rows or more.

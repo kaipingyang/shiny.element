@@ -377,16 +377,6 @@
   .vue_check_bindings(fn, env, .el_arg_kinds(fn))
 }
 
-# The arguments of a component drawn as markup (a dialog, tabs) its binding
-# follows: what is not markup, data, an alias or several fields in one
-.el_bindable <- function(fn) {
-  .vue_bindable(
-    names(formals(get(fn, envir = asNamespace("shiny.element")))),
-    .el_arg_kinds(fn),
-    .el_arg_skip
-  )
-}
-
 # A help page's sentence on bindings, as .el_events_md() writes its inputs
 .el_args_md <- function(fn) {
   .vue_bindings_md(

@@ -54,9 +54,8 @@ update_el_popover(
 \item{id}{Popover ID. Auto-generated if \code{NULL}.}
 
 \item{reference}{The element the popover hangs off. Any Shiny UI,
-including another shiny.element component -- that component is folded
-into the popover's Vue instance rather than nested inside it, so its
-inputs keep reporting. Its \verb{update_el_*()} no longer reaches it.}
+including another shiny.element component, rendered there as the
+popover's child, keeping its own id and \verb{update_el_*()}.}
 
 \item{title}{Title of the card.}
 

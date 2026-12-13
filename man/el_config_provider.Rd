@@ -40,8 +40,8 @@ update_el_config_provider(
 )
 }
 \arguments{
-\item{...}{Its content: any Shiny UI. Components of this package are folded
-into this one's Vue instance, as \code{\link[=el_button_group]{el_button_group()}} folds its buttons.}
+\item{...}{Its content: any Shiny UI. Components of this package are rendered
+there as its children, each keeping its own id and \verb{update_el_*()}.}
 
 \item{id}{Component ID. Auto-generated if \code{NULL}.}
 

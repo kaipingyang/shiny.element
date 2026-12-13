@@ -188,21 +188,6 @@
   invisible(NULL)
 }
 
-#' The arguments a component drawn as markup binds
-#'
-#' Its arguments but its frame (`skip`) and those whose kind is not a
-#' prop: the fields its binding follows, as its update sets them.
-#'
-#' @param args The function's arguments' names.
-#' @param kinds Their kinds.
-#' @param skip Arguments of the component's frame (id, session, ...).
-#' @return The names.
-#' @noRd
-.vue_bindable <- function(args, kinds, skip) {
-  args <- setdiff(args, skip)
-  args[vapply(args, function(a) .vue_arg_kind(kinds, a)$kind == "prop", TRUE)]
-}
-
 #' A component's help-page sentence on bindings
 #'
 #' Every argument can follow [v_bind()] but those it names: R's markup,
@@ -263,37 +248,6 @@
     )
   }
   out
-}
-
-#' Arguments of a component drawn as markup, given v_bind() or v_model()
-#'
-#' A component drawn as markup with a binding of its own (a dialog, tabs)
-#' is no Vue app: the binding follows the expressions itself, from
-#' `data-shiny-vue-bind`, `{"<field>": {expr, model, scope}}`, applying
-#' each value as an update of that field would. Each bound argument is
-#' drawn with its default meanwhile: the caller takes `values` back.
-#'
-#' @param values The arguments an update can set, by name: those that may
-#'   be bound.
-#' @param defaults The component function's formals, for the defaults.
-#' @return A list: `values`, the bound ones replaced by their defaults, and
-#'   `json`, the attribute's value, or `NULL` when none is bound.
-#' @noRd
-.vue_bound_markup <- function(values, defaults) {
-  bound <- vapply(values, inherits, logical(1), c("v_bind", "v_model"))
-  if (!any(bound)) {
-    return(list(values = values, json = NULL))
-  }
-  lapply(values[bound], .vue_store_field)
-  specs <- lapply(values[bound], .vue_binding_spec)
-  names(specs) <- vapply(names(specs), .vue_camel, "")
-  values[bound] <- lapply(names(values)[bound], function(a) {
-    eval(defaults[[a]], baseenv())
-  })
-  list(
-    values = values,
-    json = as.character(jsonlite::toJSON(specs, auto_unbox = TRUE))
-  )
 }
 
 # Whether a list holds a binding anywhere

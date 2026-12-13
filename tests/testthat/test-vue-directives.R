@@ -198,15 +198,6 @@ test_that("a badge or a link given a binding gets an instance of its own", {
 })
 
 test_that("containers follow state, as any component does", {
-  bound <- function(x) {
-    html <- paste(as.character(x), collapse = "")
-    m <- regmatches(html, regexpr('data-shiny-vue-bind="[^"]*"', html))
-    if (!length(m)) {
-      return(NULL)
-    }
-    json <- gsub("&quot;", '"', sub('^data-shiny-vue-bind="(.*)"$', "\\1", m))
-    jsonlite::fromJSON(json, simplifyVector = FALSE)
-  }
   # dialogs and drawers are Vue components: their bindings are their spec's
   d <- el_dialog("dlg", visible = v_model("$vueStore.ui.open"))
   expect_equal(
@@ -254,7 +245,7 @@ test_that("containers follow state, as any component does", {
     el_dialog("dlg", footer = v_bind("$vueStore.ui.f")),
     "'footer' of el_dialog\\(\\) cannot follow"
   )
-  expect_null(bound(el_dialog("dlg")))
+  expect_null(vue_spec_of(el_dialog("dlg"))$bound)
 })
 
 # Every argument of every component, given v_bind() or v_model(): bound (a field the
@@ -333,8 +324,7 @@ test_that("no argument of any component drops a binding", {
               as.character(htmltools::renderTags(htmltools::as.tags(x))$html),
               collapse = ""
             )
-            grepl('"bound"', html, fixed = TRUE) ||
-              grepl("data-shiny-vue-bind", html, fixed = TRUE)
+            grepl('"bound"', html, fixed = TRUE)
           },
           error = function(e) TRUE
         )

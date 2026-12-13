@@ -5,8 +5,8 @@
 #'   their language. The page's own -- its locale, size, z-index -- are
 #'   el_page()'s.
 #'
-#' @param ... Its content: any Shiny UI. Components of this package are folded
-#'   into this one's Vue instance, as [el_button_group()] folds its buttons.
+#' @param ... Its content: any Shiny UI. Components of this package are rendered
+#'   there as its children, each keeping its own id and `update_el_*()`.
 #' @param id Component ID. Auto-generated if `NULL`.
 #' @param locale The language of the components inside it, as
 #'   [el_locale_dependency()] names one (`"zh-cn"`), where `el_page(locale =)`

@@ -3,8 +3,8 @@
 #' Text in Element's colours and sizes, truncated to a line or a number of
 #'   lines if asked.
 #'
-#' @param ... Its content: any Shiny UI. Components of this package are folded
-#'   into this one's Vue instance, as [el_button_group()] folds its buttons.
+#' @param ... Its content: any Shiny UI. Components of this package are rendered
+#'   there as its children, each keeping its own id and `update_el_*()`.
 #' @param id Component ID. Auto-generated if `NULL`.
 #' @param type Text type. Element Plus's `type` ('primary' | 'success' |
 #'   'warning' | 'danger' | 'info').

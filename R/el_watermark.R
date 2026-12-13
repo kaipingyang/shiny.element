@@ -2,8 +2,8 @@
 #'
 #' Text or an image repeated over its content, faintly.
 #'
-#' @param ... Its content: any Shiny UI. Components of this package are folded
-#'   into this one's Vue instance, as [el_button_group()] folds its buttons.
+#' @param ... Its content: any Shiny UI. Components of this package are rendered
+#'   there as its children, each keeping its own id and `update_el_*()`.
 #' @param id Component ID. Auto-generated if `NULL`.
 #' @param watermark_width The width of the watermark, the default value of
 #'   `content` is its own width. Element Plus's `width` (number).

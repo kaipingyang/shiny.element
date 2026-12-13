@@ -31,9 +31,8 @@ update_el_infinite_scroll(
 \item{id}{Container ID. Auto-generated if \code{NULL}.}
 
 \item{...}{Content of the scrolling area. Any Shiny UI, including
-shiny.element components -- those are folded into this container's Vue
-instance rather than nested inside it, so their inputs keep reporting.
-Their \verb{update_el_*()} no longer reaches them, though.}
+shiny.element components, rendered there as this one's children, each
+keeping its own id and \verb{update_el_*()}.}
 
 \item{height}{Height of the area, as a CSS unit. Needed for it to scroll at
 all. Default \code{"300px"}.}

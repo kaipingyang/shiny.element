@@ -4,11 +4,10 @@
 #' shared borders, rounded only at the ends. Each [el_button()] inside keeps
 #' reporting its own clicks as `input$<its id>`.
 #'
-#' The buttons are folded into the group's Vue instance rather than nested
-#' (see [el_tooltip()]): Element styles the group through its direct
-#' children, which a button with a host of its own would not be. So
-#' `update_el_button()` cannot reach them; set their fields with
-#' [update_vue()] on the group's id.
+#' The buttons are rendered as the group's children, each as the button
+#' itself, so Element styles them as the group's direct children and the
+#' group's `size` and `type` reach them. Each keeps its own id:
+#' [update_el_button()] reaches it.
 #'
 #' @param ... Buttons: [el_button()]s, or raw `el$button()` tags.
 #' @param id Group ID. Auto-generated if `NULL`.

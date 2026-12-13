@@ -35,7 +35,6 @@ exceptions. Each is deliberate; the rest translate mechanically
 | `virtual-ref` | `virtual_ref`, a CSS selector | Element takes the element itself, which R cannot send; the selector is looked up in the browser |
 | `model-value` | `value`, or `visible` (dialog, drawer, tour) | `v-model`'s prop is the component's value, read back as `input$<id>`; whether an overlay is open is `visible`, as Element names it on the tooltip and popover |
 | `width` (watermark, table-v2) | `watermark_width`, `table_v2_width` | As for the popover |
-| a prop named like a child's field | prefixed: `tip_`, `pop_`, `pc_` | A component that absorbs its children keeps their data apart from its own |
 
 ### Arguments and the keys inside them
 
@@ -128,42 +127,30 @@ The sets are read from Element's documentation, its source and its
 stylesheet together, so a value any of them accepts is accepted here.
 Matching is exact: `"prim"` is not taken for `"primary"`.
 
-## Containers reimplemented as markup
+## Containers
 
-Tabs, collapse, dialog and drawer are not Element's Vue components here but
-their markup and classes, driven by a Shiny input binding -- a Vue instance
-over them would recompile the components placed inside and disconnect them.
-They follow Element closely:
+Tabs, collapse, dialog and drawer are Element's own components. What they
+hold is placed in them as it is: this package's components as their Vue
+children, Shiny's own UI -- inputs, outputs, htmlwidgets -- moved into the
+pane that shows it, so a plot in a closed tab or panel is drawn when it
+opens and what a hidden pane holds keeps its state. A dialog's or drawer's
+body is drawn when it first opens, as Element's is; the components in it are
+bound from the start, and an update sent before is shown once it opens.
+Stacking, focus, Escape and the keyboard are Element's.
 
-* stacking, the backdrop, scroll lock, Escape and a click on the backdrop
-  go through Element's own popup manager, so a dialog shares one z-index
-  counter with every select, popover and message box, and starts where
-  `el_page(z_index =)` says;
-* `opened` and `closed` follow the end of Element's own transitions, and a
-  drawer gives focus back to what had it;
-* focus stays inside the topmost open dialog or drawer -- one opened over
-  another included -- as Element Plus's focus trap keeps it: Tab and Shift+Tab go round its controls, and focus that lands
-  on the page underneath is brought back. Element's own popups -- a
-  select's dropdown, a date picker's panel -- are left alone;
-* closed straight after opening, a dialog never reports `opened`: the
-  closing cancels the opening, as Vue's transitions do;
-* tabs take the arrow keys and Delete, passing over disabled tabs, scroll
-  when they outgrow the bar, and carry Element's ARIA; a disabled tab cannot
-  be closed, and Enter on the "+" adds one; collapse headers take Enter and
-  Space, animate open and closed, and carry Element's ARIA.
-
-What remains different: a dialog's or drawer's props other than `visible`,
-`title`, `width` and `size` are set when the page is built -- there is no
-reactive data behind them for an update to change -- and anything that
-reaches into Element's own component instance, `$refs` on a dialog say, has
-no instance to reach.
+What differs in the page: the element `#<id>` is the component's host,
+which has no box (`display: contents`); a dialog's or drawer's overlay is
+`#<id> .el-overlay`, a component placed in another is
+`#<id>_container`, marked `[data-shiny-vue-of="<id>"]`, and a tab and a pane
+have Element's ids, `tab-<name>` and `pane-<name>`.
 
 ## Browsers, CSP and the road ahead
 
 Element Plus 2.14.7 on Vue 3.5 is bundled -- both under active
-development upstream. Each component is its own Vue application, made with
-`Vue.createApp()`, so one that fails to mount leaves the rest of the page
-working, and a component removed by Shiny unmounts cleanly.
+development upstream. The page has one Vue application, and each component
+Shiny places is mounted in its context on its own, so one that fails to
+mount leaves the rest of the page working, and a component removed by Shiny
+unmounts cleanly.
 
 The bridge needs a browser that supports `display: contents`, `:scope`
 selectors and regular-expression lookbehind -- every current Chrome, Edge,
@@ -206,9 +193,8 @@ each of these on Element Plus's own examples.
 Out of every example in Element Plus's documentation, one has no R version:
 
 * **`v-popover`, the directive.** A directive is template syntax on another
-  component's element, and each component here is an application of its
-  own. `virtual_ref` does what the directive does: it attaches a popover to
-  an element drawn elsewhere.
+  component's element. `virtual_ref` does what the directive does: it
+  attaches a popover to an element drawn elsewhere.
 
 And a few things are different by construction:
 
@@ -222,12 +208,11 @@ And a few things are different by construction:
   nodes (`el_tree_node()`). A method's callback argument is left out:
   Element's promise form, where it has one, is what `call_el()` uses. The
   rest are each run in a browser test (`test-browser-methods.R`).
-* **`el_config_provider()`'s `locale`, `z-index` and `namespace` are the
-  page's:** `el_page(locale =, z_index =)`. Every component is an
-  application of its own, so a locale cannot be scoped to part of the page;
-  and the bundled stylesheet is built for the `el-` namespace. Its other
-  settings -- `message` included, which reaches `el_message()` -- work as
-  upstream's do.
+* **`el_config_provider()`'s `z-index` and `namespace` are the page's:**
+  `el_page(z_index =)`, and the bundled stylesheet is built for the `el-`
+  namespace. Its `locale` and other settings -- `message` included, which
+  reaches `el_message()` -- work as upstream's do, for the components inside
+  it.
 * **`el_upload()`'s `on-success`, `on-error` and `http-request`** are how
   files reach Shiny, so they are taken. Releasing an upload that was
   interrupted reaches into Shiny's own upload context, for which Shiny has
@@ -257,8 +242,7 @@ kinds:
 * **Aliases.** `options` for `choices` in the choice components, drawn as
   child options rather than through the prop; a select's `props`, which
   renames the fields of its choices in R for the same reason.
-* **The page's.** ConfigProvider's `locale`, `z-index` and `namespace`, as
-  above.
+* **The page's.** ConfigProvider's `z-index` and `namespace`, as above.
 
 ## Other notes
 

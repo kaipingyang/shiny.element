@@ -2,8 +2,8 @@
 #'
 #' A scroll area with Element's own thin scrollbars.
 #'
-#' @param ... Its content: any Shiny UI. Components of this package are folded
-#'   into this one's Vue instance, as [el_button_group()] folds its buttons.
+#' @param ... Its content: any Shiny UI. Components of this package are rendered
+#'   there as its children, each keeping its own id and `update_el_*()`.
 #' @param id Component ID. Auto-generated if `NULL`.
 #' @param height Height of scrollbar. Element Plus's `height` (string /
 #'   number).

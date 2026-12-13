@@ -365,8 +365,8 @@
     "typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) ",
     "{ send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } ",
     # Not a watcher, which would report every keystroke of an input
-    # documented to report on `change`. Chained, because components folded
-    # into one instance share it.
+    # documented to report on `change`. Chained, as another hook on the
+    # same instance may set it too.
     "var prev = self._svReport; ",
     "self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"
   ))

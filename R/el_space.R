@@ -2,8 +2,8 @@
 #'
 #' Even spacing between its items, in a row or a column, wrapping if asked.
 #'
-#' @param ... Its content: any Shiny UI. Components of this package are folded
-#'   into this one's Vue instance, as [el_button_group()] folds its buttons.
+#' @param ... Its content: any Shiny UI. Components of this package are rendered
+#'   there as its children, each keeping its own id and `update_el_*()`.
 #' @param id Component ID. Auto-generated if `NULL`.
 #' @param alignment Controls the alignment of items. Element Plus's
 #'   `alignment` ('center' | 'normal' | 'stretch' | ...).
