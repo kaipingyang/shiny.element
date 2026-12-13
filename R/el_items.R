@@ -901,6 +901,17 @@ el_table_column <- function(
 #' @param style Style of its cells, a list of CSS properties.
 #' @param cell_renderer,header_cell_renderer [JS()] functions drawing a cell
 #'   and the header cell, returning Vue's `h()`.
+#' @param editable Whether the column's cells are edited in place, and with
+#'   what: `TRUE` or `"input"` for text, `"number"`, `"select"` or `"date"`
+#'   -- Element's input, input-number, select and date picker, as
+#'   [el_table_column()]'s. A double-click opens the editor; Enter, leaving
+#'   it or a choice commits, Escape cancels. The edit shows at once and is
+#'   reported as `input$<id>_cell_edit`, `list(row, column, value, old)`,
+#'   `row` being the row's `row_key`; to refuse it, put the old value back
+#'   with `update_el_table_v2(replace =, at =)`. Not with `cell_renderer`.
+#' @param editor The editor's props, under Element's names in snake_case:
+#'   `list(min = 0, precision = 2)` for a number, `list(choices = c("a",
+#'   "b"))` for a select.
 #' @return A column, for `el_table_v2(columns =)`.
 #' @family items
 #' @examples
@@ -933,10 +944,44 @@ el_table_v2_column <- function(
   header_class = NULL,
   style = NULL,
   cell_renderer = NULL,
-  header_cell_renderer = NULL
+  header_cell_renderer = NULL,
+  editable = NULL,
+  editor = NULL
 ) {
   .el_check_bindings("el_table_v2_column", environment())
   .el_check_choices("el_table_v2_column", environment())
+  if (!is.null(editable)) {
+    kinds <- c("input", "number", "select", "date")
+    if (
+      !isTRUE(editable) &&
+        !(is.character(editable) &&
+          length(editable) == 1L &&
+          editable %in% kinds)
+    ) {
+      stop(
+        "`editable` is TRUE or one of ",
+        paste(dQuote(kinds, FALSE), collapse = ", "),
+        ".",
+        call. = FALSE
+      )
+    }
+    if (!is.null(cell_renderer)) {
+      stop(
+        "A column is `editable` or has a `cell_renderer`, not both.",
+        call. = FALSE
+      )
+    }
+    if (isTRUE(editable)) {
+      editable <- "input"
+    }
+  }
+  if (!is.null(editor)) {
+    editor <- as.list(editor)
+    if (!is.null(editor$choices)) {
+      editor$choices <- .vue_choices(editor$choices)
+    }
+    names(editor) <- vapply(names(editor), .vue_camel, character(1))
+  }
   .el_item(
     "el_table_v2_column",
     list(
@@ -956,7 +1001,9 @@ el_table_v2_column <- function(
       headerClass = header_class,
       style = style,
       cellRenderer = cell_renderer,
-      headerCellRenderer = header_cell_renderer
+      headerCellRenderer = header_cell_renderer,
+      editable = editable,
+      editor = editor
     )
   )
 }

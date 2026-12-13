@@ -476,7 +476,10 @@
     )
   ),
   el_table_v2 = list(
-    inputs = list(),
+    inputs = list(
+      list(input = "selection_change", about = "with `selection = TRUE`, the ticked rows' keys (`row_key`); a parent whose rows are all ticked is among them"),
+      list(input = "cell_edit", about = "an edited cell: `list(row, column, value, old)`, `row` the row's key")
+    ),
     events = list(
       list(event = "column-sort", default = TRUE, about = "Invoked when column sorted", args = "object\\<[ColumnSortParam](#typings)\\>", value = ""),
       list(event = "expanded-rows-change", default = FALSE, about = "Invoked when expanded rows changed", args = "[KeyType[]](#typings)", value = ""),

@@ -514,7 +514,8 @@ el_locales <- function() {
     "1.0.0",
     src = .vue_file("js"),
     script = c(
-      "el-events.js"
+      "el-events.js",
+      "el-table-v2.js"
     ),
     all_files = FALSE
   )
