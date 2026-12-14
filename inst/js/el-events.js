@@ -99,6 +99,37 @@
     }).join('');
     return window[name] || (window.ElementPlus && ElementPlus.en) || undefined;
   }
+  // Element Plus's icons by name, and Element UI's names for them
+  function registerIcons(app) {
+    var icons = window.ElementPlusIconsVue || {};
+    // Element UI names Element Plus spells differently. Element UI's "more"
+    // and "warning" were the filled icons, so they win over Element Plus's
+    // outlined More and Warning -- registered once, as Vue warns on a second.
+    var legacy = { 'user-solid': 'UserFilled', 'star-on': 'StarFilled', 'star-off': 'Star',
+                   's-tools': 'Tools', 'more': 'MoreFilled', 'error': 'CircleCloseFilled',
+                   'success': 'CircleCheckFilled', 'warning': 'WarningFilled',
+                   'info': 'InfoFilled', 'question': 'QuestionFilled' };
+    Object.keys(icons).forEach(function (name) {
+      if (name.charAt(0) !== name.charAt(0).toUpperCase()) return;
+      var icon = icons[name];
+      app.component(name, icon);
+      // Element UI's class names, el-icon-arrow-right, reach the same icon
+      // when given to an icon prop
+      var kebab = name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+      if (!legacy[kebab]) app.component('el-icon-' + kebab, icon);
+    });
+    Object.keys(legacy).forEach(function (old) {
+      if (icons[legacy[old]]) app.component('el-icon-' + old, icons[legacy[old]]);
+    });
+  }
+  // the page's config, from el_page() (locale, size, z-index)
+  function pageOptions() {
+    var cfg = window.shinyElementConfig || {}, opts = {};
+    if (cfg.locale) opts.locale = cfg.locale;
+    if (cfg.size) opts.size = cfg.size;
+    if (cfg.zIndex) opts.zIndex = cfg.zIndex;
+    return opts;
+  }
   se.plugin = { install: function (app, given) {
     if (!window.ElementPlus) return;
     var cfg = Object.assign({}, window.shinyElementConfig || {}, given || {});
@@ -106,6 +137,26 @@
     if (cfg.locale) opts.locale = cfg.locale;
     if (cfg.size) opts.size = cfg.size;
     if (cfg.zIndex) opts.zIndex = cfg.zIndex;
+    // Element Plus's components and directives, and the icons, are the
+    // page's: installed once on the page's root app (shinyVue.rootApp()),
+    // whose registries every host's context reads -- with the page's
+    // config, which every host's tree inherits from the root's provides.
+    // Each host then has only its own part below.
+    var root = sv.rootApp ? sv.rootApp() : null;
+    var shared = !!root && root !== app;
+    if (shared && !root._shinyElementInstalled) {
+      root._shinyElementInstalled = true;
+      root.use(window.ElementPlus, pageOptions());
+      registerIcons(root);
+    }
+    // what Element Plus puts on the root's globalProperties ($message,
+    // $notify, ...) after this host's context copied them
+    if (shared) {
+      var rootGp = root.config.globalProperties, gp = app.config.globalProperties;
+      Object.keys(rootGp).forEach(function (k) {
+        if (!(k in gp)) Object.defineProperty(gp, k, Object.getOwnPropertyDescriptor(rootGp, k));
+      });
+    }
     // A component drawn inside a config provider after it -- by renderUI()
     // -- is a tree of its own, which the provider's provide() cannot reach:
     // it takes the provider's settings from its scope, and follows them
@@ -129,7 +180,7 @@
         return out;
       };
       var state = Vue.ref(read());
-      app.use(window.ElementPlus);
+      if (!shared) app.use(window.ElementPlus);
       ElementPlus.provideGlobalConfig(state, app);
       var follow = function () { state.value = read(); };
       (scope._seFollowers = scope._seFollowers || []).push(follow);
@@ -138,8 +189,11 @@
           scope._seFollowers = scope._seFollowers.filter(function (f) { return f !== follow; });
         });
       }
-    } else {
+    } else if (!shared) {
       app.use(window.ElementPlus, opts);
+    } else if (given && Object.keys(given).length && ElementPlus.provideGlobalConfig) {
+      // options given to this host's plugin, over the page's
+      ElementPlus.provideGlobalConfig(opts, app);
     }
     // The page's size, for markup around a component -- its form item --
     // to follow as Element Plus's own components do
@@ -188,25 +242,7 @@
         ? new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0))
         : new Date(2000, 0, 1, +m[4], +m[5], +(m[6] || 0));
     };
-    var icons = window.ElementPlusIconsVue || {};
-    // Element UI names Element Plus spells differently. Element UI's "more"
-    // and "warning" were the filled icons, so they win over Element Plus's
-    // outlined More and Warning -- registered once, as Vue warns on a second.
-    var legacy = { 'user-solid': 'UserFilled', 'star-on': 'StarFilled', 'star-off': 'Star',
-                   's-tools': 'Tools', 'more': 'MoreFilled', 'error': 'CircleCloseFilled',
-                   'success': 'CircleCheckFilled', 'warning': 'WarningFilled',
-                   'info': 'InfoFilled', 'question': 'QuestionFilled' };
-    Object.keys(icons).forEach(function (name) {
-      if (name.charAt(0) !== name.charAt(0).toUpperCase()) return;
-      app.component(name, icons[name]);
-      // Element UI's class names, el-icon-arrow-right, reach the same icon
-      // when given to an icon prop
-      var kebab = name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
-      if (!legacy[kebab]) app.component('el-icon-' + kebab, icons[name]);
-    });
-    Object.keys(legacy).forEach(function (old) {
-      if (icons[legacy[old]]) app.component('el-icon-' + old, icons[legacy[old]]);
-    });
+    if (!shared) registerIcons(app);
   } };
 
   // el_icon(): an <i class="el-icon" data-el-icon="Search">, drawn here with

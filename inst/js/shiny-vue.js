@@ -1001,6 +1001,10 @@
     root.mixin(scopeMixin);
     return root;
   }
+  // The page's root app, for a plugin's page-wide part: a component
+  // library's components, which every host would otherwise register again,
+  // installed on the root once, where every host's context reads them
+  sv.rootApp = function() { return theRoot(); };
   // a plugin of the page's (Pinia, the router), installed on the root once
   function rootUse(plugin) {
     if (rootPlugins.indexOf(plugin) >= 0) return;
