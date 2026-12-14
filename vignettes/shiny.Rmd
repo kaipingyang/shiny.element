@@ -39,7 +39,7 @@ Three separate channels reach back into it, and they do different things:
 |---|---|---|
 | `update_el_*()` | the component's props | `update_el_select(session, "city", selected = "Beijing")` |
 | `call_el()` | the component's methods | `call_el(session, "tbl", "clearSelection")` |
-| `update_vue()` | the Vue instance's fields directly | `update_vue(session, "tip", tipContent = "...")` |
+| `update_vue()` | the Vue instance's fields directly | `update_vue(session, "tip", content = "...")` |
 
 Like Shiny's `update*Input()`, each takes the current session by default,
 so `update_el_select(id = "city", selected = "Beijing")` is the same call.

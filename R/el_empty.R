@@ -57,7 +57,7 @@ el_empty <- function(
     data = list(),
     props = .el_props(
       list(description = description, image = image, image_size = image_size),
-      prefix = "empty"
+      was = "empty"
     ),
     id = ns_id,
     markup = htmltools::tag("el-empty", c(attrs, unname(content))),
@@ -89,7 +89,8 @@ update_el_empty <- function(
   session = shiny::getDefaultReactiveDomain(),
   id,
   description = NULL,
-  image = NULL
+  image = NULL,
+  image_size = NULL
 ) {
   .vue_check_session(session)
   msg <- list(id = session$ns(id))
@@ -97,8 +98,10 @@ update_el_empty <- function(
     msg,
     .el_update_props(
       "el_empty",
-      Filter(Negate(is.null), list(description = description, image = image)),
-      prefix = "empty"
+      Filter(
+        Negate(is.null),
+        list(description = description, image = image, image_size = image_size)
+      )
     )
   )
   .vue_send_update(session, msg)

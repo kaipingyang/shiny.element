@@ -24,3 +24,4 @@
 ^\.codegraph$
 ^inst/vue-router/vue-router\.global\.js$
 ^inst/pinia/pinia\.iife\.js$
+^PROTOCOL\.md$

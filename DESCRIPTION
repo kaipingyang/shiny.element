@@ -27,6 +27,7 @@ Imports:
     htmltools (>= 0.5.8),
     shiny (>= 1.8.1),
     jsonlite,
+    lifecycle,
     uuid,
     stats,
     bslib (>= 0.7.0),

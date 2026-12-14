@@ -8,7 +8,7 @@ test_that("el_empty renders, a component placed in it its child", {
   )
   html <- paste(as.character(ui), collapse = "")
   expect_match(html, "<el-empty")
-  expect_equal(vue_data_of(ui)$emptyDescription, "Nothing yet")
+  expect_equal(vue_data_of(ui)$description, "Nothing yet")
   expect_equal(nested_in(ui), "create")
 })
 
@@ -18,8 +18,8 @@ test_that("content after the id goes to ..., not to the next argument", {
   # landed in the Vue data.
   ui <- el_result("r", icon = "success", title = "Done", el_button("b", "Back"))
   expect_true(
-    is.na(vue_data_of(ui)$resultSubTitle) ||
-      is.null(vue_data_of(ui)$resultSubTitle)
+    is.na(vue_data_of(ui)$subTitle) ||
+      is.null(vue_data_of(ui)$subTitle)
   )
   expect_match(
     paste(as.character(ui), collapse = ""),
@@ -29,12 +29,12 @@ test_that("content after the id goes to ..., not to the next argument", {
 
 test_that("el_skeleton starts loading and can be switched off", {
   ui <- el_skeleton("s", rows = 4, shiny::tags$p("real"))
-  expect_true(vue_data_of(ui)$skLoading)
-  expect_equal(vue_data_of(ui)$skRows, 4)
+  expect_true(vue_data_of(ui)$loading)
+  expect_equal(vue_data_of(ui)$rows, 4)
 
   s <- mock_session()
   update_el_skeleton(s, "s", loading = FALSE)
-  expect_false(s$captured()$msg$skLoading)
+  expect_false(s$captured()$msg$loading)
 })
 
 test_that("el_statistic carries its number and formatting", {

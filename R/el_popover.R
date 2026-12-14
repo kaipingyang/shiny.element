@@ -158,7 +158,6 @@ el_popover <- function(
   el_widget(
     data = list(),
     props = .el_props(
-      prefix = "pop",
       list(
         popover_width = popover_width,
         title = title,
@@ -186,8 +185,9 @@ el_popover <- function(
         visible = visible,
         ...
       ),
-      fields = c(popover_width = "popPopoverWidth"),
-      rename = c(popover_width = "width")
+      fields = c(popover_width = "popoverWidth"),
+      rename = c(popover_width = "width"),
+      was = "pop"
     ),
     id = ns_id,
     markup = htmltools::tag("el-popover", c(attrs, children)),
@@ -219,12 +219,32 @@ update_el_popover <- function(
   title = NULL,
   content = NULL,
   disabled = NULL,
-  visible = NULL
+  visible = NULL,
+  trigger = NULL,
+  placement = NULL,
+  popover_width = NULL,
+  offset = NULL,
+  transition = NULL,
+  popper_class = NULL,
+  popper_options = NULL,
+  tabindex = NULL,
+  append_to = NULL,
+  auto_close = NULL,
+  effect = NULL,
+  hide_after = NULL,
+  persistent = NULL,
+  popper_style = NULL,
+  show_after = NULL,
+  show_arrow = NULL,
+  teleported = NULL,
+  trigger_keys = NULL,
+  virtual_ref = NULL,
+  virtual_triggering = NULL
 ) {
   .vue_check_session(session)
+  .el_check_choices("el_popover", environment())
   ns_id <- session$ns(id)
   msg <- list(id = ns_id)
-  # The popover's fields carry a prefix, kept apart from its reference's
   msg <- c(
     msg,
     .el_update_props(
@@ -235,10 +255,29 @@ update_el_popover <- function(
           title = title,
           content = content,
           disabled = disabled,
-          visible = visible
+          visible = visible,
+          trigger = trigger,
+          placement = placement,
+          popover_width = popover_width,
+          offset = offset,
+          transition = transition,
+          popper_class = popper_class,
+          popper_options = popper_options,
+          tabindex = tabindex,
+          append_to = append_to,
+          auto_close = auto_close,
+          effect = effect,
+          hide_after = hide_after,
+          persistent = persistent,
+          popper_style = popper_style,
+          show_after = show_after,
+          show_arrow = show_arrow,
+          teleported = teleported,
+          trigger_keys = trigger_keys,
+          virtual_ref = virtual_ref,
+          virtual_triggering = virtual_triggering
         )
-      ),
-      prefix = "pop"
+      )
     )
   )
   .vue_send_update(session, msg)

@@ -21,7 +21,8 @@ update_el_empty(
   session = shiny::getDefaultReactiveDomain(),
   id,
   description = NULL,
-  image = NULL
+  image = NULL,
+  image_size = NULL
 )
 }
 \arguments{

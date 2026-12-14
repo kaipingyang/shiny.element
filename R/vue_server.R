@@ -69,6 +69,7 @@ update_vue <- function(
       call. = FALSE
     )
   }
+  .vue_renamed_check(names(fields), user_env = parent.frame())
   msg <- c(list(id = session$ns(id)), lapply(fields, .vue_rows))
   if (!missing(value)) {
     msg[".value"] <- list(.vue_rows(value))
@@ -329,4 +330,49 @@ vue_answer <- function(
       }
     )
   )
+}
+
+# Field names a component library renamed, by library: old name -> field,
+# and the version that renamed them (.vue_register_renamed())
+.vue_renamed <- new.env(parent = emptyenv())
+
+#' Register fields a component library renamed
+#'
+#' An update by an old name still reaches the field -- the bridge renames
+#' it, by the component's spec (`renamed`) -- and [update_vue()] says it is
+#' deprecated, with lifecycle, as the library's breaking changes are said.
+#' @param fields Named character vector, old name -> field.
+#' @param when The version that renamed them.
+#' @param library The library's name, for the message.
+#' @return `NULL`, invisibly.
+#' @noRd
+.vue_register_renamed <- function(fields, when, library) {
+  assign(library, list(fields = fields, when = when), envir = .vue_renamed)
+  invisible(NULL)
+}
+
+#' Say an update names a field by a name its library replaced
+#'
+#' @param names The fields an update sets.
+#' @param user_env The caller's environment, for lifecycle's verbosity.
+#' @return `NULL`, invisibly.
+#' @noRd
+.vue_renamed_check <- function(names, user_env = parent.frame(2)) {
+  for (library in ls(.vue_renamed)) {
+    r <- get(library, envir = .vue_renamed)
+    for (k in intersect(names, names(r$fields))) {
+      lifecycle::deprecate_soft(
+        r$when,
+        I(sprintf("The field name `%s` in `update_vue()`", k)),
+        I(sprintf("`%s`", r$fields[[k]])),
+        details = sprintf(
+          "%s's components name their fields as their props now; a field of your own by that name is not affected.",
+          library
+        ),
+        id = paste0("shiny.vue.renamed.", k),
+        user_env = user_env
+      )
+    }
+  }
+  invisible(NULL)
 }

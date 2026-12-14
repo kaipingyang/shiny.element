@@ -14,7 +14,7 @@ test_that("el_tooltip(): trigger is Element's, the element described is referenc
     trigger = "click"
   )
   expect_true(binds_attr(ui, "trigger"))
-  expect_equal(vue_data_of(ui)$tipTrigger, "click")
+  expect_equal(vue_data_of(ui)$trigger, "click")
   expect_match(html_of(ui), "<b>x</b>", fixed = TRUE)
   # the old meaning of `trigger`, a tag, says where it went
   expect_error(
@@ -26,7 +26,7 @@ test_that("el_tooltip(): trigger is Element's, the element described is referenc
 test_that("el_popconfirm(popconfirm_width =) is the prompt's width", {
   ui <- el_popconfirm("p", reference = el$button("x"), popconfirm_width = 420)
   expect_true(binds_attr(ui, "width"))
-  expect_equal(vue_data_of(ui)$pcWidth, 420)
+  expect_equal(vue_data_of(ui)$width, 420)
 })
 
 test_that("popover and popconfirm take the tooltip's other attributes", {

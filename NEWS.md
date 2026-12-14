@@ -2,6 +2,20 @@
 
 ## Breaking changes
 
+* The fields of `el_tooltip()`, `el_popover()`, `el_popconfirm()`,
+  `el_badge()`, `el_button_group()`, `el_carousel()`, `el_descriptions()`,
+  `el_empty()`, `el_result()` and `el_skeleton()` carry Element's prop names,
+  without the prefix that kept them apart from a component folded into them
+  (`tipContent` is `content`, `skLoading` is `loading`): the component inside
+  is a component of its own now. Only code that names a field itself is
+  affected -- `update_vue(session, "tip", tipContent = ...)`, a template or a
+  handler reading `tipContent`. An update by the old name still reaches the
+  field, and is soft-deprecated: `update_vue()` says so with lifecycle, the
+  browser's console once. lifecycle joins Imports. The update functions
+  of these components take every argument their UI functions hold in data
+  (`update_el_tooltip(placement =)`, `update_el_popover(trigger =)`,
+  `update_el_carousel(type =)`, `update_el_empty(image_size =)`, ...).
+
 * The page has one root Vue app, with Pinia and the router installed on
   it once; each host is rendered with `Vue.render()` in a context made
   from the root's, as Element mounts its message boxes. A component

@@ -47,7 +47,27 @@ update_el_popover(
   title = NULL,
   content = NULL,
   disabled = NULL,
-  visible = NULL
+  visible = NULL,
+  trigger = NULL,
+  placement = NULL,
+  popover_width = NULL,
+  offset = NULL,
+  transition = NULL,
+  popper_class = NULL,
+  popper_options = NULL,
+  tabindex = NULL,
+  append_to = NULL,
+  auto_close = NULL,
+  effect = NULL,
+  hide_after = NULL,
+  persistent = NULL,
+  popper_style = NULL,
+  show_after = NULL,
+  show_arrow = NULL,
+  teleported = NULL,
+  trigger_keys = NULL,
+  virtual_ref = NULL,
+  virtual_triggering = NULL
 )
 }
 \arguments{

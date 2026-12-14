@@ -53,7 +53,7 @@ el_button_group <- function(
     # Prefixed, as the fields of the group's own
     props = .el_props(
       list(size = size, type = type, direction = direction),
-      prefix = "bg"
+      was = "bg"
     ),
     markup = htmltools::tag("el-button-group", unname(content)),
     width = width,
@@ -88,7 +88,6 @@ update_el_button_group <- function(
       size = size,
       type = type,
       direction = direction
-    ),
-    prefix = "bg"
+    )
   )
 }

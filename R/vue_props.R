@@ -26,9 +26,6 @@
 #'   R arguments are; `NULL` for unset.
 #' @param group The group's name, as the template reads it: usually the
 #'   tag's, `"select"`.
-#' @param prefix A prefix for the fields' names (`tipPlacement`), or `NULL`.
-#'   It kept a wrapper's fields apart from those of a component folded into
-#'   it, which no component is any more.
 #' @param rename `c(<argument> = "<prop-kebab>")` for an argument named apart
 #'   from the prop it stands for.
 #' @param wrap `c(<argument> = "<wrap>")`: the value goes through
@@ -36,7 +33,6 @@
 #'   library registers.
 #' @param fields `c(<argument> = "<field>")` for a field named otherwise
 #'   than the prop -- one an update function already sets by that name.
-#'   Taken as it is: no prefix is added.
 #' @return `list(map =, data =)`: `map` for the spec's `optional`, one group
 #'   of `<prop-kebab> = <field>` (or `list(field =, wrap =)`); `data` the
 #'   fields, by name.
@@ -44,7 +40,6 @@
 .vue_optional_props <- function(
   values,
   group,
-  prefix = NULL,
   rename = NULL,
   wrap = NULL,
   fields = NULL
@@ -69,13 +64,6 @@
   hit <- args %in% names(rename)
   props[hit] <- rename[args[hit]]
   names_of <- vapply(gsub("-", "_", props, fixed = TRUE), .vue_camel, "")
-  if (!is.null(prefix)) {
-    names_of <- paste0(
-      prefix,
-      toupper(substring(names_of, 1, 1)),
-      substring(names_of, 2)
-    )
-  }
   named <- args %in% names(fields)
   names_of[named] <- unname(fields[args[named]])
   entries <- Map(

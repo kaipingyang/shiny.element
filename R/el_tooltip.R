@@ -168,7 +168,6 @@ el_tooltip <- function(
   el_widget(
     data = list(),
     props = .el_props(
-      prefix = "tip",
       list(
         content = content,
         placement = placement,
@@ -197,7 +196,8 @@ el_tooltip <- function(
         virtual_ref = virtual_ref,
         virtual_triggering = virtual_triggering,
         visible = visible
-      )
+      ),
+      was = "tip"
     ),
     id = ns_id,
     # a component given as the reference is rendered as the tooltip's
@@ -231,12 +231,35 @@ update_el_tooltip <- function(
   content = NULL,
   disabled = NULL,
   visible = NULL,
-  virtual_ref = NULL
+  virtual_ref = NULL,
+  trigger = NULL,
+  placement = NULL,
+  effect = NULL,
+  offset = NULL,
+  hide_after = NULL,
+  enterable = NULL,
+  transition = NULL,
+  popper_class = NULL,
+  popper_options = NULL,
+  append_to = NULL,
+  aria_label = NULL,
+  arrow_offset = NULL,
+  auto_close = NULL,
+  fallback_placements = NULL,
+  focus_on_target = NULL,
+  persistent = NULL,
+  popper_style = NULL,
+  raw_content = NULL,
+  show_after = NULL,
+  show_arrow = NULL,
+  teleported = NULL,
+  trigger_keys = NULL,
+  virtual_triggering = NULL
 ) {
   .vue_check_session(session)
+  .el_check_choices("el_tooltip", environment())
   ns_id <- session$ns(id)
   msg <- list(id = ns_id)
-  # The tooltip's fields carry a prefix, kept apart from a trigger's own
   msg <- c(
     msg,
     .el_update_props(
@@ -247,10 +270,32 @@ update_el_tooltip <- function(
           content = content,
           disabled = disabled,
           visible = visible,
-          virtual_ref = virtual_ref
+          virtual_ref = virtual_ref,
+          trigger = trigger,
+          placement = placement,
+          effect = effect,
+          offset = offset,
+          hide_after = hide_after,
+          enterable = enterable,
+          transition = transition,
+          popper_class = popper_class,
+          popper_options = popper_options,
+          append_to = append_to,
+          aria_label = aria_label,
+          arrow_offset = arrow_offset,
+          auto_close = auto_close,
+          fallback_placements = fallback_placements,
+          focus_on_target = focus_on_target,
+          persistent = persistent,
+          popper_style = popper_style,
+          raw_content = raw_content,
+          show_after = show_after,
+          show_arrow = show_arrow,
+          teleported = teleported,
+          trigger_keys = trigger_keys,
+          virtual_triggering = virtual_triggering
         )
-      ),
-      prefix = "tip"
+      )
     )
   )
   .vue_send_update(session, msg)

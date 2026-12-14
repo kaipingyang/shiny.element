@@ -79,7 +79,6 @@ el_badge <- function(
     return(el_widget(
       id = .vue_ui_id(id, NULL),
       props = .el_props(
-        prefix = "badge",
         list(
           value = value,
           max = max,
@@ -89,21 +88,22 @@ el_badge <- function(
           offset = offset,
           badge_style = badge_style,
           badge_class = badge_class
-        )
+        ),
+        was = "badge"
       ),
       markup = htmltools::tag(
         "el-badge",
         c(
           list(
-            ":is-dot" = "badgeIsDot",
-            ":hidden" = "badgeHidden"
+            ":is-dot" = "isDot",
+            ":hidden" = "hidden"
           ),
           list(.el_resolve(content))
         )
       ),
       data = list(
-        badgeIsDot = is_dot,
-        badgeHidden = hidden
+        isDot = is_dot,
+        hidden = hidden
       ),
       on = on
     ))
@@ -200,8 +200,7 @@ update_el_badge <- function(
           hidden = hidden,
           type = type
         )
-      ),
-      prefix = "badge"
+      )
     )
   )
   .vue_send_update(session, msg)

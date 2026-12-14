@@ -8,17 +8,20 @@
 #' (`.vue_optional_props()`); [el_widget()] does it for its root tag.
 #'
 #' @param values A named list, names in snake_case as the R arguments are.
-#' @param prefix A prefix for the fields' names, or `NULL`.
 #' @param rename Named character vector: an argument's name, and the prop it
 #'   stands for, where the two differ.
 #' @param fields `c(<argument> = "<field>")`: a field named otherwise than
 #'   the prop, as an update function already sets it.
-#' @return A list of `data` (for the Vue data) and `entries` (`<prop-kebab>
-#'   = <field>`, or `list(field =, wrap =)`), not yet bound to a tag.
+#' @param was The prefix the component's fields carried before 0.4.0
+#'   (`"tip"`: `tipContent`), or `NULL`: [el_widget()] keeps those names as
+#'   deprecated ones (`.el_renamed()`).
+#' @return A list of `data` (for the Vue data), `entries` (`<prop-kebab>
+#'   = <field>`, or `list(field =, wrap =)`), not yet bound to a tag, and
+#'   `was`.
 #' @noRd
-.el_props <- function(values, prefix = NULL, rename = NULL, fields = NULL) {
+.el_props <- function(values, rename = NULL, fields = NULL, was = NULL) {
   if (!length(values)) {
-    return(list(data = list(), entries = list()))
+    return(list(data = list(), entries = list(), was = was))
   }
   # An argument named apart from its prop -- a watermark's `width` would
   # be the component's own -- maps to the prop's upstream name
@@ -53,11 +56,10 @@
   o <- .vue_optional_props(
     .el_prop_values(values),
     "props",
-    prefix = prefix,
     wrap = wrap,
     fields = fields
   )
-  list(data = o$data, entries = o$map$props)
+  list(data = o$data, entries = o$map$props, was = was)
 }
 
 #' Bind optional props on their tag, as one group
@@ -149,17 +151,13 @@
 #'   caller left `NULL`.
 #' @param skip Arguments of `fn` an update cannot set this way.
 #' @param rename `c(<argument> = "<field>")` for a field named otherwise.
-#' @param prefix A prefix for the fields' names, as the UI function's
-#'   `.el_props(prefix =)` gave them -- a wrapper keeping its fields apart
-#'   from those of the component it folds in -- or `NULL`.
 #' @return A named list: field -> value.
 #' @noRd
 .el_update_props <- function(
   fn,
   dots,
   skip = character(),
-  rename = character(),
-  prefix = NULL
+  rename = character()
 ) {
   if (!length(dots)) {
     return(list())
@@ -188,13 +186,6 @@
   }
   .el_check_choices(fn, list2env(dots[!vapply(dots, is.null, TRUE)]))
   fields <- vapply(nms, .vue_camel, "")
-  if (!is.null(prefix)) {
-    fields <- paste0(
-      prefix,
-      toupper(substring(fields, 1, 1)),
-      substring(fields, 2)
-    )
-  }
   hit <- nms %in% names(rename)
   fields[hit] <- rename[nms[hit]]
   stats::setNames(.el_prop_values(dots), fields)
@@ -203,14 +194,14 @@
 #' Send an update of a component's props
 #'
 #' For the components whose props are all bound through `.el_props()`: the
-#' fields are named as the component's own, prefix and renames included, so
+#' fields are named as the component's own, renames included, so
 #' an update reaches what the UI declared.
 #'
 #' @param session The Shiny session.
 #' @param id The component's id.
 #' @param fn The UI function, whose arguments the values are checked against.
 #' @param values Named list of the arguments given; `NULL` ones are left out.
-#' @param prefix,rename As for `.el_props()`.
+#' @param rename As for `.el_props()`.
 #' @return `NULL`, invisibly.
 #' @noRd
 .el_send_props_update <- function(
@@ -218,13 +209,146 @@
   id,
   fn,
   values,
-  prefix = NULL,
   rename = NULL
 ) {
   .vue_check_session(session)
   values <- values[!vapply(values, is.null, logical(1))]
   .el_check_choices(fn, list2env(values))
-  msg <- c(list(id = session$ns(id)), .el_props(values, prefix, rename)$data)
+  msg <- c(list(id = session$ns(id)), .el_props(values, rename)$data)
   .vue_send_update(session, msg)
   invisible(NULL)
+}
+
+#' Fields a component named with a prefix before 0.4.0
+#'
+#' A wrapper -- a tooltip, a popover, a badge -- once named its fields with
+#' a prefix (`tipContent`), kept apart from a component folded into it.
+#' Since the single root app the component inside is a component of its
+#' own, and the fields carry Element's prop names (`content`). An update by
+#' the old name still reaches the field, deprecated: `update_vue()` says so
+#' with lifecycle (`.vue_renamed_check()`), the bridge in the console.
+#' @param was The old prefix, `"tip"`, or `NULL`.
+#' @param fields The fields' names now.
+#' @return Named character vector, old name -> field; empty without `was`.
+#' @noRd
+.el_renamed <- function(was, fields) {
+  if (is.null(was) || !length(fields)) {
+    return(character())
+  }
+  old <- paste0(was, toupper(substring(fields, 1, 1)), substring(fields, 2))
+  stats::setNames(fields, old)
+}
+
+#' Every field renamed in 0.4.0, old name -> field, for `update_vue()`
+#' @noRd
+.el_renamed_fields <- function() {
+  c(
+    .el_renamed(
+      "badge",
+      c(
+        "isDot",
+        "hidden",
+        "value",
+        "max",
+        "type",
+        "showZero",
+        "color",
+        "offset",
+        "badgeStyle",
+        "badgeClass"
+      )
+    ),
+    .el_renamed("bg", c("size", "type", "direction")),
+    .el_renamed(
+      "carousel",
+      c("type", "cardScale", "motionBlur", "pauseOnHover")
+    ),
+    .el_renamed(
+      "d",
+      c("title", "extra", "column", "direction", "border", "size", "labelWidth")
+    ),
+    .el_renamed("empty", c("description", "image", "imageSize")),
+    .el_renamed("result", c("icon", "title", "subTitle")),
+    .el_renamed("sk", c("loading", "rows", "animated", "count", "throttle")),
+    .el_renamed(
+      "pc",
+      c(
+        "title",
+        "confirmButtonText",
+        "cancelButtonText",
+        "confirmButtonType",
+        "cancelButtonType",
+        "icon",
+        "iconColor",
+        "hideIcon",
+        "effect",
+        "hideAfter",
+        "persistent",
+        "teleported",
+        "placement",
+        "width"
+      )
+    ),
+    .el_renamed(
+      "pop",
+      c(
+        "popoverWidth",
+        "title",
+        "content",
+        "trigger",
+        "placement",
+        "disabled",
+        "offset",
+        "transition",
+        "popperClass",
+        "popperOptions",
+        "tabindex",
+        "appendTo",
+        "autoClose",
+        "effect",
+        "hideAfter",
+        "persistent",
+        "popperStyle",
+        "showAfter",
+        "showArrow",
+        "teleported",
+        "triggerKeys",
+        "virtualRef",
+        "virtualTriggering",
+        "visible"
+      )
+    ),
+    .el_renamed(
+      "tip",
+      c(
+        "content",
+        "placement",
+        "effect",
+        "disabled",
+        "offset",
+        "hideAfter",
+        "enterable",
+        "transition",
+        "popperClass",
+        "popperOptions",
+        "appendTo",
+        "ariaLabel",
+        "arrowOffset",
+        "autoClose",
+        "fallbackPlacements",
+        "focusOnTarget",
+        "persistent",
+        "popperStyle",
+        "rawContent",
+        "showAfter",
+        "showArrow",
+        "teleported",
+        "trigger",
+        "triggerKeys",
+        "virtualRef",
+        "virtualTriggering",
+        "visible"
+      )
+    )
+  )
 }

@@ -102,7 +102,9 @@ rest. `test-vue-layer.R` fails if any of it names Element; `test-browser-pure-vu
 runs it with no Element Plus on the page. The **Element layer** (`R/el_*.R`,
 `inst/js/el-*.js`) is built on it: `el_widget()` builds through `.vue_host()`
 with `use = "shinyElement.plugin"` (Element Plus, its icons, `$elRef`,
-`$elDate`). Design record: `.claude/plans/2026-10-04-vue-layer.md`.
+`$elDate`). Design record: `.claude/plans/2026-10-04-vue-layer.md`. The protocol
+between R and the bridge -- a host's markup and spec, the messages, the
+inputs -- is `PROTOCOL.md` (version 1); a change to it says so there.
 
 **Calling the Vue layer.** Element code calls a `.vue_*` helper directly;
 an `.el_*` helper exists only where the Element layer adds something of

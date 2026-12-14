@@ -111,7 +111,6 @@ el_descriptions <- function(
   el_widget(
     data = list(),
     props = .el_props(
-      prefix = "d",
       list(
         title = title,
         extra = extra,
@@ -120,7 +119,8 @@ el_descriptions <- function(
         border = border,
         size = size,
         label_width = label_width
-      )
+      ),
+      was = "d"
     ),
     id = ns_id,
     markup = htmltools::tag("el-descriptions", c(attrs, unname(item_tags))),
@@ -234,8 +234,7 @@ update_el_descriptions <- function(
           size = size,
           label_width = label_width
         )
-      ),
-      prefix = "d"
+      )
     )
   )
   .vue_send_update(session, msg)

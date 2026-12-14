@@ -133,7 +133,6 @@ el_popconfirm <- function(
   el_widget(
     data = list(),
     props = .el_props(
-      prefix = "pc",
       list(
         title = title,
         confirm_button_text = confirm_button_text,
@@ -151,7 +150,8 @@ el_popconfirm <- function(
         popconfirm_width = popconfirm_width,
         ...
       ),
-      rename = c(popconfirm_width = "width")
+      rename = c(popconfirm_width = "width"),
+      was = "pc"
     ),
     id = ns_id,
     markup = htmltools::tag("el-popconfirm", c(attrs, children)),
@@ -185,12 +185,22 @@ update_el_popconfirm <- function(
   id,
   title = NULL,
   confirm_button_text = NULL,
-  cancel_button_text = NULL
+  cancel_button_text = NULL,
+  confirm_button_type = NULL,
+  cancel_button_type = NULL,
+  icon = NULL,
+  icon_color = NULL,
+  hide_icon = NULL,
+  effect = NULL,
+  hide_after = NULL,
+  persistent = NULL,
+  teleported = NULL,
+  placement = NULL
 ) {
   .vue_check_session(session)
+  .el_check_choices("el_popconfirm", environment())
   ns_id <- session$ns(id)
   msg <- list(id = ns_id)
-  # The popconfirm's fields carry a prefix, kept apart from its reference's
   msg <- c(
     msg,
     .el_update_props(
@@ -200,10 +210,19 @@ update_el_popconfirm <- function(
         list(
           title = title,
           confirm_button_text = confirm_button_text,
-          cancel_button_text = cancel_button_text
+          cancel_button_text = cancel_button_text,
+          confirm_button_type = confirm_button_type,
+          cancel_button_type = cancel_button_type,
+          icon = icon,
+          icon_color = icon_color,
+          hide_icon = hide_icon,
+          effect = effect,
+          hide_after = hide_after,
+          persistent = persistent,
+          teleported = teleported,
+          placement = placement
         )
-      ),
-      prefix = "pc"
+      )
     )
   )
   .vue_send_update(session, msg)

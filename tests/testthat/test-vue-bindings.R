@@ -290,7 +290,7 @@ test_that("a wrapper renders a component as its child, fields apart", {
   html <- paste(as.character(htmltools::renderTags(ui)$html), collapse = "")
   expect_match(html, '<el-tooltip[^>]*>\\s*<shiny-vue-host of="btn">')
   data <- vue_data_of(ui)
-  expect_true("tipContent" %in% names(data)) # the wrapper's own
+  expect_true("content" %in% names(data)) # the wrapper's own, as Element names it
   expect_false("label" %in% names(data)) # the button's are the button's
 })
 

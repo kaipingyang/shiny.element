@@ -1244,7 +1244,7 @@
     // what the binding reads, before the component mounts: a nested one is
     // bound as the page is, whether its parent shows it yet or not
     host._shinyVueSpec = { input: spec.input || null, type: spec.type || null,
-                           rate: spec.rate || null };
+                           rate: spec.rate || null, renamed: spec.renamed || null };
     // the template without its box-less root, for when it is nested
     var bare = host.querySelector(':scope > script[data-shiny-vue-bare]');
     var p = host._svPrepared = { spec: spec, options: options, rootProps: rootProps,
@@ -1798,6 +1798,8 @@
   // without a word. These find the host by id, bound or not.
 
   function warn(text) { if (window.console) console.warn('[shiny-vue] ' + text); }
+  var warned = {};
+  function warnOnce(text) { if (!warned[text]) { warned[text] = true; warn(text); } }
 
   // Assign the fields a component declares. A field it does not declare is
   // refused with a warning rather than assigned: Vue would not track it, so
@@ -1946,6 +1948,18 @@
 
   sv.update = function(id, data) {
     var host = byId(id);
+    // a field the component library renamed: the old name still reaches it,
+    // deprecated (the spec's `renamed`, old name -> field)
+    var renamed = host && host._shinyVueSpec && host._shinyVueSpec.renamed;
+    if (renamed) {
+      Object.keys(data).forEach(function(k) {
+        if (!Object.prototype.hasOwnProperty.call(renamed, k)) return;
+        warnOnce('update: "' + k + '" of "' + id + '" is deprecated; its name is now "' +
+                 renamed[k] + '"');
+        data[renamed[k]] = data[k];
+        delete data[k];
+      });
+    }
     var vm = host && host.hasAttribute('data-shiny-vue') ? mount(host) : null;
     // An output not drawn yet -- an update sent while the server renders it,
     // from an observer of an input that reports on load -- gets it once drawn

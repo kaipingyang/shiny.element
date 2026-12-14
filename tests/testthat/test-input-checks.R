@@ -7,7 +7,8 @@ test_that("tags in a component's data travel as their HTML", {
     html = TRUE,
     items = list(list(content = tags$b(id = "tl-b", "Bold")))
   ))
-  expect_match(html, '<b id=\\"tl-b\\">Bold<\\/b>', fixed = TRUE)
+  # drawn in the entry, in the template, rather than sent as data
+  expect_match(html, '<b id="tl-b">Bold</b>', fixed = TRUE)
   expect_false(grepl('"attribs"', html, fixed = TRUE))
 })
 

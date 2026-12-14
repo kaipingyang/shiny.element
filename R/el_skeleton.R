@@ -71,7 +71,7 @@ el_skeleton <- function(
   content <- lapply(list(...), .el_resolve)
 
   attrs <- list(
-    ":loading" = "skLoading",
+    ":loading" = "loading",
     class = class,
     style = style
   )
@@ -89,11 +89,11 @@ el_skeleton <- function(
         count = count,
         throttle = throttle
       ),
-      prefix = "sk"
+      was = "sk"
     ),
     id = ns_id,
     markup = htmltools::tag("el-skeleton", c(attrs, children)),
-    data = list(skLoading = loading),
+    data = list(loading = loading),
     width = width,
     slots = slots,
     on = on
@@ -121,7 +121,8 @@ update_el_skeleton <- function(
   loading = NULL,
   rows = NULL,
   animated = NULL,
-  count = NULL
+  count = NULL,
+  throttle = NULL
 ) {
   .vue_check_session(session)
   msg <- list(id = session$ns(id))
@@ -131,9 +132,14 @@ update_el_skeleton <- function(
       "el_skeleton",
       Filter(
         Negate(is.null),
-        list(loading = loading, rows = rows, animated = animated, count = count)
-      ),
-      prefix = "sk"
+        list(
+          loading = loading,
+          rows = rows,
+          animated = animated,
+          count = count,
+          throttle = throttle
+        )
+      )
     )
   )
   .vue_send_update(session, msg)

@@ -78,11 +78,11 @@ test_that("el_carousel: options reach the Vue data", {
 
 test_that("el_carousel: type and indicator position fall back to Element's", {
   plain <- render_html(el_carousel(id = "banner"))
-  expect_match(plain, '"carouselType":null', fixed = TRUE)
+  expect_match(plain, '"type":null', fixed = TRUE)
   expect_match(plain, '"indicatorPosition":null', fixed = TRUE)
   expect_equal(
     optional_entries(el_carousel(id = "banner"))$type,
-    "carouselType"
+    "type"
   )
 
   set <- render_html(el_carousel(
@@ -90,7 +90,7 @@ test_that("el_carousel: type and indicator position fall back to Element's", {
     type = "card",
     indicator_position = "outside"
   ))
-  expect_match(set, '"carouselType":"card"', fixed = TRUE)
+  expect_match(set, '"type":"card"', fixed = TRUE)
   expect_match(set, '"indicatorPosition":"outside"', fixed = TRUE)
 })
 

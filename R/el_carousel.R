@@ -180,7 +180,6 @@ el_carousel <- function(
 
   el_widget(
     props = .el_props(
-      prefix = "carousel",
       list(
         indicator_position = indicator_position,
         type = type,
@@ -188,7 +187,8 @@ el_carousel <- function(
         motion_blur = motion_blur,
         pause_on_hover = pause_on_hover
       ),
-      fields = c(indicator_position = "indicatorPosition")
+      fields = c(indicator_position = "indicatorPosition"),
+      was = "carousel"
     ),
     id = ns_id,
     markup = htmltools::tag(
@@ -247,9 +247,14 @@ update_el_carousel <- function(
   indicator_position = NULL,
   arrow = NULL,
   loop = NULL,
-  direction = NULL
+  direction = NULL,
+  type = NULL,
+  card_scale = NULL,
+  motion_blur = NULL,
+  pause_on_hover = NULL
 ) {
   .vue_check_session(session)
+  .el_check_choices("el_carousel", environment())
   msg <- list(id = session$ns(id))
   # `initial-index` is read once at mount and has no watcher, so moving to a
   # slide is a method call; the handler does that part.
@@ -271,7 +276,11 @@ update_el_carousel <- function(
           indicator_position = indicator_position,
           arrow = arrow,
           loop = loop,
-          direction = direction
+          direction = direction,
+          type = type,
+          card_scale = card_scale,
+          motion_blur = motion_blur,
+          pause_on_hover = pause_on_hover
         )
       )
     )

@@ -247,6 +247,13 @@ el_widget <- function(
   if (length(props$groups)) {
     spec$optional <- props$groups
   }
+  # fields named otherwise before 0.4.0: an update by the old name still
+  # reaches them, deprecated (.el_renamed())
+  renamed <- .el_renamed(props$was, names(data))
+  renamed <- renamed[names(renamed) %in% names(.el_renamed_fields())]
+  if (length(renamed)) {
+    spec$renamed <- as.list(renamed)
+  }
   # an id drawn at random (the component was given none): render_vue()
   # does not take a new one for another component
   if (isTRUE(attr(id, "generated"))) {

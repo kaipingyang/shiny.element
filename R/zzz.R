@@ -1,4 +1,7 @@
 .onLoad <- function(libname, pkgname) {
+  # the fields a wrapper named with a prefix before 0.4.0: an update by the
+  # old name is deprecated (.el_renamed())
+  .vue_register_renamed(.el_renamed_fields(), "0.4.0", "shiny.element")
   # Dates arrive as Date, as from shiny::dateInput(): "YYYY-MM-DD" text from
   # the picker, one value or several. An empty picker is NULL.
   shiny::registerInputHandler(

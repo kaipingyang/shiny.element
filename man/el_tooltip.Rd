@@ -48,7 +48,30 @@ update_el_tooltip(
   content = NULL,
   disabled = NULL,
   visible = NULL,
-  virtual_ref = NULL
+  virtual_ref = NULL,
+  trigger = NULL,
+  placement = NULL,
+  effect = NULL,
+  offset = NULL,
+  hide_after = NULL,
+  enterable = NULL,
+  transition = NULL,
+  popper_class = NULL,
+  popper_options = NULL,
+  append_to = NULL,
+  aria_label = NULL,
+  arrow_offset = NULL,
+  auto_close = NULL,
+  fallback_placements = NULL,
+  focus_on_target = NULL,
+  persistent = NULL,
+  popper_style = NULL,
+  raw_content = NULL,
+  show_after = NULL,
+  show_arrow = NULL,
+  teleported = NULL,
+  trigger_keys = NULL,
+  virtual_triggering = NULL
 )
 }
 \arguments{

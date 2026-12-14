@@ -34,7 +34,17 @@ update_el_popconfirm(
   id,
   title = NULL,
   confirm_button_text = NULL,
-  cancel_button_text = NULL
+  cancel_button_text = NULL,
+  confirm_button_type = NULL,
+  cancel_button_type = NULL,
+  icon = NULL,
+  icon_color = NULL,
+  hide_icon = NULL,
+  effect = NULL,
+  hide_after = NULL,
+  persistent = NULL,
+  teleported = NULL,
+  placement = NULL
 )
 }
 \arguments{

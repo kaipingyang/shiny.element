@@ -27,7 +27,8 @@ update_el_skeleton(
   loading = NULL,
   rows = NULL,
   animated = NULL,
-  count = NULL
+  count = NULL,
+  throttle = NULL
 )
 }
 \arguments{

@@ -64,7 +64,7 @@ el_result <- function(
     data = list(),
     props = .el_props(
       list(icon = icon, title = title, sub_title = sub_title),
-      prefix = "result"
+      was = "result"
     ),
     id = ns_id,
     markup = htmltools::tag("el-result", c(attrs, children)),
@@ -116,8 +116,7 @@ update_el_result <- function(
       Filter(
         Negate(is.null),
         list(icon = icon, title = title, sub_title = sub_title)
-      ),
-      prefix = "result"
+      )
     )
   )
   .vue_send_update(session, msg)

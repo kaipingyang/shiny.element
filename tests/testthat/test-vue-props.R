@@ -20,21 +20,20 @@ test_that("a group's map names each prop's field; unset is NA", {
   expect_s3_class(o$data$valueOnClear, "JS_EVAL")
 })
 
-test_that("prefix, rename and wrap shape the fields and entries", {
+test_that("rename and wrap shape the fields and entries", {
   o <- .vue_optional_props(
     list(placement = "top", width = 3, default_time = "12:00"),
     "tooltip",
-    prefix = "tip",
     rename = c(width = "popper-width"),
     wrap = c(default_time = "elDate")
   )
   expect_named(o$map$tooltip, c("placement", "popper-width", "default-time"))
-  expect_equal(o$map$tooltip$`popper-width`, "tipPopperWidth")
+  expect_equal(o$map$tooltip$`popper-width`, "popperWidth")
   expect_equal(
     o$map$tooltip$`default-time`,
-    list(field = "tipDefaultTime", wrap = "elDate")
+    list(field = "defaultTime", wrap = "elDate")
   )
-  expect_named(o$data, c("tipPlacement", "tipPopperWidth", "tipDefaultTime"))
+  expect_named(o$data, c("placement", "popperWidth", "defaultTime"))
 })
 
 test_that("a group is a plain name, as a template reads it", {

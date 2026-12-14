@@ -39,7 +39,11 @@ update_el_carousel(
   indicator_position = NULL,
   arrow = NULL,
   loop = NULL,
-  direction = NULL
+  direction = NULL,
+  type = NULL,
+  card_scale = NULL,
+  motion_blur = NULL,
+  pause_on_hover = NULL
 )
 }
 \arguments{

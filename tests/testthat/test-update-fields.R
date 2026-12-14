@@ -477,11 +477,12 @@ test_that("an update checks an enumerated argument as the UI function does", {
   expect_no_error(update_el_button(s, "b", type = "primary"))
 })
 
-test_that("a wrapper's update names its fields with the UI function's prefix", {
-  # el_tooltip(): its fields carry `tip`, kept apart from a trigger's own
+test_that("an update names its fields as the UI function's data does", {
+  # a wrapper's fields are Element's prop names: the component inside is a
+  # component of its own, with fields of its own
   expect_equal(
-    .el_update_props("el_tooltip", list(content = "c"), prefix = "tip"),
-    list(tipContent = "c")
+    .el_update_props("el_tooltip", list(content = "c")),
+    list(content = "c")
   )
   expect_equal(
     .el_update_props(
@@ -491,4 +492,23 @@ test_that("a wrapper's update names its fields with the UI function's prefix", {
     ),
     list(text = "L", type = "primary")
   )
+})
+
+test_that("a field renamed in 0.4.0 still takes an update, deprecated", {
+  # the wrappers' fields carry Element's prop names; the old, prefixed name
+  # is in the spec, where the bridge finds the field it stands for
+  html <- paste(
+    as.character(el_tooltip("t", htmltools::tags$b("x"), content = "c")),
+    collapse = ""
+  )
+  expect_match(html, '"renamed":{"tipContent":"content"', fixed = TRUE)
+  # a field that was never prefixed has no old name
+  carousel <- paste(as.character(el_carousel(id = "c")), collapse = "")
+  expect_false(grepl("carouselActive", carousel, fixed = TRUE))
+  expect_match(carousel, '"carouselType":"type"', fixed = TRUE)
+  # and update_vue() says so, as lifecycle does
+  s <- mock_session()
+  lifecycle::expect_deprecated(update_vue(s, "t", tipContent = "x"))
+  expect_equal(s$captured()$msg$tipContent, "x")
+  expect_no_warning(update_vue(s, "t", content = "x"))
 })
