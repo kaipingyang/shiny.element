@@ -404,3 +404,59 @@ test_that("el_form_field takes options, Element's name for the choices", {
     "the same argument"
   )
 })
+
+test_that("el_form_item holds components, v-model'd to the form's model", {
+  form <- el_form(
+    id = "f",
+    el_form_item(
+      "Name",
+      el_input("nm", value = "Ada"),
+      prop = "name",
+      rules = el_rule(required = TRUE, message = "Required")
+    ),
+    el_form_item("City", el_select("city", choices = c("a", "b"))),
+    el_form_item("Note", htmltools::tags$span("text"))
+  )
+  html <- paste(as.character(form), collapse = "")
+  # each component nested as the form's child, its value bound to the model
+  expect_match(
+    html,
+    '<shiny-vue-host of="nm" v-model="model[&quot;name&quot;]">',
+    fixed = TRUE
+  )
+  # prop defaults to the component's id
+  expect_match(
+    html,
+    '<shiny-vue-host of="city" v-model="model[&quot;city&quot;]">',
+    fixed = TRUE
+  )
+  expect_match(html, 'data-shiny-vue-nested', fixed = TRUE)
+  # the model has a place for each, filled by the component as it mounts;
+  # the rules are the form's
+  expect_match(html, '"model":{"name":null,"city":null}', fixed = TRUE)
+  expect_match(html, '"rules":{"name":[{"required":true', fixed = TRUE)
+  # the markup is the template's, under a key; the data only names it
+  expect_match(html, "v-else-if=\"f.markup === 'item1'\"", fixed = TRUE)
+  expect_match(html, "v-else-if=\"f.markup === 'item3'\"", fixed = TRUE)
+  expect_match(html, '"markup":"item1","key":"item:name"', fixed = TRUE)
+  expect_false(grepl("data-shiny-vue-model", html, fixed = TRUE))
+})
+
+test_that("el_form_item's prop and rules are for components", {
+  expect_error(
+    el_form_item("x", el_form_field("a"), prop = "a"),
+    "`prop` and `rules` are for an item holding a component"
+  )
+  expect_error(
+    el_form_item(
+      "x",
+      htmltools::tags$span("t"),
+      rules = el_rule(required = TRUE)
+    ),
+    "need a component"
+  )
+  expect_error(
+    el_form_item("x", el_form_field("a"), el_input("b")),
+    "either `el_form_field\\(\\)`s or components"
+  )
+})

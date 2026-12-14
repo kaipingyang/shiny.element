@@ -1390,9 +1390,15 @@
   var nestedHost = {
     name: 'ShinyVueHost',
     inheritAttrs: false,
-    props: { of: { type: String, required: true } },
+    // v-model on it follows the component's value, the field Shiny reads,
+    // as on any Vue component: a form's model holds the value of a control
+    // written in R, as a Vue form's v-model on its controls
+    props: { of: { type: String, required: true }, modelValue: null },
+    emits: ['update:modelValue'],
     setup: function(props, ctx) {
       var host = document.getElementById(props.of);
+      var vnodeProps = Vue.getCurrentInstance().vnode.props || {};
+      var modelled = Object.prototype.hasOwnProperty.call(vnodeProps, 'onUpdate:modelValue');
       var p = host && host.hasAttribute('data-shiny-vue-nested') ? host._svPrepared : null;
       if (!p) {
         warn('<shiny-vue-host of="' + props.of + '">: no nested component of that id');
@@ -1423,6 +1429,7 @@
         }
         afterMount(host, child.value, p, root);
         mirrorHidden(host, root);
+        if (modelled) modelValue(host, child.value, p.spec.input, props, ctx.emit);
       });
       Vue.onBeforeUnmount(function() { detach(host); });
       return function() {
@@ -1433,6 +1440,25 @@
       };
     }
   };
+  // v-model on <shiny-vue-host>: the model takes the component's value as
+  // it mounts and on every change -- at once (flush: 'sync'), so a form
+  // item validating on that change reads it -- and the component takes the
+  // model's when the model changes (a form's resetFields(), the server's
+  // update of the model). The value is the field Shiny reads; one reported
+  // by an expression can be read but not written.
+  function modelValue(host, vm, input, props, emit) {
+    if (!input) { warn('<shiny-vue-host of="' + host.id + '" v-model>: the component has no value'); return; }
+    var read = getter(input), writable = /^[A-Za-z_$][\w$]*$/.test(input);
+    var same = function(a, b) { return a === b || JSON.stringify(a) === JSON.stringify(b); };
+    var cur = read(vm);
+    if (!same(cur, props.modelValue)) emit('update:modelValue', cur);
+    Vue.watch(function() { return read(vm); }, function(v) {
+      if (!same(v, props.modelValue)) emit('update:modelValue', v);
+    }, { flush: 'sync', deep: true });
+    Vue.watch(function() { return props.modelValue; }, function(v) {
+      if (writable && !same(v, read(vm))) vm[input] = v;
+    }, { deep: true });
+  }
   // The element a component stands as: its root, or -- a root that is a
   // fragment or a teleport's anchor (a dialog) -- the first element it
   // renders

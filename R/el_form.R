@@ -4,13 +4,15 @@
 # inside one component tree -- el-form-item finds its control through Vue's
 # child chain and listens for events dispatched up it.
 #
-# So el_form() renders its own fields rather than accepting the package's
-# standalone input components. Each of those is a separate Vue instance with its
-# own `value`; dropped into a form its control is not in the form-item's
-# $children, the event chain is broken, and the form's model never sees the
-# value. That was measured: a form-item holding an independently mounted input
-# reports $children of 1 against 2 for a native one, and validate() fails a
-# field the user has visibly filled in.
+# el_form() draws its fields two ways. el_form_field() declares one, and the
+# form renders its control in a v-for over its fields. el_form_item() can hold
+# the package's own components instead (el_input(), el_select(), ...): they
+# are the form's Vue children (.vue_islands() nests them in its template), so
+# Element's provide/inject reaches them as upstream's -- the form item finds
+# its control, the form's size and disabled pass down -- and the first one's
+# value is v-model'd to model[prop] (.vue_nest_model()), which the rules check.
+# Before the single root app each component was an app of its own, outside the
+# form's tree, and only the first way could work.
 
 #' Element Plus control tags by field type
 #'
@@ -412,26 +414,53 @@ el_form_field <- function(
   field
 }
 
-#' Several form fields under one label
+#' A form item: components, or several fields, under one label
 #'
-#' Element's form item holding more than one control, each with a form item
-#' of its own for its value and rules, laid out in columns -- a date beside a
-#' time, as Element's own examples write it.
+#' Element's form item, holding either
+#'
+#' - the package's own components, as upstream's
+#'   `<el-form-item prop="name"><el-input v-model="form.name">`:
+#'   `el_form_item("Name", el_input("name"), prop = "name")`. The first
+#'   component's value is the form's `model[prop]`, kept in step both ways,
+#'   which the item's `rules` check and the form reports on submit; the
+#'   form's `size` and `disabled` reach it, and it keeps its own
+#'   `input$<id>`, `update_el_*()` and [call_el()]. An item with no component
+#'   holds markup, such as text beside the fields.
+#' - several [el_form_field()]s, each with a form item of its own for its
+#'   value and rules, laid out in columns -- a date beside a time, as
+#'   Element's own examples write it.
 #'
 #' @param label Label text.
-#' @param ... Fields, from [el_form_field()] (whose `label` is not shown),
-#'   and strings drawn between them, such as `"-"`.
+#' @param ... Components and other tags, or fields from [el_form_field()]
+#'   (whose `label` is not shown) and strings drawn between them, such as
+#'   `"-"`. One item holds one kind or the other.
 #' @param spans Column spans out of 24, one per entry in `...`. By default
 #'   a string takes 2 and the fields share the rest.
 #' @param required Whether to mark the label as required. The fields' own
 #'   [el_rule()]s do the checking.
 #' @param gutter Space between the columns, in pixels, as [el_row()]'s.
+#' @param prop For an item holding components: the name of the first
+#'   component's value in the form's model, as Element's form-item `prop`.
+#'   By default the component's id -- in a module, its namespaced id, so
+#'   give `prop` there for the name `input$<form id>` should carry.
+#' @param rules For an item holding components: a single [el_rule()] or a
+#'   list of them, checking `model[prop]`. Fields from [el_form_field()]
+#'   carry their own.
 #' @return A field declaration, for [el_form()].
 #' @section Binding:
 #' `r .el_args_md("el_form_item")`
 #'
 #' @export
 #' @examples
+#' el_form(
+#'   el_form_item(
+#'     "Name",
+#'     el_input("name"),
+#'     rules = el_rule(required = TRUE, message = "Name is required")
+#'   ),
+#'   el_form_item("City", el_select("city", choices = c("Beijing", "Shanghai")))
+#' )
+#'
 #' el_form(
 #'   el_form_item(
 #'     "Activity time",
@@ -445,10 +474,25 @@ el_form_item <- function(
   ...,
   spans = NULL,
   required = NULL,
-  gutter = NULL
+  gutter = NULL,
+  prop = NULL,
+  rules = NULL
 ) {
   .el_check_bindings("el_form_item", environment())
   parts <- list(...)
+  is_field <- function(p) {
+    is.list(p) && !is.object(p) && (!is.null(p$tag) || !is.null(p$parts))
+  }
+  if (!all(vapply(parts, function(p) is.character(p) || is_field(p), NA))) {
+    return(.el_form_composed(parts, label, prop, rules, required))
+  }
+  if (!is.null(prop) || !is.null(rules)) {
+    stop(
+      "`prop` and `rules` are for an item holding a component, such as ",
+      "`el_input()`; an `el_form_field()` has its own.",
+      call. = FALSE
+    )
+  }
   text <- vapply(parts, is.character, logical(1))
   if (is.null(spans)) {
     # whole columns: the fields share what the strings leave, the last one
@@ -492,12 +536,16 @@ el_form_item <- function(
 #' holding a `model` of all field values plus the validation rules, with
 #' async-validator running them on blur or change.
 #'
-#' Fields are declared with [el_form_field()] rather than composed from the
-#' package's standalone input components. Those are each their own Vue
-#' instance, which puts them outside the form-item's component tree, where
-#' Element's event chain and shared model cannot reach them.
+#' Fields are declared with [el_form_field()], or written as the package's
+#' own components inside [el_form_item()] -- `el_form_item("Name",
+#' el_input("name"))` -- as upstream writes `<el-input>` inside
+#' `<el-form-item>`. Either way the form holds every value in its `model`,
+#' checks them with its rules and reports them on submit. A component in an
+#' item also reports its own `input$<id>` as it changes, and keeps its
+#' `update_el_*()`; `update_el_form(fields =)` changes the declared fields
+#' only, the items holding components keeping their place.
 #'
-#' @param ... Fields, from [el_form_field()].
+#' @param ... Fields, from [el_form_field()] and [el_form_item()].
 #' @param id Form ID (auto-generated if NULL).
 #' @param label_width Label column width, e.g. `"100px"`.
 #' @param label_position `"right"` (default), `"left"` or `"top"`.
@@ -678,6 +726,17 @@ el_form <- function(
     f$rules <- NULL
     f
   }
+  # an el_form_item() holding components: its markup is the template's,
+  # drawn in its form item, under a key the field carries
+  composed <- list()
+  for (i in seq_along(fields)) {
+    if (!is.null(fields[[i]]$markup)) {
+      k <- paste0("item", length(composed) + 1L)
+      composed[[k]] <- fields[[i]]$markup
+      fields[[i]]$markup <- k
+      fields[[i]]$key <- paste0("item:", fields[[i]]$prop %||% k)
+    }
+  }
   fields <- lapply(fields, function(f) {
     if (!is.null(f$parts)) {
       f$parts <- lapply(f$parts, strip)
@@ -720,7 +779,14 @@ el_form <- function(
       v
     )
   }
-  field_items <- htmltools::HTML(paste0(
+  composed_markup <- lapply(names(composed), function(k) {
+    htmltools::tagList(
+      htmltools::HTML(sprintf('<template v-else-if="f.markup === \'%s\'">', k)),
+      composed[[k]],
+      htmltools::HTML("</template>")
+    )
+  })
+  field_head <- htmltools::HTML(paste0(
     paste0(
       '<el-form-item v-for="f in fields" :key="f.key || f.prop" :prop="f.prop" ',
       # Per-field props read off the field object: a field may carry
@@ -754,12 +820,18 @@ el_form <- function(
     '<el-form-item v-else :prop="p.prop" :required="p.required" ',
     ':error="p.error" :size="p.size" :show-message="p.showMessage">',
     control("p"),
-    '</el-form-item></el-col></el-row>',
-    '<template v-else>',
-    control("f"),
-    '</template>',
-    '</el-form-item>'
+    '</el-form-item></el-col></el-row>'
   ))
+  field_items <- htmltools::tagList(
+    field_head,
+    composed_markup,
+    htmltools::HTML(paste0(
+      '<template v-else>',
+      control("f"),
+      '</template>',
+      '</el-form-item>'
+    ))
+  )
 
   buttons <- if (!is.null(submit_label) || !is.null(reset_label)) {
     htmltools::HTML(paste0(
@@ -841,6 +913,12 @@ el_form <- function(
           "function each(fs, cb) { fs.forEach(function(f) { ",
           "(f.parts || [f]).forEach(function(p) { if (p.prop) cb(p); }); }); } ",
           "if (d['.fields']) { var model = {}, rules = {}; ",
+          # an item holding components keeps its place: its markup is the
+          # template's, not the server's to send
+          "self.fields.forEach(function(f, i) { if (f.markup && !d['.fields'].some(function(n) { ",
+          "return n.key === f.key; })) d['.fields'].splice(Math.min(i, d['.fields'].length), 0, f); }); ",
+          "d['.fields'].forEach(function(f) { if (f.markup && f.prop) { model[f.prop] = self.model[f.prop]; ",
+          "if (self.rules[f.prop]) rules[f.prop] = self.rules[f.prop]; } }); ",
           "each(d['.fields'], function(f) { ",
           "model[f.prop] = Object.prototype.hasOwnProperty.call(self.model, f.prop) ? ",
           "self.model[f.prop] : f.value; if (f.rules) rules[f.prop] = f.rules; ",
@@ -933,7 +1011,8 @@ el_form <- function(
 #'   in order, so a field can be added, removed or moved: Element's "add or
 #'   delete form items dynamically". A field already in the form keeps what
 #'   was entered; a new one starts from its `value`; a removed one leaves the
-#'   model. Each field's rules come with it.
+#'   model. Each field's rules come with it. An [el_form_item()] holding
+#'   components keeps its place, its value and its rules.
 #' @param errors Error messages from the server, as a named list keyed by
 #'   `prop` -- `list(email = "That address is taken")` -- shown on the field
 #'   as Element's `error` shows them. `""` clears one.
@@ -1099,6 +1178,68 @@ el_form_clear_validate <- function(
 }
 
 
+#' A form item holding components written in R
+#'
+#' `el_form_item("Name", el_input("name"), prop = "name")`, as upstream's
+#' `<el-form-item prop="name"><el-input v-model="form.name">`: the item's
+#' markup is the components and tags given, drawn inside Element's form item
+#' as the form's Vue children (`.vue_islands()`), so the form's size,
+#' `disabled` and validation reach them; the first component's value is
+#' v-model'd to `model[prop]` (`.vue_nest_model()`), which the rules check
+#' and the form reports. The component keeps its own `input$<id>`,
+#' `update_el_*()` and `call_el()`.
+#' @param parts The item's `...`.
+#' @param label,prop,rules,required As [el_form_item()]'s.
+#' @return A field declaration whose `markup` the form draws in its item.
+#' @noRd
+.el_form_composed <- function(parts, label, prop, rules, required) {
+  if (
+    any(vapply(
+      parts,
+      function(p) is.list(p) && !is.object(p) && !is.null(p$tag),
+      NA
+    ))
+  ) {
+    stop(
+      "An `el_form_item()` holds either `el_form_field()`s or components, ",
+      "not both.",
+      call. = FALSE
+    )
+  }
+  tags <- .el_resolve(htmltools::tagList(parts))
+  key <- if (is.null(prop)) NULL else prop
+  marked <- .vue_nest_model(
+    tags,
+    sprintf("model[%s]", jsonlite::toJSON(key %||% "", auto_unbox = TRUE))
+  )
+  if (is.null(marked$id)) {
+    # no component: markup in the item, as upstream's item with text in it
+    if (!is.null(prop) || !is.null(rules)) {
+      stop(
+        "`prop` and `rules` need a component in the item, such as `el_input()`.",
+        call. = FALSE
+      )
+    }
+    return(c(
+      list(label = label, markup = tags),
+      if (!is.null(required)) list(required = required)
+    ))
+  }
+  if (is.null(prop)) {
+    # the component's id, as the model's name for it
+    prop <- marked$id
+    marked <- .vue_nest_model(
+      tags,
+      sprintf("model[%s]", jsonlite::toJSON(prop, auto_unbox = TRUE))
+    )
+  }
+  c(
+    list(prop = prop, label = label),
+    if (!is.null(required)) list(required = required),
+    list(markup = marked$tags, value = NA, rules = .el_normalize_rules(rules))
+  )
+}
+
 #' The fields of a form, with those of each el_form_item() in place
 #'
 #' @param fields Fields from [el_form_field()] and [el_form_item()].
@@ -1107,7 +1248,9 @@ el_form_clear_validate <- function(
 .el_form_flatten <- function(fields) {
   unlist(
     lapply(fields, function(f) {
-      if (is.null(f$parts)) {
+      if (!is.null(f$markup) && is.null(f$prop)) {
+        list()
+      } else if (is.null(f$parts)) {
         list(f)
       } else {
         Filter(function(p) !is.null(p$prop), f$parts)

@@ -32,6 +32,16 @@
 
 ## New features
 
+* `el_form_item()` holds the package's own components, as upstream's
+  `<el-form-item prop>` holds `<el-input v-model>`:
+  `el_form(el_form_item("Name", el_input("name"), rules = el_rule(...)))`.
+  The component's value is the form's `model[prop]` (new `prop =`, the
+  component's id by default), kept in step both ways, checked by the item's
+  new `rules =` and reported on submit; the form's `size` and `disabled`
+  reach it, and it keeps its own `input$<id>` and `update_el_*()`. An item
+  with no component holds markup. The Vue layer's `<shiny-vue-host>` takes
+  `v-model` for this, following the nested component's value.
+
 * `el_table_v2()` edits cells, ticks rows and changes rows by key, as
   Element's own table-v2 examples build them with cell renderers, so they
   need no JavaScript: `el_table_v2_column(editable =, editor =)` (as

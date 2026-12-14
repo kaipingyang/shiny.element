@@ -170,10 +170,49 @@ el_checkbox_group(
 
 ## Validation
 
-`el_form()` renders its own fields rather than accepting standalone input
-components, because Element's validation only works inside one component tree:
-a form item finds its control through Vue's child chain and listens for events
-dispatched up it. A separate Vue instance dropped in is not in that chain.
+`el_form()` holds a `model` of every value and the rules that check them,
+as Element's form does. A field is declared with `el_form_field()`, or
+written as one of the package's components inside `el_form_item()`, as
+upstream writes `<el-input v-model="form.name">` inside
+`<el-form-item prop="name">`:
+
+```{r validation-items, eval = FALSE, shot = TRUE, shot_js = "document.querySelector('#shot .el-button--primary').click()"}
+ui <- el_page(
+  el_form(
+    id = "signup",
+    label_width = "90px",
+    el_form_item(
+      "Name",
+      el_input("name", placeholder = "Ada Lovelace"),
+      rules = el_rule(required = TRUE, message = "Name is required")
+    ),
+    el_form_item(
+      "City",
+      el_select("city", choices = c("Beijing", "Shanghai")),
+      rules = el_rule(required = TRUE, message = "Pick a city")
+    )
+  ),
+  verbatimTextOutput("result")
+)
+
+server <- function(input, output, session) {
+  output$result <- renderPrint({
+    req(input$signup_submit)
+    list(valid = input$signup_valid, model = input$signup)
+  })
+}
+
+shinyApp(ui, server)
+```
+
+The component's value is the form's `model[prop]` (`prop` is the
+component's id unless given), kept in step both ways: `update_el_input()`
+changes the model, and the form's reset or `update_el_form(model =)`
+changes the component. The component is the form's Vue child, so the
+form's `size` and `disabled` reach it, and it keeps its own `input$<id>`
+as it changes. Element's validation needs the form item and its control in
+one tree; before the components shared one root app, each was a tree of its
+own, and only `el_form_field()` could be written here.
 
 The form reports three inputs: `input$<id>` is the model as a list,
 `input$<id>_valid` whether validation passed, and `input$<id>_submit` a

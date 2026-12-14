@@ -204,6 +204,8 @@
     gutter = "markup: the columns' layout, drawn by R",
     label = "markup: the form item's label, drawn by R",
     required = "markup: the form item's asterisk, drawn by R",
+    prop = "markup: the form's name for the component's value, drawn by R",
+    rules = "markup: the form's rules, drawn by R",
     spans = "markup: the columns' layout, drawn by R"
   ),
   el_header = "markup: a layout drawn as markup by R",

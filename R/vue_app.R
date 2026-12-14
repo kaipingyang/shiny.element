@@ -209,8 +209,17 @@
       )
     }
     node$attribs[["data-shiny-vue-nested"]] <- NA
+    # the outer one's expression its value is v-model'd to (.vue_nest_model())
+    model <- node$attribs[["data-shiny-vue-model"]]
+    node$attribs[["data-shiny-vue-model"]] <- NULL
     nested[[length(nested) + 1L]] <<- node
-    htmltools::tag("shiny-vue-host", list(of = node$attribs$id))
+    htmltools::tag(
+      "shiny-vue-host",
+      c(
+        list(of = node$attribs$id),
+        if (!is.null(model)) list(`v-model` = model)
+      )
+    )
   }
   island <- function(node) {
     k <- as.character(length(islands) + 1L)
@@ -919,4 +928,44 @@ vue_store <- function(
     )
   )
   host
+}
+
+#' A component's value, v-model'd to an expression of the one it is nested in
+#'
+#' Marks the first component host in `x` so that, nested by `.vue_islands()`,
+#' its `<shiny-vue-host>` carries `v-model="<expr>"`: the outer component's
+#' expression follows the value Shiny reads, and the component follows the
+#' expression, as `v-model` on any Vue component.
+#' @param x Tags holding a component.
+#' @param expr An expression of the outer component, such as
+#'   `"model['name']"`.
+#' @return `list(tags, id)`: `x` marked, and the host's id (`NULL` if `x`
+#'   holds no component).
+#' @noRd
+.vue_nest_model <- function(x, expr) {
+  id <- NULL
+  mark <- function(node) {
+    if (!is.null(id)) {
+      return(node)
+    }
+    if (inherits(node, "shiny.tag")) {
+      a <- node$attribs
+      if (
+        "data-shiny-vue" %in% names(a) && !("data-shiny-vue-id" %in% names(a))
+      ) {
+        id <<- a$id
+        node$attribs[["data-shiny-vue-model"]] <- expr
+        return(node)
+      }
+      node$children <- lapply(node$children, mark)
+      return(node)
+    }
+    if (
+      is.list(x = node) && !is.object(node) || inherits(node, "shiny.tag.list")
+    ) {
+      node[] <- lapply(node, mark)
+    }
+    node
+  }
+  list(tags = mark(x), id = id)
 }

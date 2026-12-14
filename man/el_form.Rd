@@ -54,7 +54,7 @@ update_el_form(
 )
 }
 \arguments{
-\item{...}{Fields, from \code{\link[=el_form_field]{el_form_field()}}.}
+\item{...}{Fields, from \code{\link[=el_form_field]{el_form_field()}} and \code{\link[=el_form_item]{el_form_item()}}.}
 
 \item{id}{Form ID (auto-generated if NULL).}
 
@@ -130,7 +130,8 @@ keyed by \code{prop}. Replaces the rule set.}
 in order, so a field can be added, removed or moved: Element's "add or
 delete form items dynamically". A field already in the form keeps what
 was entered; a new one starts from its \code{value}; a removed one leaves the
-model. Each field's rules come with it.}
+model. Each field's rules come with it. An \code{\link[=el_form_item]{el_form_item()}} holding
+components keeps its place, its value and its rules.}
 
 \item{errors}{Error messages from the server, as a named list keyed by
 \code{prop} -- \code{list(email = "That address is taken")} -- shown on the field
@@ -145,10 +146,13 @@ holding a \code{model} of all field values plus the validation rules, with
 async-validator running them on blur or change.
 }
 \details{
-Fields are declared with \code{\link[=el_form_field]{el_form_field()}} rather than composed from the
-package's standalone input components. Those are each their own Vue
-instance, which puts them outside the form-item's component tree, where
-Element's event chain and shared model cannot reach them.
+Fields are declared with \code{\link[=el_form_field]{el_form_field()}}, or written as the package's
+own components inside \code{\link[=el_form_item]{el_form_item()}} -- \code{el_form_item("Name", el_input("name"))} -- as upstream writes \verb{<el-input>} inside
+\verb{<el-form-item>}. Either way the form holds every value in its \code{model},
+checks them with its rules and reports them on submit. A component in an
+item also reports its own \verb{input$<id>} as it changes, and keeps its
+\verb{update_el_*()}; \code{update_el_form(fields =)} changes the declared fields
+only, the items holding components keeping their place.
 }
 \section{Shiny inputs}{
 \tabular{lll}{

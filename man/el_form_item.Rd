@@ -2,15 +2,24 @@
 % Please edit documentation in R/el_form.R
 \name{el_form_item}
 \alias{el_form_item}
-\title{Several form fields under one label}
+\title{A form item: components, or several fields, under one label}
 \usage{
-el_form_item(label = NULL, ..., spans = NULL, required = NULL, gutter = NULL)
+el_form_item(
+  label = NULL,
+  ...,
+  spans = NULL,
+  required = NULL,
+  gutter = NULL,
+  prop = NULL,
+  rules = NULL
+)
 }
 \arguments{
 \item{label}{Label text.}
 
-\item{...}{Fields, from \code{\link[=el_form_field]{el_form_field()}} (whose \code{label} is not shown),
-and strings drawn between them, such as \code{"-"}.}
+\item{...}{Components and other tags, or fields from \code{\link[=el_form_field]{el_form_field()}}
+(whose \code{label} is not shown) and strings drawn between them, such as
+\code{"-"}. One item holds one kind or the other.}
 
 \item{spans}{Column spans out of 24, one per entry in \code{...}. By default
 a string takes 2 and the fields share the rest.}
@@ -19,14 +28,36 @@ a string takes 2 and the fields share the rest.}
 \code{\link[=el_rule]{el_rule()}}s do the checking.}
 
 \item{gutter}{Space between the columns, in pixels, as \code{\link[=el_row]{el_row()}}'s.}
+
+\item{prop}{For an item holding components: the name of the first
+component's value in the form's model, as Element's form-item \code{prop}.
+By default the component's id -- in a module, its namespaced id, so
+give \code{prop} there for the name \verb{input$<form id>} should carry.}
+
+\item{rules}{For an item holding components: a single \code{\link[=el_rule]{el_rule()}} or a
+list of them, checking \code{model[prop]}. Fields from \code{\link[=el_form_field]{el_form_field()}}
+carry their own.}
 }
 \value{
 A field declaration, for \code{\link[=el_form]{el_form()}}.
 }
 \description{
-Element's form item holding more than one control, each with a form item
-of its own for its value and rules, laid out in columns -- a date beside a
-time, as Element's own examples write it.
+Element's form item, holding either
+}
+\details{
+\itemize{
+\item the package's own components, as upstream's
+\verb{<el-form-item prop="name"><el-input v-model="form.name">}:
+\code{el_form_item("Name", el_input("name"), prop = "name")}. The first
+component's value is the form's \code{model[prop]}, kept in step both ways,
+which the item's \code{rules} check and the form reports on submit; the
+form's \code{size} and \code{disabled} reach it, and it keeps its own
+\verb{input$<id>}, \verb{update_el_*()} and \code{\link[=call_el]{call_el()}}. An item with no component
+holds markup, such as text beside the fields.
+\item several \code{\link[=el_form_field]{el_form_field()}}s, each with a form item of its own for its
+value and rules, laid out in columns -- a date beside a time, as
+Element's own examples write it.
+}
 }
 \section{Binding}{
 
@@ -34,6 +65,15 @@ No argument follows \code{\link[=v_bind]{v_bind()}}: the form item's label, draw
 }
 
 \examples{
+el_form(
+  el_form_item(
+    "Name",
+    el_input("name"),
+    rules = el_rule(required = TRUE, message = "Name is required")
+  ),
+  el_form_item("City", el_select("city", choices = c("Beijing", "Shanghai")))
+)
+
 el_form(
   el_form_item(
     "Activity time",
