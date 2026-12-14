@@ -4,8 +4,11 @@
 #'
 #' Entries are rendered with `v-for` from a data field, so
 #' [update_el_timeline()] can replace them -- useful for a log that grows.
-#' Content given as tags -- `el_card(...)` -- is drawn as markup; a string
-#' is text unless `html = TRUE`.
+#' Content given as tags -- `el_card(...)` -- is drawn as markup in the
+#' entry, and may hold this package's components: they are rendered there as
+#' the timeline's children, with their own inputs and updates. A string is
+#' text unless `html = TRUE`. Entries [update_el_timeline()] sends later
+#' draw tags as HTML, with no components in them.
 #'
 #' @param id Timeline ID (auto-generated if NULL).
 #' @param items A list of entries, each an [el_timeline_item()] -- or a list
@@ -90,16 +93,44 @@ el_timeline <- function(
   ns_id <- .vue_ui_id(id, session)
 
   # One v-for over a data field, so update_el_timeline() can replace the lot.
-  # An entry whose content is tags is markup the app built: shown as such,
-  # where a string stays text unless `html`
-  body <- if (html) {
-    htmltools::HTML('<span v-html="item.content"></span>')
-  } else {
-    htmltools::HTML(paste0(
-      '<span v-if="item.contentHtml" v-html="item.content"></span>',
-      '<template v-else>{{ item.content }}</template>'
-    ))
+  # An entry whose content is tags is markup the app built: drawn in the
+  # template under a key the entry carries, so a component in it is the
+  # timeline's Vue child (.vue_islands()), as in upstream's
+  # <el-timeline-item><el-card>; a string stays text unless `html`, and
+  # tags the server sends later are drawn as HTML
+  markup <- list()
+  if (!inherits(items, "vue_binding")) {
+    for (i in seq_along(items)) {
+      if (isTRUE(items[[i]]$contentHtml) && !is.character(items[[i]]$content)) {
+        k <- paste0("c", i)
+        markup[[k]] <- .el_resolve(items[[i]]$content)
+        items[[i]]$content <- NULL
+        items[[i]]$contentHtml <- NULL
+        items[[i]]$markup <- k
+      }
+    }
   }
+  body <- htmltools::tagList(
+    lapply(seq_along(markup), function(i) {
+      cond <- stats::setNames(
+        list(sprintf("item.markup === '%s'", names(markup)[i])),
+        if (i == 1L) "v-if" else "v-else-if"
+      )
+      htmltools::tag("template", c(cond, list(markup[[i]])))
+    }),
+    htmltools::HTML(paste0(
+      if (length(markup)) '<template v-else>',
+      if (html) {
+        '<span v-html="item.content"></span>'
+      } else {
+        paste0(
+          '<span v-if="item.contentHtml" v-html="item.content"></span>',
+          '<template v-else>{{ item.content }}</template>'
+        )
+      },
+      if (length(markup)) '</template>'
+    ))
+  )
 
   item_tag <- htmltools::tag(
     "el-timeline-item",

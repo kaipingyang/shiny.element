@@ -59,13 +59,13 @@ test_that("a component inside another is its child, and works as on its own", {
     "!!document.querySelector('#frm .el-form .el-form-item .el-input')"
   ))
   # the child its parent does not show yet reports the value it starts from
-  expect_equal(seen(), "name= btn=0 later=TRUE")
+  expect_equal(seen(), "name= btn=0 tl_btn=0 later=TRUE")
   js(paste0(
     "(function(){ var i = document.querySelector('#frm input'); i.value = 'Bob';",
     " i.dispatchEvent(new Event('input', {bubbles: true})); })()"
   ))
   Sys.sleep(1.5)
-  expect_equal(seen(), "name=Bob btn=0 later=TRUE")
+  expect_equal(seen(), "name=Bob btn=0 tl_btn=0 later=TRUE")
 
   # the form item registered with the form: validation reaches the field
   js(paste0(
@@ -155,6 +155,23 @@ test_that("a component inside another is its child, and works as on its own", {
 
   # an Element component in a vue_app() that asks for no component library
   expect_true(js("!!document.querySelector('#plain .el-tag')"))
+
+  # a component in a timeline entry is drawn in the entry, as the
+  # timeline's child, and reports; a string entry stays text
+  expect_true(js(paste0(
+    "!!document.querySelector('#tl .el-timeline-item__content ",
+    "button[data-shiny-vue-of=\"tl_btn\"]')"
+  )))
+  expect_match(
+    js(
+      "document.querySelectorAll('#tl .el-timeline-item__content')[1].innerText"
+    ),
+    "plain text",
+    fixed = TRUE
+  )
+  js("document.querySelector('[data-shiny-vue-of=\"tl_btn\"]').click()")
+  Sys.sleep(1.5)
+  expect_match(seen(), "tl_btn=1", fixed = TRUE)
 
   expect_equal(js("JSON.stringify(window.__w)"), "[]")
 })

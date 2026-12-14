@@ -85,6 +85,10 @@
 
 ## Bug fixes
 
+* A component in an `el_timeline()` entry's content -- `el_timeline_item(el_button(...))`
+  -- is drawn in the entry as the timeline's child, and works: it was given
+  to `v-html`, which Vue does not compile, so it never mounted.
+
 * A page mounts faster: Element Plus's components and icons are installed
   once on the page's root app instead of once per component (300 inputs
   mount in about 400 ms after the page is parsed, against about 580 ms in

@@ -24,6 +24,14 @@ ui <- el_page(
   ),
   el_tooltip("tip", el_button("btn", "Go"), content = "hi there"),
   vue_app("plain", template = htmltools::tags$div(el_tag("tg", "Tag"))),
+  # an entry's content holding a component, drawn in the timeline's template
+  el_timeline(
+    "tl",
+    items = list(
+      el_timeline_item(el_button("tl_btn", "In a timeline"), timestamp = "now"),
+      el_timeline_item("plain text", timestamp = "then")
+    )
+  ),
   verbatimTextOutput("seen"),
   actionButton("upd", "update")
 )
@@ -34,6 +42,8 @@ server <- function(input, output, session) {
     input$name,
     " btn=",
     input$btn,
+    " tl_btn=",
+    input$tl_btn,
     " later=",
     if (is.null(input$later)) "NULL" else input$later
   ))

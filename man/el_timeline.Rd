@@ -76,8 +76,11 @@ A vertical sequence of events.
 \details{
 Entries are rendered with \verb{v-for} from a data field, so
 \code{\link[=update_el_timeline]{update_el_timeline()}} can replace them -- useful for a log that grows.
-Content given as tags -- \code{el_card(...)} -- is drawn as markup; a string
-is text unless \code{html = TRUE}.
+Content given as tags -- \code{el_card(...)} -- is drawn as markup in the
+entry, and may hold this package's components: they are rendered there as
+the timeline's children, with their own inputs and updates. A string is
+text unless \code{html = TRUE}. Entries \code{\link[=update_el_timeline]{update_el_timeline()}} sends later
+draw tags as HTML, with no components in them.
 }
 \section{Binding}{
 
