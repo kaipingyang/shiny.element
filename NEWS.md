@@ -85,6 +85,11 @@
 
 ## Bug fixes
 
+* DESCRIPTION names the oldest shiny, bslib, htmltools and sass the package
+  is tested on: shiny 1.8.1, bslib 0.7.0, htmltools 0.5.8, sass 0.4.9. On
+  shiny before 1.9 a table output with `loading = TRUE` faded under its mask,
+  as Shiny's fixed `.recalculating` opacity overrode it; it no longer does.
+
 * A component in an `el_timeline()` entry's content -- `el_timeline_item(el_button(...))`
   -- is drawn in the entry as the timeline's child, and works: it was given
   to `v-html`, which Vue does not compile, so it never mounted.
@@ -121,6 +126,10 @@
   nested ones, so it lifts when the page has mounted.
 
 ## Documentation
+
+* The popover page has upstream's `v-popover` directive example, written
+  in a `vue_app()` template as upstream writes it: every example in Element
+  Plus's documentation now has an R version.
 
 * The Shiny guide's "Nesting components" and the articles on combinations,
   limitations and the architecture describe a component placed in another

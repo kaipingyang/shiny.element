@@ -83,6 +83,13 @@ test_that("the default theme ships compiled, for the bslib and sass it was made 
 
 test_that("a machine that never compiled the default theme uses the shipped one", {
   skip_on_cran()
+  # the shipped CSS is bslib's of tools/el-theme-css.R; another bslib
+  # draws another theme, and compiles it (the next test)
+  made <- jsonlite::fromJSON(.vue_file("el-theme", "versions.json"))
+  skip_if_not(
+    identical(made$bslib, as.character(utils::packageVersion("bslib"))),
+    "the shipped theme is another bslib's"
+  )
   withr::local_options(sass.cache = withr::local_tempfile())
   local_mocked_bindings(.el_theme_versions_match = function() TRUE)
   theme <- el_theme()

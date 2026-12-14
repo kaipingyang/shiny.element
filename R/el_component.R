@@ -312,8 +312,9 @@ el_table_data <- function(session = shiny::getDefaultReactiveDomain(), id) {
 el_table_output <- function(outputId, width = "100%", loading = TRUE) {
   style <- c(
     if (!is.null(width)) paste0("width: ", width),
-    # Shiny fades a recalculating output; the mask says it instead
-    if (isTRUE(loading)) "--shiny-fade-opacity: 1"
+    # Shiny fades a recalculating output; the mask says it instead. Shiny
+    # 1.9 fades by the variable, earlier ones by a fixed opacity
+    if (isTRUE(loading)) "--shiny-fade-opacity: 1; opacity: 1 !important"
   )
   htmltools::attachDependencies(
     htmltools::tags$div(

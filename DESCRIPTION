@@ -24,16 +24,16 @@ Language: en-GB
 Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.1)
 Imports:
-    htmltools,
-    shiny,
+    htmltools (>= 0.5.8),
+    shiny (>= 1.8.1),
     jsonlite,
     uuid,
     stats,
-    bslib,
+    bslib (>= 0.7.0),
     grDevices,
     utils,
     jquerylib,
-    sass,
+    sass (>= 0.4.9),
     yyjsonr
 Suggests:
     testthat (>= 3.0.0),

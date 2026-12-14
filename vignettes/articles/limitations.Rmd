@@ -190,13 +190,12 @@ each of these on Element Plus's own examples.
 
 ## What R cannot do
 
-Out of every example in Element Plus's documentation, one has no R version:
+Every example in Element Plus's documentation has an R version. A
+directive, such as `v-popover`, is template syntax on another element, so
+it is written in a `vue_app()` template, as upstream writes it; `virtual_ref`
+does the same with no template.
 
-* **`v-popover`, the directive.** A directive is template syntax on another
-  component's element. `virtual_ref` does what the directive does: it
-  attaches a popover to an element drawn elsewhere.
-
-And a few things are different by construction:
+A few things are different by construction:
 
 * **A component's own instance stays in the browser.** Of the 151 methods
   Element Plus documents, three take an object only the browser can make:

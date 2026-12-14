@@ -181,8 +181,35 @@ el_popover(
   )
 )
 
-## directive-usage !skip
-Element Plus's `v-popover` directive is template syntax on another
-component's element, and each component here is an application of its own,
-so it has no R form. `virtual_ref` does what it does -- see Virtual
-triggering above.
+## directive-usage
+#' `v-popover` is a directive: template syntax on another element, so it
+#' goes in a [vue_app()] template, with Element's own tags, as upstream
+#' writes it. `virtual_ref` above does the same with no template.
+#| shot_js = "document.querySelector('#shot button').click()", shot_sel = ".el-popper", shot_wait = 1
+vue_app(
+  "directive",
+  template = tagList(
+    el$button(
+      `v-popover` = "popoverRef",
+      `v-click-outside` = "onClickOutside",
+      "Click me"
+    ),
+    el$popover(
+      ref = "popoverRef",
+      trigger = "click",
+      title = "With title",
+      `virtual-triggering` = NA,
+      persistent = NA,
+      tags$span("Some content")
+    )
+  ),
+  setup = JS(
+    "function() {",
+    "  var popoverRef = Vue.ref();",
+    "  var onClickOutside = function() { popoverRef.value && popoverRef.value.hide(); };",
+    "  return { popoverRef: popoverRef, onClickOutside: onClickOutside };",
+    "}"
+  ),
+  directives = list(clickOutside = JS("ElementPlus.ClickOutside")),
+  use = "shinyElement.plugin"
+)
