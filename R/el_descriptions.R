@@ -3,7 +3,8 @@
 #' A read-only grid of labelled values -- the detail view of a record.
 #'
 #' @param id Component ID. Auto-generated if `NULL`.
-#' @param items The fields, each an [el_descriptions_item()] -- or a
+#' @param ... The children, as Element nests them, unnamed after the id --
+#'   the fields, each an [el_descriptions_item()] -- or a
 #'   `list(label =, content =)` -- or a named
 #'   list or vector whose names are the labels. `content` may be any Shiny UI,
 #'   a shiny.element component included, rendered there as a component of
@@ -12,6 +13,9 @@
 #'   `width`, `min_width`, `label_width`, `align`, `label_align`,
 #'   `class_name` and `label_class_name`. A `label` that is markup rather
 #'   than text fills the item's label slot.
+#'   One unnamed list of them works too, as a list built in code.
+#' @param items Deprecated in 0.4.0: the children as one list; give them in
+#'   `...`.
 #' @param title Heading above the grid.
 #' @param extra Text at the heading's right end. For something interactive,
 #'   use `slots = list(extra = ...)`.
@@ -35,22 +39,21 @@
 #'   "user",
 #'   title = "Account",
 #'   border = TRUE,
-#'   items = list(
-#'     list(label = "Name", content = "Ada Lovelace"),
-#'     list(label = "Plan", content = el_tag("plan", "Pro", type = "success")),
-#'     list(label = "Address", content = "12 St James's Square, London", span = 2)
-#'   )
+#'   list(label = "Name", content = "Ada Lovelace"),
+#'   list(label = "Plan", content = el_tag("plan", "Pro", type = "success")),
+#'   list(label = "Address", content = "12 St James's Square, London", span = 2)
 #' )
 #'
 #' # The quick form: names are labels
-#' el_descriptions("car", items = as.list(mtcars[1, 1:6]))
+#' el_descriptions("car", as.list(mtcars[1, 1:6]))
 #' @section Binding:
 #' `r .el_args_md("el_descriptions")`
 #'
 #' @export
 el_descriptions <- function(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   title = NULL,
   extra = NULL,
   column = NULL,
@@ -63,6 +66,16 @@ el_descriptions <- function(
   on = NULL,
   session = NULL
 ) {
+  kids <- .el_children(
+    list(...),
+    items,
+    "el_descriptions",
+    "items",
+    list(id = id)
+  )
+  id <- kids$id
+  items <- kids$children
+  rm(kids)
   .el_check_bindings("el_descriptions", environment())
   .el_check_choices("el_descriptions", environment())
   if (is.null(id)) {

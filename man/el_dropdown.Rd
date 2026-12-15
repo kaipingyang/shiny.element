@@ -8,7 +8,8 @@
 el_dropdown(
   id = NULL,
   trigger_label = "Dropdown",
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   trigger = "hover",
   type = NULL,
   size = NULL,
@@ -76,7 +77,8 @@ update_el_dropdown(
 it; a tag -- an icon, an avatar -- is used as it is. Default
 \code{"Dropdown"}.}
 
-\item{items}{A list of menu entries, each an \code{\link[=el_dropdown_item]{el_dropdown_item()}} -- or a
+\item{...}{The children, as Element nests them, unnamed after the id --
+the menu entries, each an \code{\link[=el_dropdown_item]{el_dropdown_item()}} -- or a
 named list with the same fields:
 \describe{
 \item{command}{Command value sent to \verb{input$<id>} on click. Required.}
@@ -85,7 +87,11 @@ named list with the same fields:
 \item{disabled}{Whether the item is disabled. Default \code{FALSE}.}
 \item{divided}{Whether to show a divider above this item. Default
 \code{FALSE}.}
-}}
+}
+One unnamed list of them works too, as a list built in code.}
+
+\item{items}{Deprecated in 0.4.0: the children as one list; give them in
+\code{...}.}
 
 \item{trigger}{Trigger event: \code{"hover"} (default) or \code{"click"}.}
 
@@ -221,15 +227,13 @@ stays as it is; \code{NA} returns it to Element's default.
 el_dropdown(
   "dd1",
   "Actions",
-  items = list(
-    list(command = "edit", label = "Edit", icon = "el-icon-edit"),
-    list(command = "copy", label = "Copy", icon = "el-icon-document"),
-    list(
-      command = "delete",
-      label = "Delete",
-      icon = "el-icon-delete",
-      divided = TRUE
-    )
+  list(command = "edit", label = "Edit", icon = "el-icon-edit"),
+  list(command = "copy", label = "Copy", icon = "el-icon-document"),
+  list(
+    command = "delete",
+    label = "Delete",
+    icon = "el-icon-delete",
+    divided = TRUE
   )
 )
 if (interactive()) {

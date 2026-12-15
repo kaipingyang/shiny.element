@@ -113,7 +113,7 @@ server <- function(input, output, session) {
   output$tabs_out <- render_vue(el_tabs(
     "tb",
     selected = "one",
-    tabs = list(
+    list(
       list(name = "one", label = "One", content = tags$p("first")),
       list(
         name = "two",

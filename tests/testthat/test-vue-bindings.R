@@ -515,7 +515,7 @@ test_that("input must name fields the component declares", {
 test_that("a carousel's own value goes through the binding, a slide's its own", {
   ui <- el_carousel(
     "car",
-    items = list(
+    list(
       list(name = "a", content = el_switch("inner", value = TRUE)),
       list(name = "b", content = "two")
     )

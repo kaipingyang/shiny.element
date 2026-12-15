@@ -63,7 +63,10 @@ test_that("every argument binds, or refuses with the registry's reason", {
     }
     kinds <- .el_arg_kinds(fn)
     # its frame too: refused, as R reads it
-    for (a in setdiff(names(formals(f)), c("...", names(base)))) {
+    for (a in setdiff(
+      setdiff(names(formals(f)), deprecated_formals(f)),
+      c("...", names(base))
+    )) {
       k <- if (a %in% .el_arg_skip) {
         list(kind = "markup", detail = "the component's frame, read by R")
       } else {

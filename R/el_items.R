@@ -1,9 +1,10 @@
 # The parts of a component that Element writes as child tags -- a tab pane,
 # a collapse item, a step, a menu item, a table column -- written in R as
 # bslib writes nav_panel() and accordion_panel(): a function each, its
-# arguments the child's own attributes. What each returns is a list, the
-# item the parent's argument takes (`el_tabs(tabs =)`), so the same items go
-# to update_el_*() and the parent still renders them from its data.
+# arguments the child's own attributes. What each returns is a list, a
+# child the parent takes in `...` (`el_tabs(id, el_tab_pane(...))`), so
+# the same items go to update_el_*() and the parent renders them from its
+# data.
 
 #' An item, as a constructor returns it
 #'
@@ -35,7 +36,7 @@ print.el_item <- function(x, ...) {
 
 #' A tab of [el_tabs()]
 #'
-#' Element Plus's `el-tab-pane`, for `el_tabs(tabs =)` and
+#' Element Plus's `el-tab-pane`, for [el_tabs()] and
 #' [update_el_tabs()]: `el_tabs("t", tabs = list(el_tab_pane("One", ...),
 #' el_tab_pane("Two", ...)))`.
 #'
@@ -48,15 +49,13 @@ print.el_item <- function(x, ...) {
 #'   `closable` is off.
 #' @param lazy Render the content only when the tab is first selected. Its
 #'   components do not exist, and report nothing, until then.
-#' @return A tab, for `el_tabs(tabs =)`.
+#' @return A tab, for [el_tabs()].
 #' @family items
 #' @examples
 #' el_tabs(
 #'   "t",
-#'   tabs = list(
-#'     el_tab_pane("User", "User settings"),
-#'     el_tab_pane("Config", el_switch("dark"), lazy = TRUE)
-#'   )
+#'   el_tab_pane("User", "User settings"),
+#'   el_tab_pane("Config", el_switch("dark"), lazy = TRUE)
 #' )
 #' @section Binding:
 #' `r .el_args_md("el_tab_pane")`
@@ -86,7 +85,7 @@ el_tab_pane <- function(
 
 #' A panel of [el_collapse()]
 #'
-#' Element Plus's `el-collapse-item`, for `el_collapse(items =)`.
+#' Element Plus's `el-collapse-item`, for [el_collapse()].
 #'
 #' @param title Title of the panel.
 #' @param ... The panel's content.
@@ -95,15 +94,13 @@ el_tab_pane <- function(
 #' @param icon The expand icon, by name (Element's default `"ArrowRight"`),
 #'   or a tag.
 #' @param disabled Whether the panel is disabled.
-#' @return A panel, for `el_collapse(items =)`.
+#' @return A panel, for [el_collapse()].
 #' @family items
 #' @examples
 #' el_collapse(
 #'   "c",
-#'   items = list(
-#'     el_collapse_item("Consistency", "Consistent with real life."),
-#'     el_collapse_item("Feedback", "Operation feedback.", disabled = TRUE)
-#'   )
+#'   el_collapse_item("Consistency", "Consistent with real life."),
+#'   el_collapse_item("Feedback", "Operation feedback.", disabled = TRUE)
 #' )
 #' @section Binding:
 #' `r .el_args_md("el_collapse_item")`
@@ -131,7 +128,7 @@ el_collapse_item <- function(
 
 #' An entry of [el_timeline()]
 #'
-#' Element Plus's `el-timeline-item`, for `el_timeline(items =)`.
+#' Element Plus's `el-timeline-item`, for [el_timeline()].
 #'
 #' @param content The entry's text (markup with `el_timeline(html = TRUE)`).
 #' @param timestamp Timestamp text.
@@ -146,15 +143,13 @@ el_collapse_item <- function(
 #' @param size Node size: `"normal"` or `"large"`.
 #' @param icon Icon of the node, by name.
 #' @param hollow Whether the node is hollow.
-#' @return An entry, for `el_timeline(items =)`.
+#' @return An entry, for [el_timeline()].
 #' @family items
 #' @examples
 #' el_timeline(
 #'   "tl",
-#'   items = list(
-#'     el_timeline_item("Event start", timestamp = "2018-04-15"),
-#'     el_timeline_item("Approved", timestamp = "2018-04-13", type = "success")
-#'   )
+#'   el_timeline_item("Event start", timestamp = "2018-04-15"),
+#'   el_timeline_item("Approved", timestamp = "2018-04-13", type = "success")
 #' )
 #' @section Binding:
 #' `r .el_args_md("el_timeline_item")`
@@ -193,7 +188,7 @@ el_timeline_item <- function(
 
 #' A field of [el_descriptions()]
 #'
-#' Element Plus's `el-descriptions-item`, for `el_descriptions(items =)`.
+#' Element Plus's `el-descriptions-item`, for [el_descriptions()].
 #'
 #' @param label Label text, or markup for the item's label slot.
 #' @param ... The field's content: text, tags, this package's components.
@@ -208,15 +203,13 @@ el_timeline_item <- function(
 #' @param label_align Label alignment, `align`'s when not given.
 #' @param class_name Class of the content cell.
 #' @param label_class_name Class of the label cell.
-#' @return A field, for `el_descriptions(items =)`.
+#' @return A field, for [el_descriptions()].
 #' @family items
 #' @examples
 #' el_descriptions(
 #'   "d",
-#'   items = list(
-#'     el_descriptions_item("Username", "kooriookami"),
-#'     el_descriptions_item("Address", "No.1188, Wuzhong Avenue", span = 2)
-#'   )
+#'   el_descriptions_item("Username", "kooriookami"),
+#'   el_descriptions_item("Address", "No.1188, Wuzhong Avenue", span = 2)
 #' )
 #' @section Binding:
 #' `r .el_args_md("el_descriptions_item")`
@@ -257,7 +250,7 @@ el_descriptions_item <- function(
 
 #' A slide of [el_carousel()]
 #'
-#' Element Plus's `el-carousel-item`, for `el_carousel(items =)`.
+#' Element Plus's `el-carousel-item`, for [el_carousel()].
 #'
 #' @param ... The slide's content.
 #' @param name The slide's value, `input$<id>` while it is showing.
@@ -265,15 +258,13 @@ el_descriptions_item <- function(
 #' @param style,class The slide's own inline style and classes -- a height
 #'   of its own in a carousel of `height = "auto"`, as upstream's example
 #'   sets it.
-#' @return A slide, for `el_carousel(items =)`.
+#' @return A slide, for [el_carousel()].
 #' @family items
 #' @examples
 #' el_carousel(
 #'   "car",
-#'   items = list(
-#'     el_carousel_item(htmltools::tags$h3("1"), name = "first"),
-#'     el_carousel_item(htmltools::tags$h3("2"), name = "second")
-#'   )
+#'   el_carousel_item(htmltools::tags$h3("1"), name = "first"),
+#'   el_carousel_item(htmltools::tags$h3("2"), name = "second")
 #' )
 #' @section Binding:
 #' `r .el_args_md("el_carousel_item")`
@@ -301,23 +292,21 @@ el_carousel_item <- function(
 
 #' A step of [el_steps()]
 #'
-#' Element Plus's `el-step`, for `el_steps(steps =)`.
+#' Element Plus's `el-step`, for [el_steps()].
 #'
 #' @param title Step title: text, or markup for the step's title slot.
 #' @param description Step description: text, or markup.
 #' @param icon The step's icon, by name, or markup.
 #' @param status The step's status, set by the steps when not given: `""`,
 #'   `"wait"`, `"process"`, `"finish"`, `"error"` or `"success"`.
-#' @return A step, for `el_steps(steps =)`.
+#' @return A step, for [el_steps()].
 #' @family items
 #' @examples
 #' el_steps(
 #'   "s",
-#'   steps = list(
-#'     el_step("Step 1", "Some description"),
-#'     el_step("Step 2", icon = "Upload"),
-#'     el_step("Step 3", status = "error")
-#'   ),
+#'   el_step("Step 1", "Some description"),
+#'   el_step("Step 2", icon = "Upload"),
+#'   el_step("Step 3", status = "error"),
 #'   active = 1
 #' )
 #' @section Binding:
@@ -340,21 +329,19 @@ el_step <- function(
 
 #' A step of [el_breadcrumb()]
 #'
-#' Element Plus's `el-breadcrumb-item`, for `el_breadcrumb(items =)`.
+#' Element Plus's `el-breadcrumb-item`, for [el_breadcrumb()].
 #'
 #' @param label The step's text.
 #' @param to Where the step links to: a route of the page's [vue_router()],
 #'   which navigates; the last step usually has none.
 #' @param replace Navigate without leaving a history record.
-#' @return A step, for `el_breadcrumb(items =)`.
+#' @return A step, for [el_breadcrumb()].
 #' @family items
 #' @examples
 #' el_breadcrumb(
 #'   "bc",
-#'   items = list(
-#'     el_breadcrumb_item("Home", to = "/"),
-#'     el_breadcrumb_item("Promotion list")
-#'   )
+#'   el_breadcrumb_item("Home", to = "/"),
+#'   el_breadcrumb_item("Promotion list")
 #' )
 #' @section Binding:
 #' `r .el_args_md("el_breadcrumb_item")`
@@ -370,24 +357,22 @@ el_breadcrumb_item <- function(label, to = NULL, replace = NULL) {
 
 #' An entry of [el_dropdown()]'s menu
 #'
-#' Element Plus's `el-dropdown-item`, for `el_dropdown(items =)`.
+#' Element Plus's `el-dropdown-item`, for [el_dropdown()].
 #'
 #' @param command The value `input$<id>` takes when the entry is clicked.
 #' @param label The entry's text. Defaults to `command`.
 #' @param icon The entry's icon, by name.
 #' @param disabled Whether the entry is disabled.
 #' @param divided Whether a divider is drawn above the entry.
-#' @return An entry, for `el_dropdown(items =)`.
+#' @return An entry, for [el_dropdown()].
 #' @family items
 #' @examples
 #' el_dropdown(
 #'   "dd",
 #'   "Dropdown List",
-#'   items = list(
-#'     el_dropdown_item("apple", "Apple"),
-#'     el_dropdown_item("pear", "Pear", disabled = TRUE),
-#'     el_dropdown_item("plum", "Plum", divided = TRUE)
-#'   )
+#'   el_dropdown_item("apple", "Apple"),
+#'   el_dropdown_item("pear", "Pear", disabled = TRUE),
+#'   el_dropdown_item("plum", "Plum", divided = TRUE)
 #' )
 #' @section Binding:
 #' `r .el_args_md("el_dropdown_item")`
@@ -415,7 +400,7 @@ el_dropdown_item <- function(
 
 #' A step of [el_tour()]
 #'
-#' Element Plus's `el-tour-step`, for `el_tour(steps =)`.
+#' Element Plus's `el-tour-step`, for [el_tour()].
 #'
 #' @param target The element the step points at, as a CSS selector. `NULL`
 #'   shows the step in the middle of the screen.
@@ -435,15 +420,13 @@ el_dropdown_item <- function(
 #'   or the options for `scrollIntoView()`.
 #' @param show_close Whether to show a close button.
 #' @param close_icon The close button's icon, by name.
-#' @return A step, for `el_tour(steps =)`.
+#' @return A step, for [el_tour()].
 #' @family items
 #' @examples
 #' el_tour(
 #'   "tour",
-#'   steps = list(
-#'     el_tour_step("#upload", "Upload File", "Put your files here."),
-#'     el_tour_step(title = "Done", description = "That is all.")
-#'   )
+#'   el_tour_step("#upload", "Upload File", "Put your files here."),
+#'   el_tour_step(title = "Done", description = "That is all.")
 #' )
 #' @section Binding:
 #' `r .el_args_md("el_tour_step")`
@@ -490,24 +473,22 @@ el_tour_step <- function(
 
 #' A link of [el_anchor()]
 #'
-#' Element Plus's `el-anchor-link`, for `el_anchor(links =)`.
+#' Element Plus's `el-anchor-link`, for [el_anchor()].
 #'
 #' @param title The link's text.
 #' @param href Where it points: `"#section"`.
 #' @param ... Links one level down, each an `el_anchor_link()`.
-#' @return A link, for `el_anchor(links =)`.
+#' @return A link, for [el_anchor()].
 #' @family items
 #' @examples
 #' el_anchor(
 #'   "an",
-#'   links = list(
-#'     el_anchor_link("Basic Usage", "#basic-usage"),
-#'     el_anchor_link(
-#'       "API",
-#'       "#api",
-#'       el_anchor_link("Attributes", "#attributes"),
-#'       el_anchor_link("Events", "#events")
-#'     )
+#'   el_anchor_link("Basic Usage", "#basic-usage"),
+#'   el_anchor_link(
+#'     "API",
+#'     "#api",
+#'     el_anchor_link("Attributes", "#attributes"),
+#'     el_anchor_link("Events", "#events")
 #'   )
 #' )
 #' @section Binding:
@@ -530,7 +511,7 @@ el_anchor_link <- function(title, href, ...) {
 #' Items of [el_menu()]: an entry, a submenu, a group
 #'
 #' Element Plus's `el-menu-item`, `el-sub-menu` and `el-menu-item-group`,
-#' for `el_menu(items =)`. A submenu and a group hold items of their own in
+#' for [el_menu()]. A submenu and a group hold items of their own in
 #' `...`, nested to any depth.
 #'
 #' @param label The text shown.
@@ -550,21 +531,19 @@ el_anchor_link <- function(title, href, ...) {
 #' @param collapse_close_icon,collapse_open_icon The same when the menu is
 #'   collapsed.
 #' @param title The group's title.
-#' @return An item, for `el_menu(items =)`.
+#' @return An item, for [el_menu()].
 #' @family items
 #' @examples
 #' el_menu(
 #'   "m",
-#'   items = list(
-#'     el_menu_item("Processing Center", "1"),
-#'     el_sub_menu(
-#'       "Workspace",
-#'       "2",
-#'       el_menu_item("item one", "2-1"),
-#'       el_menu_item_group("Group", el_menu_item("item two", "2-2"))
-#'     ),
-#'     el_menu_item("Info", "3", disabled = TRUE)
+#'   el_menu_item("Processing Center", "1"),
+#'   el_sub_menu(
+#'     "Workspace",
+#'     "2",
+#'     el_menu_item("item one", "2-1"),
+#'     el_menu_item_group("Group", el_menu_item("item two", "2-2"))
 #'   ),
+#'   el_menu_item("Info", "3", disabled = TRUE),
 #'   mode = "horizontal"
 #' )
 #' @section Binding:
@@ -1075,4 +1054,92 @@ el_skeleton_item <- function(variant = NULL, ...) {
     )
   }
   invisible(x)
+}
+
+#' A component's children, given in `...`
+#'
+#' The components that hold items take them as upstream nests them,
+#' `el_menu(id, el_menu_item(...), el_sub_menu(...))`. The list argument
+#' they took before (`items`, `tabs`, `steps`, `links`) still works,
+#' soft-deprecated. One unnamed child that is not an item is the whole
+#' list, in any form the old argument took -- a list built in code, a named
+#' vector of descriptions, a `v_bind()` -- so `el_menu("m", my_items)`
+#' means what it meant; one plain named list is one child, except in
+#' `el_descriptions()`, whose named list is its labels and contents. A child given where the id goes, as in a call with
+#' no id, is moved to the children, and so are the leading arguments named
+#' in `lead` (the dropdown's `trigger_label`).
+#'
+#' @param dots `list(...)` of the component.
+#' @param old The old list argument, `lifecycle::deprecated()` if not given.
+#' @param fn The component's name, for messages.
+#' @param arg The old argument's name.
+#' @param lead The arguments before `...`, as a named list: `id` first.
+#' @return A list: `children`, and each argument of `lead`, a child taken
+#'   out of it.
+#' @noRd
+.el_children <- function(dots, old, fn, arg, lead) {
+  nms <- names(dots) %||% rep("", length(dots))
+  if (any(nzchar(nms))) {
+    stop(
+      "`",
+      fn,
+      "()` has no argument `",
+      nms[nzchar(nms)][1],
+      "`: its children are given unnamed, its other arguments by name.",
+      call. = FALSE
+    )
+  }
+  dots <- unname(dots)
+  # a child where a leading argument goes: the leading ones from it on are
+  # children, the arguments left at their defaults
+  is_child <- function(x) {
+    inherits(x, "el_item") ||
+      (is.list(x) && !inherits(x, c("shiny.tag", "shiny.tag.list", "html"))) ||
+      # a named vector of descriptions, or several values: not an id
+      (is.atomic(x) && (length(x) != 1L || !is.null(names(x))))
+  }
+  moved <- list()
+  for (k in seq_along(lead)) {
+    if (is_child(lead[[k]])) {
+      moved <- lead[k:length(lead)]
+      moved <- moved[!vapply(moved, is.null, logical(1))]
+      lead[k:length(lead)] <- list(NULL)
+      break
+    }
+  }
+  dots <- c(unname(moved), dots)
+  if (lifecycle::is_present(old)) {
+    if (length(dots)) {
+      stop(
+        "Give `",
+        fn,
+        "()`'s children in `...` or `",
+        arg,
+        "`, not both.",
+        call. = FALSE
+      )
+    }
+    lifecycle::deprecate_soft(
+      "0.4.0",
+      sprintf("%s(%s)", fn, arg),
+      sprintf("%s(...)", fn),
+      details = "Give the children as they are nested in Element: unnamed, after the id.",
+      env = parent.frame(),
+      user_env = parent.frame(2)
+    )
+    children <- old
+  } else if (
+    length(dots) == 1L &&
+      !inherits(dots[[1]], "el_item") &&
+      # one child as a plain named list is a child; but a named list is
+      # el_descriptions()'s whole list, its names the labels
+      !(is.list(dots[[1]]) &&
+        !is.null(names(dots[[1]])) &&
+        fn != "el_descriptions")
+  ) {
+    children <- dots[[1]]
+  } else {
+    children <- dots
+  }
+  c(list(children = children), lead)
 }

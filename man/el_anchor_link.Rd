@@ -14,10 +14,10 @@ el_anchor_link(title, href, ...)
 \item{...}{Links one level down, each an \code{el_anchor_link()}.}
 }
 \value{
-A link, for \code{el_anchor(links =)}.
+A link, for \code{\link[=el_anchor]{el_anchor()}}.
 }
 \description{
-Element Plus's \code{el-anchor-link}, for \code{el_anchor(links =)}.
+Element Plus's \code{el-anchor-link}, for \code{\link[=el_anchor]{el_anchor()}}.
 }
 \section{Binding}{
 
@@ -27,14 +27,12 @@ No argument follows \code{\link[=v_bind]{v_bind()}}: a link is drawn by el_ancho
 \examples{
 el_anchor(
   "an",
-  links = list(
-    el_anchor_link("Basic Usage", "#basic-usage"),
-    el_anchor_link(
-      "API",
-      "#api",
-      el_anchor_link("Attributes", "#attributes"),
-      el_anchor_link("Events", "#events")
-    )
+  el_anchor_link("Basic Usage", "#basic-usage"),
+  el_anchor_link(
+    "API",
+    "#api",
+    el_anchor_link("Attributes", "#attributes"),
+    el_anchor_link("Events", "#events")
   )
 )
 }

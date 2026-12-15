@@ -65,7 +65,7 @@ ui <- el_page(
   el_collapse(
     "coll",
     value = character(),
-    items = list(list(
+    list(list(
       name = "f",
       title = "A form in a closed panel",
       content = el_watermark(

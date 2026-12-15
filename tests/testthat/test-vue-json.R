@@ -83,7 +83,7 @@ test_that("every component's options travel as jsonlite wrote them", {
   args <- list(
     el_table = list(data = utils::head(mtcars)),
     el_countdown = list("x", value = 1),
-    el_tabs = list("x", tabs = list(list(name = "a", label = "A"))),
+    el_tabs = list("x", list(list(name = "a", label = "A"))),
     el_pagination = list("x", total = 10),
     el_form = list(id = "x", el_form_field("n", "input")),
     el_select = list("x", choices = c(A = "a", B = "b")),

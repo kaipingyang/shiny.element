@@ -76,7 +76,7 @@ ui <- el_page(
     size = "small",
     el_tabs(
       "tabs",
-      tabs = list(
+      list(
         list(
           name = "one",
           label = "Nested",
@@ -84,7 +84,7 @@ ui <- el_page(
             el_collapse(
               "coll",
               value = "a",
-              items = list(
+              list(
                 list(
                   name = "a",
                   title = "Wrapped controls",

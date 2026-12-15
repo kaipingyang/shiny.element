@@ -21,7 +21,7 @@ demo_items <- list(
 )
 
 test_that("el_carousel: returns a tagList with the container id", {
-  c1 <- el_carousel(id = "banner", items = demo_items)
+  c1 <- el_carousel(id = "banner", demo_items)
   expect_true(inherits(c1, "shiny.tag.list"))
   expect_match(render_html(c1), 'id="banner_container"')
 })
@@ -34,7 +34,7 @@ test_that("el_carousel: attaches the shared bridge", {
 test_that("el_carousel: one el-carousel-item per slide, with its markup", {
   # Generated in R rather than with v-for, so a slide can hold any htmltools
   # markup rather than only a string.
-  html <- render_html(el_carousel(id = "banner", items = demo_items))
+  html <- render_html(el_carousel(id = "banner", demo_items))
   expect_equal(
     lengths(regmatches(
       html,
@@ -58,7 +58,7 @@ test_that("el_carousel: the carousel is named so shinyVueReceive can reach it", 
 test_that("el_carousel: options reach the Vue data", {
   html <- render_html(el_carousel(
     id = "banner",
-    items = demo_items,
+    demo_items,
     height = "180px",
     initial_index = 1,
     autoplay = FALSE,
@@ -95,7 +95,7 @@ test_that("el_carousel: type and indicator position fall back to Element's", {
 })
 
 test_that("el_carousel: slide names are carried so the index can be named", {
-  html <- render_html(el_carousel(id = "banner", items = demo_items))
+  html <- render_html(el_carousel(id = "banner", demo_items))
   expect_match(html, '"itemNames":\\["one","two",""\\]')
   # A slide without a name reports an empty string rather than dropping out.
   expect_match(html, '"activeName":"one"')
@@ -104,7 +104,7 @@ test_that("el_carousel: slide names are carried so the index can be named", {
 test_that("el_carousel: activeName tracks initial_index", {
   html <- render_html(el_carousel(
     id = "banner",
-    items = demo_items,
+    demo_items,
     initial_index = 1
   ))
   expect_match(html, '"active":1')
@@ -114,14 +114,14 @@ test_that("el_carousel: activeName tracks initial_index", {
 test_that("el_carousel: an out-of-range initial index leaves the name empty", {
   html <- render_html(el_carousel(
     id = "banner",
-    items = demo_items,
+    demo_items,
     initial_index = 9
   ))
   expect_match(html, '"activeName":""')
 })
 
 test_that("el_carousel: reports both index and name", {
-  html <- render_html(el_carousel(id = "banner", items = demo_items))
+  html <- render_html(el_carousel(id = "banner", demo_items))
   expect_match(html, "banner_name", fixed = TRUE)
   expect_match(html, '"mounted"')
 })
@@ -165,7 +165,7 @@ test_that("an update moves the carousel through setActiveItem", {
   # moves nothing; the carousel's receiver calls Element's method instead.
   m <- vue_payload_of(el_carousel(
     "c",
-    items = list(list(content = "a"))
+    list(list(content = "a"))
   ))$methods
   expect_match(m$shinyVueReceive, "setActiveItem", fixed = TRUE)
 })
@@ -175,11 +175,11 @@ test_that("a slide takes its own style and class, as upstream's auto height need
     as.character(el_carousel(
       "c",
       height = "auto",
-      items = list(el_carousel_item(
+      el_carousel_item(
         "a",
         style = "height: 100px",
         class = "tall"
-      ))
+      )
     )),
     collapse = ""
   )

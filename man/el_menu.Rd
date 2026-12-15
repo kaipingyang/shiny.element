@@ -7,7 +7,8 @@
 \usage{
 el_menu(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   default_active = NULL,
   mode = "vertical",
   collapse = FALSE,
@@ -66,7 +67,8 @@ update_el_menu(
 \arguments{
 \item{id}{Menu ID (auto-generated if NULL).}
 
-\item{items}{A list of items, each an \code{\link[=el_menu_item]{el_menu_item()}}, \code{\link[=el_sub_menu]{el_sub_menu()}} or
+\item{...}{The children, as Element nests them, unnamed after the id --
+the items, each an \code{\link[=el_menu_item]{el_menu_item()}}, \code{\link[=el_sub_menu]{el_sub_menu()}} or
 \code{\link[=el_menu_item_group]{el_menu_item_group()}} -- or a list with \code{index} (the value
 reported when selected), \code{label} (or \code{title}, Element's name for it),
 and optionally \code{icon} (an icon's name, such as \code{"House"}), \code{disabled},
@@ -79,7 +81,11 @@ may also carry Element Plus's sub-menu props: \code{popper_class},
 group of its \code{children} rather than a submenu.
 
 Clicking an item reports \verb{input$<id>} (the index selected) and
-\verb{input$<id>_item_click} (the index clicked).}
+\verb{input$<id>_item_click} (the index clicked).
+One unnamed list of them works too, as a list built in code.}
+
+\item{items}{Deprecated in 0.4.0: the children as one list; give them in
+\code{...}.}
 
 \item{default_active}{Index of the initially selected item: Element Plus's
 \code{default-active}. In \code{update_el_menu()}, the item to select.}
@@ -213,19 +219,17 @@ stays as it is; \code{NA} returns it to Element's default.
 el_menu(
   id = "nav",
   default_active = "home",
-  items = list(
-    list(index = "home", label = "Home", icon = "House"),
-    list(
-      index = "products",
-      label = "Products",
-      icon = "Goods",
-      children = list(
-        list(index = "products-all", label = "All"),
-        list(index = "products-new", label = "New")
-      )
-    ),
-    list(index = "help", label = "Help", disabled = TRUE)
-  )
+  list(index = "home", label = "Home", icon = "House"),
+  list(
+    index = "products",
+    label = "Products",
+    icon = "Goods",
+    children = list(
+      list(index = "products-all", label = "All"),
+      list(index = "products-new", label = "New")
+    )
+  ),
+  list(index = "help", label = "Help", disabled = TRUE)
 )
 
 # Horizontal, as a top bar
@@ -233,10 +237,8 @@ el_menu(
   id = "topnav",
   mode = "horizontal",
   default_active = "a",
-  items = list(
-    list(index = "a", label = "One"),
-    list(index = "b", label = "Two")
-  )
+  list(index = "a", label = "One"),
+  list(index = "b", label = "Two")
 )
 if (interactive()) {
   # inside a server function

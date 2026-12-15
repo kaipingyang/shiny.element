@@ -40,7 +40,7 @@ test_that("virtual_ref is a selector looked up in the browser", {
   for (ui in list(
     el_tooltip("t", content = "c", virtual_ref = "#b"),
     el_popover("p", content = "c", virtual_ref = "#b"),
-    el_dropdown("d", items = list(list(command = "a")), virtual_ref = "#b")
+    el_dropdown("d", list(list(command = "a")), virtual_ref = "#b")
   )) {
     # bound through $optional(), the selector looked up by $elRef
     expect_equal(optional_entries(ui)$`virtual-ref`$wrap, "elRef")
@@ -56,7 +56,7 @@ test_that("virtual_ref is a selector looked up in the browser", {
   expect_no_match(
     html_of(el_dropdown(
       "d",
-      items = list(list(command = "a")),
+      list(list(command = "a")),
       virtual_ref = "#b"
     )),
     "el-dropdown-link",
@@ -175,7 +175,7 @@ test_that("a component in a config provider is its child, fields its own", {
 test_that("a component as a dropdown's trigger is its child, the trigger", {
   ui <- el_dropdown(
     "d",
-    items = list(list(command = "a")),
+    list(list(command = "a")),
     trigger_label = el_button("b", "Open")
   )
   expect_equal(nested_in(ui), "b")

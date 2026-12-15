@@ -28,7 +28,7 @@ test_that("a component keeps the id it is given inside a module's renderUI()", {
     tabs <- paste(
       as.character(el_tabs(
         ns("tabs"),
-        tabs = list(
+        list(
           list(name = "a", label = "A", content = "x")
         )
       )),

@@ -7,7 +7,8 @@
 #' @param trigger_label The dropdown's trigger. Text gets a down arrow after
 #'   it; a tag -- an icon, an avatar -- is used as it is. Default
 #'   `"Dropdown"`.
-#' @param items A list of menu entries, each an [el_dropdown_item()] -- or a
+#' @param ... The children, as Element nests them, unnamed after the id --
+#'   the menu entries, each an [el_dropdown_item()] -- or a
 #'   named list with the same fields:
 #'   \describe{
 #'     \item{command}{Command value sent to `input$<id>` on click. Required.}
@@ -17,6 +18,9 @@
 #'     \item{divided}{Whether to show a divider above this item. Default
 #'       `FALSE`.}
 #'   }
+#'   One unnamed list of them works too, as a list built in code.
+#' @param items Deprecated in 0.4.0: the children as one list; give them in
+#'   `...`.
 #' @param trigger Trigger event: `"hover"` (default) or `"click"`.
 #' @param type Button type when `split_button = TRUE`: `"primary"`, etc.
 #' @param size Size: `"large"`, `"default"` or `"small"`; `NULL` follows the form or the page.
@@ -86,15 +90,13 @@
 #' el_dropdown(
 #'   "dd1",
 #'   "Actions",
-#'   items = list(
-#'     list(command = "edit", label = "Edit", icon = "el-icon-edit"),
-#'     list(command = "copy", label = "Copy", icon = "el-icon-document"),
-#'     list(
-#'       command = "delete",
-#'       label = "Delete",
-#'       icon = "el-icon-delete",
-#'       divided = TRUE
-#'     )
+#'   list(command = "edit", label = "Edit", icon = "el-icon-edit"),
+#'   list(command = "copy", label = "Copy", icon = "el-icon-document"),
+#'   list(
+#'     command = "delete",
+#'     label = "Delete",
+#'     icon = "el-icon-delete",
+#'     divided = TRUE
 #'   )
 #' )
 #' @section Binding:
@@ -104,7 +106,8 @@
 el_dropdown <- function(
   id = NULL,
   trigger_label = "Dropdown",
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   trigger = "hover",
   type = NULL,
   size = NULL,
@@ -135,6 +138,19 @@ el_dropdown <- function(
   on = NULL,
   session = NULL
 ) {
+  kids <- .el_children(
+    list(...),
+    items,
+    "el_dropdown",
+    "items",
+    list(id = id, trigger_label = trigger_label)
+  )
+  id <- kids$id
+  # the default trigger, also when the children came where it goes
+  trigger_default <- missing(trigger_label) || is.null(kids$trigger_label)
+  trigger_label <- kids$trigger_label %||% "Dropdown"
+  items <- kids$children
+  rm(kids)
   .el_check_bindings("el_dropdown", environment())
   .el_check_items(items, "items", c("command", "label"))
   .el_check_choices("el_dropdown", environment())
@@ -218,7 +234,7 @@ el_dropdown <- function(
   )
 
   # Trigger slot content
-  trigger_content <- if (!is.null(virtual_ref) && missing(trigger_label)) {
+  trigger_content <- if (!is.null(virtual_ref) && trigger_default) {
     # attached to an element elsewhere on the page: no trigger of its own
     NULL
   } else if (isTRUE(split_button)) {

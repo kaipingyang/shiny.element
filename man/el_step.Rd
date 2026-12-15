@@ -17,10 +17,10 @@ el_step(title = NULL, description = NULL, icon = NULL, status = NULL)
 \code{"wait"}, \code{"process"}, \code{"finish"}, \code{"error"} or \code{"success"}.}
 }
 \value{
-A step, for \code{el_steps(steps =)}.
+A step, for \code{\link[=el_steps]{el_steps()}}.
 }
 \description{
-Element Plus's \code{el-step}, for \code{el_steps(steps =)}.
+Element Plus's \code{el-step}, for \code{\link[=el_steps]{el_steps()}}.
 }
 \section{Binding}{
 
@@ -30,11 +30,9 @@ No argument follows \code{\link[=v_bind]{v_bind()}}: a step is drawn by el_steps
 \examples{
 el_steps(
   "s",
-  steps = list(
-    el_step("Step 1", "Some description"),
-    el_step("Step 2", icon = "Upload"),
-    el_step("Step 3", status = "error")
-  ),
+  el_step("Step 1", "Some description"),
+  el_step("Step 2", icon = "Upload"),
+  el_step("Step 3", status = "error"),
   active = 1
 )
 }

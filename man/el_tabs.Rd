@@ -7,7 +7,8 @@
 \usage{
 el_tabs(
   id = NULL,
-  tabs = list(),
+  ...,
+  tabs = lifecycle::deprecated(),
   selected = NULL,
   type = NULL,
   tab_position = "top",
@@ -40,7 +41,8 @@ update_el_tabs(
 \arguments{
 \item{id}{Tabs ID. Auto-generated UUID if \code{NULL}.}
 
-\item{tabs}{A list of tabs, each an \code{\link[=el_tab_pane]{el_tab_pane()}} -- or a named list
+\item{...}{The children, as Element nests them, unnamed after the id --
+the tabs, each an \code{\link[=el_tab_pane]{el_tab_pane()}} -- or a named list
 with the same fields:
 \describe{
 \item{name}{Unique tab identifier (string). Required.}
@@ -52,7 +54,11 @@ own components.}
 is off for the rest.}
 \item{lazy}{Render the content only when the tab is first selected.
 Its components do not exist, and report nothing, until then.}
-}}
+}
+One unnamed list of them works too, as a list built in code.}
+
+\item{tabs}{Deprecated in 0.4.0: the children as one list; give them in
+\code{...}.}
 
 \item{selected, value}{Name of the initially selected tab; the first by
 default. \code{selected} is Shiny's name, as in \code{\link[shiny:tabsetPanel]{shiny::tabsetPanel()}},
@@ -133,23 +139,19 @@ defaults) -- as Element's props, all reactive there.
 el_tabs(
   "t1",
   selected = "a",
-  tabs = list(
-    list(name = "a", label = "First", content = shiny::tags$p("One")),
-    list(name = "b", label = "Second", content = shiny::tags$p("Two"))
-  )
+  list(name = "a", label = "First", content = shiny::tags$p("One")),
+  list(name = "b", label = "Second", content = shiny::tags$p("Two"))
 )
 
 # A tab can hold other components
 el_tabs(
   "t2",
-  tabs = list(
-    list(
-      name = "data",
-      label = "Data",
-      content = el_table(data = head(iris, 3))
-    ),
-    list(name = "opts", label = "Options", content = el_switch("live"))
-  )
+  list(
+    name = "data",
+    label = "Data",
+    content = el_table(data = head(iris, 3))
+  ),
+  list(name = "opts", label = "Options", content = el_switch("live"))
 )
 if (interactive()) {
   # inside a server function

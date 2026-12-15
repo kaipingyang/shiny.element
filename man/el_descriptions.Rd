@@ -7,7 +7,8 @@
 \usage{
 el_descriptions(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   title = NULL,
   extra = NULL,
   column = NULL,
@@ -36,7 +37,8 @@ update_el_descriptions(
 \arguments{
 \item{id}{Component ID. Auto-generated if \code{NULL}.}
 
-\item{items}{The fields, each an \code{\link[=el_descriptions_item]{el_descriptions_item()}} -- or a
+\item{...}{The children, as Element nests them, unnamed after the id --
+the fields, each an \code{\link[=el_descriptions_item]{el_descriptions_item()}} -- or a
 \code{list(label =, content =)} -- or a named
 list or vector whose names are the labels. \code{content} may be any Shiny UI,
 a shiny.element component included, rendered there as a component of
@@ -44,7 +46,11 @@ its own.
 An item may also carry Element Plus's item props: \code{span}, \code{rowspan},
 \code{width}, \code{min_width}, \code{label_width}, \code{align}, \code{label_align},
 \code{class_name} and \code{label_class_name}. A \code{label} that is markup rather
-than text fills the item's label slot.}
+than text fills the item's label slot.
+One unnamed list of them works too, as a list built in code.}
+
+\item{items}{Deprecated in 0.4.0: the children as one list; give them in
+\code{...}.}
 
 \item{title}{Heading above the grid.}
 
@@ -102,15 +108,13 @@ el_descriptions(
   "user",
   title = "Account",
   border = TRUE,
-  items = list(
-    list(label = "Name", content = "Ada Lovelace"),
-    list(label = "Plan", content = el_tag("plan", "Pro", type = "success")),
-    list(label = "Address", content = "12 St James's Square, London", span = 2)
-  )
+  list(label = "Name", content = "Ada Lovelace"),
+  list(label = "Plan", content = el_tag("plan", "Pro", type = "success")),
+  list(label = "Address", content = "12 St James's Square, London", span = 2)
 )
 
 # The quick form: names are labels
-el_descriptions("car", items = as.list(mtcars[1, 1:6]))
+el_descriptions("car", as.list(mtcars[1, 1:6]))
 if (interactive()) {
   # inside a server function
   observeEvent(input$narrow, {

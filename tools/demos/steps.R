@@ -9,7 +9,9 @@ el_steps(
   active = v_bind("$vueStore.stepper.active"),
   finish_status = "success",
   width = "600px",
-  steps = list(el_step("Step 1"), el_step("Step 2"), el_step("Step 3"))
+  el_step("Step 1"),
+  el_step("Step 2"),
+  el_step("Step 3")
 )
 el_button(
   "st_next",
@@ -26,11 +28,9 @@ el_steps(
   active = 1,
   space = 200,
   finish_status = "success",
-  steps = list(
-    el_step("Done"),
-    el_step("Processing"),
-    el_step("Step 3")
-  )
+  el_step("Done"),
+  el_step("Processing"),
+  el_step("Step 3")
 )
 
 ## centered
@@ -38,34 +38,28 @@ el_steps(
   "st_center",
   active = 2,
   align_center = TRUE,
-  steps = list(
-    el_step("Step 1", "Some description"),
-    el_step("Step 2", "Some description"),
-    el_step("Step 3", "Some description"),
-    el_step("Step 4", "Some description")
-  )
+  el_step("Step 1", "Some description"),
+  el_step("Step 2", "Some description"),
+  el_step("Step 3", "Some description"),
+  el_step("Step 4", "Some description")
 )
 
 ## with-description
 el_steps(
   "st_desc",
   active = 1,
-  steps = list(
-    el_step("Step 1", "Some description"),
-    el_step("Step 2", "Some description"),
-    el_step("Step 3", "Some description")
-  )
+  el_step("Step 1", "Some description"),
+  el_step("Step 2", "Some description"),
+  el_step("Step 3", "Some description")
 )
 
 ## with-icon
 el_steps(
   "st_icon",
   active = 1,
-  steps = list(
-    el_step("Step 1", icon = "Edit"),
-    el_step("Step 2", icon = "Upload"),
-    el_step("Step 3", icon = "Picture")
-  )
+  el_step("Step 1", icon = "Edit"),
+  el_step("Step 2", icon = "Upload"),
+  el_step("Step 3", icon = "Picture")
 )
 
 ## vertical
@@ -75,11 +69,9 @@ tags$div(
     "st_vert",
     direction = "vertical",
     active = 1,
-    steps = list(
-      el_step("Step 1"),
-      el_step("Step 2"),
-      el_step("Step 3")
-    )
+    el_step("Step 1"),
+    el_step("Step 2"),
+    el_step("Step 3")
   )
 )
 
@@ -89,11 +81,9 @@ tagList(
     "st_simple",
     active = 0,
     simple = TRUE,
-    steps = list(
-      el_step("Step 1", icon = "Edit"),
-      el_step("Step 2", icon = "UploadFilled"),
-      el_step("Step 3", icon = "Picture")
-    )
+    el_step("Step 1", icon = "Edit"),
+    el_step("Step 2", icon = "UploadFilled"),
+    el_step("Step 3", icon = "Picture")
   ),
   tags$div(style = "margin-top: 20px"),
   el_steps(
@@ -101,10 +91,8 @@ tagList(
     active = 0,
     finish_status = "success",
     simple = TRUE,
-    steps = list(
-      el_step("Step 1"),
-      el_step("Step 2"),
-      el_step("Step 3")
-    )
+    el_step("Step 1"),
+    el_step("Step 2"),
+    el_step("Step 3")
   )
 )

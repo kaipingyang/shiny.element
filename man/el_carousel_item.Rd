@@ -18,10 +18,10 @@ of its own in a carousel of \code{height = "auto"}, as upstream's example
 sets it.}
 }
 \value{
-A slide, for \code{el_carousel(items =)}.
+A slide, for \code{\link[=el_carousel]{el_carousel()}}.
 }
 \description{
-Element Plus's \code{el-carousel-item}, for \code{el_carousel(items =)}.
+Element Plus's \code{el-carousel-item}, for \code{\link[=el_carousel]{el_carousel()}}.
 }
 \section{Binding}{
 
@@ -31,10 +31,8 @@ No argument follows \code{\link[=v_bind]{v_bind()}}: a slide is drawn by el_caro
 \examples{
 el_carousel(
   "car",
-  items = list(
-    el_carousel_item(htmltools::tags$h3("1"), name = "first"),
-    el_carousel_item(htmltools::tags$h3("2"), name = "second")
-  )
+  el_carousel_item(htmltools::tags$h3("1"), name = "first"),
+  el_carousel_item(htmltools::tags$h3("2"), name = "second")
 )
 }
 \seealso{

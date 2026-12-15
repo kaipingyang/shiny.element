@@ -723,11 +723,11 @@ test_that("tabs' editable and collapse's before_collapse follow v_bind()", {
       el_tabs(
         "tb",
         editable = v_bind("$vueStore.s.edit"),
-        tabs = list(el_tab_pane("A", "a", name = "a"))
+        el_tab_pane("A", "a", name = "a")
       ),
       el_collapse(
         "cl",
-        items = list(list(name = "p", title = "P", content = "body")),
+        list(list(name = "p", title = "P", content = "body")),
         # a function, as upstream's :before-collapse
         before_collapse = v_bind("() => $vueStore.s.allow")
       )

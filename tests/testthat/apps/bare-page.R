@@ -8,7 +8,8 @@ ui <- fluidPage(
   el_row(el_col(span = 12, "left"), el_col(span = 12, "right")),
   el_tabs(
     "tabs",
-    tabs = list(el_tab_pane("A", "first"), el_tab_pane("B", "second"))
+    el_tab_pane("A", "first"),
+    el_tab_pane("B", "second")
   ),
   el_table_output("tbl")
 )

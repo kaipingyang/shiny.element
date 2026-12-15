@@ -45,7 +45,7 @@ ui <- el_page(
   ),
   el_tabs(
     "tabs.dot",
-    tabs = list(list(name = "a", label = "A", content = "a"))
+    list(list(name = "a", label = "A", content = "a"))
   ),
   el_button("add_tab", "Add a tab"),
   h4("Text that looks like markup"),

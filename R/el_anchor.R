@@ -4,9 +4,13 @@
 #' scrolls.
 #'
 #' @param id Anchor ID. Auto-generated if `NULL`.
-#' @param links The links, each an [el_anchor_link()] -- or a
+#' @param ... The children, as Element nests them, unnamed after the id --
+#'   the links, each an [el_anchor_link()] -- or a
 #'   `list(title =, href = "#section")`, each
 #'   with optional `children`, a list of links one level down.
+#'   One unnamed list of them works too, as a list built in code.
+#' @param links Deprecated in 0.4.0: the children as one list; give them in
+#'   `...`.
 #' @param container A CSS selector for the element that scrolls, when it is
 #'   not the page.
 #' @param offset Offset of the scroll position, in pixels.
@@ -33,14 +37,12 @@
 #' @examples
 #' el_anchor(
 #'   "toc",
-#'   links = list(
-#'     list(title = "Basic usage", href = "#basic"),
-#'     list(
-#'       title = "API",
-#'       href = "#api",
-#'       children = list(
-#'         list(title = "Attributes", href = "#attributes")
-#'       )
+#'   list(title = "Basic usage", href = "#basic"),
+#'   list(
+#'     title = "API",
+#'     href = "#api",
+#'     children = list(
+#'       list(title = "Attributes", href = "#attributes")
 #'     )
 #'   )
 #' )
@@ -50,7 +52,8 @@
 #' @export
 el_anchor <- function(
   id = NULL,
-  links = list(),
+  ...,
+  links = lifecycle::deprecated(),
   container = NULL,
   offset = NULL,
   bound = NULL,
@@ -64,6 +67,10 @@ el_anchor <- function(
   events = NULL,
   on = NULL
 ) {
+  kids <- .el_children(list(...), links, "el_anchor", "links", list(id = id))
+  id <- kids$id
+  links <- kids$children
+  rm(kids)
   .el_check_bindings("el_anchor", environment())
   .el_check_choices("el_anchor", environment())
   .el_check_items(links, "links", c("title", "href"))

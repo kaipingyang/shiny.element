@@ -199,7 +199,7 @@ ui <- el_page(
   dev = TRUE,
   tags$div(id = "m_part", "part"),
   el_affix(id = "m_affix", tags$span("affixed")),
-  el_anchor("m_anchor", links = list(list(title = "Part", href = "#m_part"))),
+  el_anchor("m_anchor", list(list(title = "Part", href = "#m_part"))),
   el_autocomplete("m_auto"),
   el_calendar(
     "m_cal",
@@ -209,7 +209,7 @@ ui <- el_page(
   el_carousel(
     "m_car",
     height = "80px",
-    items = list(
+    list(
       list(name = "a", content = "A"),
       list(name = "b", content = "B")
     )
@@ -224,13 +224,13 @@ ui <- el_page(
   ),
   el_collapse(
     "m_coll",
-    items = list(list(name = "a", title = "A", content = "a"))
+    list(list(name = "a", title = "A", content = "a"))
   ),
   el_color_picker_panel("m_cpp", predefine = c("#ff4500", "#1e90ff")),
   el_color_picker("m_color"),
   el_date_picker("m_date"),
   el_dialog("m_dlg", title = "Dialog", content = "body"),
-  el_dropdown("m_dd", items = list(list(command = "a", label = "A"))),
+  el_dropdown("m_dd", list(list(command = "a", label = "A"))),
   el_form(
     id = "m_form",
     el_form_field("name", "input", label = "Name", required = TRUE),
@@ -280,7 +280,7 @@ ui <- el_page(
   el_input_tag("m_itag"),
   el_menu(
     "m_menu",
-    items = list(
+    list(
       list(index = "a", label = "A"),
       list(
         index = "sub",

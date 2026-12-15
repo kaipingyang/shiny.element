@@ -93,7 +93,7 @@ ui <- el_page(
     content = tagList(
       el_tabs(
         "dlg_tabs",
-        tabs = list(
+        list(
           list(name = "a", label = "First tab", content = "first"),
           list(
             name = "b",

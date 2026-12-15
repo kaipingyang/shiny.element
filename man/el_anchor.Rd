@@ -7,7 +7,8 @@
 \usage{
 el_anchor(
   id = NULL,
-  links = list(),
+  ...,
+  links = lifecycle::deprecated(),
   container = NULL,
   offset = NULL,
   bound = NULL,
@@ -38,9 +39,14 @@ update_el_anchor(
 \arguments{
 \item{id}{Anchor ID. Auto-generated if \code{NULL}.}
 
-\item{links}{The links, each an \code{\link[=el_anchor_link]{el_anchor_link()}} -- or a
+\item{...}{The children, as Element nests them, unnamed after the id --
+the links, each an \code{\link[=el_anchor_link]{el_anchor_link()}} -- or a
 \code{list(title =, href = "#section")}, each
-with optional \code{children}, a list of links one level down.}
+with optional \code{children}, a list of links one level down.
+One unnamed list of them works too, as a list built in code.}
+
+\item{links}{Deprecated in 0.4.0: the children as one list; give them in
+\code{...}.}
 
 \item{container}{A CSS selector for the element that scrolls, when it is
 not the page.}
@@ -118,14 +124,12 @@ Every argument can follow \code{\link[=v_bind]{v_bind()}} or \code{\link[=v_mode
 \examples{
 el_anchor(
   "toc",
-  links = list(
-    list(title = "Basic usage", href = "#basic"),
-    list(
-      title = "API",
-      href = "#api",
-      children = list(
-        list(title = "Attributes", href = "#attributes")
-      )
+  list(title = "Basic usage", href = "#basic"),
+  list(
+    title = "API",
+    href = "#api",
+    children = list(
+      list(title = "Attributes", href = "#attributes")
     )
   )
 )

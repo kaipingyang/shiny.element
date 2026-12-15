@@ -142,7 +142,7 @@ test_that("update_el_alert: only sends provided fields", {
 test_that("el_collapse: renders items", {
   tag <- el_collapse(
     "c1",
-    items = list(
+    list(
       list(name = "p1", title = "Panel 1", content = tags$p("Content 1")),
       list(name = "p2", title = "Panel 2", content = tags$p("Content 2"))
     )
@@ -155,7 +155,7 @@ test_that("el_collapse: renders items", {
 })
 
 test_that("el_collapse: accordion mode in Vue data", {
-  tag <- el_collapse("c1", items = list(), accordion = TRUE)
+  tag <- el_collapse("c1", accordion = TRUE)
   html <- render_html(tag)
   expect_match(html, "true")
 })
@@ -165,7 +165,7 @@ test_that("el_collapse: a panel title survives spaces", {
   # evaluated as a JS expression. It is now plain text in the header.
   html <- render_html(el_collapse(
     "c1",
-    items = list(list(
+    list(list(
       name = "my panel",
       title = "My Title With Spaces",
       content = tags$p("x")

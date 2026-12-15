@@ -3,10 +3,14 @@
 #' A trail of links showing where a page sits.
 #'
 #' @param id Breadcrumb ID. Auto-generated if `NULL`.
-#' @param items The trail, a list of [el_breadcrumb_item()]s -- or of
+#' @param ... The children, as Element nests them, unnamed after the id --
+#'   the trail, a list of [el_breadcrumb_item()]s -- or of
 #'   `list(label =, to =)`. `to` is optional and makes that step a link to a
 #'   route of the page's [vue_router()], which the page needs; the last step
 #'   is usually plain text.
+#'   One unnamed list of them works too, as a list built in code.
+#' @param items Deprecated in 0.4.0: the children as one list; give them in
+#'   `...`.
 #' @param separator Separator character. Default `"/"`.
 #' @param width Component width, as a CSS unit.
 #' @param separator_icon Icon component of icon separator. Element Plus's
@@ -32,17 +36,16 @@
 #' @examples
 #' el_breadcrumb(
 #'   "trail",
-#'   items = list(
-#'     list(label = "Home"),
-#'     list(label = "Reports"),
-#'     list(label = "March")
-#'   )
+#'   list(label = "Home"),
+#'   list(label = "Reports"),
+#'   list(label = "March")
 #' )
 #'
 #' # An arrow instead of a slash
 #' el_breadcrumb(
 #'   "trail",
-#'   items = list(list(label = "Home"), list(label = "Detail")),
+#'   list(label = "Home"),
+#'   list(label = "Detail"),
 #'   separator_icon = "ArrowRight"
 #' )
 #' @section Binding:
@@ -51,7 +54,8 @@
 #' @export
 el_breadcrumb <- function(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   separator = NULL,
   separator_icon = NULL,
   width = NULL,
@@ -59,6 +63,16 @@ el_breadcrumb <- function(
   on = NULL,
   session = NULL
 ) {
+  kids <- .el_children(
+    list(...),
+    items,
+    "el_breadcrumb",
+    "items",
+    list(id = id)
+  )
+  id <- kids$id
+  items <- kids$children
+  rm(kids)
   .el_check_bindings("el_breadcrumb", environment())
   if (is.null(id)) {
     id <- .vue_auto_id("el_breadcrumb")

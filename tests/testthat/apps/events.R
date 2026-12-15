@@ -66,7 +66,7 @@ ui <- el_page(
   el_tabs(
     "tb",
     addable = TRUE,
-    tabs = list(
+    list(
       list(name = "a", label = "A", content = "a"),
       list(name = "b", label = "B", content = "b")
     )

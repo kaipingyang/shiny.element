@@ -16,8 +16,8 @@ test_that("each new component renders Element Plus's tag", {
     "el-color-picker-panel" = el_color_picker_panel("a"),
     "el-date-picker-panel" = el_date_picker_panel("a"),
     "el-check-tag" = el_check_tag("a", "A"),
-    "el-anchor" = el_anchor("a", links = list(list(title = "T", href = "#t"))),
-    "el-tour" = el_tour("a", steps = list(list(title = "S"))),
+    "el-anchor" = el_anchor("a", list(list(title = "T", href = "#t"))),
+    "el-tour" = el_tour("a", list(list(title = "S"))),
     "el-affix" = el_affix("x"),
     "el-space" = el_space("x", "y"),
     "el-scrollbar" = el_scrollbar("x"),
@@ -108,7 +108,7 @@ test_that("the image viewer opens and closes, reporting the close", {
 test_that("tour steps and anchor links become Element Plus's child tags", {
   tour <- html_of(el_tour(
     "t",
-    steps = list(
+    list(
       list(target = "#a", title = "A", header = htmltools::tags$b("H")),
       list(title = "B")
     )
@@ -121,7 +121,7 @@ test_that("tour steps and anchor links become Element Plus's child tags", {
   expect_match(tour, 'v-model:current="current"', fixed = TRUE)
   anchor <- html_of(el_anchor(
     "n",
-    links = list(list(
+    list(list(
       title = "A",
       href = "#a",
       children = list(list(title = "B", href = "#b"))

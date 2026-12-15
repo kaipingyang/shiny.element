@@ -49,15 +49,13 @@ ui <- el_page(
   ),
   el_tabs(
     "tabs",
-    tabs = list(
-      el_tab_pane("A", counter("in_tab_a"), name = "a"),
-      el_tab_pane("B", counter("in_tab_b"), name = "b")
-    )
+    el_tab_pane("A", counter("in_tab_a"), name = "a"),
+    el_tab_pane("B", counter("in_tab_b"), name = "b")
   ),
   el_collapse(
     "col",
     value = "p",
-    items = list(el_collapse_item("Panel", counter("in_collapse"), name = "p"))
+    el_collapse_item("Panel", counter("in_collapse"), name = "p")
   ),
   tags$h4("Element tags in a vue_app()"),
   vue_app(

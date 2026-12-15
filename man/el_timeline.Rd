@@ -7,7 +7,8 @@
 \usage{
 el_timeline(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   reverse = FALSE,
   html = FALSE,
   mode = NULL,
@@ -28,7 +29,8 @@ update_el_timeline(
 \arguments{
 \item{id}{Timeline ID (auto-generated if NULL).}
 
-\item{items}{A list of entries, each an \code{\link[=el_timeline_item]{el_timeline_item()}} -- or a list
+\item{...}{The children, as Element nests them, unnamed after the id --
+the entries, each an \code{\link[=el_timeline_item]{el_timeline_item()}} -- or a list
 with the same fields: \code{content} and
 optionally \code{timestamp}, \code{type} (\code{"primary"}, \code{"success"}, \code{"warning"},
 \code{"danger"} or \code{"info"}), \code{color}, \code{size} (\code{"normal"} or \code{"large"}),
@@ -37,7 +39,11 @@ optionally \code{timestamp}, \code{type} (\code{"primary"}, \code{"success"}, \c
 timestamp goes), \code{center} (centre the dot against the content) and
 \code{hollow} (draw the dot hollow).
 Or \code{\link[=v_bind]{v_bind()}} of records with the entries' fields (\code{hideTimestamp} for
-\code{hide_timestamp}), followed in the browser.}
+\code{hide_timestamp}), followed in the browser.
+One unnamed list of them works too, as a list built in code.}
+
+\item{items}{Deprecated in 0.4.0: the children as one list; give them in
+\code{...}.}
 
 \item{reverse}{Show the entries newest first.}
 
@@ -101,27 +107,23 @@ stays as it is; \code{NA} returns it to Element's default.
 \examples{
 el_timeline(
   id = "log",
-  items = list(
-    list(content = "Order placed", timestamp = "2026-03-01", type = "primary"),
-    list(
-      content = "Order shipped",
-      timestamp = "2026-03-02",
-      type = "success",
-      icon = "el-icon-check",
-      size = "large"
-    ),
-    list(content = "Delivered", timestamp = "2026-03-04", color = "#0bbd87")
-  )
+  list(content = "Order placed", timestamp = "2026-03-01", type = "primary"),
+  list(
+    content = "Order shipped",
+    timestamp = "2026-03-02",
+    type = "success",
+    icon = "el-icon-check",
+    size = "large"
+  ),
+  list(content = "Delivered", timestamp = "2026-03-04", color = "#0bbd87")
 )
 
 # Newest first, timestamps above each entry
 el_timeline(
   id = "log",
   reverse = TRUE,
-  items = list(
-    list(content = "Second", timestamp = "10:30", placement = "top"),
-    list(content = "First", timestamp = "09:15", placement = "top")
-  )
+  list(content = "Second", timestamp = "10:30", placement = "top"),
+  list(content = "First", timestamp = "09:15", placement = "top")
 )
 if (interactive()) {
   # Append an entry to a growing log

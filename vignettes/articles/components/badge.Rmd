@@ -34,15 +34,13 @@ tagList(
       "Click Me",
       el_icon("CaretBottom", class = "el-icon--right")
     ),
-    items = list(
-      el_dropdown_item(
-        "comments",
-        tagList("comments", el$badge(class = "mark", `:value` = "12"))
-      ),
-      el_dropdown_item(
-        "replies",
-        tagList("replies", el$badge(class = "mark", `:value` = "3"))
-      )
+    el_dropdown_item(
+      "comments",
+      tagList("comments", el$badge(class = "mark", `:value` = "12"))
+    ),
+    el_dropdown_item(
+      "replies",
+      tagList("replies", el$badge(class = "mark", `:value` = "3"))
     )
   )
 )

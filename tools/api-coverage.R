@@ -37,8 +37,8 @@ fixtures <- list(
   el_pagination = list("pg", total = 100),
   # Per-item props only render once there is an item to carry them
   el_descriptions = list(
-    "d",
-    items = list(
+    id = "d",
+    list(
       list(label = htmltools::tags$b("L"), content = "y"),
       list(
         label = "A",
@@ -146,7 +146,7 @@ attrs_of <- function(html) {
 variants <- list(
   el_tour = list(list(
     "tr",
-    steps = list(list(
+    list(list(
       target = "#a",
       title = "A",
       description = "d",
@@ -165,7 +165,7 @@ variants <- list(
   )),
   el_anchor = list(list(
     "an",
-    links = list(list(
+    list(list(
       title = "A",
       href = "#a",
       children = list(list(title = "B", href = "#b"))
@@ -173,7 +173,7 @@ variants <- list(
   )),
   el_steps = list(list(
     "st",
-    steps = list(
+    list(
       list(
         title = "A",
         description = "d",
@@ -189,11 +189,11 @@ variants <- list(
   )),
   el_carousel = list(list(
     "ca",
-    items = list(list(name = "a", label = "A", content = "x"))
+    list(list(name = "a", label = "A", content = "x"))
   )),
   el_menu = list(list(
     "mn",
-    items = list(
+    list(
       list(index = "a", label = "A", route = "/a", disabled = TRUE),
       list(
         index = "b",
@@ -220,7 +220,7 @@ variants <- list(
   )),
   el_dropdown = list(list(
     "dd",
-    items = list(
+    list(
       list(
         command = "a",
         label = "A",

@@ -24,10 +24,10 @@ el_dropdown_item(
 \item{divided}{Whether a divider is drawn above the entry.}
 }
 \value{
-An entry, for \code{el_dropdown(items =)}.
+An entry, for \code{\link[=el_dropdown]{el_dropdown()}}.
 }
 \description{
-Element Plus's \code{el-dropdown-item}, for \code{el_dropdown(items =)}.
+Element Plus's \code{el-dropdown-item}, for \code{\link[=el_dropdown]{el_dropdown()}}.
 }
 \section{Binding}{
 
@@ -38,11 +38,9 @@ No argument follows \code{\link[=v_bind]{v_bind()}}: an item is drawn by el_drop
 el_dropdown(
   "dd",
   "Dropdown List",
-  items = list(
-    el_dropdown_item("apple", "Apple"),
-    el_dropdown_item("pear", "Pear", disabled = TRUE),
-    el_dropdown_item("plum", "Plum", divided = TRUE)
-  )
+  el_dropdown_item("apple", "Apple"),
+  el_dropdown_item("pear", "Pear", disabled = TRUE),
+  el_dropdown_item("plum", "Plum", divided = TRUE)
 )
 }
 \seealso{

@@ -1,10 +1,14 @@
 #' Element Plus Steps Component
 #'
 #' @param id Steps ID (auto-generated if NULL)
-#' @param steps A list of steps, each an [el_step()] -- or a list with
+#' @param ... The children, as Element nests them, unnamed after the id --
+#'   the steps, each an [el_step()] -- or a list with
 #'   `title`, `description`,
 #'   `icon` and `status`. `title`, `description` and `icon` may be markup
 #'   rather than text, which fills the step's slot of that name.
+#'   One unnamed list of them works too, as a list built in code.
+#' @param steps Deprecated in 0.4.0: the children as one list; give them in
+#'   `...`.
 #' @param active Current active step index (0-based)
 #' @param space Step spacing (number or percentage string)
 #' @param direction Display direction ("horizontal" or "vertical")
@@ -37,11 +41,9 @@
 #' # Basic usage
 #' el_steps(
 #'   id = "my_steps",
-#'   steps = list(
-#'     list(title = "Step 1"),
-#'     list(title = "Step 2"),
-#'     list(title = "Step 3")
-#'   )
+#'   list(title = "Step 1"),
+#'   list(title = "Step 2"),
+#'   list(title = "Step 3")
 #' )
 #'
 #' # With descriptions and icons
@@ -49,23 +51,22 @@
 #'   id = "my_steps",
 #'   active = 1,
 #'   finish_status = "success",
-#'   steps = list(
-#'     list(
-#'       title = "Step 1",
-#'       description = "Complete registration",
-#'       icon = "el-icon-edit"
-#'     ),
-#'     list(
-#'       title = "Step 2",
-#'       description = "Upload documents",
-#'       icon = "el-icon-upload"
-#'     ),
-#'     list(title = "Step 3", description = "Finish", icon = "el-icon-picture")
-#'   )
+#'   list(
+#'     title = "Step 1",
+#'     description = "Complete registration",
+#'     icon = "el-icon-edit"
+#'   ),
+#'   list(
+#'     title = "Step 2",
+#'     description = "Upload documents",
+#'     icon = "el-icon-upload"
+#'   ),
+#'   list(title = "Step 3", description = "Finish", icon = "el-icon-picture")
 #' )
 el_steps <- function(
   id = NULL,
-  steps = list(),
+  ...,
+  steps = lifecycle::deprecated(),
   active = 0,
   space = NULL,
   direction = "horizontal",
@@ -79,6 +80,10 @@ el_steps <- function(
   on = NULL,
   session = NULL
 ) {
+  kids <- .el_children(list(...), steps, "el_steps", "steps", list(id = id))
+  id <- kids$id
+  steps <- kids$children
+  rm(kids)
   .el_check_bindings("el_steps", environment())
   .el_check_items(steps, "steps", c("title", "description"))
   if (is.null(id)) {

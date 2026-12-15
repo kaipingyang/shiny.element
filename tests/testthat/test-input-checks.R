@@ -5,7 +5,7 @@ test_that("tags in a component's data travel as their HTML", {
   html <- render_html(el_timeline(
     "tl",
     html = TRUE,
-    items = list(list(content = tags$b(id = "tl-b", "Bold")))
+    list(list(content = tags$b(id = "tl-b", "Bold")))
   ))
   # drawn in the entry, in the template, rather than sent as data
   expect_match(html, '<b id="tl-b">Bold</b>', fixed = TRUE)
@@ -35,19 +35,19 @@ test_that("an updated label given as tags goes as HTML, text as text", {
 })
 
 test_that("items that are not a list of lists say what was expected", {
-  expect_error(el_tabs("t", tabs = "a"), "`tabs` must be a list of items")
+  expect_error(el_tabs("t", "a"), "`tabs` must be a list of items")
   expect_error(
-    el_collapse("c", items = c("a", "b")),
+    el_collapse("c", c("a", "b")),
     "`items` must be a list of items"
   )
-  expect_error(el_menu("m", items = tags$div()), "not a tag")
-  expect_error(el_steps("s", steps = "a"), "`steps` must be a list of items")
-  expect_error(el_dropdown("d", items = "a"), "`items` must be a list of items")
-  expect_error(el_carousel("c", items = "a"), "`items` must be a list of items")
-  expect_error(el_descriptions(items = c("a", "b")), "`items` must be named")
+  expect_error(el_menu("m", tags$div()), "not a tag")
+  expect_error(el_steps("s", "a"), "`steps` must be a list of items")
+  expect_error(el_dropdown("d", "Act", "a"), "`items` must be a list of items")
+  expect_error(el_carousel("c", "a"), "`items` must be a list of items")
+  expect_error(el_descriptions(c("a", "b")), "`items` must be named")
   # the forms that are right still pass
-  expect_silent(el_descriptions(items = c(Name = "Ada")))
-  expect_silent(el_tabs("t", tabs = list()))
+  expect_silent(el_descriptions(c(Name = "Ada")))
+  expect_silent(el_tabs("t"))
 })
 
 test_that("layout arguments of the wrong kind are refused with a message", {

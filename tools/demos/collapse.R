@@ -29,30 +29,28 @@ panels <- list(
     name = "4"
   )
 )
-el_collapse("coll", items = panels, value = "1")
+el_collapse("coll", panels, value = "1")
 
 ## accordion
 el_collapse(
   "coll_acc",
   value = "1",
   accordion = TRUE,
-  items = list(
-    el_collapse_item(
-      "Consistency",
-      tags$div("Consistent with real life."),
-      name = "1"
-    ),
-    el_collapse_item("Feedback", tags$div("Operation feedback."), name = "2"),
-    el_collapse_item(
-      "Efficiency",
-      tags$div("Simplify the process."),
-      name = "3"
-    ),
-    el_collapse_item(
-      "Controllability",
-      tags$div("Decision making."),
-      name = "4"
-    )
+  el_collapse_item(
+    "Consistency",
+    tags$div("Consistent with real life."),
+    name = "1"
+  ),
+  el_collapse_item("Feedback", tags$div("Operation feedback."), name = "2"),
+  el_collapse_item(
+    "Efficiency",
+    tags$div("Simplify the process."),
+    name = "3"
+  ),
+  el_collapse_item(
+    "Controllability",
+    tags$div("Decision making."),
+    name = "4"
   )
 )
 
@@ -61,36 +59,32 @@ el_collapse(
 el_collapse(
   "coll_title",
   accordion = TRUE,
-  items = list(
-    el_collapse_item(
-      tags$span(
-        "Consistency ",
-        el_icon("InfoFilled", class = "header-icon")
-      ),
-      tags$div("Consistent with real life."),
-      name = "1"
+  el_collapse_item(
+    tags$span(
+      "Consistency ",
+      el_icon("InfoFilled", class = "header-icon")
     ),
-    el_collapse_item("Feedback", tags$div("Operation feedback."), name = "2")
-  )
+    tags$div("Consistent with real life."),
+    name = "1"
+  ),
+  el_collapse_item("Feedback", tags$div("Operation feedback."), name = "2")
 )
 
 ## custom-icon
 el_collapse(
   "coll_icon",
   value = "1",
-  items = list(
-    el_collapse_item(
-      "Consistency",
-      tags$div("Consistent with real life."),
-      name = "1",
-      icon = "CaretRight"
-    ),
-    el_collapse_item(
-      "Feedback",
-      tags$div("Operation feedback."),
-      name = "2",
-      icon = "ArrowRightBold"
-    )
+  el_collapse_item(
+    "Consistency",
+    tags$div("Consistent with real life."),
+    name = "1",
+    icon = "CaretRight"
+  ),
+  el_collapse_item(
+    "Feedback",
+    tags$div("Operation feedback."),
+    name = "2",
+    icon = "ArrowRightBold"
   )
 )
 
@@ -115,43 +109,41 @@ tags$div(
 el_collapse(
   "coll_pos",
   expand_icon_position = v_bind("$inputs.position"),
-  items = list(
-    el_collapse_item(
-      "Consistency",
-      tags$div(
-        "Consistent with real life: in line with the process and logic of",
-        "real life, and comply with languages and habits that the users are",
-        "used to;"
-      ),
-      tags$div(
-        "Consistent within interface: all elements should be consistent,",
-        "such as: design style, icons and texts, position of elements, etc."
-      ),
-      name = "1"
+  el_collapse_item(
+    "Consistency",
+    tags$div(
+      "Consistent with real life: in line with the process and logic of",
+      "real life, and comply with languages and habits that the users are",
+      "used to;"
     ),
-    el_collapse_item(
-      "Feedback",
-      tags$div(
-        "Operation feedback: enable the users to clearly perceive their",
-        "operations by style updates and interactive effects;"
-      ),
-      tags$div(
-        "Visual feedback: reflect current state by updating or rearranging",
-        "elements of the page."
-      ),
-      name = "2"
+    tags$div(
+      "Consistent within interface: all elements should be consistent,",
+      "such as: design style, icons and texts, position of elements, etc."
     ),
-    el_collapse_item(
-      "Efficiency",
-      tags$div(
-        "Simplify the process: keep operating process simple and intuitive;"
-      ),
-      tags$div(
-        "Definite and clear: enunciate your intentions clearly so that the",
-        "users can quickly understand and make decisions;"
-      ),
-      name = "3"
-    )
+    name = "1"
+  ),
+  el_collapse_item(
+    "Feedback",
+    tags$div(
+      "Operation feedback: enable the users to clearly perceive their",
+      "operations by style updates and interactive effects;"
+    ),
+    tags$div(
+      "Visual feedback: reflect current state by updating or rearranging",
+      "elements of the page."
+    ),
+    name = "2"
+  ),
+  el_collapse_item(
+    "Efficiency",
+    tags$div(
+      "Simplify the process: keep operating process simple and intuitive;"
+    ),
+    tags$div(
+      "Definite and clear: enunciate your intentions clearly so that the",
+      "users can quickly understand and make decisions;"
+    ),
+    name = "3"
   )
 )
 
@@ -184,23 +176,21 @@ el_collapse(
       });
     }"
   ),
-  items = list(
-    el_collapse_item(
-      "Consistency",
-      tags$div(
-        "Consistent with real life: in line with the process and logic of",
-        "real life, and comply with languages and habits that the users are",
-        "used to;"
-      ),
-      name = "1"
+  el_collapse_item(
+    "Consistency",
+    tags$div(
+      "Consistent with real life: in line with the process and logic of",
+      "real life, and comply with languages and habits that the users are",
+      "used to;"
     ),
-    el_collapse_item(
-      "Feedback",
-      tags$div(
-        "Operation feedback: enable the users to clearly perceive their",
-        "operations by style updates and interactive effects;"
-      ),
-      name = "2"
-    )
+    name = "1"
+  ),
+  el_collapse_item(
+    "Feedback",
+    tags$div(
+      "Operation feedback: enable the users to clearly perceive their",
+      "operations by style updates and interactive effects;"
+    ),
+    name = "2"
   )
 )

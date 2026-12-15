@@ -7,7 +7,8 @@
 \usage{
 el_steps(
   id = NULL,
-  steps = list(),
+  ...,
+  steps = lifecycle::deprecated(),
   active = 0,
   space = NULL,
   direction = "horizontal",
@@ -37,10 +38,15 @@ update_el_steps(
 \arguments{
 \item{id}{Steps ID (auto-generated if NULL)}
 
-\item{steps}{A list of steps, each an \code{\link[=el_step]{el_step()}} -- or a list with
+\item{...}{The children, as Element nests them, unnamed after the id --
+the steps, each an \code{\link[=el_step]{el_step()}} -- or a list with
 \code{title}, \code{description},
 \code{icon} and \code{status}. \code{title}, \code{description} and \code{icon} may be markup
-rather than text, which fills the step's slot of that name.}
+rather than text, which fills the step's slot of that name.
+One unnamed list of them works too, as a list built in code.}
+
+\item{steps}{Deprecated in 0.4.0: the children as one list; give them in
+\code{...}.}
 
 \item{active}{Current active step index (0-based)}
 
@@ -116,11 +122,9 @@ stays as it is; \code{NA} returns it to Element's default.
 # Basic usage
 el_steps(
   id = "my_steps",
-  steps = list(
-    list(title = "Step 1"),
-    list(title = "Step 2"),
-    list(title = "Step 3")
-  )
+  list(title = "Step 1"),
+  list(title = "Step 2"),
+  list(title = "Step 3")
 )
 
 # With descriptions and icons
@@ -128,19 +132,17 @@ el_steps(
   id = "my_steps",
   active = 1,
   finish_status = "success",
-  steps = list(
-    list(
-      title = "Step 1",
-      description = "Complete registration",
-      icon = "el-icon-edit"
-    ),
-    list(
-      title = "Step 2",
-      description = "Upload documents",
-      icon = "el-icon-upload"
-    ),
-    list(title = "Step 3", description = "Finish", icon = "el-icon-picture")
-  )
+  list(
+    title = "Step 1",
+    description = "Complete registration",
+    icon = "el-icon-edit"
+  ),
+  list(
+    title = "Step 2",
+    description = "Upload documents",
+    icon = "el-icon-upload"
+  ),
+  list(title = "Step 3", description = "Finish", icon = "el-icon-picture")
 )
 if (interactive()) {
   # inside a server function

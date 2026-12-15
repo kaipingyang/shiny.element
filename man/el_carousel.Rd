@@ -7,7 +7,8 @@
 \usage{
 el_carousel(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   height = "300px",
   initial_index = 0,
   autoplay = TRUE,
@@ -49,12 +50,17 @@ update_el_carousel(
 \arguments{
 \item{id}{Carousel ID (auto-generated if NULL).}
 
-\item{items}{A list of slides, each an \code{\link[=el_carousel_item]{el_carousel_item()}} -- or a list
+\item{...}{The children, as Element nests them, unnamed after the id --
+the slides, each an \code{\link[=el_carousel_item]{el_carousel_item()}} -- or a list
 with \code{content} (a tag,
 tagList or string) and optionally \code{name}, used as the value reported when
 that slide is showing, and \code{label}, shown on its indicator. A slide's
 content may hold this package's components: they are rendered there as
-the carousel's children, each keeping its own id and \verb{update_el_*()}.}
+the carousel's children, each keeping its own id and \verb{update_el_*()}.
+One unnamed list of them works too, as a list built in code.}
+
+\item{items}{Deprecated in 0.4.0: the children as one list; give them in
+\code{...}.}
 
 \item{height}{Slide height, e.g. \code{"300px"}.}
 
@@ -155,11 +161,9 @@ stays as it is; \code{NA} returns it to Element's default.
 el_carousel(
   id = "banner",
   height = "200px",
-  items = list(
-    list(name = "one", content = shiny::tags$h3("First slide")),
-    list(name = "two", content = shiny::tags$h3("Second slide")),
-    list(name = "three", content = shiny::tags$h3("Third slide"))
-  )
+  list(name = "one", content = shiny::tags$h3("First slide")),
+  list(name = "two", content = shiny::tags$h3("Second slide")),
+  list(name = "three", content = shiny::tags$h3("Third slide"))
 )
 
 # Card layout, switching on click rather than hover
@@ -168,7 +172,7 @@ el_carousel(
   type = "card",
   trigger = "click",
   height = "180px",
-  items = lapply(1:4, function(i) list(content = paste("Card", i)))
+  lapply(1:4, function(i) list(content = paste("Card", i)))
 )
 if (interactive()) {
   # inside a server function

@@ -55,7 +55,7 @@ ui <- el_page(
       el_menu(
         "nav",
         default_openeds = c("1", "3"),
-        items = list(
+        list(
           navigator(1, "el-icon-message", "Navigator One"),
           navigator(2, "el-icon-menu", "Navigator Two"),
           navigator(3, "el-icon-setting", "Navigator Three")
@@ -72,7 +72,7 @@ ui <- el_page(
             class = "el-icon-setting",
             style = "margin-right: 15px"
           ),
-          items = list(
+          list(
             list(command = "view", label = "View"),
             list(command = "add", label = "Add"),
             list(command = "delete", label = "Delete")

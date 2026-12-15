@@ -49,7 +49,7 @@ test_that("el_descriptions renders one item per field", {
   ui <- el_descriptions(
     "d",
     border = TRUE,
-    items = list(
+    list(
       list(label = "Name", content = "Ada"),
       list(label = "Address", content = "London", span = 2)
     )
@@ -63,7 +63,7 @@ test_that("el_descriptions renders one item per field", {
 })
 
 test_that("el_descriptions takes names as labels", {
-  ui <- el_descriptions("car", items = as.list(mtcars[1, 1:3]))
+  ui <- el_descriptions("car", as.list(mtcars[1, 1:3]))
   html <- paste(as.character(ui), collapse = "")
   expect_match(html, 'label="mpg"', fixed = TRUE)
 })
@@ -71,7 +71,7 @@ test_that("el_descriptions takes names as labels", {
 test_that("a descriptions label may be markup", {
   ui <- el_descriptions(
     "d",
-    items = list(
+    list(
       list(label = shiny::tags$b("Bold"), content = "x")
     )
   )

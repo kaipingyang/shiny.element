@@ -84,7 +84,7 @@ ui <- el_page(
     size = "60%",
     content = el_tabs(
       "dtabs",
-      tabs = list(
+      list(
         list(name = "t", label = "Table", content = el_table_output("dtbl")),
         list(
           name = "c",
@@ -99,22 +99,22 @@ ui <- el_page(
     "car",
     height = "160px",
     autoplay = FALSE,
-    items = list(
-      el_carousel_item(
-        name = "s1",
-        el_card(header = "Slide 1", el_button("car_btn", "Inside slide"))
-      ),
-      el_carousel_item(
-        name = "s2",
-        el_card(header = "Slide 2", el_rate("car_rate", value = 2))
-      )
+    el_carousel_item(
+      name = "s1",
+      el_card(header = "Slide 1", el_button("car_btn", "Inside slide"))
+    ),
+    el_carousel_item(
+      name = "s2",
+      el_card(header = "Slide 2", el_rate("car_rate", value = 2))
     )
   ),
   tags$h4("steps driven by a button group"),
   el_steps(
     "stp",
     active = 0,
-    steps = list(el_step("One"), el_step("Two"), el_step("Three"))
+    el_step("One"),
+    el_step("Two"),
+    el_step("Three")
   ),
   el_button_group(el_button("prev", "Prev"), el_button("nxt", "Next")),
   verbatimTextOutput("dump_misc")

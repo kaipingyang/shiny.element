@@ -7,7 +7,8 @@
 \usage{
 el_tour(
   id = NULL,
-  steps = list(),
+  ...,
+  steps = lifecycle::deprecated(),
   visible = FALSE,
   current = NULL,
   show_arrow = NULL,
@@ -52,12 +53,17 @@ update_el_tour(
 \arguments{
 \item{id}{Tour ID. Auto-generated if \code{NULL}.}
 
-\item{steps}{The steps, each an \code{\link[=el_tour_step]{el_tour_step()}} -- or a
+\item{...}{The children, as Element nests them, unnamed after the id --
+the steps, each an \code{\link[=el_tour_step]{el_tour_step()}} -- or a
 \code{list(target = "#css-selector", title =, description =)}, each with Element Plus's other step props if wanted --
 \code{placement}, \code{mask}, \code{type}, \code{show_arrow}, \code{show_close},
 \code{content_style}, \code{scroll_into_view_options}, and \code{header}, markup in
 place of the title. A step without a \code{target} shows in the middle of the
-screen.}
+screen.
+One unnamed list of them works too, as a list built in code.}
+
+\item{steps}{Deprecated in 0.4.0: the children as one list; give them in
+\code{...}.}
 
 \item{visible}{Whether it starts open: Element Plus's \code{model-value}, named
 \code{visible} as on the other overlays. Open it later with
@@ -124,14 +130,12 @@ stays as it is; \code{NA} returns it to Element's default.
 el_tour(
   "intro",
   visible = TRUE,
-  steps = list(
-    list(
-      target = "#upload",
-      title = "Upload",
-      description = "Put your file here."
-    ),
-    list(target = "#run", title = "Run", description = "Then press this.")
-  )
+  list(
+    target = "#upload",
+    title = "Upload",
+    description = "Put your file here."
+  ),
+  list(target = "#run", title = "Run", description = "Then press this.")
 )
 if (interactive()) {
   # inside a server function

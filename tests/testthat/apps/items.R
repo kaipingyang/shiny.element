@@ -6,67 +6,53 @@ ui <- el_page(
   dev = TRUE,
   el_tabs(
     "tabs",
-    tabs = list(
-      el_tab_pane("User", "user pane"),
-      el_tab_pane("Lazy", tags$span(class = "lazy-body", "late"), lazy = TRUE),
-      el_tab_pane("Off", "off", disabled = TRUE)
-    )
+    el_tab_pane("User", "user pane"),
+    el_tab_pane("Lazy", tags$span(class = "lazy-body", "late"), lazy = TRUE),
+    el_tab_pane("Off", "off", disabled = TRUE)
   ),
   el_collapse(
     "col",
-    items = list(
-      el_collapse_item("Open", "open body"),
-      el_collapse_item("Locked", "locked body", disabled = TRUE)
-    )
+    el_collapse_item("Open", "open body"),
+    el_collapse_item("Locked", "locked body", disabled = TRUE)
   ),
   el_timeline(
     "tl",
-    items = list(
-      el_timeline_item("with", timestamp = "2018-04-15"),
-      el_timeline_item(
-        "hidden",
-        timestamp = "2018-04-13",
-        hide_timestamp = TRUE
-      )
+    el_timeline_item("with", timestamp = "2018-04-15"),
+    el_timeline_item(
+      "hidden",
+      timestamp = "2018-04-13",
+      hide_timestamp = TRUE
     )
   ),
   el_descriptions(
     "desc",
     border = TRUE,
-    items = list(
-      el_descriptions_item("Name", "Ada"),
-      el_descriptions_item("Address", "Somewhere", span = 2)
-    )
+    el_descriptions_item("Name", "Ada"),
+    el_descriptions_item("Address", "Somewhere", span = 2)
   ),
   el_steps(
     "steps",
     active = 1,
-    steps = list(
-      el_step("One"),
-      el_step("Two"),
-      el_step("Three", status = "error")
-    )
+    el_step("One"),
+    el_step("Two"),
+    el_step("Three", status = "error")
   ),
   el_breadcrumb(
     "bc",
-    items = list(
-      el_breadcrumb_item("Home", to = "/"),
-      el_breadcrumb_item("Here")
-    )
+    el_breadcrumb_item("Home", to = "/"),
+    el_breadcrumb_item("Here")
   ),
   el_menu(
     "menu",
     mode = "horizontal",
-    items = list(
-      el_menu_item("One", "1"),
-      el_sub_menu(
-        "Two",
-        "2",
-        el_menu_item("Two-one", "2-1"),
-        el_menu_item_group("Group", el_menu_item("Two-two", "2-2"))
-      ),
-      el_menu_item("Off", "3", disabled = TRUE)
-    )
+    el_menu_item("One", "1"),
+    el_sub_menu(
+      "Two",
+      "2",
+      el_menu_item("Two-one", "2-1"),
+      el_menu_item_group("Group", el_menu_item("Two-two", "2-2"))
+    ),
+    el_menu_item("Off", "3", disabled = TRUE)
   ),
   el_select(
     "sel",
@@ -81,9 +67,7 @@ ui <- el_page(
   ),
   el_anchor(
     "an",
-    links = list(
-      el_anchor_link("Top", "#top", el_anchor_link("Inner", "#inner"))
-    )
+    el_anchor_link("Top", "#top", el_anchor_link("Inner", "#inner"))
   ),
   el_table(
     "tbl",

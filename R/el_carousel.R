@@ -3,12 +3,16 @@
 #' A slideshow of items, horizontal or vertical.
 #'
 #' @param id Carousel ID (auto-generated if NULL).
-#' @param items A list of slides, each an [el_carousel_item()] -- or a list
+#' @param ... The children, as Element nests them, unnamed after the id --
+#'   the slides, each an [el_carousel_item()] -- or a list
 #'   with `content` (a tag,
 #'   tagList or string) and optionally `name`, used as the value reported when
 #'   that slide is showing, and `label`, shown on its indicator. A slide's
 #'   content may hold this package's components: they are rendered there as
 #'   the carousel's children, each keeping its own id and `update_el_*()`.
+#'   One unnamed list of them works too, as a list built in code.
+#' @param items Deprecated in 0.4.0: the children as one list; give them in
+#'   `...`.
 #' @param height Slide height, e.g. `"300px"`.
 #' @param initial_index Index of the slide shown first, 0-based.
 #' @param autoplay Cycle through the slides on a timer.
@@ -59,11 +63,9 @@
 #' el_carousel(
 #'   id = "banner",
 #'   height = "200px",
-#'   items = list(
-#'     list(name = "one", content = shiny::tags$h3("First slide")),
-#'     list(name = "two", content = shiny::tags$h3("Second slide")),
-#'     list(name = "three", content = shiny::tags$h3("Third slide"))
-#'   )
+#'   list(name = "one", content = shiny::tags$h3("First slide")),
+#'   list(name = "two", content = shiny::tags$h3("Second slide")),
+#'   list(name = "three", content = shiny::tags$h3("Third slide"))
 #' )
 #'
 #' # Card layout, switching on click rather than hover
@@ -72,11 +74,12 @@
 #'   type = "card",
 #'   trigger = "click",
 #'   height = "180px",
-#'   items = lapply(1:4, function(i) list(content = paste("Card", i)))
+#'   lapply(1:4, function(i) list(content = paste("Card", i)))
 #' )
 el_carousel <- function(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   height = "300px",
   initial_index = 0,
   autoplay = TRUE,
@@ -95,6 +98,10 @@ el_carousel <- function(
   on = NULL,
   session = NULL
 ) {
+  kids <- .el_children(list(...), items, "el_carousel", "items", list(id = id))
+  id <- kids$id
+  items <- kids$children
+  rm(kids)
   .el_check_bindings("el_carousel", environment())
   .el_check_items(items, "items", c("content", "name"))
   .el_check_choices("el_carousel", environment())

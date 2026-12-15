@@ -64,7 +64,7 @@ ui <- el_page(
     el_container(
       el_aside(
         width = "220px",
-        el_menu("nav", items = demo_nav, default_active = "home")
+        el_menu("nav", demo_nav, default_active = "home")
       ),
 
       el_main(
@@ -72,7 +72,7 @@ ui <- el_page(
           "section",
           selected = "inputs",
 
-          tabs = list(
+          list(
             list(
               name = "inputs",
               label = "Inputs",
@@ -232,7 +232,7 @@ ui <- el_page(
                     span = 12,
                     el_timeline(
                       "log",
-                      items = list(
+                      list(
                         list(
                           content = "Order placed",
                           timestamp = "09:15",
@@ -298,7 +298,7 @@ ui <- el_page(
                   "banner",
                   height = "160px",
                   autoplay = FALSE,
-                  items = list(
+                  list(
                     list(name = "one", content = slide("First", "#409EFF")),
                     list(name = "two", content = slide("Second", "#67C23A")),
                     list(name = "three", content = slide("Third", "#E6A23C"))
@@ -315,7 +315,7 @@ ui <- el_page(
                   "wizard",
                   active = 0,
                   finish_status = "success",
-                  steps = list(
+                  list(
                     list(title = "Pick"),
                     list(title = "Confirm"),
                     list(title = "Done")
@@ -326,7 +326,7 @@ ui <- el_page(
                 el_collapse(
                   "panels",
                   value = "p1",
-                  items = list(
+                  list(
                     list(
                       name = "p1",
                       title = "A panel holding components",
@@ -354,7 +354,7 @@ ui <- el_page(
                 el_dropdown(
                   "menu",
                   trigger_label = "Actions",
-                  items = list(
+                  list(
                     list(command = "edit", label = "Edit"),
                     list(command = "copy", label = "Duplicate")
                   )

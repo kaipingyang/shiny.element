@@ -41,7 +41,7 @@ test_that("a menu in router mode follows the route", {
   spec <- vue_spec_of(el_menu(
     "m",
     router = TRUE,
-    items = list(el_menu_item("A", "/a"))
+    el_menu_item("A", "/a")
   ))
   watch <- spec$options$watch$`$route.path`
   expect_true(watch$immediate)

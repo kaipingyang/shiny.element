@@ -30,10 +30,10 @@ el_tab_pane(
 components do not exist, and report nothing, until then.}
 }
 \value{
-A tab, for \code{el_tabs(tabs =)}.
+A tab, for \code{\link[=el_tabs]{el_tabs()}}.
 }
 \description{
-Element Plus's \code{el-tab-pane}, for \code{el_tabs(tabs =)} and
+Element Plus's \code{el-tab-pane}, for \code{\link[=el_tabs]{el_tabs()}} and
 \code{\link[=update_el_tabs]{update_el_tabs()}}: \code{el_tabs("t", tabs = list(el_tab_pane("One", ...), el_tab_pane("Two", ...)))}.
 }
 \section{Binding}{
@@ -44,10 +44,8 @@ No argument follows \code{\link[=v_bind]{v_bind()}}: a pane is drawn by el_tabs(
 \examples{
 el_tabs(
   "t",
-  tabs = list(
-    el_tab_pane("User", "User settings"),
-    el_tab_pane("Config", el_switch("dark"), lazy = TRUE)
-  )
+  el_tab_pane("User", "User settings"),
+  el_tab_pane("Config", el_switch("dark"), lazy = TRUE)
 )
 }
 \seealso{

@@ -20,10 +20,10 @@ or a tag.}
 \item{disabled}{Whether the panel is disabled.}
 }
 \value{
-A panel, for \code{el_collapse(items =)}.
+A panel, for \code{\link[=el_collapse]{el_collapse()}}.
 }
 \description{
-Element Plus's \code{el-collapse-item}, for \code{el_collapse(items =)}.
+Element Plus's \code{el-collapse-item}, for \code{\link[=el_collapse]{el_collapse()}}.
 }
 \section{Binding}{
 
@@ -33,10 +33,8 @@ No argument follows \code{\link[=v_bind]{v_bind()}}: a panel is drawn by el_coll
 \examples{
 el_collapse(
   "c",
-  items = list(
-    el_collapse_item("Consistency", "Consistent with real life."),
-    el_collapse_item("Feedback", "Operation feedback.", disabled = TRUE)
-  )
+  el_collapse_item("Consistency", "Consistent with real life."),
+  el_collapse_item("Feedback", "Operation feedback.", disabled = TRUE)
 )
 }
 \seealso{

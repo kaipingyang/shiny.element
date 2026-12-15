@@ -52,10 +52,10 @@ or the options for \code{scrollIntoView()}.}
 \item{close_icon}{The close button's icon, by name.}
 }
 \value{
-A step, for \code{el_tour(steps =)}.
+A step, for \code{\link[=el_tour]{el_tour()}}.
 }
 \description{
-Element Plus's \code{el-tour-step}, for \code{el_tour(steps =)}.
+Element Plus's \code{el-tour-step}, for \code{\link[=el_tour]{el_tour()}}.
 }
 \section{Binding}{
 
@@ -65,10 +65,8 @@ No argument follows \code{\link[=v_bind]{v_bind()}}: a step is drawn by el_tour(
 \examples{
 el_tour(
   "tour",
-  steps = list(
-    el_tour_step("#upload", "Upload File", "Put your files here."),
-    el_tour_step(title = "Done", description = "That is all.")
-  )
+  el_tour_step("#upload", "Upload File", "Put your files here."),
+  el_tour_step(title = "Done", description = "That is all.")
 )
 }
 \seealso{

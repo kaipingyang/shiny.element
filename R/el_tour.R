@@ -4,13 +4,17 @@
 #' with the rest of the page dimmed.
 #'
 #' @param id Tour ID. Auto-generated if `NULL`.
-#' @param steps The steps, each an [el_tour_step()] -- or a
+#' @param ... The children, as Element nests them, unnamed after the id --
+#'   the steps, each an [el_tour_step()] -- or a
 #'   `list(target = "#css-selector", title =,
 #'   description =)`, each with Element Plus's other step props if wanted --
 #'   `placement`, `mask`, `type`, `show_arrow`, `show_close`,
 #'   `content_style`, `scroll_into_view_options`, and `header`, markup in
 #'   place of the title. A step without a `target` shows in the middle of the
 #'   screen.
+#'   One unnamed list of them works too, as a list built in code.
+#' @param steps Deprecated in 0.4.0: the children as one list; give them in
+#'   `...`.
 #' @param visible Whether it starts open: Element Plus's `model-value`, named
 #'   `visible` as on the other overlays. Open it later with
 #'   [update_el_tour()].
@@ -30,14 +34,12 @@
 #' el_tour(
 #'   "intro",
 #'   visible = TRUE,
-#'   steps = list(
-#'     list(
-#'       target = "#upload",
-#'       title = "Upload",
-#'       description = "Put your file here."
-#'     ),
-#'     list(target = "#run", title = "Run", description = "Then press this.")
-#'   )
+#'   list(
+#'     target = "#upload",
+#'     title = "Upload",
+#'     description = "Put your file here."
+#'   ),
+#'   list(target = "#run", title = "Run", description = "Then press this.")
 #' )
 #' @section Binding:
 #' `r .el_args_md("el_tour")`
@@ -45,7 +47,8 @@
 #' @export
 el_tour <- function(
   id = NULL,
-  steps = list(),
+  ...,
+  steps = lifecycle::deprecated(),
   visible = FALSE,
   current = NULL,
   show_arrow = NULL,
@@ -66,6 +69,10 @@ el_tour <- function(
   events = NULL,
   on = NULL
 ) {
+  kids <- .el_children(list(...), steps, "el_tour", "steps", list(id = id))
+  id <- kids$id
+  steps <- kids$children
+  rm(kids)
   .el_check_bindings("el_tour", environment())
   .el_check_choices("el_tour", environment())
   .el_check_items(steps, "steps", c("target", "title"))

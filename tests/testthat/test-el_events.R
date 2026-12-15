@@ -23,7 +23,7 @@ test_that("every event in the registry is forwarded when asked for", {
       fn,
       el_table = list(data = data.frame(a = 1)),
       el_countdown = list("x", value = 1),
-      el_tabs = list("x", tabs = list(list(name = "a", label = "A"))),
+      el_tabs = list("x", list(list(name = "a", label = "A"))),
       el_pagination = list("x", total = 10),
       el_form = list(id = "x"),
       list("x")
@@ -170,7 +170,7 @@ test_that("on takes an event the component handles itself: both run", {
       fn,
       el_table = list(data = data.frame(a = 1)),
       el_countdown = list("x", value = 1),
-      el_tabs = list("x", tabs = list(list(name = "a", label = "A"))),
+      el_tabs = list("x", list(list(name = "a", label = "A"))),
       el_pagination = list("x", total = 10),
       el_form = list(id = "x"),
       el_check_tag = list("x", "X"),

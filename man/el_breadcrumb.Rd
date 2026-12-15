@@ -7,7 +7,8 @@
 \usage{
 el_breadcrumb(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   separator = NULL,
   separator_icon = NULL,
   width = NULL,
@@ -27,10 +28,15 @@ update_el_breadcrumb(
 \arguments{
 \item{id}{Breadcrumb ID. Auto-generated if \code{NULL}.}
 
-\item{items}{The trail, a list of \code{\link[=el_breadcrumb_item]{el_breadcrumb_item()}}s -- or of
+\item{...}{The children, as Element nests them, unnamed after the id --
+the trail, a list of \code{\link[=el_breadcrumb_item]{el_breadcrumb_item()}}s -- or of
 \code{list(label =, to =)}. \code{to} is optional and makes that step a link to a
 route of the page's \code{\link[=vue_router]{vue_router()}}, which the page needs; the last step
-is usually plain text.}
+is usually plain text.
+One unnamed list of them works too, as a list built in code.}
+
+\item{items}{Deprecated in 0.4.0: the children as one list; give them in
+\code{...}.}
 
 \item{separator}{Separator character. Default \code{"/"}.}
 
@@ -93,17 +99,16 @@ stays as it is; \code{NA} returns it to Element's default.
 \examples{
 el_breadcrumb(
   "trail",
-  items = list(
-    list(label = "Home"),
-    list(label = "Reports"),
-    list(label = "March")
-  )
+  list(label = "Home"),
+  list(label = "Reports"),
+  list(label = "March")
 )
 
 # An arrow instead of a slash
 el_breadcrumb(
   "trail",
-  items = list(list(label = "Home"), list(label = "Detail")),
+  list(label = "Home"),
+  list(label = "Detail"),
   separator_icon = "ArrowRight"
 )
 if (interactive()) {

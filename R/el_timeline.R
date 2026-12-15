@@ -11,7 +11,8 @@
 #' draw tags as HTML, with no components in them.
 #'
 #' @param id Timeline ID (auto-generated if NULL).
-#' @param items A list of entries, each an [el_timeline_item()] -- or a list
+#' @param ... The children, as Element nests them, unnamed after the id --
+#'   the entries, each an [el_timeline_item()] -- or a list
 #'   with the same fields: `content` and
 #'   optionally `timestamp`, `type` (`"primary"`, `"success"`, `"warning"`,
 #'   `"danger"` or `"info"`), `color`, `size` (`"normal"` or `"large"`),
@@ -21,6 +22,9 @@
 #'   `hollow` (draw the dot hollow).
 #'   Or [v_bind()] of records with the entries' fields (`hideTimestamp` for
 #'   `hide_timestamp`), followed in the browser.
+#'   One unnamed list of them works too, as a list built in code.
+#' @param items Deprecated in 0.4.0: the children as one list; give them in
+#'   `...`.
 #' @param reverse Show the entries newest first.
 #' @param html Render each entry's `content` as HTML rather than text --
 #'   a string of markup, or tags. Only use it with content you control: it
@@ -48,31 +52,28 @@
 #' @examples
 #' el_timeline(
 #'   id = "log",
-#'   items = list(
-#'     list(content = "Order placed", timestamp = "2026-03-01", type = "primary"),
-#'     list(
-#'       content = "Order shipped",
-#'       timestamp = "2026-03-02",
-#'       type = "success",
-#'       icon = "el-icon-check",
-#'       size = "large"
-#'     ),
-#'     list(content = "Delivered", timestamp = "2026-03-04", color = "#0bbd87")
-#'   )
+#'   list(content = "Order placed", timestamp = "2026-03-01", type = "primary"),
+#'   list(
+#'     content = "Order shipped",
+#'     timestamp = "2026-03-02",
+#'     type = "success",
+#'     icon = "el-icon-check",
+#'     size = "large"
+#'   ),
+#'   list(content = "Delivered", timestamp = "2026-03-04", color = "#0bbd87")
 #' )
 #'
 #' # Newest first, timestamps above each entry
 #' el_timeline(
 #'   id = "log",
 #'   reverse = TRUE,
-#'   items = list(
-#'     list(content = "Second", timestamp = "10:30", placement = "top"),
-#'     list(content = "First", timestamp = "09:15", placement = "top")
-#'   )
+#'   list(content = "Second", timestamp = "10:30", placement = "top"),
+#'   list(content = "First", timestamp = "09:15", placement = "top")
 #' )
 el_timeline <- function(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   reverse = FALSE,
   html = FALSE,
   mode = NULL,
@@ -81,6 +82,10 @@ el_timeline <- function(
   on = NULL,
   session = NULL
 ) {
+  kids <- .el_children(list(...), items, "el_timeline", "items", list(id = id))
+  id <- kids$id
+  items <- kids$children
+  rm(kids)
   .el_check_bindings("el_timeline", environment())
   .el_check_choices("el_timeline", environment())
   # entries from R, or a v_bind() of records with the fields the template

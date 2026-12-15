@@ -37,7 +37,7 @@ ui <- page_sidebar(
       el_slider("nav_sl", value = 30),
       el_tabs(
         "nav_tabs",
-        tabs = list(
+        list(
           list(name = "a", label = "Alpha", content = "a"),
           list(name = "b", label = "Beta", content = "b")
         )

@@ -42,10 +42,10 @@ or \code{"info"}.}
 \item{hollow}{Whether the node is hollow.}
 }
 \value{
-An entry, for \code{el_timeline(items =)}.
+An entry, for \code{\link[=el_timeline]{el_timeline()}}.
 }
 \description{
-Element Plus's \code{el-timeline-item}, for \code{el_timeline(items =)}.
+Element Plus's \code{el-timeline-item}, for \code{\link[=el_timeline]{el_timeline()}}.
 }
 \section{Binding}{
 
@@ -55,10 +55,8 @@ No argument follows \code{\link[=v_bind]{v_bind()}}: an entry is data R converts
 \examples{
 el_timeline(
   "tl",
-  items = list(
-    el_timeline_item("Event start", timestamp = "2018-04-15"),
-    el_timeline_item("Approved", timestamp = "2018-04-13", type = "success")
-  )
+  el_timeline_item("Event start", timestamp = "2018-04-15"),
+  el_timeline_item("Approved", timestamp = "2018-04-13", type = "success")
 )
 }
 \seealso{

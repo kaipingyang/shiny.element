@@ -47,7 +47,7 @@ mod_ui <- function(id) {
     ),
     el_tabs(
       ns("tabs"),
-      tabs = list(list(name = "one", label = "One", content = "1"))
+      list(list(name = "one", label = "One", content = "1"))
     ),
     uiOutput(ns("dyn")),
     actionButton(ns("set"), "set"),
@@ -148,7 +148,7 @@ ui <- el_page(
   el_tabs(
     "tabs",
     selected = "t2",
-    tabs = list(
+    list(
       list(
         name = "t1",
         label = "T1",
@@ -174,7 +174,7 @@ ui <- el_page(
   # another component and it stays connected to the server.
   el_collapse(
     "col",
-    items = list(
+    list(
       list(
         name = "i1",
         title = "I1",
@@ -195,7 +195,7 @@ ui <- el_page(
     "stp",
     active = 0,
     finish_status = "success",
-    steps = list(list(title = "S1"), list(title = "S2"), list(title = "S3"))
+    list(list(title = "S1"), list(title = "S2"), list(title = "S3"))
   ),
   actionButton("step_next", "next step"),
 
@@ -376,7 +376,7 @@ ui <- el_page(
     el_menu(
       "nav",
       default_active = "m-home",
-      items = list(
+      list(
         list(index = "m-home", label = "Home", icon = "el-icon-house"),
         list(
           index = "m-prod",
@@ -436,7 +436,7 @@ ui <- el_page(
       "car",
       height = "80px",
       autoplay = FALSE,
-      items = list(
+      list(
         list(name = "s1", content = "slide one"),
         list(name = "s2", content = "slide two"),
         list(name = "s3", content = "slide three")
@@ -450,7 +450,7 @@ ui <- el_page(
     style = "width:280px",
     el_timeline(
       "tl",
-      items = list(
+      list(
         list(content = "Created", timestamp = "09:00", type = "primary"),
         list(content = "No stamp")
       )
@@ -508,7 +508,7 @@ ui <- el_page(
     el_avatar("av", content = "KY"),
     el_breadcrumb(
       "crumb",
-      items = list(list(label = "Home"), list(label = "Here"))
+      list(list(label = "Home"), list(label = "Here"))
     )
   ),
 

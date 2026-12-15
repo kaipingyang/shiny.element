@@ -399,7 +399,7 @@ test_that("every generated call to Shiny is guarded, so components work without 
     el_input("i"),
     el_select("s", choices = "a"),
     el_table("t", data = head(iris, 1)),
-    el_menu("m", items = list(list(index = "a", label = "A"))),
+    el_menu("m", list(list(index = "a", label = "A"))),
     el_pagination("p", total = 10),
     el_tree("tr", data = list(list(label = "x")))
   )

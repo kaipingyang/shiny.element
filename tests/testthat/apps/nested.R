@@ -27,10 +27,8 @@ ui <- el_page(
   # an entry's content holding a component, drawn in the timeline's template
   el_timeline(
     "tl",
-    items = list(
-      el_timeline_item(el_button("tl_btn", "In a timeline"), timestamp = "now"),
-      el_timeline_item("plain text", timestamp = "then")
-    )
+    el_timeline_item(el_button("tl_btn", "In a timeline"), timestamp = "now"),
+    el_timeline_item("plain text", timestamp = "then")
   ),
   verbatimTextOutput("seen"),
   actionButton("upd", "update")

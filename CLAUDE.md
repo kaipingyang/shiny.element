@@ -520,18 +520,22 @@ Every round of changes ends the same way, without being asked:
 ### Versions
 
 NEWS.md gets one section per version, newest first; a version is never
-reopened. While a round of changes is in progress its entries go under
-`# shiny.element (development version)` and DESCRIPTION reads
-`X.Y.Z.9000`. Small changes -- fixes, documentation, a new argument --
-stay there, collecting. A version is closed only for:
+reopened. Changes go under `# shiny.element (development version)` and
+DESCRIPTION reads `X.Y.Z.9000` until the user decides to submit to CRAN:
+only then is the version closed -- DESCRIPTION and the NEWS heading set, a
+tag `vX.Y.Z` pushed with the branch -- so the fixes a release still needs
+collect in it rather than becoming versions CRAN never sees (0.3.2 was
+tagged and never submitted). What has collected decides the number:
 - a large update (a new family of components, a new layer, a redesign
-  of how components report or render): the minor one, `0.3.0`;
-- an ordinary breaking change (a renamed argument or input, one removed):
-  the patch one, `0.2.1`, taking what has collected with it.
-Closing sets DESCRIPTION and the NEWS heading and pushes a tag `vX.Y.Z`
-with the branch. When it is unclear which a round is, ask. Entries are grouped
-under "Breaking changes", "New features", "Bug fixes" and "Documentation".
-CRAN gets whichever version is current when the user decides to submit.
+  of how components report or render): the minor one, `0.4.0`;
+- otherwise an ordinary breaking change (a renamed argument or input, one
+  removed): the patch one, `0.3.3`; fixes alone: the patch one too.
+Once a round makes the next number clear, deprecations name it
+(`lifecycle::deprecate_soft("0.4.0", ...)`, removed a minor release
+later, `0.5.0`) while DESCRIPTION stays `.9000` (decided 2026-12-15:
+the single-root redesign is to be 0.4.0). When it is unclear which a
+round is, ask. Entries are grouped under "Breaking changes", "New
+features", "Bug fixes" and "Documentation".
 
 ### CRAN submission
 

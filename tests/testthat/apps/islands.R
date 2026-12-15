@@ -20,7 +20,7 @@ ui <- el_page(
         el_input("elin", value = "el"),
         el_tabs(
           "tb",
-          tabs = list(
+          list(
             list(name = "a", label = "A", content = "tab a"),
             list(name = "b", label = "B", content = "tab b")
           )

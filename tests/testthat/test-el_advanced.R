@@ -118,7 +118,7 @@ test_that("el_dropdown: renders component", {
   tag <- el_dropdown(
     "dd1",
     "Actions",
-    items = list(
+    list(
       list(command = "edit", label = "Edit"),
       list(command = "delete", label = "Delete")
     )
@@ -130,7 +130,7 @@ test_that("el_dropdown: renders component", {
 })
 
 test_that("el_dropdown: trigger label rendered", {
-  tag <- el_dropdown("dd1", "My Menu", items = list())
+  tag <- el_dropdown("dd1", "My Menu")
   html <- render_html(tag)
   expect_match(html, "My Menu")
 })
@@ -139,7 +139,7 @@ test_that("el_dropdown: items rendered", {
   tag <- el_dropdown(
     "dd1",
     "X",
-    items = list(
+    list(
       list(command = "c1", label = "Label One"),
       list(command = "c2", label = "Label Two")
     )
@@ -150,14 +150,14 @@ test_that("el_dropdown: items rendered", {
 })
 
 test_that("el_dropdown: command handler fires Shiny input", {
-  tag <- el_dropdown("dd1", "X", items = list())
+  tag <- el_dropdown("dd1", "X")
   html <- render_html(tag)
   expect_match(html, "handleCommand")
   expect_match(html, "Shiny.setInputValue")
 })
 
 test_that("el_dropdown: _count input registered", {
-  tag <- el_dropdown("dd1", "X", items = list())
+  tag <- el_dropdown("dd1", "X")
   html <- render_html(tag)
   expect_match(html, "dd1_count")
 })
@@ -166,7 +166,7 @@ test_that("el_dropdown: item with icon", {
   tag <- el_dropdown(
     "dd1",
     "X",
-    items = list(list(command = "edit", icon = "el-icon-edit"))
+    list(list(command = "edit", icon = "el-icon-edit"))
   )
   html <- render_html(tag)
   # Element UI's class name becomes Element Plus's icon
@@ -177,7 +177,7 @@ test_that("el_dropdown: divided item", {
   tag <- el_dropdown(
     "dd1",
     "X",
-    items = list(
+    list(
       list(command = "a"),
       list(command = "b", divided = TRUE)
     )
@@ -202,14 +202,14 @@ test_that("update_el_dropdown: sends disabled", {
 test_that("el_dropdown adds an arrow to a text trigger, not to a tag", {
   items <- list(list(command = "a", label = "A"))
   text <- paste(
-    as.character(el_dropdown("d", trigger_label = "Menu", items = items)),
+    as.character(el_dropdown("d", trigger_label = "Menu", items)),
     collapse = ""
   )
   expect_match(text, "<arrow-down />", fixed = TRUE)
   icon <- paste(
     as.character(el_dropdown(
       "d",
-      items = items,
+      items,
       trigger_label = el_icon("Setting")
     )),
     collapse = ""

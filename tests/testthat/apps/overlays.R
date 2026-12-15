@@ -52,7 +52,7 @@ ui <- el_page(
     "tabs2",
     addable = TRUE,
     closable = TRUE,
-    tabs = list(
+    list(
       list(name = "a", label = "A", content = "a"),
       list(name = "b", label = "B", content = "b", disabled = TRUE),
       list(name = "c", label = "C", content = "c")
@@ -61,11 +61,11 @@ ui <- el_page(
   ),
   tags$div(
     style = "width: 420px",
-    el_tabs("tabs", tabs = many_tabs, selected = "t1")
+    el_tabs("tabs", many_tabs, selected = "t1")
   ),
   el_collapse(
     "col",
-    items = list(
+    list(
       list(name = "a", title = "First", content = "first body"),
       list(name = "b", title = "Second", content = "second body")
     )

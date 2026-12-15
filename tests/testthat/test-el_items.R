@@ -16,10 +16,10 @@ test_that("an item and the plain list draw the same", {
     paste(as.character(htmltools::renderTags(x)$html), collapse = "")
   }
   expect_equal(
-    html(el_steps("s", steps = list(el_step("One", "first")))),
+    html(el_steps("s", el_step("One", "first"))),
     html(el_steps(
       "s",
-      steps = list(list(title = "One", description = "first"))
+      list(list(title = "One", description = "first"))
     ))
   )
   expect_equal(

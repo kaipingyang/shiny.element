@@ -2,36 +2,30 @@
 el_tabs(
   "basic",
   selected = "first",
-  tabs = list(
-    el_tab_pane("User", "User", name = "first"),
-    el_tab_pane("Config", "Config", name = "second"),
-    el_tab_pane("Role", "Role", name = "third"),
-    el_tab_pane("Task", "Task", name = "fourth")
-  )
+  el_tab_pane("User", "User", name = "first"),
+  el_tab_pane("Config", "Config", name = "second"),
+  el_tab_pane("Role", "Role", name = "third"),
+  el_tab_pane("Task", "Task", name = "fourth")
 )
 
 ## card-style
 el_tabs(
   "card",
   type = "card",
-  tabs = list(
-    el_tab_pane("User", "User", name = "first"),
-    el_tab_pane("Config", "Config", name = "second"),
-    el_tab_pane("Role", "Role", name = "third"),
-    el_tab_pane("Task", "Task", name = "fourth")
-  )
+  el_tab_pane("User", "User", name = "first"),
+  el_tab_pane("Config", "Config", name = "second"),
+  el_tab_pane("Role", "Role", name = "third"),
+  el_tab_pane("Task", "Task", name = "fourth")
 )
 
 ## border-card
 el_tabs(
   "bc",
   type = "border-card",
-  tabs = list(
-    el_tab_pane("User", "User", name = "first"),
-    el_tab_pane("Config", "Config", name = "second"),
-    el_tab_pane("Role", "Role", name = "third"),
-    el_tab_pane("Task", "Task", name = "fourth")
-  )
+  el_tab_pane("User", "User", name = "first"),
+  el_tab_pane("Config", "Config", name = "second"),
+  el_tab_pane("Role", "Role", name = "third"),
+  el_tab_pane("Task", "Task", name = "fourth")
 )
 
 ## tab-position
@@ -49,12 +43,10 @@ tags$div(style = "height: 16px")
 el_tabs(
   "tabs_pos",
   tab_position = v_bind("$inputs.position"),
-  tabs = list(
-    el_tab_pane("User", "User"),
-    el_tab_pane("Config", "Config"),
-    el_tab_pane("Role", "Role"),
-    el_tab_pane("Task", "Task")
-  )
+  el_tab_pane("User", "User"),
+  el_tab_pane("Config", "Config"),
+  el_tab_pane("Role", "Role"),
+  el_tab_pane("Task", "Task")
 )
 
 ## custom-tab
@@ -62,16 +54,14 @@ el_tabs(
 el_tabs(
   "cus",
   type = "border-card",
-  tabs = list(
-    el_tab_pane(
-      tagList(el_icon("Calendar"), " Route"),
-      "Route",
-      name = "route"
-    ),
-    el_tab_pane("Config", "Config", name = "config"),
-    el_tab_pane("Role", "Role", name = "role"),
-    el_tab_pane("Task", "Task", name = "task")
-  )
+  el_tab_pane(
+    tagList(el_icon("Calendar"), " Route"),
+    "Route",
+    name = "route"
+  ),
+  el_tab_pane("Config", "Config", name = "config"),
+  el_tab_pane("Role", "Role", name = "role"),
+  el_tab_pane("Task", "Task", name = "task")
 )
 
 ## dynamic-tabs
@@ -140,10 +130,8 @@ el_tabs(
   type = "card",
   editable = TRUE,
   add_icon = "CirclePlus",
-  tabs = list(
-    el_tab_pane("Tab 1", "Tab 1 content", name = "1"),
-    el_tab_pane("Tab 2", "Tab 2 content", name = "2")
-  )
+  el_tab_pane("Tab 1", "Tab 1 content", name = "1"),
+  el_tab_pane("Tab 2", "Tab 2 content", name = "2")
 )
 
 ## customized-trigger
@@ -221,10 +209,8 @@ el_tabs(
   "dv",
   selected = "third",
   type = "card",
-  tabs = list(
-    el_tab_pane("User", "User", name = "first"),
-    el_tab_pane("Config", "Config", name = "second"),
-    el_tab_pane("Role", "Role", name = "third"),
-    el_tab_pane("Task", "Task", name = "fourth")
-  )
+  el_tab_pane("User", "User", name = "first"),
+  el_tab_pane("Config", "Config", name = "second"),
+  el_tab_pane("Role", "Role", name = "third"),
+  el_tab_pane("Task", "Task", name = "fourth")
 )

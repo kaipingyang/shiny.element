@@ -52,9 +52,7 @@ if (interactive()) {
   ui <- el_page(el_tabs(
     "docs",
     editable = TRUE,
-    tabs = list(
-      el_tab_pane("Tab 1", tags$p("First"), name = "t1")
-    )
+    el_tab_pane("Tab 1", tags$p("First"), name = "t1")
   ))
   server <- function(input, output, session) {
     n <- 1

@@ -21,7 +21,9 @@ el_button(
   "show",
   "Closes automatically",
   plain = TRUE,
-  on = list(click = "$notify({ title: 'Title', message: 'This is a reminder' })")
+  on = list(
+    click = "$notify({ title: 'Title', message: 'This is a reminder' })"
+  )
 )
 ```
 

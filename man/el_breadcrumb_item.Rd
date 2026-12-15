@@ -15,10 +15,10 @@ which navigates; the last step usually has none.}
 \item{replace}{Navigate without leaving a history record.}
 }
 \value{
-A step, for \code{el_breadcrumb(items =)}.
+A step, for \code{\link[=el_breadcrumb]{el_breadcrumb()}}.
 }
 \description{
-Element Plus's \code{el-breadcrumb-item}, for \code{el_breadcrumb(items =)}.
+Element Plus's \code{el-breadcrumb-item}, for \code{\link[=el_breadcrumb]{el_breadcrumb()}}.
 }
 \section{Binding}{
 
@@ -28,10 +28,8 @@ No argument follows \code{\link[=v_bind]{v_bind()}}: an item is drawn by el_brea
 \examples{
 el_breadcrumb(
   "bc",
-  items = list(
-    el_breadcrumb_item("Home", to = "/"),
-    el_breadcrumb_item("Promotion list")
-  )
+  el_breadcrumb_item("Home", to = "/"),
+  el_breadcrumb_item("Promotion list")
 )
 }
 \seealso{

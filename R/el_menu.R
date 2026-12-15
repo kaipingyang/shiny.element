@@ -106,7 +106,8 @@
 #' depth.
 #'
 #' @param id Menu ID (auto-generated if NULL).
-#' @param items A list of items, each an [el_menu_item()], [el_sub_menu()] or
+#' @param ... The children, as Element nests them, unnamed after the id --
+#'   the items, each an [el_menu_item()], [el_sub_menu()] or
 #'   [el_menu_item_group()] -- or a list with `index` (the value
 #'   reported when selected), `label` (or `title`, Element's name for it),
 #'   and optionally `icon` (an icon's name, such as `"House"`), `disabled`,
@@ -120,6 +121,9 @@
 #'
 #'   Clicking an item reports `input$<id>` (the index selected) and
 #'   `input$<id>_item_click` (the index clicked).
+#'   One unnamed list of them works too, as a list built in code.
+#' @param items Deprecated in 0.4.0: the children as one list; give them in
+#'   `...`.
 #' @param default_active Index of the initially selected item: Element Plus's
 #'   `default-active`. In `update_el_menu()`, the item to select.
 #' @param mode `"vertical"` (default) or `"horizontal"`.
@@ -191,19 +195,17 @@
 #' el_menu(
 #'   id = "nav",
 #'   default_active = "home",
-#'   items = list(
-#'     list(index = "home", label = "Home", icon = "House"),
-#'     list(
-#'       index = "products",
-#'       label = "Products",
-#'       icon = "Goods",
-#'       children = list(
-#'         list(index = "products-all", label = "All"),
-#'         list(index = "products-new", label = "New")
-#'       )
-#'     ),
-#'     list(index = "help", label = "Help", disabled = TRUE)
-#'   )
+#'   list(index = "home", label = "Home", icon = "House"),
+#'   list(
+#'     index = "products",
+#'     label = "Products",
+#'     icon = "Goods",
+#'     children = list(
+#'       list(index = "products-all", label = "All"),
+#'       list(index = "products-new", label = "New")
+#'     )
+#'   ),
+#'   list(index = "help", label = "Help", disabled = TRUE)
 #' )
 #'
 #' # Horizontal, as a top bar
@@ -211,14 +213,13 @@
 #'   id = "topnav",
 #'   mode = "horizontal",
 #'   default_active = "a",
-#'   items = list(
-#'     list(index = "a", label = "One"),
-#'     list(index = "b", label = "Two")
-#'   )
+#'   list(index = "a", label = "One"),
+#'   list(index = "b", label = "Two")
 #' )
 el_menu <- function(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   default_active = NULL,
   mode = "vertical",
   collapse = FALSE,
@@ -248,6 +249,10 @@ el_menu <- function(
   on = NULL,
   session = NULL
 ) {
+  kids <- .el_children(list(...), items, "el_menu", "items", list(id = id))
+  id <- kids$id
+  items <- kids$children
+  rm(kids)
   .el_check_bindings("el_menu", environment())
   .el_check_items(items, "items", c("index", "label"))
   .el_check_choices("el_menu", environment())

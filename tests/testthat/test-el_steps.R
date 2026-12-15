@@ -25,13 +25,13 @@ three_steps <- list(
 # ── 基础结构 ──────────────────────────────────────────────────────────────────
 
 test_that("el_steps: returns a tagList with the container id", {
-  st <- el_steps(id = "s1", steps = three_steps)
+  st <- el_steps(id = "s1", three_steps)
   expect_true(inherits(st, "shiny.tag.list"))
   expect_match(render_html(st), 'id="s1_container"')
 })
 
 test_that("el_steps: one el-step tag per step", {
-  html <- render_html(el_steps(id = "s1", steps = three_steps))
+  html <- render_html(el_steps(id = "s1", three_steps))
   expect_equal(
     lengths(regmatches(html, gregexpr("<el-step ", html, fixed = TRUE)))[[1]],
     3L
@@ -39,7 +39,7 @@ test_that("el_steps: one el-step tag per step", {
 })
 
 test_that("el_steps: attaches the shared bridge", {
-  deps <- htmltools::findDependencies(el_steps(id = "s1", steps = three_steps))
+  deps <- htmltools::findDependencies(el_steps(id = "s1", three_steps))
   expect_true("shiny-vue" %in% vapply(deps, function(d) d$name, character(1)))
 })
 
@@ -49,7 +49,7 @@ test_that("el_steps: step fields are static attributes, not Vue bindings", {
   # A bound :title would be evaluated as an expression against the Vue data.
   html <- render_html(el_steps(
     id = "s1",
-    steps = list(
+    list(
       list(
         title = "S1",
         description = "D1",
@@ -66,7 +66,7 @@ test_that("el_steps: step fields are static attributes, not Vue bindings", {
 })
 
 test_that("el_steps: absent step fields emit no attribute", {
-  html <- render_html(el_steps(id = "s1", steps = list(list(title = "only"))))
+  html <- render_html(el_steps(id = "s1", list(list(title = "only"))))
   # Scope to the step tag: the surrounding el-steps carries :process-status
   # and :finish-status, which a whole-document grep would match.
   step <- regmatches(html, regexpr("<el-step [^>]*>", html))
@@ -87,7 +87,7 @@ test_that("el_steps: an empty step list still renders the container", {
 test_that("el_steps: active and statuses are bound to the Vue data", {
   html <- render_html(el_steps(
     id = "s1",
-    steps = three_steps,
+    three_steps,
     active = 1,
     finish_status = "success"
   ))
@@ -101,7 +101,7 @@ test_that("el_steps: active and statuses are bound to the Vue data", {
 test_that("el_steps: layout flags reach the data", {
   html <- render_html(el_steps(
     id = "s1",
-    steps = three_steps,
+    three_steps,
     direction = "vertical",
     align_center = TRUE,
     simple = TRUE
@@ -115,12 +115,12 @@ test_that("el_steps: space stays reachable by update even when not supplied", {
   # Bound either way, so the field exists in the Vue data and
   # update_el_steps() can set it later; unset, it reads back as null and the
   # binding hands Element undefined, which falls back to its own default.
-  plain <- el_steps(id = "s1", steps = three_steps)
+  plain <- el_steps(id = "s1", three_steps)
   expect_true(binds_attr(plain, "space"))
   expect_null(vue_data_of(plain)$space)
 
   expect_equal(
-    vue_data_of(el_steps(id = "s1", steps = three_steps, space = 200))$space,
+    vue_data_of(el_steps(id = "s1", three_steps, space = 200))$space,
     200
   )
 })
@@ -132,7 +132,7 @@ test_that("el_steps: reports active on mount as well as on change", {
   # update -- which broke any handler reading it to compute the next step.
   # The binding reads it on load.
   expect_equal(
-    vue_spec_of(el_steps(id = "s1", steps = three_steps, active = 2))$input,
+    vue_spec_of(el_steps(id = "s1", three_steps, active = 2))$input,
     "active"
   )
 })

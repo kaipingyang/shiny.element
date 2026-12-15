@@ -23,21 +23,17 @@ ui <- el_page(
     "menu",
     router = TRUE,
     mode = "horizontal",
-    items = list(
-      el_menu_item("Home", "/"),
-      el_menu_item("Orders", "/orders"),
-      el_menu_item("Admin", "/admin"),
-      # an index that is not the path: the item's route goes
-      el_menu_item("Reports", "reports", route = "/reports")
-    )
+    el_menu_item("Home", "/"),
+    el_menu_item("Orders", "/orders"),
+    el_menu_item("Admin", "/admin"),
+    # an index that is not the path: the item's route goes
+    el_menu_item("Reports", "reports", route = "/reports")
   ),
   el_breadcrumb(
     "crumb",
-    items = list(
-      el_breadcrumb_item("Home", to = "/"),
-      el_breadcrumb_item("Orders", to = "/orders", replace = TRUE),
-      el_breadcrumb_item("Here")
-    )
+    el_breadcrumb_item("Home", to = "/"),
+    el_breadcrumb_item("Orders", to = "/orders", replace = TRUE),
+    el_breadcrumb_item("Here")
   ),
   # Vue's own: $route in a template, <router-link>, <router-view>
   vue_app(

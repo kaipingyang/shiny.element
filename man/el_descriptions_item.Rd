@@ -44,10 +44,10 @@ others share the rest in proportion.}
 \item{label_class_name}{Class of the label cell.}
 }
 \value{
-A field, for \code{el_descriptions(items =)}.
+A field, for \code{\link[=el_descriptions]{el_descriptions()}}.
 }
 \description{
-Element Plus's \code{el-descriptions-item}, for \code{el_descriptions(items =)}.
+Element Plus's \code{el-descriptions-item}, for \code{\link[=el_descriptions]{el_descriptions()}}.
 }
 \section{Binding}{
 
@@ -57,10 +57,8 @@ No argument follows \code{\link[=v_bind]{v_bind()}}: an item is drawn by el_desc
 \examples{
 el_descriptions(
   "d",
-  items = list(
-    el_descriptions_item("Username", "kooriookami"),
-    el_descriptions_item("Address", "No.1188, Wuzhong Avenue", span = 2)
-  )
+  el_descriptions_item("Username", "kooriookami"),
+  el_descriptions_item("Address", "No.1188, Wuzhong Avenue", span = 2)
 )
 }
 \seealso{

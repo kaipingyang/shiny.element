@@ -221,7 +221,7 @@ test_that("containers follow state, as any component does", {
     names(
       vue_spec_of(el_tabs(
         "t",
-        tabs = tabs,
+        tabs,
         value = v_model("$vueStore.ui.tab"),
         tab_position = v_bind("$inputs.pos")
       ))$bound
@@ -233,7 +233,7 @@ test_that("containers follow state, as any component does", {
     names(
       vue_spec_of(el_collapse(
         "c",
-        items = list(list(name = "p", title = "P", content = "x")),
+        list(list(name = "p", title = "P", content = "x")),
         value = v_model("$vueStore.ui.open_panels"),
         expand_icon_position = v_bind("$inputs.side")
       ))$bound
@@ -314,7 +314,10 @@ test_that("no argument of any component drops a binding", {
       if (inherits(try(do.call(f, b), silent = TRUE), "try-error")) {
         next
       }
-      for (a in setdiff(names(formals(f)), c(skip_args, names(b)))) {
+      for (a in setdiff(
+        setdiff(names(formals(f)), deprecated_formals(f)),
+        c(skip_args, names(b))
+      )) {
         args <- b
         args[[a]] <- v_model("$vueStore.s.f")
         out <- tryCatch(
@@ -544,7 +547,7 @@ test_that("a data argument takes an R value converted, or a v_bind() as it is", 
     "[10, 50]"
   )
   expect_equal(
-    spec(el_timeline("t", items = v_bind("$vueStore.s.log")))$bound$items$expr,
+    spec(el_timeline("t", v_bind("$vueStore.s.log")))$bound$items$expr,
     "$vueStore.s.log"
   )
   # read, never set
@@ -612,7 +615,7 @@ test_that("what a container's update_*() can set, its argument can bind", {
   make <- list(
     dialog = function(...) el_dialog("x", ...),
     drawer = function(...) el_drawer("x", ...),
-    tabs = function(...) el_tabs("x", tabs = list(el_tab_pane("A", "a")), ...)
+    tabs = function(...) el_tabs("x", el_tab_pane("A", "a"), ...)
   )
   # Element's editable is closable and addable together; value is
   # selected's other name

@@ -122,3 +122,14 @@ nested_in <- function(ui) {
   stopifnot(setequal(ids, sub('<div id="([^"]*)".*', "\\1", marked)))
   ids
 }
+
+# The arguments a function has deprecated (`lifecycle::deprecated()` their
+# default): left out where every argument is tried
+deprecated_formals <- function(f) {
+  fm <- formals(f)
+  names(fm)[vapply(
+    fm,
+    function(d) identical(d, quote(lifecycle::deprecated())),
+    logical(1)
+  )]
+}

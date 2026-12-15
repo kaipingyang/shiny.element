@@ -2,6 +2,19 @@
 
 ## Breaking changes
 
+* The components holding children take them as Element nests them,
+  unnamed after the id: `el_menu("m", el_menu_item("A", "1"),
+  el_sub_menu(...))`, `el_tabs("t", el_tab_pane("A", ...))`, and so
+  `el_breadcrumb()`, `el_carousel()`, `el_collapse()`,
+  `el_descriptions()`, `el_dropdown()` (after `trigger_label`),
+  `el_timeline()`, `el_steps()`, `el_tour()` and `el_anchor()`. Their
+  list arguments -- `items`, `tabs`, `steps`, `links` -- are
+  soft-deprecated, to go in 0.5.0; one list of children given unnamed is
+  read as that argument was (`el_menu("m", my_items)`), and a call with
+  no id may start with its children. What breaks is a call giving the
+  arguments after the list by position, and a misspelt argument, now an
+  error rather than ignored. `update_el_*()` keep their `items =`.
+
 * The fields of `el_tooltip()`, `el_popover()`, `el_popconfirm()`,
   `el_badge()`, `el_button_group()`, `el_carousel()`, `el_descriptions()`,
   `el_empty()`, `el_result()` and `el_skeleton()` carry Element's prop names,

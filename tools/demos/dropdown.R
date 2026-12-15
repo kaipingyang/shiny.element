@@ -6,7 +6,7 @@ items <- list(
   list(command = "d", label = "Action 4", disabled = TRUE),
   list(command = "e", label = "Action 5", divided = TRUE)
 )
-el_dropdown("dd", trigger_label = "Dropdown List", items = items)
+el_dropdown("dd", trigger_label = "Dropdown List", items)
 
 ## placements
 #| shot_sel = ".el-dropdown__popper"
@@ -32,7 +32,7 @@ tags$div(
     el_dropdown(
       paste0("dd_", label),
       placement = placements[[label]],
-      items = items,
+      items,
       trigger_label = el_button(label = label)
     )
   })
@@ -54,7 +54,7 @@ tags$div(
   style = "display: flex; flex-wrap: wrap; align-items: center; gap: 16px",
   el_dropdown(
     "dd_btn",
-    items = items(),
+    items(),
     trigger_label = el_button(
       label = tagList(
         "Dropdown List",
@@ -65,7 +65,7 @@ tags$div(
   ),
   el_dropdown(
     "dd_split",
-    items = items(divided = TRUE),
+    items(divided = TRUE),
     split_button = TRUE,
     type = "primary",
     trigger_label = "Dropdown List"
@@ -90,7 +90,7 @@ col <- function(title, id, trigger) {
     tags$span(class = "demonstration", title),
     el_dropdown(
       id,
-      items = items,
+      items,
       trigger = trigger,
       trigger_label = "Dropdown List"
     )
@@ -115,11 +115,9 @@ el_dropdown(
   "dd_keep",
   hide_on_click = FALSE,
   trigger_label = "Dropdown List",
-  items = list(
-    el_dropdown_item("a", "Action 1"),
-    el_dropdown_item("b", "Action 2"),
-    el_dropdown_item("c", "Action 3")
-  )
+  el_dropdown_item("a", "Action 1"),
+  el_dropdown_item("b", "Action 2"),
+  el_dropdown_item("c", "Action 3")
 )
 
 ## command-event
@@ -127,11 +125,9 @@ el_dropdown(
 el_dropdown(
   "dd_cmd",
   trigger_label = "Dropdown List",
-  items = list(
-    el_dropdown_item("a", "Action 1"),
-    el_dropdown_item("b", "Action 2"),
-    el_dropdown_item("c", "Action 3")
-  )
+  el_dropdown_item("a", "Action 1"),
+  el_dropdown_item("b", "Action 2"),
+  el_dropdown_item("c", "Action 3")
 )
 
 ## dropdown-methods
@@ -168,13 +164,13 @@ tags$div(
     "dd_list1",
     trigger = "contextmenu",
     trigger_label = tags$span(class = "el-dropdown-link", "Dropdown List1"),
-    items = items
+    items
   ),
   el_dropdown(
     "dd_list2",
     trigger = "contextmenu",
     trigger_label = tags$span(class = "el-dropdown-link", "Dropdown List2"),
-    items = items,
+    items,
     on = list(
       visible_change = v_on(
         "$event ? $find('dd_list1').handleClose() : $find('dd_list1').handleOpen()"
@@ -197,7 +193,7 @@ tags$div(
       split_button = TRUE,
       type = "primary",
       trigger_label = s,
-      items = items
+      items
     )
   })
 )
@@ -224,12 +220,10 @@ tagList(
     trigger = "contextmenu",
     placement = "bottom-start",
     show_arrow = FALSE,
-    items = list(
-      el_dropdown_item("a1", "Action 1", icon = "Plus"),
-      el_dropdown_item("a2", "Action 2", icon = "CirclePlusFilled"),
-      el_dropdown_item("a3", "Action 3", icon = "CirclePlus"),
-      el_dropdown_item("a4", "Action 4", icon = "Check"),
-      el_dropdown_item("a5", "Action 5", icon = "CircleCheck")
-    )
+    el_dropdown_item("a1", "Action 1", icon = "Plus"),
+    el_dropdown_item("a2", "Action 2", icon = "CirclePlusFilled"),
+    el_dropdown_item("a3", "Action 3", icon = "CirclePlus"),
+    el_dropdown_item("a4", "Action 4", icon = "Check"),
+    el_dropdown_item("a5", "Action 5", icon = "CircleCheck")
   )
 )

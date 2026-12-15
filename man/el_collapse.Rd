@@ -7,7 +7,8 @@
 \usage{
 el_collapse(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   value = character(0),
   accordion = FALSE,
   expand_icon_position = "right",
@@ -27,7 +28,8 @@ update_el_collapse(
 \arguments{
 \item{id}{Collapse ID. Auto-generated UUID if \code{NULL}.}
 
-\item{items}{A list of panels, each an \code{\link[=el_collapse_item]{el_collapse_item()}} -- or a
+\item{...}{The children, as Element nests them, unnamed after the id --
+the panels, each an \code{\link[=el_collapse_item]{el_collapse_item()}} -- or a
 named list with the same fields:
 \describe{
 \item{name}{Unique panel identifier (string). Required.}
@@ -36,7 +38,11 @@ named list with the same fields:
 own components.}
 \item{disabled}{Whether the header is disabled. Default \code{FALSE}.}
 \item{icon}{The expand icon, by name (default \code{"ArrowRight"}), or a tag.}
-}}
+}
+One unnamed list of them works too, as a list built in code.}
+
+\item{items}{Deprecated in 0.4.0: the children as one list; give them in
+\code{...}.}
 
 \item{value}{Character vector of initially open panel names. In accordion
 mode only the first is used.}
@@ -92,22 +98,18 @@ Server-side update for \code{\link[=el_collapse]{el_collapse()}}: the open panel
 \examples{
 el_collapse(
   "col1",
-  items = list(
-    list(name = "p1", title = "Panel 1", content = shiny::tags$p("Content 1")),
-    list(name = "p2", title = "Panel 2", content = shiny::tags$p("Content 2"))
-  ),
+  list(name = "p1", title = "Panel 1", content = shiny::tags$p("Content 1")),
+  list(name = "p2", title = "Panel 2", content = shiny::tags$p("Content 2")),
   value = "p1"
 )
 
 # A panel can hold other components
 el_collapse(
   "col2",
-  items = list(
-    list(
-      name = "f",
-      title = "Filters",
-      content = shiny::tagList(el_input("q"), el_switch("live"))
-    )
+  list(
+    name = "f",
+    title = "Filters",
+    content = shiny::tagList(el_input("q"), el_switch("live"))
   )
 )
 if (interactive()) {

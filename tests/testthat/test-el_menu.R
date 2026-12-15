@@ -127,20 +127,20 @@ test_that(".el_menu_nodes: no items gives no tags", {
 # ── el_menu ───────────────────────────────────────────────────────────────────
 
 test_that("el_menu: returns a tagList with the container id", {
-  m <- el_menu(id = "nav", items = demo_items)
+  m <- el_menu(id = "nav", demo_items)
   expect_true(inherits(m, "shiny.tag.list"))
   expect_match(render_html(m), 'id="nav_container"')
 })
 
 test_that("el_menu: attaches the shared bridge", {
-  deps <- htmltools::findDependencies(el_menu(id = "nav", items = demo_items))
+  deps <- htmltools::findDependencies(el_menu(id = "nav", demo_items))
   expect_true("shiny-vue" %in% vapply(deps, function(d) d$name, character(1)))
 })
 
 test_that("el_menu: default_active and layout options reach the Vue data", {
   html <- render_html(el_menu(
     id = "nav",
-    items = demo_items,
+    demo_items,
     default_active = "home",
     mode = "horizontal",
     collapse = TRUE,
@@ -154,8 +154,8 @@ test_that("el_menu: default_active and layout options reach the Vue data", {
 })
 
 test_that("el_menu: colours fall back to Element's defaults when unset", {
-  html <- render_html(el_menu(id = "nav", items = demo_items))
-  bound <- optional_entries(el_menu(id = "nav", items = demo_items))
+  html <- render_html(el_menu(id = "nav", demo_items))
+  bound <- optional_entries(el_menu(id = "nav", demo_items))
   for (f in c("backgroundColor", "textColor", "activeTextColor")) {
     expect_match(html, sprintf('"%s":null', f), fixed = TRUE)
     expect_true(f %in% unlist(bound), info = f)
@@ -163,14 +163,14 @@ test_that("el_menu: colours fall back to Element's defaults when unset", {
 
   themed <- render_html(el_menu(
     id = "nav",
-    items = demo_items,
+    demo_items,
     background_color = "#545c64"
   ))
   expect_match(themed, '"backgroundColor":"#545c64"')
 })
 
 test_that("el_menu: reports the index and its full path", {
-  html <- render_html(el_menu(id = "nav", items = demo_items))
+  html <- render_html(el_menu(id = "nav", demo_items))
   # The path tells a nested item apart from a top-level one of the same index.
   expect_match(html, "nav_path", fixed = TRUE)
   expect_match(html, "indexPath", fixed = TRUE)
@@ -210,7 +210,7 @@ test_that("an item's title is taken as its label, as Element names it", {
   html <- paste(
     as.character(el_menu(
       "m",
-      items = list(
+      list(
         list(index = "a", title = "Alpha"),
         list(
           index = "b",
@@ -232,13 +232,13 @@ test_that("an item's title is taken as its label, as Element names it", {
 
 test_that("an item with nothing to show is an error, not a blank entry", {
   expect_error(
-    el_menu("m", items = list(list(index = "a"))),
+    el_menu("m", list(list(index = "a"))),
     "neither a `label`"
   )
   # An icon alone is enough
   expect_no_error(el_menu(
     "m",
-    items = list(list(index = "a", icon = "el-icon-house"))
+    list(list(index = "a", icon = "el-icon-house"))
   ))
 })
 
@@ -246,7 +246,7 @@ test_that("a menu with no active item reports NULL rather than an empty string",
   # "" would fire observeEvent(input$<id>) on load for every such menu
   spec <- vue_spec_of(el_menu(
     "m",
-    items = list(list(index = "a", label = "A"))
+    list(list(index = "a", label = "A"))
   ))
   expect_equal(spec$input, "active || null")
 })

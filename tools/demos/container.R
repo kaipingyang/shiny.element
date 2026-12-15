@@ -90,7 +90,7 @@ tagList(
         el_menu(
           "ctr_menu",
           default_openeds = c("1", "3"),
-          items = list(
+          list(
             nav("1", "Navigator One", "Message"),
             nav("2", "Navigator Two", "Menu"),
             nav("3", "Navigator Three", "Setting")
@@ -109,11 +109,9 @@ tagList(
               "Setting",
               style = "margin-right: 8px; margin-top: 1px"
             ),
-            items = list(
-              el_dropdown_item("view", "View"),
-              el_dropdown_item("add", "Add"),
-              el_dropdown_item("delete", "Delete")
-            )
+            el_dropdown_item("view", "View"),
+            el_dropdown_item("add", "Add"),
+            el_dropdown_item("delete", "Delete")
           ),
           tags$span("Tom")
         )

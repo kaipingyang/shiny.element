@@ -28,7 +28,7 @@ tagList(
     default_active = "1",
     class = "el-menu-demo",
     mode = "horizontal",
-    items = items
+    items
   ),
   tags$div(style = "height: 24px"),
   el_menu(
@@ -39,7 +39,7 @@ tagList(
     background_color = "#545c64",
     text_color = "#fff",
     active_text_color = "#ffd04b",
-    items = items
+    items
   )
 )
 
@@ -55,29 +55,27 @@ tagList(
     class = "el-menu-demo",
     mode = "horizontal",
     ellipsis = FALSE,
-    items = list(
-      el_menu_item(
-        tags$img(
-          style = "width: 100px",
-          src = "https://element-plus.org/images/element-plus-logo.svg",
-          alt = "Element logo"
-        ),
-        "0"
+    el_menu_item(
+      tags$img(
+        style = "width: 100px",
+        src = "https://element-plus.org/images/element-plus-logo.svg",
+        alt = "Element logo"
       ),
-      el_menu_item("Processing Center", "1"),
+      "0"
+    ),
+    el_menu_item("Processing Center", "1"),
+    el_sub_menu(
+      "Workspace",
+      "2",
+      el_menu_item("item one", "2-1"),
+      el_menu_item("item two", "2-2"),
+      el_menu_item("item three", "2-3"),
       el_sub_menu(
-        "Workspace",
-        "2",
-        el_menu_item("item one", "2-1"),
-        el_menu_item("item two", "2-2"),
-        el_menu_item("item three", "2-3"),
-        el_sub_menu(
-          "item four",
-          "2-4",
-          el_menu_item("item one", "2-4-1"),
-          el_menu_item("item two", "2-4-2"),
-          el_menu_item("item three", "2-4-3")
-        )
+        "item four",
+        "2-4",
+        el_menu_item("item one", "2-4-1"),
+        el_menu_item("item two", "2-4-2"),
+        el_menu_item("item three", "2-4-3")
       )
     )
   )
@@ -112,7 +110,7 @@ el_row(
       "v_menu",
       default_active = "2",
       class = "el-menu-vertical-demo",
-      items = items
+      items
     )
   ),
   el_col(
@@ -122,7 +120,7 @@ el_row(
       "v_menu_dark",
       default_active = "2",
       class = "el-menu-vertical-demo",
-      items = items,
+      items,
       background_color = "#545c64",
       text_color = "#fff",
       active_text_color = "#ffd04b"
@@ -154,23 +152,21 @@ el_menu(
   default_active = "2",
   class = "el-menu-vertical-demo",
   collapse = v_bind("$inputs.menu_fold"),
-  items = list(
-    el_sub_menu(
-      "Navigator One",
-      "1",
-      el_menu_item_group(
-        "Group One",
-        el_menu_item("item one", "1-1"),
-        el_menu_item("item two", "1-2")
-      ),
-      el_menu_item_group("Group Two", el_menu_item("item three", "1-3")),
-      el_sub_menu("item four", "1-4", el_menu_item("item one", "1-4-1")),
-      icon = "Location"
+  el_sub_menu(
+    "Navigator One",
+    "1",
+    el_menu_item_group(
+      "Group One",
+      el_menu_item("item one", "1-1"),
+      el_menu_item("item two", "1-2")
     ),
-    el_menu_item("Navigator Two", "2", icon = "Menu"),
-    el_menu_item("Navigator Three", "3", icon = "Document", disabled = TRUE),
-    el_menu_item("Navigator Four", "4", icon = "Setting")
-  )
+    el_menu_item_group("Group Two", el_menu_item("item three", "1-3")),
+    el_sub_menu("item four", "1-4", el_menu_item("item one", "1-4-1")),
+    icon = "Location"
+  ),
+  el_menu_item("Navigator Two", "2", icon = "Menu"),
+  el_menu_item("Navigator Three", "3", icon = "Document", disabled = TRUE),
+  el_menu_item("Navigator Four", "4", icon = "Setting")
 )
 
 ## popper-offset
@@ -181,39 +177,37 @@ el_menu(
   ellipsis = TRUE,
   popper_offset = 16,
   style = "max-width: 600px",
-  items = list(
-    el_menu_item("Processing Center", "1"),
+  el_menu_item("Processing Center", "1"),
+  el_sub_menu(
+    "Workspace",
+    "2",
+    el_menu_item("item one", "2-1"),
+    el_menu_item("item two", "2-2"),
+    el_menu_item("item three", "2-3"),
     el_sub_menu(
-      "Workspace",
-      "2",
-      el_menu_item("item one", "2-1"),
-      el_menu_item("item two", "2-2"),
-      el_menu_item("item three", "2-3"),
-      el_sub_menu(
-        "item four",
-        "2-4",
-        el_menu_item("item one", "2-4-1"),
-        el_menu_item("item two", "2-4-2"),
-        el_menu_item("item three", "2-4-3")
-      )
-    ),
+      "item four",
+      "2-4",
+      el_menu_item("item one", "2-4-1"),
+      el_menu_item("item two", "2-4-2"),
+      el_menu_item("item three", "2-4-3")
+    )
+  ),
+  el_sub_menu(
+    "Override Popper Offset",
+    "3",
+    el_menu_item("item one", "3-1"),
+    el_menu_item("item two", "3-2"),
+    el_menu_item("item three", "3-3"),
     el_sub_menu(
-      "Override Popper Offset",
-      "3",
-      el_menu_item("item one", "3-1"),
-      el_menu_item("item two", "3-2"),
-      el_menu_item("item three", "3-3"),
-      el_sub_menu(
-        "override child",
-        "3-4",
-        el_menu_item("item one", "3-4-1"),
-        el_menu_item("item two", "3-4-2"),
-        el_menu_item("item three", "3-4-3"),
-        popper_offset = 20
-      ),
-      popper_offset = 8
+      "override child",
+      "3-4",
+      el_menu_item("item one", "3-4-1"),
+      el_menu_item("item two", "3-4-2"),
+      el_menu_item("item three", "3-4-3"),
+      popper_offset = 20
     ),
-    el_menu_item("Info", "4", disabled = TRUE),
-    el_menu_item("Orders", "5")
-  )
+    popper_offset = 8
+  ),
+  el_menu_item("Info", "4", disabled = TRUE),
+  el_menu_item("Orders", "5")
 )

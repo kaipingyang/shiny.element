@@ -79,7 +79,7 @@ bind_ui <- function() {
     ),
     el_tabs(
       "tabs",
-      tabs = list(
+      list(
         list(name = "a", label = "A", content = "A!"),
         list(name = "b", label = "B", content = "B!")
       ),

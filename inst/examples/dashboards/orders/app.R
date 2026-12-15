@@ -96,7 +96,7 @@ columns <- list(
 ui <- el_page(
   el_breadcrumb(
     "crumbs",
-    items = list(list(label = "Home"), list(label = "Orders"))
+    list(list(label = "Home"), list(label = "Orders"))
   ),
   tags$div(
     style = "display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0",

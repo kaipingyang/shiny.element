@@ -2,18 +2,16 @@
 el_descriptions(
   "desc",
   title = "User Info",
-  items = list(
-    el_descriptions_item("Username", "kooriookami"),
-    el_descriptions_item("Telephone", "18100000000"),
-    el_descriptions_item("Place", "Suzhou"),
-    el_descriptions_item(
-      "Remarks",
-      el_tag(label = "School", size = "small")
-    ),
-    el_descriptions_item(
-      "Address",
-      "No.1188, Wuzhong Avenue, Wuzhong District, Suzhou, Jiangsu Province"
-    )
+  el_descriptions_item("Username", "kooriookami"),
+  el_descriptions_item("Telephone", "18100000000"),
+  el_descriptions_item("Place", "Suzhou"),
+  el_descriptions_item(
+    "Remarks",
+    el_tag(label = "School", size = "small")
+  ),
+  el_descriptions_item(
+    "Address",
+    "No.1188, Wuzhong Avenue, Wuzhong District, Suzhou, Jiangsu Province"
   )
 )
 
@@ -59,7 +57,7 @@ el_descriptions(
   column = 3,
   size = v_bind("$inputs.desc_size"),
   border = TRUE,
-  items = items(),
+  items(),
   slots = list(extra = el_button("desc_op1", "Operation", type = "primary"))
 )
 el_descriptions(
@@ -67,7 +65,7 @@ el_descriptions(
   title = "Without border",
   column = 3,
   size = v_bind("$inputs.desc_size"),
-  items = items(),
+  items(),
   slots = list(extra = el_button("desc_op2", "Operation", type = "primary"))
 )
 
@@ -100,7 +98,7 @@ el_descriptions(
   column = 4,
   size = v_bind("$inputs.desc_v_size"),
   border = TRUE,
-  items = items()
+  items()
 )
 tags$div(
   style = "margin-top: 28px",
@@ -110,7 +108,7 @@ tags$div(
     direction = "vertical",
     column = 4,
     size = v_bind("$inputs.desc_v_size"),
-    items = items()
+    items()
   )
 )
 
@@ -143,7 +141,7 @@ tagList(
     "desc_rs",
     title = "Width horizontal list",
     border = TRUE,
-    items = items()
+    items()
   ),
   tags$div(
     style = "margin-top: 20px",
@@ -152,7 +150,7 @@ tagList(
       title = "Width vertical list",
       direction = "vertical",
       border = TRUE,
-      items = items()
+      items()
     )
   )
 )
@@ -178,7 +176,7 @@ tagList(
     title = "Customized style list",
     column = 3,
     border = TRUE,
-    items = list(
+    list(
       item(
         "Username",
         "kooriookami",

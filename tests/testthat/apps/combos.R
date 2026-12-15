@@ -81,7 +81,7 @@ ui <- el_page(
   # an id with a dot, as Shiny allows: a tab is inserted by its selector
   el_tabs(
     "tabs.dot",
-    tabs = list(list(name = "a", label = "A", content = "a"))
+    list(list(name = "a", label = "A", content = "a"))
   ),
   el_button("add_tab", "Add a tab"),
   el_button("open", "Open the dialog"),
@@ -90,7 +90,7 @@ ui <- el_page(
     title = "Tabs drawn while hidden",
     content = el_tabs(
       "dlg_tabs",
-      tabs = list(
+      list(
         list(name = "a", label = "First", content = "first"),
         list(name = "b", label = "Second, longer", content = "second")
       )

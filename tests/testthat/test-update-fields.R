@@ -65,7 +65,7 @@ cases <- list(
   list("update_el_pagination", quote(el_pagination("x", total = 10))),
   list(
     "update_el_steps",
-    quote(el_steps("x", steps = list(list(title = "S"))))
+    quote(el_steps("x", list(list(title = "S"))))
   ),
   list(
     "update_el_calendar",
@@ -87,7 +87,7 @@ cases <- list(
   list("update_el_badge", quote(el_badge(value = 1, id = "x"))),
   list(
     "update_el_dropdown",
-    quote(el_dropdown("x", items = list(list(command = "c", label = "L"))))
+    quote(el_dropdown("x", list(list(command = "c", label = "L"))))
   ),
   list(
     "update_el_table",
@@ -235,20 +235,20 @@ test_that("every updater of a Vue component sends only declared fields", {
     update_el_time_select = quote(el_time_select("x")),
     update_el_breadcrumb = quote(el_breadcrumb(
       "x",
-      items = list(list(label = "a"))
+      list(list(label = "a"))
     )),
-    update_el_descriptions = quote(el_descriptions("x", items = c(a = "1"))),
+    update_el_descriptions = quote(el_descriptions("x", c(a = "1"))),
     update_el_menu = quote(el_menu(
       "x",
-      items = list(list(index = "a", label = "A"))
+      list(list(index = "a", label = "A"))
     )),
     update_el_carousel = quote(el_carousel(
       "x",
-      items = list(list(name = "a", content = "A"))
+      list(list(name = "a", content = "A"))
     )),
     update_el_timeline = quote(el_timeline(
       "x",
-      items = list(list(content = "a"))
+      list(list(content = "a"))
     )),
     update_el_tooltip = quote(el_tooltip(
       "x",
@@ -282,12 +282,12 @@ test_that("every updater of a Vue component sends only declared fields", {
     update_el_table = quote(el_table(id = "x", data = head(iris, 2))),
     update_el_dropdown = quote(el_dropdown(
       "x",
-      items = list(list(command = "c", label = "L"))
+      list(list(command = "c", label = "L"))
     )),
-    update_el_steps = quote(el_steps("x", steps = list(list(title = "S")))),
+    update_el_steps = quote(el_steps("x", list(list(title = "S")))),
     update_el_check_tag = quote(el_check_tag("x", "Tag")),
     update_el_tree_select = quote(el_tree_select("x")),
-    update_el_tour = quote(el_tour("x", steps = list(list(title = "S")))),
+    update_el_tour = quote(el_tour("x", list(list(title = "S")))),
     update_el_image_viewer = quote(el_image_viewer("x", url_list = "a.png")),
     update_el_countdown = quote(el_countdown("x"))
   )
@@ -408,8 +408,8 @@ test_that("every update takes each UI argument held in the component's data", {
     el_select = list("x", choices = c("A", "B")),
     el_check_tag = list("x", "Tag"),
     el_pagination = list("x", total = 100),
-    el_steps = list("x", steps = list(el_step("S"))),
-    el_dropdown = list("x", items = list(el_dropdown_item("c")))
+    el_steps = list("x", el_step("S")),
+    el_dropdown = list("x", "Dropdown", el_dropdown_item("c"))
   )
   # held in a field, but transformed on the way there; the update takes them
   # under the names Shiny gives them (choices) or not at all

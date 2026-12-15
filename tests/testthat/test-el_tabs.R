@@ -23,7 +23,7 @@ panes_of <- function(tag) vue_spec_of(tag)$options$data$panes
 # ── markup ────────────────────────────────────────────────────────────────────
 
 test_that("el_tabs: Element's own tabs, a pane per tab", {
-  tpl <- template_of(el_tabs("t1", tabs = demo_tabs))
+  tpl <- template_of(el_tabs("t1", demo_tabs))
   expect_match(tpl, '<el-tabs [^>]*v-model="selected"')
   expect_match(tpl, '<el-tab-pane v-for="p in panes"', fixed = TRUE)
   expect_match(
@@ -31,14 +31,14 @@ test_that("el_tabs: Element's own tabs, a pane per tab", {
     "<shiny-island :name=\"&#39;tab:&#39; + p.name\">",
     fixed = TRUE
   )
-  p <- panes_of(el_tabs("t1", tabs = demo_tabs))
+  p <- panes_of(el_tabs("t1", demo_tabs))
   expect_equal(vapply(p, `[[`, "", "name"), c("a", "b", "c"))
   expect_equal(vapply(p, `[[`, "", "label"), c("First", "Second", "Third"))
   expect_equal(vapply(p, `[[`, TRUE, "disabled"), c(FALSE, FALSE, TRUE))
 })
 
 test_that("el_tabs: each tab's content is an island of its pane's name", {
-  html <- render_html(el_tabs("t1", tabs = demo_tabs))
+  html <- render_html(el_tabs("t1", demo_tabs))
   holder <- sub(".*data-shiny-vue-islands", "", html)
   expect_match(holder, 'data-shiny-island-of="tab:a"[^>]*>\\s*<p>One</p>')
   expect_match(holder, 'data-shiny-island-of="tab:c"[^>]*>\\s*Three')
@@ -46,13 +46,13 @@ test_that("el_tabs: each tab's content is an island of its pane's name", {
 
 test_that("el_tabs: the selected tab is its value; the first by default", {
   expect_equal(
-    vue_spec_of(el_tabs("t1", tabs = demo_tabs))$options$data$selected,
+    vue_spec_of(el_tabs("t1", demo_tabs))$options$data$selected,
     "a"
   )
   expect_equal(
     vue_spec_of(el_tabs(
       "t1",
-      tabs = demo_tabs,
+      demo_tabs,
       selected = "b"
     ))$options$data$selected,
     "b"
@@ -61,7 +61,7 @@ test_that("el_tabs: the selected tab is its value; the first by default", {
   expect_equal(
     vue_spec_of(el_tabs(
       "t1",
-      tabs = demo_tabs,
+      demo_tabs,
       selected = "zz"
     ))$options$data$selected,
     "a"
@@ -70,18 +70,18 @@ test_that("el_tabs: the selected tab is its value; the first by default", {
   expect_equal(
     vue_spec_of(el_tabs(
       "t1",
-      tabs = demo_tabs,
+      demo_tabs,
       value = "b"
     ))$options$data$selected,
     "b"
   )
-  expect_equal(vue_spec_of(el_tabs("t1", tabs = demo_tabs))$input, "selected")
+  expect_equal(vue_spec_of(el_tabs("t1", demo_tabs))$input, "selected")
 })
 
 test_that("el_tabs: type, position, closable, addable, stretch are fields", {
   d <- vue_spec_of(el_tabs(
     "t1",
-    tabs = demo_tabs,
+    demo_tabs,
     type = "card",
     tab_position = "left",
     closable = TRUE,
@@ -94,13 +94,13 @@ test_that("el_tabs: type, position, closable, addable, stretch are fields", {
   expect_true(d$stretch)
   # plain tabs: Element's empty type
   expect_equal(
-    vue_spec_of(el_tabs("t1", tabs = demo_tabs))$options$data$type,
+    vue_spec_of(el_tabs("t1", demo_tabs))$options$data$type,
     ""
   )
   # editable is closable and addable together
   d <- vue_spec_of(el_tabs(
     "t1",
-    tabs = demo_tabs,
+    demo_tabs,
     editable = TRUE
   ))$options$data
   expect_true(d$closable && d$addable)
@@ -109,7 +109,7 @@ test_that("el_tabs: type, position, closable, addable, stretch are fields", {
 test_that("el_tabs: a tab closable on its own, a lazy one, a label of markup", {
   p <- panes_of(el_tabs(
     "t1",
-    tabs = list(
+    list(
       list(name = "a", label = "A", closable = TRUE),
       list(
         name = "b",
@@ -127,7 +127,7 @@ test_that("el_tabs: a tab closable on its own, a lazy one, a label of markup", {
   # a lazy tab's content waits in a template, drawn when first shown
   html <- render_html(el_tabs(
     "t1",
-    tabs = list(list(
+    list(list(
       name = "b",
       label = "B",
       lazy = TRUE,
@@ -143,7 +143,7 @@ test_that("el_tabs: a tab closable on its own, a lazy one, a label of markup", {
 test_that("el_tabs: before_leave and add_icon are Element's props", {
   spec <- vue_spec_of(el_tabs(
     "t1",
-    tabs = demo_tabs,
+    demo_tabs,
     before_leave = JS("function(to, from) { return to !== 'c'; }"),
     add_icon = "CirclePlus"
   ))
@@ -154,7 +154,7 @@ test_that("el_tabs: before_leave and add_icon are Element's props", {
 })
 
 test_that("el_tabs: Element's events, tab-remove and tab-add unasked", {
-  tpl <- template_of(el_tabs("t1", tabs = demo_tabs))
+  tpl <- template_of(el_tabs("t1", demo_tabs))
   # closing a tab takes it off the page, and tells the server
   expect_match(
     tpl,
@@ -165,14 +165,14 @@ test_that("el_tabs: Element's events, tab-remove and tab-add unasked", {
   expect_false(grepl("@tab-click", tpl, fixed = TRUE))
   tpl <- template_of(el_tabs(
     "t1",
-    tabs = demo_tabs,
+    demo_tabs,
     events = c("tab_click", "edit")
   ))
   expect_match(tpl, "@tab-click=", fixed = TRUE)
   expect_match(tpl, "@edit=", fixed = TRUE)
   m <- vue_spec_of(el_tabs(
     "t1",
-    tabs = demo_tabs,
+    demo_tabs,
     events = "tab_click"
   ))$options$methods
   expect_match(m$svEmitTabClick, "pane.paneName", fixed = TRUE)

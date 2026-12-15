@@ -7,7 +7,8 @@
 #' panel is hidden, not removed, so what it holds keeps its state.
 #'
 #' @param id Collapse ID. Auto-generated UUID if `NULL`.
-#' @param items A list of panels, each an [el_collapse_item()] -- or a
+#' @param ... The children, as Element nests them, unnamed after the id --
+#'   the panels, each an [el_collapse_item()] -- or a
 #'   named list with the same fields:
 #'   \describe{
 #'     \item{name}{Unique panel identifier (string). Required.}
@@ -17,6 +18,9 @@
 #'     \item{disabled}{Whether the header is disabled. Default `FALSE`.}
 #'     \item{icon}{The expand icon, by name (default `"ArrowRight"`), or a tag.}
 #'   }
+#'   One unnamed list of them works too, as a list built in code.
+#' @param items Deprecated in 0.4.0: the children as one list; give them in
+#'   `...`.
 #' @param value Character vector of initially open panel names. In accordion
 #'   mode only the first is used.
 #' @param accordion Single-open accordion mode. Default `FALSE`.
@@ -37,22 +41,18 @@
 #' @examples
 #' el_collapse(
 #'   "col1",
-#'   items = list(
-#'     list(name = "p1", title = "Panel 1", content = shiny::tags$p("Content 1")),
-#'     list(name = "p2", title = "Panel 2", content = shiny::tags$p("Content 2"))
-#'   ),
+#'   list(name = "p1", title = "Panel 1", content = shiny::tags$p("Content 1")),
+#'   list(name = "p2", title = "Panel 2", content = shiny::tags$p("Content 2")),
 #'   value = "p1"
 #' )
 #'
 #' # A panel can hold other components
 #' el_collapse(
 #'   "col2",
-#'   items = list(
-#'     list(
-#'       name = "f",
-#'       title = "Filters",
-#'       content = shiny::tagList(el_input("q"), el_switch("live"))
-#'     )
+#'   list(
+#'     name = "f",
+#'     title = "Filters",
+#'     content = shiny::tagList(el_input("q"), el_switch("live"))
 #'   )
 #' )
 #' @section Binding:
@@ -61,13 +61,18 @@
 #' @export
 el_collapse <- function(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   value = character(0),
   accordion = FALSE,
   expand_icon_position = "right",
   before_collapse = NULL,
   session = NULL
 ) {
+  kids <- .el_children(list(...), items, "el_collapse", "items", list(id = id))
+  id <- kids$id
+  items <- kids$children
+  rm(kids)
   .el_check_bindings("el_collapse", environment())
   .el_check_items(items, "items", c("name", "title"))
   .el_check_choices("el_collapse", environment())

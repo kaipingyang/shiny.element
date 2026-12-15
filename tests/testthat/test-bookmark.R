@@ -49,7 +49,7 @@ test_that("tabs, collapse, dialog, menu and pager restore too", {
   )
   restoring(paste0("t=", enc("b")), {
     expect_equal(
-      vue_spec_of(el_tabs("t", tabs = tabs))$options$data$selected,
+      vue_spec_of(el_tabs("t", tabs))$options$data$selected,
       "b"
     )
   })
@@ -59,7 +59,7 @@ test_that("tabs, collapse, dialog, menu and pager restore too", {
   restoring(paste0("m=", enc("two")), {
     d <- vue_data_of(el_menu(
       "m",
-      items = list(
+      list(
         list(index = "one", label = "1"),
         list(index = "two", label = "2")
       )

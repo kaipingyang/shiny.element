@@ -7,7 +7,8 @@
 #' hidden, and a closed tab takes it off the page.
 #'
 #' @param id Tabs ID. Auto-generated UUID if `NULL`.
-#' @param tabs A list of tabs, each an [el_tab_pane()] -- or a named list
+#' @param ... The children, as Element nests them, unnamed after the id --
+#'   the tabs, each an [el_tab_pane()] -- or a named list
 #'   with the same fields:
 #'   \describe{
 #'     \item{name}{Unique tab identifier (string). Required.}
@@ -20,6 +21,9 @@
 #'     \item{lazy}{Render the content only when the tab is first selected.
 #'       Its components do not exist, and report nothing, until then.}
 #'   }
+#'   One unnamed list of them works too, as a list built in code.
+#' @param tabs Deprecated in 0.4.0: the children as one list; give them in
+#'   `...`.
 #' @param selected,value Name of the initially selected tab; the first by
 #'   default. `selected` is Shiny's name, as in [shiny::tabsetPanel()],
 #'   `value` Element's (its `v-model`); give either.
@@ -49,23 +53,19 @@
 #' el_tabs(
 #'   "t1",
 #'   selected = "a",
-#'   tabs = list(
-#'     list(name = "a", label = "First", content = shiny::tags$p("One")),
-#'     list(name = "b", label = "Second", content = shiny::tags$p("Two"))
-#'   )
+#'   list(name = "a", label = "First", content = shiny::tags$p("One")),
+#'   list(name = "b", label = "Second", content = shiny::tags$p("Two"))
 #' )
 #'
 #' # A tab can hold other components
 #' el_tabs(
 #'   "t2",
-#'   tabs = list(
-#'     list(
-#'       name = "data",
-#'       label = "Data",
-#'       content = el_table(data = head(iris, 3))
-#'     ),
-#'     list(name = "opts", label = "Options", content = el_switch("live"))
-#'   )
+#'   list(
+#'     name = "data",
+#'     label = "Data",
+#'     content = el_table(data = head(iris, 3))
+#'   ),
+#'   list(name = "opts", label = "Options", content = el_switch("live"))
 #' )
 #' @section Binding:
 #' `r .el_args_md("el_tabs")`
@@ -73,7 +73,8 @@
 #' @export
 el_tabs <- function(
   id = NULL,
-  tabs = list(),
+  ...,
+  tabs = lifecycle::deprecated(),
   selected = NULL,
   type = NULL,
   tab_position = "top",
@@ -87,6 +88,10 @@ el_tabs <- function(
   events = NULL,
   session = NULL
 ) {
+  kids <- .el_children(list(...), tabs, "el_tabs", "tabs", list(id = id))
+  id <- kids$id
+  tabs <- kids$children
+  rm(kids)
   .el_check_bindings("el_tabs", environment())
   # Element's editable is closable and addable together: a bound one binds
   # both, as an update's editable sets both
@@ -377,9 +382,7 @@ update_el_tabs <- function(
 #'   ui <- el_page(el_tabs(
 #'     "docs",
 #'     editable = TRUE,
-#'     tabs = list(
-#'       el_tab_pane("Tab 1", tags$p("First"), name = "t1")
-#'     )
+#'     el_tab_pane("Tab 1", tags$p("First"), name = "t1")
 #'   ))
 #'   server <- function(input, output, session) {
 #'     n <- 1

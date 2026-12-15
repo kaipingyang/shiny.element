@@ -58,7 +58,7 @@ test_that(".el_timeline_items: an empty list stays empty", {
 # ── el_timeline ───────────────────────────────────────────────────────────────
 
 test_that("el_timeline: returns a tagList with the container id", {
-  t <- el_timeline(id = "log", items = demo_items)
+  t <- el_timeline(id = "log", demo_items)
   expect_true(inherits(t, "shiny.tag.list"))
   expect_match(render_html(t), 'id="log_container"')
 })
@@ -69,7 +69,7 @@ test_that("el_timeline: attaches the shared bridge", {
 })
 
 test_that("el_timeline: entries render through one v-for so they stay replaceable", {
-  html <- render_html(el_timeline(id = "log", items = demo_items))
+  html <- render_html(el_timeline(id = "log", demo_items))
   expect_match(html, 'v-for="(item, index) in items"', fixed = TRUE)
   expect_match(html, ':timestamp="item.timestamp"', fixed = TRUE)
   expect_match(html, ':type="item.type"', fixed = TRUE)
@@ -86,20 +86,20 @@ test_that("el_timeline: the timestamp is hidden when asked, or when there is non
 })
 
 test_that("el_timeline: entries reach the Vue data", {
-  html <- render_html(el_timeline(id = "log", items = demo_items))
+  html <- render_html(el_timeline(id = "log", demo_items))
   expect_match(html, '"content":"Placed"', fixed = TRUE)
   expect_match(html, '"color":"#0bbd87"', fixed = TRUE)
 })
 
 test_that("el_timeline: content is text by default and HTML on request", {
-  plain <- render_html(el_timeline(id = "log", items = demo_items))
+  plain <- render_html(el_timeline(id = "log", demo_items))
   expect_match(plain, "{{ item.content }}", fixed = TRUE)
   # markup only for an entry whose content was tags: a string is not marked
   expect_match(plain, 'v-if="item.contentHtml" v-html', fixed = TRUE)
   expect_false(grepl("contentHtml\":true", plain, fixed = TRUE))
 
   # v-html does not escape, hence the documented warning.
-  rich <- render_html(el_timeline(id = "log", items = demo_items, html = TRUE))
+  rich <- render_html(el_timeline(id = "log", demo_items, html = TRUE))
   expect_match(rich, 'v-html="item.content"', fixed = TRUE)
   expect_false(grepl("{{ item.content }}", rich, fixed = TRUE))
 })
@@ -124,7 +124,7 @@ test_that("el_timeline: an empty timeline still renders", {
 
 test_that("el_timeline: is display-only, with no Shiny input", {
   # Nothing to select or type into, so it reports nothing.
-  html <- render_html(el_timeline(id = "log", items = demo_items))
+  html <- render_html(el_timeline(id = "log", demo_items))
   expect_false(grepl("setInputValue", html, fixed = TRUE))
 })
 
@@ -170,7 +170,7 @@ test_that("an entry whose content is tags is drawn as markup", {
   ))
   expect_true(items[[1]]$contentHtml)
   expect_null(items[[2]]$contentHtml)
-  html <- render_html(el_timeline("t", items = list(list(content = "a"))))
+  html <- render_html(el_timeline("t", list(list(content = "a"))))
   expect_match(
     html,
     'v-if="item.contentHtml" v-html="item.content"',

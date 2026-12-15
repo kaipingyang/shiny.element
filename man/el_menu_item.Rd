@@ -60,11 +60,11 @@ collapsed.}
 \item{title}{The group's title.}
 }
 \value{
-An item, for \code{el_menu(items =)}.
+An item, for \code{\link[=el_menu]{el_menu()}}.
 }
 \description{
 Element Plus's \code{el-menu-item}, \code{el-sub-menu} and \code{el-menu-item-group},
-for \code{el_menu(items =)}. A submenu and a group hold items of their own in
+for \code{\link[=el_menu]{el_menu()}}. A submenu and a group hold items of their own in
 \code{...}, nested to any depth.
 }
 \section{Binding}{
@@ -75,16 +75,14 @@ No argument follows \code{\link[=v_bind]{v_bind()}}: an item is drawn by el_menu
 \examples{
 el_menu(
   "m",
-  items = list(
-    el_menu_item("Processing Center", "1"),
-    el_sub_menu(
-      "Workspace",
-      "2",
-      el_menu_item("item one", "2-1"),
-      el_menu_item_group("Group", el_menu_item("item two", "2-2"))
-    ),
-    el_menu_item("Info", "3", disabled = TRUE)
+  el_menu_item("Processing Center", "1"),
+  el_sub_menu(
+    "Workspace",
+    "2",
+    el_menu_item("item one", "2-1"),
+    el_menu_item_group("Group", el_menu_item("item two", "2-2"))
   ),
+  el_menu_item("Info", "3", disabled = TRUE),
   mode = "horizontal"
 )
 }
