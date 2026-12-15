@@ -207,7 +207,7 @@ instead of the Breadcrumb.</p>
 <span>      breadcrumb <span class="op">=</span> <span class="fu"><a href="../../reference/el_breadcrumb.html">el_breadcrumb</a></span><span class="op">(</span></span>
 <span>        <span class="st">"ph_crumbs"</span>,</span>
 <span>        separator <span class="op">=</span> <span class="st">"/"</span>,</span>
-<span>        items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>        <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>          <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"homepage"</span>, to <span class="op">=</span> <span class="st">"./page-header.html"</span><span class="op">)</span>,</span>
 <span>          <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"route 1"</span><span class="op">)</span>,</span>
 <span>          <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"route 2"</span><span class="op">)</span></span>
@@ -237,18 +237,16 @@ instead of the Breadcrumb.</p>
 <span>          <span class="fu"><a href="../../reference/el_descriptions.html">el_descriptions</a></span><span class="op">(</span></span>
 <span>            column <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>            size <span class="op">=</span> <span class="st">"small"</span>,</span>
-<span>            items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>              <span class="fu"><a href="../../reference/el_descriptions_item.html">el_descriptions_item</a></span><span class="op">(</span><span class="st">"Username"</span>, <span class="st">"kooriookami"</span><span class="op">)</span>,</span>
-<span>              <span class="fu"><a href="../../reference/el_descriptions_item.html">el_descriptions_item</a></span><span class="op">(</span><span class="st">"Telephone"</span>, <span class="st">"18100000000"</span><span class="op">)</span>,</span>
-<span>              <span class="fu"><a href="../../reference/el_descriptions_item.html">el_descriptions_item</a></span><span class="op">(</span><span class="st">"Place"</span>, <span class="st">"Suzhou"</span><span class="op">)</span>,</span>
-<span>              <span class="fu"><a href="../../reference/el_descriptions_item.html">el_descriptions_item</a></span><span class="op">(</span></span>
-<span>                <span class="st">"Remarks"</span>,</span>
-<span>                <span class="fu"><a href="../../reference/el_tag.html">el_tag</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"School"</span>, size <span class="op">=</span> <span class="st">"small"</span><span class="op">)</span></span>
-<span>              <span class="op">)</span>,</span>
-<span>              <span class="fu"><a href="../../reference/el_descriptions_item.html">el_descriptions_item</a></span><span class="op">(</span></span>
-<span>                <span class="st">"Address"</span>,</span>
-<span>                <span class="st">"No.1188, Wuzhong Avenue, Wuzhong District, Suzhou, Jiangsu Province"</span></span>
-<span>              <span class="op">)</span></span>
+<span>            <span class="fu"><a href="../../reference/el_descriptions_item.html">el_descriptions_item</a></span><span class="op">(</span><span class="st">"Username"</span>, <span class="st">"kooriookami"</span><span class="op">)</span>,</span>
+<span>            <span class="fu"><a href="../../reference/el_descriptions_item.html">el_descriptions_item</a></span><span class="op">(</span><span class="st">"Telephone"</span>, <span class="st">"18100000000"</span><span class="op">)</span>,</span>
+<span>            <span class="fu"><a href="../../reference/el_descriptions_item.html">el_descriptions_item</a></span><span class="op">(</span><span class="st">"Place"</span>, <span class="st">"Suzhou"</span><span class="op">)</span>,</span>
+<span>            <span class="fu"><a href="../../reference/el_descriptions_item.html">el_descriptions_item</a></span><span class="op">(</span></span>
+<span>              <span class="st">"Remarks"</span>,</span>
+<span>              <span class="fu"><a href="../../reference/el_tag.html">el_tag</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"School"</span>, size <span class="op">=</span> <span class="st">"small"</span><span class="op">)</span></span>
+<span>            <span class="op">)</span>,</span>
+<span>            <span class="fu"><a href="../../reference/el_descriptions_item.html">el_descriptions_item</a></span><span class="op">(</span></span>
+<span>              <span class="st">"Address"</span>,</span>
+<span>              <span class="st">"No.1188, Wuzhong Avenue, Wuzhong District, Suzhou, Jiangsu Province"</span></span>
 <span>            <span class="op">)</span></span>
 <span>          <span class="op">)</span></span>
 <span>        <span class="op">)</span>,</span>
@@ -275,21 +273,21 @@ instead of the Breadcrumb.</p>
     </template>
     <template v-slot:content>
       <div style="display: flex; align-items: center">
-        <shiny-vue-host of="complete-el_avatar_861bf546-de90-450a-855a-f5d1a24892ad"></shiny-vue-host>
+        <shiny-vue-host of="complete-el_avatar_60c9f8b4-fa81-408f-8c94-b24d0bff671d"></shiny-vue-host>
         <span style="margin-right: 12px; font-size: 18px; font-weight: 600">Title</span>
         <span style="margin-right: 8px; font-size: 14px; color: var(--el-text-color-regular)">Sub title</span>
-        <shiny-vue-host of="complete-el_tag_52dfc60e-aad2-48c5-8166-15b52386382a"></shiny-vue-host>
+        <shiny-vue-host of="complete-el_tag_6585380d-f834-4254-90da-e5b0721654bd"></shiny-vue-host>
       </div>
     </template>
     <template v-slot:extra>
       <div style="display: flex; align-items: center; gap: 8px">
-        <shiny-vue-host of="complete-el_button_8bea91d8-bfd6-419d-b8bc-ef4591be9f79"></shiny-vue-host>
-        <shiny-vue-host of="complete-el_button_c6f5bc80-d3e9-4982-90f9-1384635e9ce6"></shiny-vue-host>
+        <shiny-vue-host of="complete-el_button_dcce4f54-78b1-4810-bee2-c3be4646d5c4"></shiny-vue-host>
+        <shiny-vue-host of="complete-el_button_a2b58843-3da7-4193-8306-ab6a9acd003e"></shiny-vue-host>
       </div>
     </template>
     <template v-slot:default>
       <div style="margin-top: 16px">
-        <shiny-vue-host of="complete-el_descriptions_5a54b318-88b3-4418-b3e9-55610819efe6"></shiny-vue-host>
+        <shiny-vue-host of="complete-el_descriptions_7f3e61ac-3d3d-4f2f-b947-a07cd4e38c13"></shiny-vue-host>
       </div>
       <p style="margin-top: 16px; font-size: 14px">
         Element Plus team uses 
@@ -311,42 +309,42 @@ instead of the Breadcrumb.</p>
   <el-breadcrumb-item v-for="(item, index) in items" :key="index" :to="item.to" :replace="item.replace" @click="handleClick(item)">{{item.label}}</el-breadcrumb-item>
 </el-breadcrumb></script>
 </div>
-        <div id="complete-el_avatar_861bf546-de90-450a-855a-f5d1a24892ad" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-          <script type="text/x-template" data-shiny-vue-template><div id="complete-el_avatar_861bf546-de90-450a-855a-f5d1a24892ad_container" style="display: contents">
+        <div id="complete-el_avatar_60c9f8b4-fa81-408f-8c94-b24d0bff671d" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="complete-el_avatar_60c9f8b4-fa81-408f-8c94-b24d0bff671d_container" style="display: contents">
   <el-avatar v-bind="$optional(&#39;avatar&#39;)" style="margin-right: 12px" @error="svEmitError">{{content}}</el-avatar>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"content":null,"src":"https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png","icon":null,"size":32,"shape":null,"fit":null,"srcSet":null,"alt":null},"methods":{"svEmitError":"function() { window.shinyVue.emit('complete-el_avatar_861bf546-de90-450a-855a-f5d1a24892ad', 'error', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"avatar":{"src":"src","icon":"icon","size":"size","shape":"shape","fit":"fit","src-set":"srcSet","alt":"alt"}},"generated":true,"scope":{"inputs":"complete-"},"evals":["options.methods.svEmitError"]}</script><script type="text/x-template" data-shiny-vue-bare><el-avatar v-bind="$optional(&#39;avatar&#39;)" style="margin-right: 12px" @error="svEmitError">{{content}}</el-avatar></script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"content":null,"src":"https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png","icon":null,"size":32,"shape":null,"fit":null,"srcSet":null,"alt":null},"methods":{"svEmitError":"function() { window.shinyVue.emit('complete-el_avatar_60c9f8b4-fa81-408f-8c94-b24d0bff671d', 'error', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"avatar":{"src":"src","icon":"icon","size":"size","shape":"shape","fit":"fit","src-set":"srcSet","alt":"alt"}},"generated":true,"scope":{"inputs":"complete-"},"evals":["options.methods.svEmitError"]}</script><script type="text/x-template" data-shiny-vue-bare><el-avatar v-bind="$optional(&#39;avatar&#39;)" style="margin-right: 12px" @error="svEmitError">{{content}}</el-avatar></script>
 </div>
-        <div id="complete-el_tag_52dfc60e-aad2-48c5-8166-15b52386382a" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-          <script type="text/x-template" data-shiny-vue-template><div id="complete-el_tag_52dfc60e-aad2-48c5-8166-15b52386382a_container" style="display: contents">
+        <div id="complete-el_tag_6585380d-f834-4254-90da-e5b0721654bd" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="complete-el_tag_6585380d-f834-4254-90da-e5b0721654bd_container" style="display: contents">
   <el-tag v-bind="$optional(&#39;tag&#39;)" :type="type" :closable="closable" :effect="effect" :hit="hit" :disable-transitions="disableTransitions" @click="handleClick" @close="handleClose">{{label}}</el-tag>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Default","type":null,"closable":false,"effect":"light","hit":false,"disableTransitions":false,"count":0,"size":null,"color":null,"round":null},"methods":{"handleClick":"function() { this.count++; }","handleClose":"function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('complete-el_tag_52dfc60e-aad2-48c5-8166-15b52386382a_close', 1, {priority: 'event'}); }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"tag":{"size":"size","color":"color","round":"round"}},"generated":true,"scope":{"inputs":"complete-"},"evals":["options.methods.handleClick","options.methods.handleClose"]}</script><script type="text/x-template" data-shiny-vue-bare><el-tag v-bind="$optional(&#39;tag&#39;)" :type="type" :closable="closable" :effect="effect" :hit="hit" :disable-transitions="disableTransitions" @click="handleClick" @close="handleClose">{{label}}</el-tag></script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Default","type":null,"closable":false,"effect":"light","hit":false,"disableTransitions":false,"count":0,"size":null,"color":null,"round":null},"methods":{"handleClick":"function() { this.count++; }","handleClose":"function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('complete-el_tag_6585380d-f834-4254-90da-e5b0721654bd_close', 1, {priority: 'event'}); }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"tag":{"size":"size","color":"color","round":"round"}},"generated":true,"scope":{"inputs":"complete-"},"evals":["options.methods.handleClick","options.methods.handleClose"]}</script><script type="text/x-template" data-shiny-vue-bare><el-tag v-bind="$optional(&#39;tag&#39;)" :type="type" :closable="closable" :effect="effect" :hit="hit" :disable-transitions="disableTransitions" @click="handleClick" @close="handleClose">{{label}}</el-tag></script>
 </div>
-        <div id="complete-el_button_8bea91d8-bfd6-419d-b8bc-ef4591be9f79" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-          <script type="text/x-template" data-shiny-vue-template><div id="complete-el_button_8bea91d8-bfd6-419d-b8bc-ef4591be9f79_container" style="display: contents">
+        <div id="complete-el_button_dcce4f54-78b1-4810-bee2-c3be4646d5c4" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="complete-el_button_dcce4f54-78b1-4810-bee2-c3be4646d5c4_container" style="display: contents">
   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Print","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"generated":true,"scope":{"inputs":"complete-"},"evals":["options.methods.handleClick"]}</script><script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
 </div>
-        <div id="complete-el_button_c6f5bc80-d3e9-4982-90f9-1384635e9ce6" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-          <script type="text/x-template" data-shiny-vue-template><div id="complete-el_button_c6f5bc80-d3e9-4982-90f9-1384635e9ce6_container" style="display: contents">
+        <div id="complete-el_button_a2b58843-3da7-4193-8306-ab6a9acd003e" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="complete-el_button_a2b58843-3da7-4193-8306-ab6a9acd003e_container" style="display: contents">
   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Edit","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"generated":true,"scope":{"inputs":"complete-"},"evals":["options.methods.handleClick"]}</script><script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
 </div>
-        <div id="complete-el_descriptions_5a54b318-88b3-4418-b3e9-55610819efe6" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-          <script type="text/x-template" data-shiny-vue-template><div id="complete-el_descriptions_5a54b318-88b3-4418-b3e9-55610819efe6_container" style="display: contents">
+        <div id="complete-el_descriptions_7f3e61ac-3d3d-4f2f-b947-a07cd4e38c13" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="complete-el_descriptions_7f3e61ac-3d3d-4f2f-b947-a07cd4e38c13_container" style="display: contents">
   <el-descriptions v-bind="$optional(&#39;descriptions&#39;)">
     <el-descriptions-item label="Username">kooriookami</el-descriptions-item>
     <el-descriptions-item label="Telephone">18100000000</el-descriptions-item>
     <el-descriptions-item label="Place">Suzhou</el-descriptions-item>
     <el-descriptions-item label="Remarks">
-      <shiny-vue-host of="complete-el_tag_d8d75916-9fa8-405e-a686-6856007ef0a6"></shiny-vue-host>
+      <shiny-vue-host of="complete-el_tag_09081730-1abc-4065-850e-9b9fda195e33"></shiny-vue-host>
     </el-descriptions-item>
     <el-descriptions-item label="Address">No.1188, Wuzhong Avenue, Wuzhong District, Suzhou, Jiangsu Province</el-descriptions-item>
   </el-descriptions>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"title":null,"extra":null,"column":3,"direction":null,"border":null,"size":"small","labelWidth":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"descriptions":{"title":"title","extra":"extra","column":"column","direction":"direction","border":"border","size":"size","label-width":"labelWidth"}},"renamed":{"dTitle":"title","dExtra":"extra","dColumn":"column","dDirection":"direction","dBorder":"border","dSize":"size","dLabelWidth":"labelWidth"},"generated":true,"scope":{"inputs":"complete-"},"evals":[]}</script><div data-shiny-vue-islands style="display: none">
-            <div id="complete-el_tag_d8d75916-9fa8-405e-a686-6856007ef0a6" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-              <script type="text/x-template" data-shiny-vue-template><div id="complete-el_tag_d8d75916-9fa8-405e-a686-6856007ef0a6_container" style="display: contents">
+            <div id="complete-el_tag_09081730-1abc-4065-850e-9b9fda195e33" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+              <script type="text/x-template" data-shiny-vue-template><div id="complete-el_tag_09081730-1abc-4065-850e-9b9fda195e33_container" style="display: contents">
   <el-tag v-bind="$optional(&#39;tag&#39;)" :type="type" :closable="closable" :effect="effect" :hit="hit" :disable-transitions="disableTransitions" @click="handleClick" @close="handleClose">{{label}}</el-tag>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"School","type":null,"closable":false,"effect":"light","hit":false,"disableTransitions":false,"count":0,"size":"small","color":null,"round":null},"methods":{"handleClick":"function() { this.count++; }","handleClose":"function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('complete-el_tag_d8d75916-9fa8-405e-a686-6856007ef0a6_close', 1, {priority: 'event'}); }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"tag":{"size":"size","color":"color","round":"round"}},"generated":true,"scope":{"inputs":"complete-"},"evals":["options.methods.handleClick","options.methods.handleClose"]}</script><script type="text/x-template" data-shiny-vue-bare><el-tag v-bind="$optional(&#39;tag&#39;)" :type="type" :closable="closable" :effect="effect" :hit="hit" :disable-transitions="disableTransitions" @click="handleClick" @close="handleClose">{{label}}</el-tag></script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"School","type":null,"closable":false,"effect":"light","hit":false,"disableTransitions":false,"count":0,"size":"small","color":null,"round":null},"methods":{"handleClick":"function() { this.count++; }","handleClose":"function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('complete-el_tag_09081730-1abc-4065-850e-9b9fda195e33_close', 1, {priority: 'event'}); }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"tag":{"size":"size","color":"color","round":"round"}},"generated":true,"scope":{"inputs":"complete-"},"evals":["options.methods.handleClick","options.methods.handleClose"]}</script><script type="text/x-template" data-shiny-vue-bare><el-tag v-bind="$optional(&#39;tag&#39;)" :type="type" :closable="closable" :effect="effect" :hit="hit" :disable-transitions="disableTransitions" @click="handleClick" @close="handleClose">{{label}}</el-tag></script>
 </div>
           </div>
           <script type="text/x-template" data-shiny-vue-bare><el-descriptions v-bind="$optional(&#39;descriptions&#39;)">
@@ -354,7 +352,7 @@ instead of the Breadcrumb.</p>
   <el-descriptions-item label="Telephone">18100000000</el-descriptions-item>
   <el-descriptions-item label="Place">Suzhou</el-descriptions-item>
   <el-descriptions-item label="Remarks">
-    <shiny-vue-host of="complete-el_tag_d8d75916-9fa8-405e-a686-6856007ef0a6"></shiny-vue-host>
+    <shiny-vue-host of="complete-el_tag_09081730-1abc-4065-850e-9b9fda195e33"></shiny-vue-host>
   </el-descriptions-item>
   <el-descriptions-item label="Address">No.1188, Wuzhong Avenue, Wuzhong District, Suzhou, Jiangsu Province</el-descriptions-item>
 </el-descriptions></script>
@@ -443,7 +441,7 @@ information to the users by <code>breadcrumb</code> slot.</p>
 <span>  slots <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    breadcrumb <span class="op">=</span> <span class="fu"><a href="../../reference/el_breadcrumb.html">el_breadcrumb</a></span><span class="op">(</span></span>
 <span>      <span class="st">"ph_bc_crumbs"</span>,</span>
-<span>      items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>        <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"homepage"</span>, to <span class="op">=</span> <span class="st">"./page-header.html"</span><span class="op">)</span>,</span>
 <span>        <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"route 1"</span><span class="op">)</span>,</span>
 <span>        <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"route 2"</span><span class="op">)</span></span>
@@ -517,37 +515,37 @@ sections to the header, to allow rich interactions.</p>
   <el-page-header v-bind="$optional(&#39;page-header&#39;)" @back="svEmitBack">
     <template v-slot:content>
       <div style="display: flex; align-items: center">
-        <shiny-vue-host of="additional-sections-el_avatar_b70f3d17-439a-4edd-b9a8-cb78a2e4baa1"></shiny-vue-host>
+        <shiny-vue-host of="additional-sections-el_avatar_a78be9cf-4e0d-4871-915d-1f5ef550b78a"></shiny-vue-host>
         <span style="margin-right: 12px; font-size: 18px; font-weight: 600">Title</span>
         <span style="margin-right: 8px; font-size: 14px; color: var(--el-text-color-regular)">Sub title</span>
-        <shiny-vue-host of="additional-sections-el_tag_ef448d05-ba5a-4ab0-b5b0-e953652d81d5"></shiny-vue-host>
+        <shiny-vue-host of="additional-sections-el_tag_5d08dd12-c458-473a-8fd8-54a034408f53"></shiny-vue-host>
       </div>
     </template>
     <template v-slot:extra>
       <div style="display: flex; align-items: center; gap: 8px">
-        <shiny-vue-host of="additional-sections-el_button_1be68bd3-3a40-4ae5-bba4-0e7d003fad7f"></shiny-vue-host>
-        <shiny-vue-host of="additional-sections-el_button_4a0c4397-be72-425a-aa6b-419a042884ec"></shiny-vue-host>
+        <shiny-vue-host of="additional-sections-el_button_a90d3085-43bc-4f83-86e4-b63d41cd70a2"></shiny-vue-host>
+        <shiny-vue-host of="additional-sections-el_button_f425488b-bd29-4d6f-9d91-794b4dbf0e5e"></shiny-vue-host>
       </div>
     </template>
   </el-page-header>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"title":null,"content":null,"icon":""},"methods":{"svEmitBack":"function() { window.shinyVue.emit('additional-sections-ph_extra', 'back', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"page-header":{"title":"title","content":"content","icon":"icon"}},"scope":{"inputs":"additional-sections-"},"evals":["options.methods.svEmitBack"]}</script><div data-shiny-vue-islands style="display: none">
-      <div id="additional-sections-el_avatar_b70f3d17-439a-4edd-b9a8-cb78a2e4baa1" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-        <script type="text/x-template" data-shiny-vue-template><div id="additional-sections-el_avatar_b70f3d17-439a-4edd-b9a8-cb78a2e4baa1_container" style="display: contents">
+      <div id="additional-sections-el_avatar_a78be9cf-4e0d-4871-915d-1f5ef550b78a" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+        <script type="text/x-template" data-shiny-vue-template><div id="additional-sections-el_avatar_a78be9cf-4e0d-4871-915d-1f5ef550b78a_container" style="display: contents">
   <el-avatar v-bind="$optional(&#39;avatar&#39;)" style="margin-right: 12px" @error="svEmitError">{{content}}</el-avatar>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"content":null,"src":"https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png","icon":null,"size":32,"shape":null,"fit":null,"srcSet":null,"alt":null},"methods":{"svEmitError":"function() { window.shinyVue.emit('additional-sections-el_avatar_b70f3d17-439a-4edd-b9a8-cb78a2e4baa1', 'error', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"avatar":{"src":"src","icon":"icon","size":"size","shape":"shape","fit":"fit","src-set":"srcSet","alt":"alt"}},"generated":true,"scope":{"inputs":"additional-sections-"},"evals":["options.methods.svEmitError"]}</script><script type="text/x-template" data-shiny-vue-bare><el-avatar v-bind="$optional(&#39;avatar&#39;)" style="margin-right: 12px" @error="svEmitError">{{content}}</el-avatar></script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"content":null,"src":"https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png","icon":null,"size":32,"shape":null,"fit":null,"srcSet":null,"alt":null},"methods":{"svEmitError":"function() { window.shinyVue.emit('additional-sections-el_avatar_a78be9cf-4e0d-4871-915d-1f5ef550b78a', 'error', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"avatar":{"src":"src","icon":"icon","size":"size","shape":"shape","fit":"fit","src-set":"srcSet","alt":"alt"}},"generated":true,"scope":{"inputs":"additional-sections-"},"evals":["options.methods.svEmitError"]}</script><script type="text/x-template" data-shiny-vue-bare><el-avatar v-bind="$optional(&#39;avatar&#39;)" style="margin-right: 12px" @error="svEmitError">{{content}}</el-avatar></script>
 </div>
-      <div id="additional-sections-el_tag_ef448d05-ba5a-4ab0-b5b0-e953652d81d5" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-        <script type="text/x-template" data-shiny-vue-template><div id="additional-sections-el_tag_ef448d05-ba5a-4ab0-b5b0-e953652d81d5_container" style="display: contents">
+      <div id="additional-sections-el_tag_5d08dd12-c458-473a-8fd8-54a034408f53" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+        <script type="text/x-template" data-shiny-vue-template><div id="additional-sections-el_tag_5d08dd12-c458-473a-8fd8-54a034408f53_container" style="display: contents">
   <el-tag v-bind="$optional(&#39;tag&#39;)" :type="type" :closable="closable" :effect="effect" :hit="hit" :disable-transitions="disableTransitions" @click="handleClick" @close="handleClose">{{label}}</el-tag>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Default","type":null,"closable":false,"effect":"light","hit":false,"disableTransitions":false,"count":0,"size":null,"color":null,"round":null},"methods":{"handleClick":"function() { this.count++; }","handleClose":"function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('additional-sections-el_tag_ef448d05-ba5a-4ab0-b5b0-e953652d81d5_close', 1, {priority: 'event'}); }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"tag":{"size":"size","color":"color","round":"round"}},"generated":true,"scope":{"inputs":"additional-sections-"},"evals":["options.methods.handleClick","options.methods.handleClose"]}</script><script type="text/x-template" data-shiny-vue-bare><el-tag v-bind="$optional(&#39;tag&#39;)" :type="type" :closable="closable" :effect="effect" :hit="hit" :disable-transitions="disableTransitions" @click="handleClick" @close="handleClose">{{label}}</el-tag></script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Default","type":null,"closable":false,"effect":"light","hit":false,"disableTransitions":false,"count":0,"size":null,"color":null,"round":null},"methods":{"handleClick":"function() { this.count++; }","handleClose":"function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('additional-sections-el_tag_5d08dd12-c458-473a-8fd8-54a034408f53_close', 1, {priority: 'event'}); }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"tag":{"size":"size","color":"color","round":"round"}},"generated":true,"scope":{"inputs":"additional-sections-"},"evals":["options.methods.handleClick","options.methods.handleClose"]}</script><script type="text/x-template" data-shiny-vue-bare><el-tag v-bind="$optional(&#39;tag&#39;)" :type="type" :closable="closable" :effect="effect" :hit="hit" :disable-transitions="disableTransitions" @click="handleClick" @close="handleClose">{{label}}</el-tag></script>
 </div>
-      <div id="additional-sections-el_button_1be68bd3-3a40-4ae5-bba4-0e7d003fad7f" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-        <script type="text/x-template" data-shiny-vue-template><div id="additional-sections-el_button_1be68bd3-3a40-4ae5-bba4-0e7d003fad7f_container" style="display: contents">
+      <div id="additional-sections-el_button_a90d3085-43bc-4f83-86e4-b63d41cd70a2" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+        <script type="text/x-template" data-shiny-vue-template><div id="additional-sections-el_button_a90d3085-43bc-4f83-86e4-b63d41cd70a2_container" style="display: contents">
   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Print","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"generated":true,"scope":{"inputs":"additional-sections-"},"evals":["options.methods.handleClick"]}</script><script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
 </div>
-      <div id="additional-sections-el_button_4a0c4397-be72-425a-aa6b-419a042884ec" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-        <script type="text/x-template" data-shiny-vue-template><div id="additional-sections-el_button_4a0c4397-be72-425a-aa6b-419a042884ec_container" style="display: contents">
+      <div id="additional-sections-el_button_f425488b-bd29-4d6f-9d91-794b4dbf0e5e" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+        <script type="text/x-template" data-shiny-vue-template><div id="additional-sections-el_button_f425488b-bd29-4d6f-9d91-794b4dbf0e5e_container" style="display: contents">
   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Edit","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"generated":true,"scope":{"inputs":"additional-sections-"},"evals":["options.methods.handleClick"]}</script><script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
 </div>

@@ -145,13 +145,13 @@ invisibly.
 
 ``` r
 el_affix(el_button("top", "Stays on top"), offset = 120)
-#> <div id="el_affix_2b0c474c-d18d-4691-ba81-558c149fd116" data-shiny-vue style="display: contents">
-#>   <script type="text/x-template" data-shiny-vue-template><div id="el_affix_2b0c474c-d18d-4691-ba81-558c149fd116_container" style="display: contents">
+#> <div id="el_affix_5341d73b-a774-4cad-968f-a340555a4755" data-shiny-vue style="display: contents">
+#>   <script type="text/x-template" data-shiny-vue-template><div id="el_affix_5341d73b-a774-4cad-968f-a340555a4755_container" style="display: contents">
 #>   <el-affix v-bind="$optional(&#39;affix&#39;)" @change="svEmitChange">
 #>     <shiny-vue-host of="top"></shiny-vue-host>
 #>   </el-affix>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"offset":120,"position":null,"target":null,"zIndex":null,"teleported":null,"appendTo":null},"methods":{"svEmitChange":"function() { window.shinyVue.emit('el_affix_2b0c474c-d18d-4691-ba81-558c149fd116', 'change', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"affix":{"offset":"offset","position":"position","target":"target","z-index":"zIndex","teleported":"teleported","append-to":"appendTo"}},"generated":true,"evals":["options.methods.svEmitChange"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"offset":120,"position":null,"target":null,"zIndex":null,"teleported":null,"appendTo":null},"methods":{"svEmitChange":"function() { window.shinyVue.emit('el_affix_5341d73b-a774-4cad-968f-a340555a4755', 'change', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"affix":{"offset":"offset","position":"position","target":"target","z-index":"zIndex","teleported":"teleported","append-to":"appendTo"}},"generated":true,"evals":["options.methods.svEmitChange"]}</script>
 #>   <div data-shiny-vue-islands style="display: none">
 #>     <div id="top" data-shiny-vue style="display: contents" data-shiny-vue-nested>
 #>       <script type="text/x-template" data-shiny-vue-template><div id="top_container" style="display: contents">

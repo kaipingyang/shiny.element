@@ -8,7 +8,8 @@ with the rest of the page dimmed.
 ``` r
 el_tour(
   id = NULL,
-  steps = list(),
+  ...,
+  steps = lifecycle::deprecated(),
   visible = FALSE,
   current = NULL,
   show_arrow = NULL,
@@ -57,15 +58,21 @@ update_el_tour(
 
   Tour ID. Auto-generated if `NULL`.
 
-- steps:
+- ...:
 
-  The steps, each an
+  The children, as Element nests them, unnamed after the id – the steps,
+  each an
   [`el_tour_step()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tour_step.md)
   – or a `list(target = "#css-selector", title =, description =)`, each
   with Element Plus's other step props if wanted – `placement`, `mask`,
   `type`, `show_arrow`, `show_close`, `content_style`,
   `scroll_into_view_options`, and `header`, markup in place of the
   title. A step without a `target` shows in the middle of the screen.
+  One unnamed list of them works too, as a list built in code.
+
+- steps:
+
+  Deprecated in 0.4.0: the children as one list; give them in `...`.
 
 - visible:
 
@@ -156,14 +163,12 @@ invisibly.
 el_tour(
   "intro",
   visible = TRUE,
-  steps = list(
-    list(
-      target = "#upload",
-      title = "Upload",
-      description = "Put your file here."
-    ),
-    list(target = "#run", title = "Run", description = "Then press this.")
-  )
+  list(
+    target = "#upload",
+    title = "Upload",
+    description = "Put your file here."
+  ),
+  list(target = "#run", title = "Run", description = "Then press this.")
 )
 #> <div id="intro" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="intro_container" style="display: contents">

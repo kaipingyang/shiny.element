@@ -12,11 +12,9 @@ difference with Steps.
 
 el_timeline(
   "tl",
-  items = list(
-    el_timeline_item("Event start", timestamp = "2018-04-15"),
-    el_timeline_item("Approved", timestamp = "2018-04-13"),
-    el_timeline_item("Success", timestamp = "2018-04-11")
-  )
+  el_timeline_item("Event start", timestamp = "2018-04-15"),
+  el_timeline_item("Approved", timestamp = "2018-04-13"),
+  el_timeline_item("Success", timestamp = "2018-04-11")
 )
 ```
 
@@ -47,11 +45,9 @@ tags$div(
   el_timeline(
     "tl_mode",
     mode = v_bind("$inputs.tl_mode_pick"),
-    items = list(
-      el_timeline_item("Event start", timestamp = "2018-04-15"),
-      el_timeline_item("Approved", timestamp = "2018-04-13"),
-      el_timeline_item("Success", timestamp = "2018-04-11")
-    )
+    el_timeline_item("Event start", timestamp = "2018-04-15"),
+    el_timeline_item("Approved", timestamp = "2018-04-13"),
+    el_timeline_item("Success", timestamp = "2018-04-11")
   )
 )
 ```
@@ -64,32 +60,30 @@ Size, color, and icons can be customized in node.
 
 el_timeline(
   "nodes",
-  items = list(
-    el_timeline_item(
-      "Custom icon",
-      timestamp = "2018-04-12 20:46",
-      size = "large",
-      type = "primary",
-      icon = "MoreFilled"
-    ),
-    el_timeline_item(
-      "Custom color",
-      timestamp = "2018-04-03 20:46",
-      color = "#0bbd87"
-    ),
-    el_timeline_item(
-      "Custom size",
-      timestamp = "2018-04-03 20:46",
-      size = "large"
-    ),
-    el_timeline_item(
-      "Custom hollow",
-      timestamp = "2018-04-03 20:46",
-      type = "primary",
-      hollow = TRUE
-    ),
-    el_timeline_item("Default node", timestamp = "2018-04-03 20:46")
-  )
+  el_timeline_item(
+    "Custom icon",
+    timestamp = "2018-04-12 20:46",
+    size = "large",
+    type = "primary",
+    icon = "MoreFilled"
+  ),
+  el_timeline_item(
+    "Custom color",
+    timestamp = "2018-04-03 20:46",
+    color = "#0bbd87"
+  ),
+  el_timeline_item(
+    "Custom size",
+    timestamp = "2018-04-03 20:46",
+    size = "large"
+  ),
+  el_timeline_item(
+    "Custom hollow",
+    timestamp = "2018-04-03 20:46",
+    type = "primary",
+    hollow = TRUE
+  ),
+  el_timeline_item("Default node", timestamp = "2018-04-03 20:46")
 )
 ```
 
@@ -101,31 +95,29 @@ Timestamp can be placed on top of content when content is too high.
 
 el_timeline(
   "stamps",
-  items = list(
-    el_timeline_item(
-      el_card(
-        tags$h4("Update Github template"),
-        tags$p("Tom committed 2018/4/12 20:46")
-      ),
-      timestamp = "2018/4/12",
-      placement = "top"
+  el_timeline_item(
+    el_card(
+      tags$h4("Update Github template"),
+      tags$p("Tom committed 2018/4/12 20:46")
     ),
-    el_timeline_item(
-      el_card(
-        tags$h4("Update Github template"),
-        tags$p("Tom committed 2018/4/3 20:46")
-      ),
-      timestamp = "2018/4/3",
-      placement = "top"
+    timestamp = "2018/4/12",
+    placement = "top"
+  ),
+  el_timeline_item(
+    el_card(
+      tags$h4("Update Github template"),
+      tags$p("Tom committed 2018/4/3 20:46")
     ),
-    el_timeline_item(
-      el_card(
-        tags$h4("Update Github template"),
-        tags$p("Tom committed 2018/4/2 20:46")
-      ),
-      timestamp = "2018/4/2",
-      placement = "top"
-    )
+    timestamp = "2018/4/3",
+    placement = "top"
+  ),
+  el_timeline_item(
+    el_card(
+      tags$h4("Update Github template"),
+      tags$p("Tom committed 2018/4/2 20:46")
+    ),
+    timestamp = "2018/4/2",
+    placement = "top"
   )
 )
 ```
@@ -138,32 +130,30 @@ Timeline-Item is centered vertically.
 
 el_timeline(
   "centred",
-  items = list(
-    el_timeline_item(
-      el_card(
-        tags$h4("Update Github template"),
-        tags$p("Tom committed 2018/4/12 20:46")
-      ),
-      timestamp = "2018/4/12",
-      placement = "top",
-      center = TRUE
+  el_timeline_item(
+    el_card(
+      tags$h4("Update Github template"),
+      tags$p("Tom committed 2018/4/12 20:46")
     ),
-    el_timeline_item(
-      el_card(
-        tags$h4("Update Github template"),
-        tags$p("Tom committed 2018/4/3 20:46")
-      ),
-      timestamp = "2018/4/3",
-      placement = "top"
+    timestamp = "2018/4/12",
+    placement = "top",
+    center = TRUE
+  ),
+  el_timeline_item(
+    el_card(
+      tags$h4("Update Github template"),
+      tags$p("Tom committed 2018/4/3 20:46")
     ),
-    el_timeline_item(
-      "Event start",
-      timestamp = "2018/4/2",
-      placement = "top",
-      center = TRUE
-    ),
-    el_timeline_item("Event end", timestamp = "2018/4/2", placement = "top")
-  )
+    timestamp = "2018/4/3",
+    placement = "top"
+  ),
+  el_timeline_item(
+    "Event start",
+    timestamp = "2018/4/2",
+    placement = "top",
+    center = TRUE
+  ),
+  el_timeline_item("Event end", timestamp = "2018/4/2", placement = "top")
 )
 ```
 
@@ -184,11 +174,9 @@ el_radio_group(
 el_timeline(
   "tl",
   reverse = v_bind("$inputs.order"),
-  items = list(
-    el_timeline_item("Event start", timestamp = "2018-04-15"),
-    el_timeline_item("Approved", timestamp = "2018-04-13"),
-    el_timeline_item("Success", timestamp = "2018-04-11")
-  )
+  el_timeline_item("Event start", timestamp = "2018-04-15"),
+  el_timeline_item("Approved", timestamp = "2018-04-13"),
+  el_timeline_item("Success", timestamp = "2018-04-11")
 )
 ```
 

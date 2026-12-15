@@ -4,6 +4,28 @@
 
 ### Breaking changes
 
+- The components holding children take them as Element nests them,
+  unnamed after the id:
+  `el_menu("m", el_menu_item("A", "1"), el_sub_menu(...))`,
+  `el_tabs("t", el_tab_pane("A", ...))`, and so
+  [`el_breadcrumb()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_breadcrumb.md),
+  [`el_carousel()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_carousel.md),
+  [`el_collapse()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_collapse.md),
+  [`el_descriptions()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_descriptions.md),
+  [`el_dropdown()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_dropdown.md)
+  (after `trigger_label`),
+  [`el_timeline()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_timeline.md),
+  [`el_steps()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_steps.md),
+  [`el_tour()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tour.md)
+  and
+  [`el_anchor()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_anchor.md).
+  Their list arguments – `items`, `tabs`, `steps`, `links` – are
+  soft-deprecated, to go in 0.5.0; one list of children given unnamed is
+  read as that argument was (`el_menu("m", my_items)`), and a call with
+  no id may start with its children. What breaks is a call giving the
+  arguments after the list by position, and a misspelt argument, now an
+  error rather than ignored. `update_el_*()` keep their `items =`.
+
 - The fields of
   [`el_tooltip()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tooltip.md),
   [`el_popover()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_popover.md),

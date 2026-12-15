@@ -168,7 +168,8 @@ depth.</p>
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">el_menu</span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="va">...</span>,</span>
+<span>  items <span class="op">=</span> <span class="fu">lifecycle</span><span class="fu">::</span><span class="fu"><a href="https://lifecycle.r-lib.org/reference/deprecated.html" class="external-link">deprecated</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  default_active <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  mode <span class="op">=</span> <span class="st">"vertical"</span>,</span>
 <span>  collapse <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -233,8 +234,9 @@ depth.</p>
 <dd><p>Menu ID (auto-generated if NULL).</p></dd>
 
 
-<dt id="arg-items">items<a class="anchor" aria-label="anchor" href="#arg-items"></a></dt>
-<dd><p>A list of items, each an <code><a href="el_menu_item.html">el_menu_item()</a></code>, <code><a href="el_menu_item.html">el_sub_menu()</a></code> or
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>The children, as Element nests them, unnamed after the id –
+the items, each an <code><a href="el_menu_item.html">el_menu_item()</a></code>, <code><a href="el_menu_item.html">el_sub_menu()</a></code> or
 <code><a href="el_menu_item.html">el_menu_item_group()</a></code> – or a list with <code>index</code> (the value
 reported when selected), <code>label</code> (or <code>title</code>, Element's name for it),
 and optionally <code>icon</code> (an icon's name, such as <code>"House"</code>), <code>disabled</code>,
@@ -246,7 +248,13 @@ may also carry Element Plus's sub-menu props: <code>popper_class</code>,
 <code>collapse_open_icon</code>). An item with <code>group = TRUE</code> becomes a titled
 group of its <code>children</code> rather than a submenu.</p>
 <p>Clicking an item reports <code>input$&lt;id&gt;</code> (the index selected) and
-<code>input$&lt;id&gt;_item_click</code> (the index clicked).</p></dd>
+<code>input$&lt;id&gt;_item_click</code> (the index clicked).
+One unnamed list of them works too, as a list built in code.</p></dd>
+
+
+<dt id="arg-items">items<a class="anchor" aria-label="anchor" href="#arg-items"></a></dt>
+<dd><p>Deprecated in 0.4.0: the children as one list; give them in
+<code>...</code>.</p></dd>
 
 
 <dt id="arg-default-active">default_active<a class="anchor" aria-label="anchor" href="#arg-default-active"></a></dt>
@@ -420,19 +428,17 @@ stays as it is; <code>NA</code> returns it to Element's default.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">el_menu</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  id <span class="op">=</span> <span class="st">"nav"</span>,</span></span>
 <span class="r-in"><span>  default_active <span class="op">=</span> <span class="st">"home"</span>,</span></span>
-<span class="r-in"><span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>index <span class="op">=</span> <span class="st">"home"</span>, label <span class="op">=</span> <span class="st">"Home"</span>, icon <span class="op">=</span> <span class="st">"House"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>      index <span class="op">=</span> <span class="st">"products"</span>,</span></span>
-<span class="r-in"><span>      label <span class="op">=</span> <span class="st">"Products"</span>,</span></span>
-<span class="r-in"><span>      icon <span class="op">=</span> <span class="st">"Goods"</span>,</span></span>
-<span class="r-in"><span>      children <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>        <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>index <span class="op">=</span> <span class="st">"products-all"</span>, label <span class="op">=</span> <span class="st">"All"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>        <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>index <span class="op">=</span> <span class="st">"products-new"</span>, label <span class="op">=</span> <span class="st">"New"</span><span class="op">)</span></span></span>
-<span class="r-in"><span>      <span class="op">)</span></span></span>
-<span class="r-in"><span>    <span class="op">)</span>,</span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>index <span class="op">=</span> <span class="st">"help"</span>, label <span class="op">=</span> <span class="st">"Help"</span>, disabled <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  <span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>index <span class="op">=</span> <span class="st">"home"</span>, label <span class="op">=</span> <span class="st">"Home"</span>, icon <span class="op">=</span> <span class="st">"House"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    index <span class="op">=</span> <span class="st">"products"</span>,</span></span>
+<span class="r-in"><span>    label <span class="op">=</span> <span class="st">"Products"</span>,</span></span>
+<span class="r-in"><span>    icon <span class="op">=</span> <span class="st">"Goods"</span>,</span></span>
+<span class="r-in"><span>    children <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>      <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>index <span class="op">=</span> <span class="st">"products-all"</span>, label <span class="op">=</span> <span class="st">"All"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>      <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>index <span class="op">=</span> <span class="st">"products-new"</span>, label <span class="op">=</span> <span class="st">"New"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>    <span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span>,</span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>index <span class="op">=</span> <span class="st">"help"</span>, label <span class="op">=</span> <span class="st">"Help"</span>, disabled <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div id="nav" data-shiny-vue style="display: contents"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="nav_container" style="display: contents"&gt;</span>
@@ -466,10 +472,8 @@ stays as it is; <code>NA</code> returns it to Element's default.</p>
 <span class="r-in"><span>  id <span class="op">=</span> <span class="st">"topnav"</span>,</span></span>
 <span class="r-in"><span>  mode <span class="op">=</span> <span class="st">"horizontal"</span>,</span></span>
 <span class="r-in"><span>  default_active <span class="op">=</span> <span class="st">"a"</span>,</span></span>
-<span class="r-in"><span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>index <span class="op">=</span> <span class="st">"a"</span>, label <span class="op">=</span> <span class="st">"One"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>index <span class="op">=</span> <span class="st">"b"</span>, label <span class="op">=</span> <span class="st">"Two"</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  <span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>index <span class="op">=</span> <span class="st">"a"</span>, label <span class="op">=</span> <span class="st">"One"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>index <span class="op">=</span> <span class="st">"b"</span>, label <span class="op">=</span> <span class="st">"Two"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div id="topnav" data-shiny-vue style="display: contents"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="topnav_container" style="display: contents"&gt;</span>

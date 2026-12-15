@@ -1,6 +1,7 @@
 # A step of [`el_steps()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_steps.md)
 
-Element Plus's `el-step`, for `el_steps(steps =)`.
+Element Plus's `el-step`, for
+[`el_steps()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_steps.md).
 
 ## Usage
 
@@ -29,7 +30,8 @@ el_step(title = NULL, description = NULL, icon = NULL, status = NULL)
 
 ## Value
 
-A step, for `el_steps(steps =)`.
+A step, for
+[`el_steps()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_steps.md).
 
 ## Binding
 
@@ -60,11 +62,9 @@ Other items:
 ``` r
 el_steps(
   "s",
-  steps = list(
-    el_step("Step 1", "Some description"),
-    el_step("Step 2", icon = "Upload"),
-    el_step("Step 3", status = "error")
-  ),
+  el_step("Step 1", "Some description"),
+  el_step("Step 2", icon = "Upload"),
+  el_step("Step 3", status = "error"),
   active = 1
 )
 #> <div id="s" data-shiny-vue style="display: contents">

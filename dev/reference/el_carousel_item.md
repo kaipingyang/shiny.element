@@ -1,6 +1,7 @@
 # A slide of [`el_carousel()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_carousel.md)
 
-Element Plus's `el-carousel-item`, for `el_carousel(items =)`.
+Element Plus's `el-carousel-item`, for
+[`el_carousel()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_carousel.md).
 
 ## Usage
 
@@ -29,7 +30,8 @@ el_carousel_item(..., name = NULL, label = NULL, style = NULL, class = NULL)
 
 ## Value
 
-A slide, for `el_carousel(items =)`.
+A slide, for
+[`el_carousel()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_carousel.md).
 
 ## Binding
 
@@ -60,10 +62,8 @@ Other items:
 ``` r
 el_carousel(
   "car",
-  items = list(
-    el_carousel_item(htmltools::tags$h3("1"), name = "first"),
-    el_carousel_item(htmltools::tags$h3("2"), name = "second")
-  )
+  el_carousel_item(htmltools::tags$h3("1"), name = "first"),
+  el_carousel_item(htmltools::tags$h3("2"), name = "second")
 )
 #> <div id="car" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="car_container" style="display: contents">

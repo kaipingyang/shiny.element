@@ -1,6 +1,7 @@
 # A step of [`el_breadcrumb()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_breadcrumb.md)
 
-Element Plus's `el-breadcrumb-item`, for `el_breadcrumb(items =)`.
+Element Plus's `el-breadcrumb-item`, for
+[`el_breadcrumb()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_breadcrumb.md).
 
 ## Usage
 
@@ -26,7 +27,8 @@ el_breadcrumb_item(label, to = NULL, replace = NULL)
 
 ## Value
 
-A step, for `el_breadcrumb(items =)`.
+A step, for
+[`el_breadcrumb()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_breadcrumb.md).
 
 ## Binding
 
@@ -57,10 +59,8 @@ Other items:
 ``` r
 el_breadcrumb(
   "bc",
-  items = list(
-    el_breadcrumb_item("Home", to = "/"),
-    el_breadcrumb_item("Promotion list")
-  )
+  el_breadcrumb_item("Home", to = "/"),
+  el_breadcrumb_item("Promotion list")
 )
 #> <div id="bc" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="bc_container" style="display: contents">

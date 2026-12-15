@@ -8,7 +8,8 @@ Collapsible panels. Several can be open at once unless
 ``` r
 el_collapse(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   value = character(0),
   accordion = FALSE,
   expand_icon_position = "right",
@@ -32,9 +33,10 @@ update_el_collapse(
 
   Collapse ID. Auto-generated UUID if `NULL`.
 
-- items:
+- ...:
 
-  A list of panels, each an
+  The children, as Element nests them, unnamed after the id – the
+  panels, each an
   [`el_collapse_item()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_collapse_item.md)
   – or a named list with the same fields:
 
@@ -58,6 +60,12 @@ update_el_collapse(
   icon
 
   :   The expand icon, by name (default `"ArrowRight"`), or a tag.
+
+  One unnamed list of them works too, as a list built in code.
+
+- items:
+
+  Deprecated in 0.4.0: the children as one list; give them in `...`.
 
 - value:
 
@@ -127,10 +135,8 @@ invisibly.
 ``` r
 el_collapse(
   "col1",
-  items = list(
-    list(name = "p1", title = "Panel 1", content = shiny::tags$p("Content 1")),
-    list(name = "p2", title = "Panel 2", content = shiny::tags$p("Content 2"))
-  ),
+  list(name = "p1", title = "Panel 1", content = shiny::tags$p("Content 1")),
+  list(name = "p2", title = "Panel 2", content = shiny::tags$p("Content 2")),
   value = "p1"
 )
 #> <div id="col1" data-shiny-vue style="display: contents">
@@ -150,12 +156,10 @@ el_collapse(
 # A panel can hold other components
 el_collapse(
   "col2",
-  items = list(
-    list(
-      name = "f",
-      title = "Filters",
-      content = shiny::tagList(el_input("q"), el_switch("live"))
-    )
+  list(
+    name = "f",
+    title = "Filters",
+    content = shiny::tagList(el_input("q"), el_switch("live"))
   )
 )
 #> <div id="col2" data-shiny-vue style="display: contents">

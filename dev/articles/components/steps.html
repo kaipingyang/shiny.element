@@ -215,7 +215,9 @@ browser.</p>
 <span>  active <span class="op">=</span> <span class="fu"><a href="../../reference/v_bind.html">v_bind</a></span><span class="op">(</span><span class="st">"$vueStore.stepper.active"</span><span class="op">)</span>,</span>
 <span>  finish_status <span class="op">=</span> <span class="st">"success"</span>,</span>
 <span>  width <span class="op">=</span> <span class="st">"600px"</span>,</span>
-<span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span><span class="op">)</span>, <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span><span class="op">)</span>, <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="../../reference/el_button.html">el_button</a></span><span class="op">(</span></span>
 <span>  <span class="st">"st_next"</span>,</span>
@@ -258,11 +260,9 @@ listed all the slot names for you at the end of this page.</p>
 <span>  active <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  space <span class="op">=</span> <span class="fl">200</span>,</span>
 <span>  finish_status <span class="op">=</span> <span class="st">"success"</span>,</span>
-<span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Done"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Processing"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Done"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Processing"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="with-status-st_status" data-shiny-vue style="display: contents">
@@ -285,12 +285,10 @@ listed all the slot names for you at the end of this page.</p>
 <span>  <span class="st">"st_center"</span>,</span>
 <span>  active <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  align_center <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span>, <span class="st">"Some description"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span>, <span class="st">"Some description"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span>, <span class="st">"Some description"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 4"</span>, <span class="st">"Some description"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span>, <span class="st">"Some description"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span>, <span class="st">"Some description"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span>, <span class="st">"Some description"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 4"</span>, <span class="st">"Some description"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="centered-st_center" data-shiny-vue style="display: contents">
@@ -313,11 +311,9 @@ listed all the slot names for you at the end of this page.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/el_steps.html">el_steps</a></span><span class="op">(</span></span>
 <span>  <span class="st">"st_desc"</span>,</span>
 <span>  active <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span>, <span class="st">"Some description"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span>, <span class="st">"Some description"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span>, <span class="st">"Some description"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span>, <span class="st">"Some description"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span>, <span class="st">"Some description"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span>, <span class="st">"Some description"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="with-description-st_desc" data-shiny-vue style="display: contents">
@@ -342,11 +338,9 @@ can customize the icon through a named <code>slot</code>.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/el_steps.html">el_steps</a></span><span class="op">(</span></span>
 <span>  <span class="st">"st_icon"</span>,</span>
 <span>  active <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span>, icon <span class="op">=</span> <span class="st">"Edit"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span>, icon <span class="op">=</span> <span class="st">"Upload"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span>, icon <span class="op">=</span> <span class="st">"Picture"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span>, icon <span class="op">=</span> <span class="st">"Edit"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span>, icon <span class="op">=</span> <span class="st">"Upload"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span>, icon <span class="op">=</span> <span class="st">"Picture"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="with-icon-st_icon" data-shiny-vue style="display: contents">
@@ -373,11 +367,9 @@ can customize the icon through a named <code>slot</code>.</p>
 <span>    <span class="st">"st_vert"</span>,</span>
 <span>    direction <span class="op">=</span> <span class="st">"vertical"</span>,</span>
 <span>    active <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>    steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
+<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
@@ -406,11 +398,9 @@ will be ignored.</p>
 <span>    <span class="st">"st_simple"</span>,</span>
 <span>    active <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>    simple <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>    steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span>, icon <span class="op">=</span> <span class="st">"Edit"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span>, icon <span class="op">=</span> <span class="st">"UploadFilled"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span>, icon <span class="op">=</span> <span class="st">"Picture"</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
+<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span>, icon <span class="op">=</span> <span class="st">"Edit"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span>, icon <span class="op">=</span> <span class="st">"UploadFilled"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span>, icon <span class="op">=</span> <span class="st">"Picture"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span>style <span class="op">=</span> <span class="st">"margin-top: 20px"</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="../../reference/el_steps.html">el_steps</a></span><span class="op">(</span></span>
@@ -418,11 +408,9 @@ will be ignored.</p>
 <span>    active <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>    finish_status <span class="op">=</span> <span class="st">"success"</span>,</span>
 <span>    simple <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>    steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
+<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 1"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 2"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../../reference/el_step.html">el_step</a></span><span class="op">(</span><span class="st">"Step 3"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">

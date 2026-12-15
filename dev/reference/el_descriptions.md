@@ -7,7 +7,8 @@ A read-only grid of labelled values – the detail view of a record.
 ``` r
 el_descriptions(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   title = NULL,
   extra = NULL,
   column = NULL,
@@ -40,9 +41,10 @@ update_el_descriptions(
 
   Component ID. Auto-generated if `NULL`.
 
-- items:
+- ...:
 
-  The fields, each an
+  The children, as Element nests them, unnamed after the id – the
+  fields, each an
   [`el_descriptions_item()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_descriptions_item.md)
   – or a `list(label =, content =)` – or a named list or vector whose
   names are the labels. `content` may be any Shiny UI, a shiny.element
@@ -50,7 +52,12 @@ update_el_descriptions(
   may also carry Element Plus's item props: `span`, `rowspan`, `width`,
   `min_width`, `label_width`, `align`, `label_align`, `class_name` and
   `label_class_name`. A `label` that is markup rather than text fills
-  the item's label slot.
+  the item's label slot. One unnamed list of them works too, as a list
+  built in code.
+
+- items:
+
+  Deprecated in 0.4.0: the children as one list; give them in `...`.
 
 - title:
 
@@ -138,11 +145,9 @@ el_descriptions(
   "user",
   title = "Account",
   border = TRUE,
-  items = list(
-    list(label = "Name", content = "Ada Lovelace"),
-    list(label = "Plan", content = el_tag("plan", "Pro", type = "success")),
-    list(label = "Address", content = "12 St James's Square, London", span = 2)
-  )
+  list(label = "Name", content = "Ada Lovelace"),
+  list(label = "Plan", content = el_tag("plan", "Pro", type = "success")),
+  list(label = "Address", content = "12 St James's Square, London", span = 2)
 )
 #> <div id="user" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="user_container" style="display: contents">
@@ -167,7 +172,7 @@ el_descriptions(
 #> </div>
 
 # The quick form: names are labels
-el_descriptions("car", items = as.list(mtcars[1, 1:6]))
+el_descriptions("car", as.list(mtcars[1, 1:6]))
 #> <div id="car" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="car_container" style="display: contents">
 #>   <el-descriptions v-bind="$optional(&#39;descriptions&#39;)">

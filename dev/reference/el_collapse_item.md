@@ -1,6 +1,7 @@
 # A panel of [`el_collapse()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_collapse.md)
 
-Element Plus's `el-collapse-item`, for `el_collapse(items =)`.
+Element Plus's `el-collapse-item`, for
+[`el_collapse()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_collapse.md).
 
 ## Usage
 
@@ -33,7 +34,8 @@ el_collapse_item(title, ..., name = title, icon = NULL, disabled = NULL)
 
 ## Value
 
-A panel, for `el_collapse(items =)`.
+A panel, for
+[`el_collapse()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_collapse.md).
 
 ## Binding
 
@@ -64,10 +66,8 @@ Other items:
 ``` r
 el_collapse(
   "c",
-  items = list(
-    el_collapse_item("Consistency", "Consistent with real life."),
-    el_collapse_item("Feedback", "Operation feedback.", disabled = TRUE)
-  )
+  el_collapse_item("Consistency", "Consistent with real life."),
+  el_collapse_item("Feedback", "Operation feedback.", disabled = TRUE)
 )
 #> <div id="c" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="c_container" style="display: contents">

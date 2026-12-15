@@ -18,7 +18,7 @@ tags$div(
       breadcrumb = el_breadcrumb(
         "ph_crumbs",
         separator = "/",
-        items = list(
+        list(
           list(label = "homepage", to = "./page-header.html"),
           list(label = "route 1"),
           list(label = "route 2")
@@ -48,18 +48,16 @@ tags$div(
           el_descriptions(
             column = 3,
             size = "small",
-            items = list(
-              el_descriptions_item("Username", "kooriookami"),
-              el_descriptions_item("Telephone", "18100000000"),
-              el_descriptions_item("Place", "Suzhou"),
-              el_descriptions_item(
-                "Remarks",
-                el_tag(label = "School", size = "small")
-              ),
-              el_descriptions_item(
-                "Address",
-                "No.1188, Wuzhong Avenue, Wuzhong District, Suzhou, Jiangsu Province"
-              )
+            el_descriptions_item("Username", "kooriookami"),
+            el_descriptions_item("Telephone", "18100000000"),
+            el_descriptions_item("Place", "Suzhou"),
+            el_descriptions_item(
+              "Remarks",
+              el_tag(label = "School", size = "small")
+            ),
+            el_descriptions_item(
+              "Address",
+              "No.1188, Wuzhong Avenue, Wuzhong District, Suzhou, Jiangsu Province"
             )
           )
         ),
@@ -131,7 +129,7 @@ el_page_header(
   slots = list(
     breadcrumb = el_breadcrumb(
       "ph_bc_crumbs",
-      items = list(
+      list(
         list(label = "homepage", to = "./page-header.html"),
         list(label = "route 1"),
         list(label = "route 2")

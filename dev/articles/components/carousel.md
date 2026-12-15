@@ -22,9 +22,9 @@ tagList(
     class = "demonstration",
     "Switch when indicator is hovered (default)"
   ),
-  el_carousel("car1", height = "150px", items = slides(4)),
+  el_carousel("car1", height = "150px", slides(4)),
   tags$span(class = "demonstration", "Switch when indicator is clicked"),
-  el_carousel("car2", trigger = "click", height = "150px", items = slides(4))
+  el_carousel("car2", trigger = "click", height = "150px", slides(4))
 )
 ```
 
@@ -53,7 +53,7 @@ tagList(
     "car_mb",
     height = "200px",
     motion_blur = TRUE,
-    items = slides(4)
+    slides(4)
   ),
   tags$p(class = "demonstration", "Vertical effect"),
   el_carousel(
@@ -62,7 +62,7 @@ tagList(
     direction = "vertical",
     motion_blur = TRUE,
     autoplay = FALSE,
-    items = slides(4)
+    slides(4)
   )
 )
 ```
@@ -85,7 +85,7 @@ located. By default they are inside the carousel, and setting
 el_carousel(
   "car_ind",
   indicator_position = "outside",
-  items = lapply(1:4, function(i) {
+  lapply(1:4, function(i) {
     el_carousel_item(tags$div(class = "demo-slide", i))
   })
 )
@@ -105,7 +105,7 @@ el_carousel(
   "car_arrow",
   interval = 5000,
   arrow = "always",
-  items = lapply(1:4, function(i) {
+  lapply(1:4, function(i) {
     el_carousel_item(tags$div(class = "demo-slide", i))
   })
 )
@@ -124,7 +124,7 @@ its own, with `style`.
 el_carousel(
   "car_auto",
   height = "auto",
-  items = lapply(c(100, 200, 300), function(h) {
+  lapply(c(100, 200, 300), function(h) {
     el_carousel_item(
       tags$div(
         class = "demo-slide",
@@ -154,7 +154,7 @@ el_carousel(
   interval = 4000,
   type = "card",
   height = "200px",
-  items = lapply(1:6, function(i) {
+  lapply(1:6, function(i) {
     el_carousel_item(tags$div(class = "demo-slide", i))
   })
 )
@@ -179,7 +179,7 @@ tagList(
     height = "200px",
     direction = "vertical",
     autoplay = FALSE,
-    items = slides(4)
+    slides(4)
   ),
   tags$p(class = "demonstration", "card vertical layout"),
   el_carousel(
@@ -188,7 +188,7 @@ tagList(
     direction = "vertical",
     type = "card",
     autoplay = FALSE,
-    items = slides(4)
+    slides(4)
   )
 )
 ```

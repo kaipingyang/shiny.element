@@ -256,7 +256,7 @@ a table in the main area. Here it is in R, piece for piece:</p>
 <span>      <span class="fu"><a href="../reference/el_menu.html">el_menu</a></span><span class="op">(</span></span>
 <span>        <span class="st">"nav"</span>,</span>
 <span>        default_openeds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"1"</span>, <span class="st">"3"</span><span class="op">)</span>,</span>
-<span>        items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>        <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>          <span class="fu">navigator</span><span class="op">(</span><span class="fl">1</span>, <span class="st">"el-icon-message"</span>, <span class="st">"Navigator One"</span><span class="op">)</span>,</span>
 <span>          <span class="fu">navigator</span><span class="op">(</span><span class="fl">2</span>, <span class="st">"el-icon-menu"</span>, <span class="st">"Navigator Two"</span><span class="op">)</span>,</span>
 <span>          <span class="fu">navigator</span><span class="op">(</span><span class="fl">3</span>, <span class="st">"el-icon-setting"</span>, <span class="st">"Navigator Three"</span><span class="op">)</span></span>
@@ -273,7 +273,7 @@ a table in the main area. Here it is in R, piece for piece:</p>
 <span>            class <span class="op">=</span> <span class="st">"el-icon-setting"</span>,</span>
 <span>            style <span class="op">=</span> <span class="st">"margin-right: 15px"</span></span>
 <span>          <span class="op">)</span>,</span>
-<span>          items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>          <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>            <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>command <span class="op">=</span> <span class="st">"view"</span>, label <span class="op">=</span> <span class="st">"View"</span><span class="op">)</span>,</span>
 <span>            <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>command <span class="op">=</span> <span class="st">"add"</span>, label <span class="op">=</span> <span class="st">"Add"</span><span class="op">)</span>,</span>
 <span>            <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>command <span class="op">=</span> <span class="st">"delete"</span>, label <span class="op">=</span> <span class="st">"Delete"</span><span class="op">)</span></span>
@@ -628,7 +628,7 @@ carry the row.</p>
 <span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/el_page.html">el_page</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/el_breadcrumb.html">el_breadcrumb</a></span><span class="op">(</span></span>
 <span>    <span class="st">"crumbs"</span>,</span>
-<span>    items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"Home"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"Orders"</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"Home"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"Orders"</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
 <span>    style <span class="op">=</span> <span class="st">"display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0"</span>,</span>
@@ -1004,7 +1004,7 @@ the form from that row:</p>
 <span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/el_page.html">el_page</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/el_breadcrumb.html">el_breadcrumb</a></span><span class="op">(</span></span>
 <span>    <span class="st">"crumbs"</span>,</span>
-<span>    items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"Home"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"Orders"</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"Home"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"Orders"</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
 <span>    style <span class="op">=</span> <span class="st">"display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0"</span>,</span>

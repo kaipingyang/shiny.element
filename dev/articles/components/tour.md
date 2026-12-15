@@ -33,11 +33,9 @@ el_tour(
   "tour",
   visible = v_model("$vueStore.tour_basic.open"),
   current = v_model("$vueStore.tour_basic.current"),
-  steps = list(
-    el_tour_step("#t_up", "Upload File", "Put you files here."),
-    el_tour_step("#t_save", "Save", "Save your changes"),
-    el_tour_step("#t_more", "Other Actions", "Click to see other")
-  )
+  el_tour_step("#t_up", "Upload File", "Put you files here."),
+  el_tour_step("#t_save", "Save", "Save your changes"),
+  el_tour_step("#t_more", "Other Actions", "Click to see other")
 )
 ```
 
@@ -72,11 +70,9 @@ el_tour(
   current = v_model("$vueStore.tour_non_modal.current"),
   type = "primary",
   mask = FALSE,
-  steps = list(
-    el_tour_step("#t_up", "Upload File", "Put you files here."),
-    el_tour_step("#t_save", "Save", "Save your changes"),
-    el_tour_step("#t_more", "Other Actions", "Click to see other")
-  )
+  el_tour_step("#t_up", "Upload File", "Put you files here."),
+  el_tour_step("#t_save", "Save", "Save your changes"),
+  el_tour_step("#t_more", "Other Actions", "Click to see other")
 )
 ```
 
@@ -104,19 +100,17 @@ el_tour(
   "tour",
   visible = v_model("$vueStore.tour_placement.open"),
   current = v_model("$vueStore.tour_placement.current"),
-  steps = list(
-    el_tour_step(
-      title = "Center",
-      description = "Displayed in the center of screen."
-    ),
-    el_tour_step(
-      "#t_btn",
-      "Right",
-      "On the right of target.",
-      placement = "right"
-    ),
-    el_tour_step("#t_btn", "Top", "On the top of target.", placement = "top")
-  )
+  el_tour_step(
+    title = "Center",
+    description = "Displayed in the center of screen."
+  ),
+  el_tour_step(
+    "#t_btn",
+    "Right",
+    "On the right of target.",
+    placement = "right"
+  ),
+  el_tour_step("#t_btn", "Top", "On the top of target.", placement = "top")
 )
 ```
 
@@ -150,16 +144,14 @@ el_tour(
     style = list(boxShadow = "inset 0 0 15px #333"),
     color = "rgba(80, 255, 255, .4)"
   ),
-  steps = list(
-    el_tour_step("#t_up", "Upload File", "Put you files here."),
-    el_tour_step(
-      "#t_save",
-      "Save",
-      "Save your changes",
-      mask = list(
-        style = list(boxShadow = "inset 0 0 15px #fff"),
-        color = "rgba(40, 0, 255, .4)"
-      )
+  el_tour_step("#t_up", "Upload File", "Put you files here."),
+  el_tour_step(
+    "#t_save",
+    "Save",
+    "Save your changes",
+    mask = list(
+      style = list(boxShadow = "inset 0 0 15px #fff"),
+      color = "rgba(40, 0, 255, .4)"
     )
   )
 )
@@ -192,10 +184,8 @@ el_tour(
   "tour",
   visible = v_model("$vueStore.tour_indicator.open"),
   current = v_model("$vueStore.tour_indicator.current"),
-  steps = list(
-    el_tour_step("#t_up", "Upload File", "Put you files here."),
-    el_tour_step("#t_save", "Save", "Save your changes")
-  ),
+  el_tour_step("#t_up", "Upload File", "Put you files here."),
+  el_tour_step("#t_save", "Save", "Save your changes"),
   slots = list(
     indicators = template(
       tags$span("{{ current + 1 }} / {{ total }}"),
@@ -240,10 +230,8 @@ el_tour(
   "tour",
   visible = v_model("$vueStore.tour_target.open"),
   current = v_model("$vueStore.tour_target.current"),
-  steps = list(
-    el_tour_step("#first", "By id", "A selector for an id."),
-    el_tour_step(".second", "By class", "A selector for a class.")
-  )
+  el_tour_step("#first", "By id", "A selector for an id."),
+  el_tour_step(".second", "By class", "A selector for a class.")
 )
 ```
 

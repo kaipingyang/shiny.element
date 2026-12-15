@@ -169,8 +169,8 @@ el_config_provider(
   el_button("a", "OK"),
   el_input("b")
 )
-#> <div id="el_config_provider_44eb946e-7836-4495-a9da-65a1c1b2762b" data-shiny-vue style="display: contents">
-#>   <script type="text/x-template" data-shiny-vue-template><div id="el_config_provider_44eb946e-7836-4495-a9da-65a1c1b2762b_container" style="display: contents">
+#> <div id="el_config_provider_bcd41085-3c2e-40f4-95f8-54a6d328e60e" data-shiny-vue style="display: contents">
+#>   <script type="text/x-template" data-shiny-vue-template><div id="el_config_provider_bcd41085-3c2e-40f4-95f8-54a6d328e60e_container" style="display: contents">
 #>   <el-config-provider v-bind="$optional(&#39;config-provider&#39;)" :locale="$elLocale(locale)">
 #>     <div class="el-provider-scope" style="display: contents" :data-card-shadow="card &amp;&amp; card.shadow ? card.shadow : &#39;&#39;" :data-dialog="dialog ? JSON.stringify(dialog) : &#39;&#39;" :data-config="JSON.stringify({&#39;locale&#39;: locale, &#39;size&#39;: size, &#39;button&#39;: button, &#39;link&#39;: link, &#39;card&#39;: card, &#39;dialog&#39;: dialog, &#39;message&#39;: message, &#39;table&#39;: table, &#39;emptyValues&#39;: emptyValues, &#39;valueOnClear&#39;: valueOnClear, &#39;experimentalFeatures&#39;: experimentalFeatures})">
 #>       <shiny-vue-host of="a"></shiny-vue-host>

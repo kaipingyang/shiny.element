@@ -1,6 +1,7 @@
 # A step of [`el_tour()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tour.md)
 
-Element Plus's `el-tour-step`, for `el_tour(steps =)`.
+Element Plus's `el-tour-step`, for
+[`el_tour()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tour.md).
 
 ## Usage
 
@@ -79,7 +80,8 @@ el_tour_step(
 
 ## Value
 
-A step, for `el_tour(steps =)`.
+A step, for
+[`el_tour()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tour.md).
 
 ## Binding
 
@@ -110,10 +112,8 @@ Other items:
 ``` r
 el_tour(
   "tour",
-  steps = list(
-    el_tour_step("#upload", "Upload File", "Put your files here."),
-    el_tour_step(title = "Done", description = "That is all.")
-  )
+  el_tour_step("#upload", "Upload File", "Put your files here."),
+  el_tour_step(title = "Done", description = "That is all.")
 )
 #> <div id="tour" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="tour_container" style="display: contents">

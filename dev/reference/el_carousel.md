@@ -7,7 +7,8 @@ A slideshow of items, horizontal or vertical.
 ``` r
 el_carousel(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   height = "300px",
   initial_index = 0,
   autoplay = TRUE,
@@ -53,15 +54,21 @@ update_el_carousel(
 
   Carousel ID (auto-generated if NULL).
 
-- items:
+- ...:
 
-  A list of slides, each an
+  The children, as Element nests them, unnamed after the id – the
+  slides, each an
   [`el_carousel_item()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_carousel_item.md)
   – or a list with `content` (a tag, tagList or string) and optionally
   `name`, used as the value reported when that slide is showing, and
   `label`, shown on its indicator. A slide's content may hold this
   package's components: they are rendered there as the carousel's
-  children, each keeping its own id and `update_el_*()`.
+  children, each keeping its own id and `update_el_*()`. One unnamed
+  list of them works too, as a list built in code.
+
+- items:
+
+  Deprecated in 0.4.0: the children as one list; give them in `...`.
 
 - height:
 
@@ -206,11 +213,9 @@ invisibly.
 el_carousel(
   id = "banner",
   height = "200px",
-  items = list(
-    list(name = "one", content = shiny::tags$h3("First slide")),
-    list(name = "two", content = shiny::tags$h3("Second slide")),
-    list(name = "three", content = shiny::tags$h3("Third slide"))
-  )
+  list(name = "one", content = shiny::tags$h3("First slide")),
+  list(name = "two", content = shiny::tags$h3("Second slide")),
+  list(name = "three", content = shiny::tags$h3("Third slide"))
 )
 #> <div id="banner" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="banner_container" style="display: contents">
@@ -235,7 +240,7 @@ el_carousel(
   type = "card",
   trigger = "click",
   height = "180px",
-  items = lapply(1:4, function(i) list(content = paste("Card", i)))
+  lapply(1:4, function(i) list(content = paste("Card", i)))
 )
 #> <div id="cards" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="cards_container" style="display: contents">

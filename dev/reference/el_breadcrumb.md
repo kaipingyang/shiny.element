@@ -7,7 +7,8 @@ A trail of links showing where a page sits.
 ``` r
 el_breadcrumb(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   separator = NULL,
   separator_icon = NULL,
   width = NULL,
@@ -31,14 +32,20 @@ update_el_breadcrumb(
 
   Breadcrumb ID. Auto-generated if `NULL`.
 
-- items:
+- ...:
 
-  The trail, a list of
+  The children, as Element nests them, unnamed after the id – the trail,
+  a list of
   [`el_breadcrumb_item()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_breadcrumb_item.md)s
   – or of `list(label =, to =)`. `to` is optional and makes that step a
   link to a route of the page's
   [`vue_router()`](https://kaipingyang.github.io/shiny.element/dev/reference/vue_router.md),
-  which the page needs; the last step is usually plain text.
+  which the page needs; the last step is usually plain text. One unnamed
+  list of them works too, as a list built in code.
+
+- items:
+
+  Deprecated in 0.4.0: the children as one list; give them in `...`.
 
 - separator:
 
@@ -120,11 +127,9 @@ stays as it is; `NA` returns it to Element's default.
 ``` r
 el_breadcrumb(
   "trail",
-  items = list(
-    list(label = "Home"),
-    list(label = "Reports"),
-    list(label = "March")
-  )
+  list(label = "Home"),
+  list(label = "Reports"),
+  list(label = "March")
 )
 #> <div id="trail" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="trail_container" style="display: contents">
@@ -138,7 +143,8 @@ el_breadcrumb(
 # An arrow instead of a slash
 el_breadcrumb(
   "trail",
-  items = list(list(label = "Home"), list(label = "Detail")),
+  list(label = "Home"),
+  list(label = "Detail"),
   separator_icon = "ArrowRight"
 )
 #> <div id="trail" data-shiny-vue style="display: contents">

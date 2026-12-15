@@ -7,7 +7,8 @@ A vertical sequence of events.
 ``` r
 el_timeline(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   reverse = FALSE,
   html = FALSE,
   mode = NULL,
@@ -32,9 +33,10 @@ update_el_timeline(
 
   Timeline ID (auto-generated if NULL).
 
-- items:
+- ...:
 
-  A list of entries, each an
+  The children, as Element nests them, unnamed after the id – the
+  entries, each an
   [`el_timeline_item()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_timeline_item.md)
   – or a list with the same fields: `content` and optionally
   `timestamp`, `type` (`"primary"`, `"success"`, `"warning"`, `"danger"`
@@ -44,7 +46,12 @@ update_el_timeline(
   the content) and `hollow` (draw the dot hollow). Or
   [`v_bind()`](https://kaipingyang.github.io/shiny.element/dev/reference/v_bind.md)
   of records with the entries' fields (`hideTimestamp` for
-  `hide_timestamp`), followed in the browser.
+  `hide_timestamp`), followed in the browser. One unnamed list of them
+  works too, as a list built in code.
+
+- items:
+
+  Deprecated in 0.4.0: the children as one list; give them in `...`.
 
 - reverse:
 
@@ -133,17 +140,15 @@ invisibly.
 ``` r
 el_timeline(
   id = "log",
-  items = list(
-    list(content = "Order placed", timestamp = "2026-03-01", type = "primary"),
-    list(
-      content = "Order shipped",
-      timestamp = "2026-03-02",
-      type = "success",
-      icon = "el-icon-check",
-      size = "large"
-    ),
-    list(content = "Delivered", timestamp = "2026-03-04", color = "#0bbd87")
-  )
+  list(content = "Order placed", timestamp = "2026-03-01", type = "primary"),
+  list(
+    content = "Order shipped",
+    timestamp = "2026-03-02",
+    type = "success",
+    icon = "el-icon-check",
+    size = "large"
+  ),
+  list(content = "Delivered", timestamp = "2026-03-04", color = "#0bbd87")
 )
 #> <div id="log" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="log_container" style="display: contents">
@@ -158,10 +163,8 @@ el_timeline(
 el_timeline(
   id = "log",
   reverse = TRUE,
-  items = list(
-    list(content = "Second", timestamp = "10:30", placement = "top"),
-    list(content = "First", timestamp = "09:15", placement = "top")
-  )
+  list(content = "Second", timestamp = "10:30", placement = "top"),
+  list(content = "First", timestamp = "09:15", placement = "top")
 )
 #> <div id="log" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="log_container" style="display: contents">

@@ -8,7 +8,8 @@ depth.
 ``` r
 el_menu(
   id = NULL,
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   default_active = NULL,
   mode = "vertical",
   collapse = FALSE,
@@ -71,9 +72,10 @@ update_el_menu(
 
   Menu ID (auto-generated if NULL).
 
-- items:
+- ...:
 
-  A list of items, each an
+  The children, as Element nests them, unnamed after the id – the items,
+  each an
   [`el_menu_item()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_menu_item.md),
   [`el_sub_menu()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_menu_item.md)
   or
@@ -90,7 +92,12 @@ update_el_menu(
   submenu.
 
   Clicking an item reports `input$<id>` (the index selected) and
-  `input$<id>_item_click` (the index clicked).
+  `input$<id>_item_click` (the index clicked). One unnamed list of them
+  works too, as a list built in code.
+
+- items:
+
+  Deprecated in 0.4.0: the children as one list; give them in `...`.
 
 - default_active:
 
@@ -286,19 +293,17 @@ invisibly.
 el_menu(
   id = "nav",
   default_active = "home",
-  items = list(
-    list(index = "home", label = "Home", icon = "House"),
-    list(
-      index = "products",
-      label = "Products",
-      icon = "Goods",
-      children = list(
-        list(index = "products-all", label = "All"),
-        list(index = "products-new", label = "New")
-      )
-    ),
-    list(index = "help", label = "Help", disabled = TRUE)
-  )
+  list(index = "home", label = "Home", icon = "House"),
+  list(
+    index = "products",
+    label = "Products",
+    icon = "Goods",
+    children = list(
+      list(index = "products-all", label = "All"),
+      list(index = "products-new", label = "New")
+    )
+  ),
+  list(index = "help", label = "Help", disabled = TRUE)
 )
 #> <div id="nav" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="nav_container" style="display: contents">
@@ -332,10 +337,8 @@ el_menu(
   id = "topnav",
   mode = "horizontal",
   default_active = "a",
-  items = list(
-    list(index = "a", label = "One"),
-    list(index = "b", label = "Two")
-  )
+  list(index = "a", label = "One"),
+  list(index = "b", label = "Two")
 )
 #> <div id="topnav" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="topnav_container" style="display: contents">

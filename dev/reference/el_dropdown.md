@@ -9,7 +9,8 @@ command that is reported as a Shiny input.
 el_dropdown(
   id = NULL,
   trigger_label = "Dropdown",
-  items = list(),
+  ...,
+  items = lifecycle::deprecated(),
   trigger = "hover",
   type = NULL,
   size = NULL,
@@ -82,9 +83,10 @@ update_el_dropdown(
   The dropdown's trigger. Text gets a down arrow after it; a tag – an
   icon, an avatar – is used as it is. Default `"Dropdown"`.
 
-- items:
+- ...:
 
-  A list of menu entries, each an
+  The children, as Element nests them, unnamed after the id – the menu
+  entries, each an
   [`el_dropdown_item()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_dropdown_item.md)
   – or a named list with the same fields:
 
@@ -107,6 +109,12 @@ update_el_dropdown(
   divided
 
   :   Whether to show a divider above this item. Default `FALSE`.
+
+  One unnamed list of them works too, as a list built in code.
+
+- items:
+
+  Deprecated in 0.4.0: the children as one list; give them in `...`.
 
 - trigger:
 
@@ -306,15 +314,13 @@ invisibly.
 el_dropdown(
   "dd1",
   "Actions",
-  items = list(
-    list(command = "edit", label = "Edit", icon = "el-icon-edit"),
-    list(command = "copy", label = "Copy", icon = "el-icon-document"),
-    list(
-      command = "delete",
-      label = "Delete",
-      icon = "el-icon-delete",
-      divided = TRUE
-    )
+  list(command = "edit", label = "Edit", icon = "el-icon-edit"),
+  list(command = "copy", label = "Copy", icon = "el-icon-document"),
+  list(
+    command = "delete",
+    label = "Delete",
+    icon = "el-icon-delete",
+    divided = TRUE
   )
 )
 #> <div id="dd1" data-shiny-vue style="display: contents">

@@ -227,7 +227,7 @@
 <span>    name <span class="op">=</span> <span class="st">"4"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/el_collapse.html">el_collapse</a></span><span class="op">(</span><span class="st">"coll"</span>, items <span class="op">=</span> <span class="va">panels</span>, value <span class="op">=</span> <span class="st">"1"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../../reference/el_collapse.html">el_collapse</a></span><span class="op">(</span><span class="st">"coll"</span>, <span class="va">panels</span>, value <span class="op">=</span> <span class="st">"1"</span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="basic-coll" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><div id="basic-coll_container" style="display: contents">
@@ -260,23 +260,21 @@ attribute.</p>
 <span>  <span class="st">"coll_acc"</span>,</span>
 <span>  value <span class="op">=</span> <span class="st">"1"</span>,</span>
 <span>  accordion <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Consistency"</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Consistent with real life."</span><span class="op">)</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"1"</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span><span class="st">"Feedback"</span>, <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Operation feedback."</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"2"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Efficiency"</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Simplify the process."</span><span class="op">)</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"3"</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Controllability"</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Decision making."</span><span class="op">)</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"4"</span></span>
-<span>    <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Consistency"</span>,</span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Consistent with real life."</span><span class="op">)</span>,</span>
+<span>    name <span class="op">=</span> <span class="st">"1"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span><span class="st">"Feedback"</span>, <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Operation feedback."</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"2"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Efficiency"</span>,</span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Simplify the process."</span><span class="op">)</span>,</span>
+<span>    name <span class="op">=</span> <span class="st">"3"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Controllability"</span>,</span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Decision making."</span><span class="op">)</span>,</span>
+<span>    name <span class="op">=</span> <span class="st">"4"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
@@ -317,17 +315,15 @@ collapse item is active.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/el_collapse.html">el_collapse</a></span><span class="op">(</span></span>
 <span>  <span class="st">"coll_title"</span>,</span>
 <span>  accordion <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">span</span><span class="op">(</span></span>
-<span>        <span class="st">"Consistency "</span>,</span>
-<span>        <span class="fu"><a href="../../reference/el_icon.html">el_icon</a></span><span class="op">(</span><span class="st">"InfoFilled"</span>, class <span class="op">=</span> <span class="st">"header-icon"</span><span class="op">)</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Consistent with real life."</span><span class="op">)</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"1"</span></span>
+<span>  <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">span</span><span class="op">(</span></span>
+<span>      <span class="st">"Consistency "</span>,</span>
+<span>      <span class="fu"><a href="../../reference/el_icon.html">el_icon</a></span><span class="op">(</span><span class="st">"InfoFilled"</span>, class <span class="op">=</span> <span class="st">"header-icon"</span><span class="op">)</span></span>
 <span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span><span class="st">"Feedback"</span>, <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Operation feedback."</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"2"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Consistent with real life."</span><span class="op">)</span>,</span>
+<span>    name <span class="op">=</span> <span class="st">"1"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span><span class="st">"Feedback"</span>, <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Operation feedback."</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"2"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="customization-coll_title" data-shiny-vue style="display: contents">
@@ -359,19 +355,17 @@ of panel item with named slots, which makes adding custom content.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/el_collapse.html">el_collapse</a></span><span class="op">(</span></span>
 <span>  <span class="st">"coll_icon"</span>,</span>
 <span>  value <span class="op">=</span> <span class="st">"1"</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Consistency"</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Consistent with real life."</span><span class="op">)</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"1"</span>,</span>
-<span>      icon <span class="op">=</span> <span class="st">"CaretRight"</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Feedback"</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Operation feedback."</span><span class="op">)</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"2"</span>,</span>
-<span>      icon <span class="op">=</span> <span class="st">"ArrowRightBold"</span></span>
-<span>    <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Consistency"</span>,</span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Consistent with real life."</span><span class="op">)</span>,</span>
+<span>    name <span class="op">=</span> <span class="st">"1"</span>,</span>
+<span>    icon <span class="op">=</span> <span class="st">"CaretRight"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Feedback"</span>,</span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span><span class="st">"Operation feedback."</span><span class="op">)</span>,</span>
+<span>    name <span class="op">=</span> <span class="st">"2"</span>,</span>
+<span>    icon <span class="op">=</span> <span class="st">"ArrowRightBold"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
@@ -414,43 +408,41 @@ customize icon position.</p>
 <span><span class="fu"><a href="../../reference/el_collapse.html">el_collapse</a></span><span class="op">(</span></span>
 <span>  <span class="st">"coll_pos"</span>,</span>
 <span>  expand_icon_position <span class="op">=</span> <span class="fu"><a href="../../reference/v_bind.html">v_bind</a></span><span class="op">(</span><span class="st">"$inputs.position"</span><span class="op">)</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Consistency"</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
-<span>        <span class="st">"Consistent with real life: in line with the process and logic of"</span>,</span>
-<span>        <span class="st">"real life, and comply with languages and habits that the users are"</span>,</span>
-<span>        <span class="st">"used to;"</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
-<span>        <span class="st">"Consistent within interface: all elements should be consistent,"</span>,</span>
-<span>        <span class="st">"such as: design style, icons and texts, position of elements, etc."</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"1"</span></span>
+<span>  <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Consistency"</span>,</span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
+<span>      <span class="st">"Consistent with real life: in line with the process and logic of"</span>,</span>
+<span>      <span class="st">"real life, and comply with languages and habits that the users are"</span>,</span>
+<span>      <span class="st">"used to;"</span></span>
 <span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Feedback"</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
-<span>        <span class="st">"Operation feedback: enable the users to clearly perceive their"</span>,</span>
-<span>        <span class="st">"operations by style updates and interactive effects;"</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
-<span>        <span class="st">"Visual feedback: reflect current state by updating or rearranging"</span>,</span>
-<span>        <span class="st">"elements of the page."</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"2"</span></span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
+<span>      <span class="st">"Consistent within interface: all elements should be consistent,"</span>,</span>
+<span>      <span class="st">"such as: design style, icons and texts, position of elements, etc."</span></span>
 <span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Efficiency"</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
-<span>        <span class="st">"Simplify the process: keep operating process simple and intuitive;"</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
-<span>        <span class="st">"Definite and clear: enunciate your intentions clearly so that the"</span>,</span>
-<span>        <span class="st">"users can quickly understand and make decisions;"</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"3"</span></span>
-<span>    <span class="op">)</span></span>
+<span>    name <span class="op">=</span> <span class="st">"1"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Feedback"</span>,</span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
+<span>      <span class="st">"Operation feedback: enable the users to clearly perceive their"</span>,</span>
+<span>      <span class="st">"operations by style updates and interactive effects;"</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
+<span>      <span class="st">"Visual feedback: reflect current state by updating or rearranging"</span>,</span>
+<span>      <span class="st">"elements of the page."</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    name <span class="op">=</span> <span class="st">"2"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Efficiency"</span>,</span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
+<span>      <span class="st">"Simplify the process: keep operating process simple and intuitive;"</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
+<span>      <span class="st">"Definite and clear: enunciate your intentions clearly so that the"</span>,</span>
+<span>      <span class="st">"users can quickly understand and make decisions;"</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    name <span class="op">=</span> <span class="st">"3"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
@@ -530,24 +522,22 @@ field, [v_model()], which the function reads when it runs.</p>
 <span><span class="st">      });</span></span>
 <span><span class="st">    }"</span></span>
 <span>  <span class="op">)</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Consistency"</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
-<span>        <span class="st">"Consistent with real life: in line with the process and logic of"</span>,</span>
-<span>        <span class="st">"real life, and comply with languages and habits that the users are"</span>,</span>
-<span>        <span class="st">"used to;"</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"1"</span></span>
+<span>  <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Consistency"</span>,</span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
+<span>      <span class="st">"Consistent with real life: in line with the process and logic of"</span>,</span>
+<span>      <span class="st">"real life, and comply with languages and habits that the users are"</span>,</span>
+<span>      <span class="st">"used to;"</span></span>
 <span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Feedback"</span>,</span>
-<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
-<span>        <span class="st">"Operation feedback: enable the users to clearly perceive their"</span>,</span>
-<span>        <span class="st">"operations by style updates and interactive effects;"</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"2"</span></span>
-<span>    <span class="op">)</span></span>
+<span>    name <span class="op">=</span> <span class="st">"1"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_collapse_item.html">el_collapse_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Feedback"</span>,</span>
+<span>    <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
+<span>      <span class="st">"Operation feedback: enable the users to clearly perceive their"</span>,</span>
+<span>      <span class="st">"operations by style updates and interactive effects;"</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    name <span class="op">=</span> <span class="st">"2"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">

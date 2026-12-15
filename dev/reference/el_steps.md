@@ -7,7 +7,8 @@ Element Plus Steps Component
 ``` r
 el_steps(
   id = NULL,
-  steps = list(),
+  ...,
+  steps = lifecycle::deprecated(),
   active = 0,
   space = NULL,
   direction = "horizontal",
@@ -41,13 +42,19 @@ update_el_steps(
 
   Steps ID (auto-generated if NULL)
 
-- steps:
+- ...:
 
-  A list of steps, each an
+  The children, as Element nests them, unnamed after the id – the steps,
+  each an
   [`el_step()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_step.md)
   – or a list with `title`, `description`, `icon` and `status`. `title`,
   `description` and `icon` may be markup rather than text, which fills
-  the step's slot of that name.
+  the step's slot of that name. One unnamed list of them works too, as a
+  list built in code.
+
+- steps:
+
+  Deprecated in 0.4.0: the children as one list; give them in `...`.
 
 - active:
 
@@ -157,11 +164,9 @@ invisibly.
 # Basic usage
 el_steps(
   id = "my_steps",
-  steps = list(
-    list(title = "Step 1"),
-    list(title = "Step 2"),
-    list(title = "Step 3")
-  )
+  list(title = "Step 1"),
+  list(title = "Step 2"),
+  list(title = "Step 3")
 )
 #> <div id="my_steps" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="my_steps_container" style="display: contents">
@@ -179,19 +184,17 @@ el_steps(
   id = "my_steps",
   active = 1,
   finish_status = "success",
-  steps = list(
-    list(
-      title = "Step 1",
-      description = "Complete registration",
-      icon = "el-icon-edit"
-    ),
-    list(
-      title = "Step 2",
-      description = "Upload documents",
-      icon = "el-icon-upload"
-    ),
-    list(title = "Step 3", description = "Finish", icon = "el-icon-picture")
-  )
+  list(
+    title = "Step 1",
+    description = "Complete registration",
+    icon = "el-icon-edit"
+  ),
+  list(
+    title = "Step 2",
+    description = "Upload documents",
+    icon = "el-icon-upload"
+  ),
+  list(title = "Step 3", description = "Finish", icon = "el-icon-picture")
 )
 #> <div id="my_steps" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="my_steps_container" style="display: contents">

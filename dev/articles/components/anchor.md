@@ -14,16 +14,14 @@ The links point at this page’s own sections.
 el_anchor(
   "toc",
   offset = 70,
-  links = list(
-    el_anchor_link("Basic Usage", "#basic-usage"),
-    el_anchor_link("Horizontal Mode", "#horizontal-mode"),
-    el_anchor_link("Scroll Container", "#scroll-container"),
-    el_anchor_link(
-      "Anchor API",
-      "#api",
-      el_anchor_link("Anchor Attributes", "#anchor-attributes"),
-      el_anchor_link("Anchor Events", "#anchor-events")
-    )
+  el_anchor_link("Basic Usage", "#basic-usage"),
+  el_anchor_link("Horizontal Mode", "#horizontal-mode"),
+  el_anchor_link("Scroll Container", "#scroll-container"),
+  el_anchor_link(
+    "Anchor API",
+    "#api",
+    el_anchor_link("Anchor Attributes", "#anchor-attributes"),
+    el_anchor_link("Anchor Events", "#anchor-events")
   )
 )
 ```
@@ -42,11 +40,9 @@ el_anchor(
   "toc_h",
   offset = 70,
   direction = "horizontal",
-  links = list(
-    el_anchor_link("Basic Usage", "#basic-usage"),
-    el_anchor_link("Horizontal Mode", "#horizontal-mode"),
-    el_anchor_link("Scroll Container", "#scroll-container")
-  )
+  el_anchor_link("Basic Usage", "#basic-usage"),
+  el_anchor_link("Horizontal Mode", "#horizontal-mode"),
+  el_anchor_link("Scroll Container", "#scroll-container")
 )
 ```
 
@@ -81,11 +77,9 @@ el_row(
     el_anchor(
       "toc_s",
       container = "#anchor-scroller",
-      links = list(
-        el_anchor_link("part1", "#part1"),
-        el_anchor_link("part2", "#part2"),
-        el_anchor_link("part3", "#part3")
-      )
+      el_anchor_link("part1", "#part1"),
+      el_anchor_link("part2", "#part2"),
+      el_anchor_link("part3", "#part3")
     )
   )
 )
@@ -108,11 +102,9 @@ The current link is `input$<id>`, as the page scrolls.
 el_anchor(
   "toc_change",
   offset = 70,
-  links = list(
-    el_anchor_link("Basic Usage", "#basic-usage"),
-    el_anchor_link("Horizontal Mode", "#horizontal-mode"),
-    el_anchor_link("Scroll Container", "#scroll-container")
-  )
+  el_anchor_link("Basic Usage", "#basic-usage"),
+  el_anchor_link("Horizontal Mode", "#horizontal-mode"),
+  el_anchor_link("Scroll Container", "#scroll-container")
 )
 ```
 
@@ -126,11 +118,9 @@ el_anchor(
   "toc_u",
   type = "underline",
   offset = 70,
-  links = list(
-    el_anchor_link("Basic Usage", "#basic-usage"),
-    el_anchor_link("Horizontal Mode", "#horizontal-mode"),
-    el_anchor_link("Scroll Container", "#scroll-container")
-  )
+  el_anchor_link("Basic Usage", "#basic-usage"),
+  el_anchor_link("Horizontal Mode", "#horizontal-mode"),
+  el_anchor_link("Scroll Container", "#scroll-container")
 )
 ```
 
@@ -146,11 +136,9 @@ el_affix(
     "toc_a",
     offset = 70,
     width = "300px",
-    links = list(
-      el_anchor_link("Basic Usage", "#basic-usage"),
-      el_anchor_link("Horizontal Mode", "#horizontal-mode"),
-      el_anchor_link("Scroll Container", "#scroll-container")
-    )
+    el_anchor_link("Basic Usage", "#basic-usage"),
+    el_anchor_link("Horizontal Mode", "#horizontal-mode"),
+    el_anchor_link("Scroll Container", "#scroll-container")
   )
 )
 ```

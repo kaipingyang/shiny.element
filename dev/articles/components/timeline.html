@@ -201,11 +201,9 @@ difference with Steps.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/el_timeline.html">el_timeline</a></span><span class="op">(</span></span>
 <span>  <span class="st">"tl"</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Event start"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-15"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Approved"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-13"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Success"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-11"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Event start"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-15"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Approved"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-13"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Success"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-11"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="basic-tl" data-shiny-vue style="display: contents">
@@ -243,11 +241,9 @@ sides; it follows the radio buttons in the browser, [v_bind()].</p>
 <span>  <span class="fu"><a href="../../reference/el_timeline.html">el_timeline</a></span><span class="op">(</span></span>
 <span>    <span class="st">"tl_mode"</span>,</span>
 <span>    mode <span class="op">=</span> <span class="fu"><a href="../../reference/v_bind.html">v_bind</a></span><span class="op">(</span><span class="st">"$inputs.tl_mode_pick"</span><span class="op">)</span>,</span>
-<span>    items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Event start"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-15"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Approved"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-13"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Success"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-11"</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
+<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Event start"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-15"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Approved"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-13"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Success"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-11"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
@@ -276,32 +272,30 @@ sides; it follows the radio buttons in the browser, [v_bind()].</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/el_timeline.html">el_timeline</a></span><span class="op">(</span></span>
 <span>  <span class="st">"nodes"</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Custom icon"</span>,</span>
-<span>      timestamp <span class="op">=</span> <span class="st">"2018-04-12 20:46"</span>,</span>
-<span>      size <span class="op">=</span> <span class="st">"large"</span>,</span>
-<span>      type <span class="op">=</span> <span class="st">"primary"</span>,</span>
-<span>      icon <span class="op">=</span> <span class="st">"MoreFilled"</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Custom color"</span>,</span>
-<span>      timestamp <span class="op">=</span> <span class="st">"2018-04-03 20:46"</span>,</span>
-<span>      color <span class="op">=</span> <span class="st">"#0bbd87"</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Custom size"</span>,</span>
-<span>      timestamp <span class="op">=</span> <span class="st">"2018-04-03 20:46"</span>,</span>
-<span>      size <span class="op">=</span> <span class="st">"large"</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Custom hollow"</span>,</span>
-<span>      timestamp <span class="op">=</span> <span class="st">"2018-04-03 20:46"</span>,</span>
-<span>      type <span class="op">=</span> <span class="st">"primary"</span>,</span>
-<span>      hollow <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Default node"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-03 20:46"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Custom icon"</span>,</span>
+<span>    timestamp <span class="op">=</span> <span class="st">"2018-04-12 20:46"</span>,</span>
+<span>    size <span class="op">=</span> <span class="st">"large"</span>,</span>
+<span>    type <span class="op">=</span> <span class="st">"primary"</span>,</span>
+<span>    icon <span class="op">=</span> <span class="st">"MoreFilled"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Custom color"</span>,</span>
+<span>    timestamp <span class="op">=</span> <span class="st">"2018-04-03 20:46"</span>,</span>
+<span>    color <span class="op">=</span> <span class="st">"#0bbd87"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Custom size"</span>,</span>
+<span>    timestamp <span class="op">=</span> <span class="st">"2018-04-03 20:46"</span>,</span>
+<span>    size <span class="op">=</span> <span class="st">"large"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Custom hollow"</span>,</span>
+<span>    timestamp <span class="op">=</span> <span class="st">"2018-04-03 20:46"</span>,</span>
+<span>    type <span class="op">=</span> <span class="st">"primary"</span>,</span>
+<span>    hollow <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Default node"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-03 20:46"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="custom-node-nodes" data-shiny-vue style="display: contents">
@@ -321,31 +315,29 @@ high.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/el_timeline.html">el_timeline</a></span><span class="op">(</span></span>
 <span>  <span class="st">"stamps"</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="../../reference/el_card.html">el_card</a></span><span class="op">(</span></span>
-<span>        <span class="va">tags</span><span class="op">$</span><span class="fu">h4</span><span class="op">(</span><span class="st">"Update Github template"</span><span class="op">)</span>,</span>
-<span>        <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span><span class="st">"Tom committed 2018/4/12 20:46"</span><span class="op">)</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      timestamp <span class="op">=</span> <span class="st">"2018/4/12"</span>,</span>
-<span>      placement <span class="op">=</span> <span class="st">"top"</span></span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="../../reference/el_card.html">el_card</a></span><span class="op">(</span></span>
+<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">h4</span><span class="op">(</span><span class="st">"Update Github template"</span><span class="op">)</span>,</span>
+<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span><span class="st">"Tom committed 2018/4/12 20:46"</span><span class="op">)</span></span>
 <span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="../../reference/el_card.html">el_card</a></span><span class="op">(</span></span>
-<span>        <span class="va">tags</span><span class="op">$</span><span class="fu">h4</span><span class="op">(</span><span class="st">"Update Github template"</span><span class="op">)</span>,</span>
-<span>        <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span><span class="st">"Tom committed 2018/4/3 20:46"</span><span class="op">)</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      timestamp <span class="op">=</span> <span class="st">"2018/4/3"</span>,</span>
-<span>      placement <span class="op">=</span> <span class="st">"top"</span></span>
+<span>    timestamp <span class="op">=</span> <span class="st">"2018/4/12"</span>,</span>
+<span>    placement <span class="op">=</span> <span class="st">"top"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="../../reference/el_card.html">el_card</a></span><span class="op">(</span></span>
+<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">h4</span><span class="op">(</span><span class="st">"Update Github template"</span><span class="op">)</span>,</span>
+<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span><span class="st">"Tom committed 2018/4/3 20:46"</span><span class="op">)</span></span>
 <span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="../../reference/el_card.html">el_card</a></span><span class="op">(</span></span>
-<span>        <span class="va">tags</span><span class="op">$</span><span class="fu">h4</span><span class="op">(</span><span class="st">"Update Github template"</span><span class="op">)</span>,</span>
-<span>        <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span><span class="st">"Tom committed 2018/4/2 20:46"</span><span class="op">)</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      timestamp <span class="op">=</span> <span class="st">"2018/4/2"</span>,</span>
-<span>      placement <span class="op">=</span> <span class="st">"top"</span></span>
-<span>    <span class="op">)</span></span>
+<span>    timestamp <span class="op">=</span> <span class="st">"2018/4/3"</span>,</span>
+<span>    placement <span class="op">=</span> <span class="st">"top"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="../../reference/el_card.html">el_card</a></span><span class="op">(</span></span>
+<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">h4</span><span class="op">(</span><span class="st">"Update Github template"</span><span class="op">)</span>,</span>
+<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span><span class="st">"Tom committed 2018/4/2 20:46"</span><span class="op">)</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    timestamp <span class="op">=</span> <span class="st">"2018/4/2"</span>,</span>
+<span>    placement <span class="op">=</span> <span class="st">"top"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
@@ -391,32 +383,30 @@ high.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/el_timeline.html">el_timeline</a></span><span class="op">(</span></span>
 <span>  <span class="st">"centred"</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="../../reference/el_card.html">el_card</a></span><span class="op">(</span></span>
-<span>        <span class="va">tags</span><span class="op">$</span><span class="fu">h4</span><span class="op">(</span><span class="st">"Update Github template"</span><span class="op">)</span>,</span>
-<span>        <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span><span class="st">"Tom committed 2018/4/12 20:46"</span><span class="op">)</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      timestamp <span class="op">=</span> <span class="st">"2018/4/12"</span>,</span>
-<span>      placement <span class="op">=</span> <span class="st">"top"</span>,</span>
-<span>      center <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="../../reference/el_card.html">el_card</a></span><span class="op">(</span></span>
+<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">h4</span><span class="op">(</span><span class="st">"Update Github template"</span><span class="op">)</span>,</span>
+<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span><span class="st">"Tom committed 2018/4/12 20:46"</span><span class="op">)</span></span>
 <span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="../../reference/el_card.html">el_card</a></span><span class="op">(</span></span>
-<span>        <span class="va">tags</span><span class="op">$</span><span class="fu">h4</span><span class="op">(</span><span class="st">"Update Github template"</span><span class="op">)</span>,</span>
-<span>        <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span><span class="st">"Tom committed 2018/4/3 20:46"</span><span class="op">)</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      timestamp <span class="op">=</span> <span class="st">"2018/4/3"</span>,</span>
-<span>      placement <span class="op">=</span> <span class="st">"top"</span></span>
+<span>    timestamp <span class="op">=</span> <span class="st">"2018/4/12"</span>,</span>
+<span>    placement <span class="op">=</span> <span class="st">"top"</span>,</span>
+<span>    center <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="../../reference/el_card.html">el_card</a></span><span class="op">(</span></span>
+<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">h4</span><span class="op">(</span><span class="st">"Update Github template"</span><span class="op">)</span>,</span>
+<span>      <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span><span class="st">"Tom committed 2018/4/3 20:46"</span><span class="op">)</span></span>
 <span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
-<span>      <span class="st">"Event start"</span>,</span>
-<span>      timestamp <span class="op">=</span> <span class="st">"2018/4/2"</span>,</span>
-<span>      placement <span class="op">=</span> <span class="st">"top"</span>,</span>
-<span>      center <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Event end"</span>, timestamp <span class="op">=</span> <span class="st">"2018/4/2"</span>, placement <span class="op">=</span> <span class="st">"top"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>    timestamp <span class="op">=</span> <span class="st">"2018/4/3"</span>,</span>
+<span>    placement <span class="op">=</span> <span class="st">"top"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Event start"</span>,</span>
+<span>    timestamp <span class="op">=</span> <span class="st">"2018/4/2"</span>,</span>
+<span>    placement <span class="op">=</span> <span class="st">"top"</span>,</span>
+<span>    center <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Event end"</span>, timestamp <span class="op">=</span> <span class="st">"2018/4/2"</span>, placement <span class="op">=</span> <span class="st">"top"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="center-centred" data-shiny-vue style="display: contents">
@@ -461,11 +451,9 @@ radios, whose values are <code>FALSE</code> and <code>TRUE</code>.</p>
 <span><span class="fu"><a href="../../reference/el_timeline.html">el_timeline</a></span><span class="op">(</span></span>
 <span>  <span class="st">"tl"</span>,</span>
 <span>  reverse <span class="op">=</span> <span class="fu"><a href="../../reference/v_bind.html">v_bind</a></span><span class="op">(</span><span class="st">"$inputs.order"</span><span class="op">)</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Event start"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-15"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Approved"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-13"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Success"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-11"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Event start"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-15"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Approved"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-13"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_timeline_item.html">el_timeline_item</a></span><span class="op">(</span><span class="st">"Success"</span>, timestamp <span class="op">=</span> <span class="st">"2018-04-11"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="reverse-order" data-shiny-vue style="display: contents">

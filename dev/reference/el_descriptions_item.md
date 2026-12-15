@@ -1,6 +1,7 @@
 # A field of [`el_descriptions()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_descriptions.md)
 
-Element Plus's `el-descriptions-item`, for `el_descriptions(items =)`.
+Element Plus's `el-descriptions-item`, for
+[`el_descriptions()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_descriptions.md).
 
 ## Usage
 
@@ -70,7 +71,8 @@ el_descriptions_item(
 
 ## Value
 
-A field, for `el_descriptions(items =)`.
+A field, for
+[`el_descriptions()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_descriptions.md).
 
 ## Binding
 
@@ -101,10 +103,8 @@ Other items:
 ``` r
 el_descriptions(
   "d",
-  items = list(
-    el_descriptions_item("Username", "kooriookami"),
-    el_descriptions_item("Address", "No.1188, Wuzhong Avenue", span = 2)
-  )
+  el_descriptions_item("Username", "kooriookami"),
+  el_descriptions_item("Address", "No.1188, Wuzhong Avenue", span = 2)
 )
 #> <div id="d" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="d_container" style="display: contents">

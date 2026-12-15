@@ -105,8 +105,8 @@ el_button_group(
   el_button("prev", "Previous", icon = "ArrowLeft", type = "primary"),
   el_button("next", "Next", type = "primary")
 )
-#> <div id="el_button_group_d0c98db0-59ab-4c2c-8207-f581b25fe6b6" data-shiny-vue style="display: contents">
-#>   <script type="text/x-template" data-shiny-vue-template><div id="el_button_group_d0c98db0-59ab-4c2c-8207-f581b25fe6b6_container" style="display: contents">
+#> <div id="el_button_group_ae0a2ecf-9a7b-4d61-8677-1a1d106ca4c4" data-shiny-vue style="display: contents">
+#>   <script type="text/x-template" data-shiny-vue-template><div id="el_button_group_ae0a2ecf-9a7b-4d61-8677-1a1d106ca4c4_container" style="display: contents">
 #>   <el-button-group v-bind="$optional(&#39;button-group&#39;)">
 #>     <shiny-vue-host of="prev"></shiny-vue-host>
 #>     <shiny-vue-host of="next"></shiny-vue-host>

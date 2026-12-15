@@ -208,7 +208,7 @@ the triggering element without having to click it.</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>command <span class="op">=</span> <span class="st">"d"</span>, label <span class="op">=</span> <span class="st">"Action 4"</span>, disabled <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>command <span class="op">=</span> <span class="st">"e"</span>, label <span class="op">=</span> <span class="st">"Action 5"</span>, divided <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu"><a href="../../reference/el_dropdown.html">el_dropdown</a></span><span class="op">(</span><span class="st">"dd"</span>, trigger_label <span class="op">=</span> <span class="st">"Dropdown List"</span>, items <span class="op">=</span> <span class="va">items</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../../reference/el_dropdown.html">el_dropdown</a></span><span class="op">(</span><span class="st">"dd"</span>, trigger_label <span class="op">=</span> <span class="st">"Dropdown List"</span>, <span class="va">items</span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="basic-usage-dd" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><div id="basic-usage-dd_container" style="display: contents">
@@ -257,7 +257,7 @@ different locations.</p>
 <span>    <span class="fu"><a href="../../reference/el_dropdown.html">el_dropdown</a></span><span class="op">(</span></span>
 <span>      <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"dd_"</span>, <span class="va">label</span><span class="op">)</span>,</span>
 <span>      placement <span class="op">=</span> <span class="va">placements</span><span class="op">[[</span><span class="va">label</span><span class="op">]</span><span class="op">]</span>,</span>
-<span>      items <span class="op">=</span> <span class="va">items</span>,</span>
+<span>      <span class="va">items</span>,</span>
 <span>      trigger_label <span class="op">=</span> <span class="fu"><a href="../../reference/el_button.html">el_button</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">label</span><span class="op">)</span></span>
 <span>    <span class="op">)</span></span>
 <span>  <span class="op">}</span><span class="op">)</span></span>
@@ -267,7 +267,7 @@ different locations.</p>
     <div id="placements-dd_topStart" data-shiny-vue style="display: contents">
       <script type="text/x-template" data-shiny-vue-template><div id="placements-dd_topStart_container" style="display: contents">
   <el-dropdown v-bind="$optional(&#39;dropdown&#39;)" :trigger="trigger" :hide-on-click="hideOnClick" :placement="placement" :split-button="splitButton" @command="handleCommand" @click="svEmitClick">
-    <shiny-vue-host of="placements-el_button_50f2e560-d384-429d-bccd-5ba934e0a525"></shiny-vue-host>
+    <shiny-vue-host of="placements-el_button_23fe69f5-ad9b-4e92-8054-81b940b4ac27"></shiny-vue-host>
     <template v-slot:dropdown>
       <el-dropdown-menu>
         <el-dropdown-item :command="&quot;1&quot;">The Action 1st</el-dropdown-item>
@@ -277,8 +277,8 @@ different locations.</p>
     </template>
   </el-dropdown>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"trigger":"hover","hideOnClick":true,"placement":"top-start","splitButton":false,"count":0,"disabled":null,"type":null,"size":null,"showTimeout":null,"hideTimeout":null,"tabindex":null,"appendTo":null,"buttonProps":null,"effect":null,"maxHeight":null,"persistent":null,"popperClass":null,"popperOptions":null,"popperStyle":null,"role":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null},"methods":{"svEmitClick":"function() { window.shinyVue.emit('placements-dd_topStart', 'click', arguments); }","handleCommand":"function(cmd) { this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('placements-dd_topStart', cmd, {priority: 'event'}); window.Shiny && Shiny.setInputValue && Shiny.setInputValue('placements-dd_topStart_count', this.count); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dropdown":{"disabled":"disabled","type":"type","size":"size","show-timeout":"showTimeout","hide-timeout":"hideTimeout","tabindex":"tabindex","append-to":"appendTo","button-props":"buttonProps","effect":"effect","max-height":"maxHeight","persistent":"persistent","popper-class":"popperClass","popper-options":"popperOptions","popper-style":"popperStyle","role":"role","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering"}},"scope":{"inputs":"placements-"},"evals":["options.methods.svEmitClick","options.methods.handleCommand"]}</script><div data-shiny-vue-islands style="display: none">
-        <div id="placements-el_button_50f2e560-d384-429d-bccd-5ba934e0a525" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-          <script type="text/x-template" data-shiny-vue-template><div id="placements-el_button_50f2e560-d384-429d-bccd-5ba934e0a525_container" style="display: contents">
+        <div id="placements-el_button_23fe69f5-ad9b-4e92-8054-81b940b4ac27" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="placements-el_button_23fe69f5-ad9b-4e92-8054-81b940b4ac27_container" style="display: contents">
   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"topStart","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"generated":true,"scope":{"inputs":"placements-"},"evals":["options.methods.handleClick"]}</script><script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
 </div>
@@ -287,7 +287,7 @@ different locations.</p>
     <div id="placements-dd_top" data-shiny-vue style="display: contents">
       <script type="text/x-template" data-shiny-vue-template><div id="placements-dd_top_container" style="display: contents">
   <el-dropdown v-bind="$optional(&#39;dropdown&#39;)" :trigger="trigger" :hide-on-click="hideOnClick" :placement="placement" :split-button="splitButton" @command="handleCommand" @click="svEmitClick">
-    <shiny-vue-host of="placements-el_button_55bac31d-7e34-4a8d-b116-b796930d46ab"></shiny-vue-host>
+    <shiny-vue-host of="placements-el_button_2e66d67e-a83e-47d1-a739-83ed8faadb2d"></shiny-vue-host>
     <template v-slot:dropdown>
       <el-dropdown-menu>
         <el-dropdown-item :command="&quot;1&quot;">The Action 1st</el-dropdown-item>
@@ -297,8 +297,8 @@ different locations.</p>
     </template>
   </el-dropdown>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"trigger":"hover","hideOnClick":true,"placement":"top","splitButton":false,"count":0,"disabled":null,"type":null,"size":null,"showTimeout":null,"hideTimeout":null,"tabindex":null,"appendTo":null,"buttonProps":null,"effect":null,"maxHeight":null,"persistent":null,"popperClass":null,"popperOptions":null,"popperStyle":null,"role":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null},"methods":{"svEmitClick":"function() { window.shinyVue.emit('placements-dd_top', 'click', arguments); }","handleCommand":"function(cmd) { this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('placements-dd_top', cmd, {priority: 'event'}); window.Shiny && Shiny.setInputValue && Shiny.setInputValue('placements-dd_top_count', this.count); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dropdown":{"disabled":"disabled","type":"type","size":"size","show-timeout":"showTimeout","hide-timeout":"hideTimeout","tabindex":"tabindex","append-to":"appendTo","button-props":"buttonProps","effect":"effect","max-height":"maxHeight","persistent":"persistent","popper-class":"popperClass","popper-options":"popperOptions","popper-style":"popperStyle","role":"role","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering"}},"scope":{"inputs":"placements-"},"evals":["options.methods.svEmitClick","options.methods.handleCommand"]}</script><div data-shiny-vue-islands style="display: none">
-        <div id="placements-el_button_55bac31d-7e34-4a8d-b116-b796930d46ab" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-          <script type="text/x-template" data-shiny-vue-template><div id="placements-el_button_55bac31d-7e34-4a8d-b116-b796930d46ab_container" style="display: contents">
+        <div id="placements-el_button_2e66d67e-a83e-47d1-a739-83ed8faadb2d" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="placements-el_button_2e66d67e-a83e-47d1-a739-83ed8faadb2d_container" style="display: contents">
   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"top","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"generated":true,"scope":{"inputs":"placements-"},"evals":["options.methods.handleClick"]}</script><script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
 </div>
@@ -307,7 +307,7 @@ different locations.</p>
     <div id="placements-dd_topEnd" data-shiny-vue style="display: contents">
       <script type="text/x-template" data-shiny-vue-template><div id="placements-dd_topEnd_container" style="display: contents">
   <el-dropdown v-bind="$optional(&#39;dropdown&#39;)" :trigger="trigger" :hide-on-click="hideOnClick" :placement="placement" :split-button="splitButton" @command="handleCommand" @click="svEmitClick">
-    <shiny-vue-host of="placements-el_button_8c3caa9c-364c-4db9-b487-31359cba030d"></shiny-vue-host>
+    <shiny-vue-host of="placements-el_button_fd08dc49-cbe6-4259-9821-6e3263386b82"></shiny-vue-host>
     <template v-slot:dropdown>
       <el-dropdown-menu>
         <el-dropdown-item :command="&quot;1&quot;">The Action 1st</el-dropdown-item>
@@ -317,8 +317,8 @@ different locations.</p>
     </template>
   </el-dropdown>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"trigger":"hover","hideOnClick":true,"placement":"top-end","splitButton":false,"count":0,"disabled":null,"type":null,"size":null,"showTimeout":null,"hideTimeout":null,"tabindex":null,"appendTo":null,"buttonProps":null,"effect":null,"maxHeight":null,"persistent":null,"popperClass":null,"popperOptions":null,"popperStyle":null,"role":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null},"methods":{"svEmitClick":"function() { window.shinyVue.emit('placements-dd_topEnd', 'click', arguments); }","handleCommand":"function(cmd) { this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('placements-dd_topEnd', cmd, {priority: 'event'}); window.Shiny && Shiny.setInputValue && Shiny.setInputValue('placements-dd_topEnd_count', this.count); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dropdown":{"disabled":"disabled","type":"type","size":"size","show-timeout":"showTimeout","hide-timeout":"hideTimeout","tabindex":"tabindex","append-to":"appendTo","button-props":"buttonProps","effect":"effect","max-height":"maxHeight","persistent":"persistent","popper-class":"popperClass","popper-options":"popperOptions","popper-style":"popperStyle","role":"role","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering"}},"scope":{"inputs":"placements-"},"evals":["options.methods.svEmitClick","options.methods.handleCommand"]}</script><div data-shiny-vue-islands style="display: none">
-        <div id="placements-el_button_8c3caa9c-364c-4db9-b487-31359cba030d" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-          <script type="text/x-template" data-shiny-vue-template><div id="placements-el_button_8c3caa9c-364c-4db9-b487-31359cba030d_container" style="display: contents">
+        <div id="placements-el_button_fd08dc49-cbe6-4259-9821-6e3263386b82" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="placements-el_button_fd08dc49-cbe6-4259-9821-6e3263386b82_container" style="display: contents">
   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"topEnd","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"generated":true,"scope":{"inputs":"placements-"},"evals":["options.methods.handleClick"]}</script><script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
 </div>
@@ -327,7 +327,7 @@ different locations.</p>
     <div id="placements-dd_bottomStart" data-shiny-vue style="display: contents">
       <script type="text/x-template" data-shiny-vue-template><div id="placements-dd_bottomStart_container" style="display: contents">
   <el-dropdown v-bind="$optional(&#39;dropdown&#39;)" :trigger="trigger" :hide-on-click="hideOnClick" :placement="placement" :split-button="splitButton" @command="handleCommand" @click="svEmitClick">
-    <shiny-vue-host of="placements-el_button_753feff2-67f3-432c-8895-c488d43934d2"></shiny-vue-host>
+    <shiny-vue-host of="placements-el_button_d5d72b39-4f03-4aa3-b425-cd1f61ef15e0"></shiny-vue-host>
     <template v-slot:dropdown>
       <el-dropdown-menu>
         <el-dropdown-item :command="&quot;1&quot;">The Action 1st</el-dropdown-item>
@@ -337,8 +337,8 @@ different locations.</p>
     </template>
   </el-dropdown>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"trigger":"hover","hideOnClick":true,"placement":"bottom-start","splitButton":false,"count":0,"disabled":null,"type":null,"size":null,"showTimeout":null,"hideTimeout":null,"tabindex":null,"appendTo":null,"buttonProps":null,"effect":null,"maxHeight":null,"persistent":null,"popperClass":null,"popperOptions":null,"popperStyle":null,"role":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null},"methods":{"svEmitClick":"function() { window.shinyVue.emit('placements-dd_bottomStart', 'click', arguments); }","handleCommand":"function(cmd) { this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('placements-dd_bottomStart', cmd, {priority: 'event'}); window.Shiny && Shiny.setInputValue && Shiny.setInputValue('placements-dd_bottomStart_count', this.count); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dropdown":{"disabled":"disabled","type":"type","size":"size","show-timeout":"showTimeout","hide-timeout":"hideTimeout","tabindex":"tabindex","append-to":"appendTo","button-props":"buttonProps","effect":"effect","max-height":"maxHeight","persistent":"persistent","popper-class":"popperClass","popper-options":"popperOptions","popper-style":"popperStyle","role":"role","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering"}},"scope":{"inputs":"placements-"},"evals":["options.methods.svEmitClick","options.methods.handleCommand"]}</script><div data-shiny-vue-islands style="display: none">
-        <div id="placements-el_button_753feff2-67f3-432c-8895-c488d43934d2" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-          <script type="text/x-template" data-shiny-vue-template><div id="placements-el_button_753feff2-67f3-432c-8895-c488d43934d2_container" style="display: contents">
+        <div id="placements-el_button_d5d72b39-4f03-4aa3-b425-cd1f61ef15e0" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="placements-el_button_d5d72b39-4f03-4aa3-b425-cd1f61ef15e0_container" style="display: contents">
   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"bottomStart","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"generated":true,"scope":{"inputs":"placements-"},"evals":["options.methods.handleClick"]}</script><script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
 </div>
@@ -347,7 +347,7 @@ different locations.</p>
     <div id="placements-dd_bottom" data-shiny-vue style="display: contents">
       <script type="text/x-template" data-shiny-vue-template><div id="placements-dd_bottom_container" style="display: contents">
   <el-dropdown v-bind="$optional(&#39;dropdown&#39;)" :trigger="trigger" :hide-on-click="hideOnClick" :placement="placement" :split-button="splitButton" @command="handleCommand" @click="svEmitClick">
-    <shiny-vue-host of="placements-el_button_36301e7f-2ba0-4080-9d19-fe12e69a5496"></shiny-vue-host>
+    <shiny-vue-host of="placements-el_button_4f988b86-3866-4101-a8e1-df06c91b8a43"></shiny-vue-host>
     <template v-slot:dropdown>
       <el-dropdown-menu>
         <el-dropdown-item :command="&quot;1&quot;">The Action 1st</el-dropdown-item>
@@ -357,8 +357,8 @@ different locations.</p>
     </template>
   </el-dropdown>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"trigger":"hover","hideOnClick":true,"placement":"bottom","splitButton":false,"count":0,"disabled":null,"type":null,"size":null,"showTimeout":null,"hideTimeout":null,"tabindex":null,"appendTo":null,"buttonProps":null,"effect":null,"maxHeight":null,"persistent":null,"popperClass":null,"popperOptions":null,"popperStyle":null,"role":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null},"methods":{"svEmitClick":"function() { window.shinyVue.emit('placements-dd_bottom', 'click', arguments); }","handleCommand":"function(cmd) { this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('placements-dd_bottom', cmd, {priority: 'event'}); window.Shiny && Shiny.setInputValue && Shiny.setInputValue('placements-dd_bottom_count', this.count); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dropdown":{"disabled":"disabled","type":"type","size":"size","show-timeout":"showTimeout","hide-timeout":"hideTimeout","tabindex":"tabindex","append-to":"appendTo","button-props":"buttonProps","effect":"effect","max-height":"maxHeight","persistent":"persistent","popper-class":"popperClass","popper-options":"popperOptions","popper-style":"popperStyle","role":"role","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering"}},"scope":{"inputs":"placements-"},"evals":["options.methods.svEmitClick","options.methods.handleCommand"]}</script><div data-shiny-vue-islands style="display: none">
-        <div id="placements-el_button_36301e7f-2ba0-4080-9d19-fe12e69a5496" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-          <script type="text/x-template" data-shiny-vue-template><div id="placements-el_button_36301e7f-2ba0-4080-9d19-fe12e69a5496_container" style="display: contents">
+        <div id="placements-el_button_4f988b86-3866-4101-a8e1-df06c91b8a43" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="placements-el_button_4f988b86-3866-4101-a8e1-df06c91b8a43_container" style="display: contents">
   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"bottom","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"generated":true,"scope":{"inputs":"placements-"},"evals":["options.methods.handleClick"]}</script><script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
 </div>
@@ -367,7 +367,7 @@ different locations.</p>
     <div id="placements-dd_bottomEnd" data-shiny-vue style="display: contents">
       <script type="text/x-template" data-shiny-vue-template><div id="placements-dd_bottomEnd_container" style="display: contents">
   <el-dropdown v-bind="$optional(&#39;dropdown&#39;)" :trigger="trigger" :hide-on-click="hideOnClick" :placement="placement" :split-button="splitButton" @command="handleCommand" @click="svEmitClick">
-    <shiny-vue-host of="placements-el_button_94ebdc8b-d345-41c0-b13a-66ae8e411621"></shiny-vue-host>
+    <shiny-vue-host of="placements-el_button_4d575910-d25a-4f49-a00a-2823bea5dc86"></shiny-vue-host>
     <template v-slot:dropdown>
       <el-dropdown-menu>
         <el-dropdown-item :command="&quot;1&quot;">The Action 1st</el-dropdown-item>
@@ -377,8 +377,8 @@ different locations.</p>
     </template>
   </el-dropdown>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"trigger":"hover","hideOnClick":true,"placement":"bottom-end","splitButton":false,"count":0,"disabled":null,"type":null,"size":null,"showTimeout":null,"hideTimeout":null,"tabindex":null,"appendTo":null,"buttonProps":null,"effect":null,"maxHeight":null,"persistent":null,"popperClass":null,"popperOptions":null,"popperStyle":null,"role":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null},"methods":{"svEmitClick":"function() { window.shinyVue.emit('placements-dd_bottomEnd', 'click', arguments); }","handleCommand":"function(cmd) { this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('placements-dd_bottomEnd', cmd, {priority: 'event'}); window.Shiny && Shiny.setInputValue && Shiny.setInputValue('placements-dd_bottomEnd_count', this.count); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dropdown":{"disabled":"disabled","type":"type","size":"size","show-timeout":"showTimeout","hide-timeout":"hideTimeout","tabindex":"tabindex","append-to":"appendTo","button-props":"buttonProps","effect":"effect","max-height":"maxHeight","persistent":"persistent","popper-class":"popperClass","popper-options":"popperOptions","popper-style":"popperStyle","role":"role","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering"}},"scope":{"inputs":"placements-"},"evals":["options.methods.svEmitClick","options.methods.handleCommand"]}</script><div data-shiny-vue-islands style="display: none">
-        <div id="placements-el_button_94ebdc8b-d345-41c0-b13a-66ae8e411621" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-          <script type="text/x-template" data-shiny-vue-template><div id="placements-el_button_94ebdc8b-d345-41c0-b13a-66ae8e411621_container" style="display: contents">
+        <div id="placements-el_button_4d575910-d25a-4f49-a00a-2823bea5dc86" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="placements-el_button_4d575910-d25a-4f49-a00a-2823bea5dc86_container" style="display: contents">
   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"bottomEnd","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"generated":true,"scope":{"inputs":"placements-"},"evals":["options.methods.handleClick"]}</script><script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
 </div>
@@ -412,7 +412,7 @@ its own: its clicks are <code>input$dd_split_click</code>.</p>
 <span>  style <span class="op">=</span> <span class="st">"display: flex; flex-wrap: wrap; align-items: center; gap: 16px"</span>,</span>
 <span>  <span class="fu"><a href="../../reference/el_dropdown.html">el_dropdown</a></span><span class="op">(</span></span>
 <span>    <span class="st">"dd_btn"</span>,</span>
-<span>    items <span class="op">=</span> <span class="fu">items</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    <span class="fu">items</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>    trigger_label <span class="op">=</span> <span class="fu"><a href="../../reference/el_button.html">el_button</a></span><span class="op">(</span></span>
 <span>      label <span class="op">=</span> <span class="fu"><a href="https://rstudio.github.io/htmltools/reference/tagList.html" class="external-link">tagList</a></span><span class="op">(</span></span>
 <span>        <span class="st">"Dropdown List"</span>,</span>
@@ -423,7 +423,7 @@ its own: its clicks are <code>input$dd_split_click</code>.</p>
 <span>  <span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="../../reference/el_dropdown.html">el_dropdown</a></span><span class="op">(</span></span>
 <span>    <span class="st">"dd_split"</span>,</span>
-<span>    items <span class="op">=</span> <span class="fu">items</span><span class="op">(</span>divided <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>    <span class="fu">items</span><span class="op">(</span>divided <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>    split_button <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    type <span class="op">=</span> <span class="st">"primary"</span>,</span>
 <span>    trigger_label <span class="op">=</span> <span class="st">"Dropdown List"</span></span>
@@ -434,7 +434,7 @@ its own: its clicks are <code>input$dd_split_click</code>.</p>
     <div id="triggering-element-dd_btn" data-shiny-vue style="display: contents">
       <script type="text/x-template" data-shiny-vue-template><div id="triggering-element-dd_btn_container" style="display: contents">
   <el-dropdown v-bind="$optional(&#39;dropdown&#39;)" :trigger="trigger" :hide-on-click="hideOnClick" :placement="placement" :split-button="splitButton" @command="handleCommand" @click="svEmitClick">
-    <shiny-vue-host of="triggering-element-el_button_ec5d1856-4b13-4660-b58d-5081c39b9d87"></shiny-vue-host>
+    <shiny-vue-host of="triggering-element-el_button_4414044b-bb22-4e5b-b721-8feb55a8d1b0"></shiny-vue-host>
     <template v-slot:dropdown>
       <el-dropdown-menu>
         <el-dropdown-item :command="&quot;a1&quot;">Action 1</el-dropdown-item>
@@ -446,8 +446,8 @@ its own: its clicks are <code>input$dd_split_click</code>.</p>
     </template>
   </el-dropdown>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"trigger":"hover","hideOnClick":true,"placement":"bottom-end","splitButton":false,"count":0,"disabled":null,"type":null,"size":null,"showTimeout":null,"hideTimeout":null,"tabindex":null,"appendTo":null,"buttonProps":null,"effect":null,"maxHeight":null,"persistent":null,"popperClass":null,"popperOptions":null,"popperStyle":null,"role":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null},"methods":{"svEmitClick":"function() { window.shinyVue.emit('triggering-element-dd_btn', 'click', arguments); }","handleCommand":"function(cmd) { this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('triggering-element-dd_btn', cmd, {priority: 'event'}); window.Shiny && Shiny.setInputValue && Shiny.setInputValue('triggering-element-dd_btn_count', this.count); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dropdown":{"disabled":"disabled","type":"type","size":"size","show-timeout":"showTimeout","hide-timeout":"hideTimeout","tabindex":"tabindex","append-to":"appendTo","button-props":"buttonProps","effect":"effect","max-height":"maxHeight","persistent":"persistent","popper-class":"popperClass","popper-options":"popperOptions","popper-style":"popperStyle","role":"role","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering"}},"scope":{"inputs":"triggering-element-"},"evals":["options.methods.svEmitClick","options.methods.handleCommand"]}</script><div data-shiny-vue-islands style="display: none">
-        <div id="triggering-element-el_button_ec5d1856-4b13-4660-b58d-5081c39b9d87" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-          <script type="text/x-template" data-shiny-vue-template><div id="triggering-element-el_button_ec5d1856-4b13-4660-b58d-5081c39b9d87_container" style="display: contents">
+        <div id="triggering-element-el_button_4414044b-bb22-4e5b-b721-8feb55a8d1b0" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="triggering-element-el_button_4414044b-bb22-4e5b-b721-8feb55a8d1b0_container" style="display: contents">
   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">
     Dropdown List
     <i class="el-icon el-icon--right" data-el-icon="ArrowDown" aria-hidden="true" role="img"></i>
@@ -498,7 +498,7 @@ its own: its clicks are <code>input$dd_split_click</code>.</p>
 <span>    <span class="va">tags</span><span class="op">$</span><span class="fu">span</span><span class="op">(</span>class <span class="op">=</span> <span class="st">"demonstration"</span>, <span class="va">title</span><span class="op">)</span>,</span>
 <span>    <span class="fu"><a href="../../reference/el_dropdown.html">el_dropdown</a></span><span class="op">(</span></span>
 <span>      <span class="va">id</span>,</span>
-<span>      items <span class="op">=</span> <span class="va">items</span>,</span>
+<span>      <span class="va">items</span>,</span>
 <span>      trigger <span class="op">=</span> <span class="va">trigger</span>,</span>
 <span>      trigger_label <span class="op">=</span> <span class="st">"Dropdown List"</span></span>
 <span>    <span class="op">)</span></span>
@@ -603,11 +603,9 @@ be turned off by setting hide-on-click to false.</p>
 <span>  <span class="st">"dd_keep"</span>,</span>
 <span>  hide_on_click <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  trigger_label <span class="op">=</span> <span class="st">"Dropdown List"</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"Action 1"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"b"</span>, <span class="st">"Action 2"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"c"</span>, <span class="st">"Action 3"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"Action 1"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"b"</span>, <span class="st">"Action 2"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"c"</span>, <span class="st">"Action 3"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="menu-hiding-behavior-dd_keep" data-shiny-vue style="display: contents">
@@ -640,11 +638,9 @@ assigned by each item.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/el_dropdown.html">el_dropdown</a></span><span class="op">(</span></span>
 <span>  <span class="st">"dd_cmd"</span>,</span>
 <span>  trigger_label <span class="op">=</span> <span class="st">"Dropdown List"</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"Action 1"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"b"</span>, <span class="st">"Action 2"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"c"</span>, <span class="st">"Action 3"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"Action 1"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"b"</span>, <span class="st">"Action 2"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"c"</span>, <span class="st">"Action 3"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="command-event-dd_cmd" data-shiny-vue style="display: contents">
@@ -702,13 +698,13 @@ it is <code>call_el(session, id, "handleOpen")</code>.</p>
 <span>    <span class="st">"dd_list1"</span>,</span>
 <span>    trigger <span class="op">=</span> <span class="st">"contextmenu"</span>,</span>
 <span>    trigger_label <span class="op">=</span> <span class="va">tags</span><span class="op">$</span><span class="fu">span</span><span class="op">(</span>class <span class="op">=</span> <span class="st">"el-dropdown-link"</span>, <span class="st">"Dropdown List1"</span><span class="op">)</span>,</span>
-<span>    items <span class="op">=</span> <span class="va">items</span></span>
+<span>    <span class="va">items</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="../../reference/el_dropdown.html">el_dropdown</a></span><span class="op">(</span></span>
 <span>    <span class="st">"dd_list2"</span>,</span>
 <span>    trigger <span class="op">=</span> <span class="st">"contextmenu"</span>,</span>
 <span>    trigger_label <span class="op">=</span> <span class="va">tags</span><span class="op">$</span><span class="fu">span</span><span class="op">(</span>class <span class="op">=</span> <span class="st">"el-dropdown-link"</span>, <span class="st">"Dropdown List2"</span><span class="op">)</span>,</span>
-<span>    items <span class="op">=</span> <span class="va">items</span>,</span>
+<span>    <span class="va">items</span>,</span>
 <span>    on <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>      visible_change <span class="op">=</span> <span class="fu"><a href="../../reference/v_on.html">v_on</a></span><span class="op">(</span></span>
 <span>        <span class="st">"$event ? $find('dd_list1').handleClose() : $find('dd_list1').handleOpen()"</span></span>
@@ -784,7 +780,7 @@ sizes for you to choose among different scenarios.</p>
 <span>      split_button <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>      type <span class="op">=</span> <span class="st">"primary"</span>,</span>
 <span>      trigger_label <span class="op">=</span> <span class="va">s</span>,</span>
-<span>      items <span class="op">=</span> <span class="va">items</span></span>
+<span>      <span class="va">items</span></span>
 <span>    <span class="op">)</span></span>
 <span>  <span class="op">}</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -859,13 +855,11 @@ corner.</p>
 <span>    trigger <span class="op">=</span> <span class="st">"contextmenu"</span>,</span>
 <span>    placement <span class="op">=</span> <span class="st">"bottom-start"</span>,</span>
 <span>    show_arrow <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>    items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a1"</span>, <span class="st">"Action 1"</span>, icon <span class="op">=</span> <span class="st">"Plus"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a2"</span>, <span class="st">"Action 2"</span>, icon <span class="op">=</span> <span class="st">"CirclePlusFilled"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a3"</span>, <span class="st">"Action 3"</span>, icon <span class="op">=</span> <span class="st">"CirclePlus"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a4"</span>, <span class="st">"Action 4"</span>, icon <span class="op">=</span> <span class="st">"Check"</span><span class="op">)</span>,</span>
-<span>      <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a5"</span>, <span class="st">"Action 5"</span>, icon <span class="op">=</span> <span class="st">"CircleCheck"</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
+<span>    <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a1"</span>, <span class="st">"Action 1"</span>, icon <span class="op">=</span> <span class="st">"Plus"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a2"</span>, <span class="st">"Action 2"</span>, icon <span class="op">=</span> <span class="st">"CirclePlusFilled"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a3"</span>, <span class="st">"Action 3"</span>, icon <span class="op">=</span> <span class="st">"CirclePlus"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a4"</span>, <span class="st">"Action 4"</span>, icon <span class="op">=</span> <span class="st">"Check"</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../../reference/el_dropdown_item.html">el_dropdown_item</a></span><span class="op">(</span><span class="st">"a5"</span>, <span class="st">"Action 5"</span>, icon <span class="op">=</span> <span class="st">"CircleCheck"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">

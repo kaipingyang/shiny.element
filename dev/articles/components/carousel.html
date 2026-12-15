@@ -213,9 +213,9 @@ clicked.</p>
 <span>    class <span class="op">=</span> <span class="st">"demonstration"</span>,</span>
 <span>    <span class="st">"Switch when indicator is hovered (default)"</span></span>
 <span>  <span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="../../reference/el_carousel.html">el_carousel</a></span><span class="op">(</span><span class="st">"car1"</span>, height <span class="op">=</span> <span class="st">"150px"</span>, items <span class="op">=</span> <span class="fu">slides</span><span class="op">(</span><span class="fl">4</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_carousel.html">el_carousel</a></span><span class="op">(</span><span class="st">"car1"</span>, height <span class="op">=</span> <span class="st">"150px"</span>, <span class="fu">slides</span><span class="op">(</span><span class="fl">4</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  <span class="va">tags</span><span class="op">$</span><span class="fu">span</span><span class="op">(</span>class <span class="op">=</span> <span class="st">"demonstration"</span>, <span class="st">"Switch when indicator is clicked"</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="../../reference/el_carousel.html">el_carousel</a></span><span class="op">(</span><span class="st">"car2"</span>, trigger <span class="op">=</span> <span class="st">"click"</span>, height <span class="op">=</span> <span class="st">"150px"</span>, items <span class="op">=</span> <span class="fu">slides</span><span class="op">(</span><span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_carousel.html">el_carousel</a></span><span class="op">(</span><span class="st">"car2"</span>, trigger <span class="op">=</span> <span class="st">"click"</span>, height <span class="op">=</span> <span class="st">"150px"</span>, <span class="fu">slides</span><span class="op">(</span><span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <span class="demonstration">Switch when indicator is hovered (default)</span>
@@ -279,7 +279,7 @@ engaging experience.</p>
 <span>    <span class="st">"car_mb"</span>,</span>
 <span>    height <span class="op">=</span> <span class="st">"200px"</span>,</span>
 <span>    motion_blur <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>    items <span class="op">=</span> <span class="fu">slides</span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
+<span>    <span class="fu">slides</span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span>class <span class="op">=</span> <span class="st">"demonstration"</span>, <span class="st">"Vertical effect"</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="../../reference/el_carousel.html">el_carousel</a></span><span class="op">(</span></span>
@@ -288,7 +288,7 @@ engaging experience.</p>
 <span>    direction <span class="op">=</span> <span class="st">"vertical"</span>,</span>
 <span>    motion_blur <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    autoplay <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>    items <span class="op">=</span> <span class="fu">slides</span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
+<span>    <span class="fu">slides</span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
@@ -345,7 +345,7 @@ them outside; setting <code>indicator-position</code> to
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/el_carousel.html">el_carousel</a></span><span class="op">(</span></span>
 <span>  <span class="st">"car_ind"</span>,</span>
 <span>  indicator_position <span class="op">=</span> <span class="st">"outside"</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="fu"><a href="../../reference/el_carousel_item.html">el_carousel_item</a></span><span class="op">(</span><span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span>class <span class="op">=</span> <span class="st">"demo-slide"</span>, <span class="va">i</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">}</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -383,7 +383,7 @@ shows/hides the arrows permanently.</p>
 <span>  <span class="st">"car_arrow"</span>,</span>
 <span>  interval <span class="op">=</span> <span class="fl">5000</span>,</span>
 <span>  arrow <span class="op">=</span> <span class="st">"always"</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="fu"><a href="../../reference/el_carousel_item.html">el_carousel_item</a></span><span class="op">(</span><span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span>class <span class="op">=</span> <span class="st">"demo-slide"</span>, <span class="va">i</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">}</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -421,7 +421,7 @@ each slide sets its own, with <code>style</code>.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../../reference/el_carousel.html">el_carousel</a></span><span class="op">(</span></span>
 <span>  <span class="st">"car_auto"</span>,</span>
 <span>  height <span class="op">=</span> <span class="st">"auto"</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">200</span>, <span class="fl">300</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">h</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">200</span>, <span class="fl">300</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">h</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="fu"><a href="../../reference/el_carousel_item.html">el_carousel_item</a></span><span class="op">(</span></span>
 <span>      <span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span></span>
 <span>        class <span class="op">=</span> <span class="st">"demo-slide"</span>,</span>
@@ -465,7 +465,7 @@ switches the carousel in card mode.</p>
 <span>  interval <span class="op">=</span> <span class="fl">4000</span>,</span>
 <span>  type <span class="op">=</span> <span class="st">"card"</span>,</span>
 <span>  height <span class="op">=</span> <span class="st">"200px"</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="fu"><a href="../../reference/el_carousel_item.html">el_carousel_item</a></span><span class="op">(</span><span class="va">tags</span><span class="op">$</span><span class="fu">div</span><span class="op">(</span>class <span class="op">=</span> <span class="st">"demo-slide"</span>, <span class="va">i</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">}</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -515,7 +515,7 @@ carousel be displayed in the vertical direction by setting
 <span>    height <span class="op">=</span> <span class="st">"200px"</span>,</span>
 <span>    direction <span class="op">=</span> <span class="st">"vertical"</span>,</span>
 <span>    autoplay <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>    items <span class="op">=</span> <span class="fu">slides</span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
+<span>    <span class="fu">slides</span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span>class <span class="op">=</span> <span class="st">"demonstration"</span>, <span class="st">"card vertical layout"</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="../../reference/el_carousel.html">el_carousel</a></span><span class="op">(</span></span>
@@ -524,7 +524,7 @@ carousel be displayed in the vertical direction by setting
 <span>    direction <span class="op">=</span> <span class="st">"vertical"</span>,</span>
 <span>    type <span class="op">=</span> <span class="st">"card"</span>,</span>
 <span>    autoplay <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>    items <span class="op">=</span> <span class="fu">slides</span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
+<span>    <span class="fu">slides</span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">

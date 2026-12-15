@@ -450,7 +450,7 @@ ui <- function(request) {
     el_select("city", choices = c("Beijing", "Shanghai")),
     el_tabs(
       "views",
-      tabs = list(
+      list(
         list(name = "table", label = "Table", content = tags$p("...")),
         list(name = "chart", label = "Chart", content = tags$p("..."))
       )
@@ -601,7 +601,7 @@ are plain markup with Element’s classes.
 el_collapse(
   "panels",
   value = "one",
-  items = list(
+  list(
     list(
       name = "one",
       title = "Settings",
@@ -1238,10 +1238,8 @@ ui <- el_page(
     "menu",
     router = TRUE,
     mode = "horizontal",
-    items = list(
-      el_menu_item("Home", "/"),
-      el_menu_item("Orders", "/orders")
-    )
+    el_menu_item("Home", "/"),
+    el_menu_item("Orders", "/orders")
   ),
   conditionalPanel("input.route == '/orders'", el_table_output("orders"))
 )

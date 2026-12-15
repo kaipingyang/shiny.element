@@ -164,20 +164,20 @@ el_avatar_group(
   el_avatar("B"),
   collapse_avatars = TRUE
 )
-#> <div id="el_avatar_group_ddbc6abc-5e01-4344-a9e3-c3fc23b213bb" data-shiny-vue style="display: contents">
-#>   <script type="text/x-template" data-shiny-vue-template><div id="el_avatar_group_ddbc6abc-5e01-4344-a9e3-c3fc23b213bb_container" style="display: contents">
+#> <div id="el_avatar_group_36808998-b010-4e52-8dbc-101ed8036d95" data-shiny-vue style="display: contents">
+#>   <script type="text/x-template" data-shiny-vue-template><div id="el_avatar_group_36808998-b010-4e52-8dbc-101ed8036d95_container" style="display: contents">
 #>   <el-avatar-group v-bind="$optional(&#39;avatar-group&#39;)">
-#>     <shiny-vue-host of="el_avatar_47bbf00e-1e19-4988-ac86-15a7f643b4d2"></shiny-vue-host>
+#>     <shiny-vue-host of="el_avatar_0259fcfc-c816-4a9c-9965-b6387467698c"></shiny-vue-host>
 #>     <shiny-vue-host of="B"></shiny-vue-host>
 #>   </el-avatar-group>
 #> </div></script>
 #>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"shape":null,"collapseAvatars":true,"collapseAvatarsTooltip":null,"maxCollapseAvatars":null,"effect":null,"placement":null,"popperClass":null,"popperStyle":null,"collapseClass":null,"collapseStyle":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"avatar-group":{"size":"size","shape":"shape","collapse-avatars":"collapseAvatars","collapse-avatars-tooltip":"collapseAvatarsTooltip","max-collapse-avatars":"maxCollapseAvatars","effect":"effect","placement":"placement","popper-class":"popperClass","popper-style":"popperStyle","collapse-class":"collapseClass","collapse-style":"collapseStyle"}},"generated":true,"evals":[]}</script>
 #>   <div data-shiny-vue-islands style="display: none">
-#>     <div id="el_avatar_47bbf00e-1e19-4988-ac86-15a7f643b4d2" data-shiny-vue style="display: contents" data-shiny-vue-nested>
-#>       <script type="text/x-template" data-shiny-vue-template><div id="el_avatar_47bbf00e-1e19-4988-ac86-15a7f643b4d2_container" style="display: contents">
+#>     <div id="el_avatar_0259fcfc-c816-4a9c-9965-b6387467698c" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+#>       <script type="text/x-template" data-shiny-vue-template><div id="el_avatar_0259fcfc-c816-4a9c-9965-b6387467698c_container" style="display: contents">
 #>   <el-avatar v-bind="$optional(&#39;avatar&#39;)" @error="svEmitError">{{content}}</el-avatar>
 #> </div></script>
-#>       <script type="application/json" data-shiny-vue-options>{"options":{"data":{"content":null,"src":"https://example.com/a.png","icon":null,"size":null,"shape":null,"fit":null,"srcSet":null,"alt":null},"methods":{"svEmitError":"function() { window.shinyVue.emit('el_avatar_47bbf00e-1e19-4988-ac86-15a7f643b4d2', 'error', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"avatar":{"src":"src","icon":"icon","size":"size","shape":"shape","fit":"fit","src-set":"srcSet","alt":"alt"}},"generated":true,"evals":["options.methods.svEmitError"]}</script>
+#>       <script type="application/json" data-shiny-vue-options>{"options":{"data":{"content":null,"src":"https://example.com/a.png","icon":null,"size":null,"shape":null,"fit":null,"srcSet":null,"alt":null},"methods":{"svEmitError":"function() { window.shinyVue.emit('el_avatar_0259fcfc-c816-4a9c-9965-b6387467698c', 'error', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"avatar":{"src":"src","icon":"icon","size":"size","shape":"shape","fit":"fit","src-set":"srcSet","alt":"alt"}},"generated":true,"evals":["options.methods.svEmitError"]}</script>
 #>       <script type="text/x-template" data-shiny-vue-bare><el-avatar v-bind="$optional(&#39;avatar&#39;)" @error="svEmitError">{{content}}</el-avatar></script>
 #>     </div>
 #>     <div id="B" data-shiny-vue style="display: contents" data-shiny-vue-nested>

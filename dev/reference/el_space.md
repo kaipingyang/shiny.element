@@ -134,8 +134,8 @@ el_space(
   el_button("c", "Three"),
   size = 20
 )
-#> <div id="el_space_11c0acf5-bec3-482d-9d85-691299581086" data-shiny-vue style="display: contents">
-#>   <script type="text/x-template" data-shiny-vue-template><div id="el_space_11c0acf5-bec3-482d-9d85-691299581086_container" style="display: contents">
+#> <div id="el_space_08462d14-f119-4f42-a006-be67d6f44253" data-shiny-vue style="display: contents">
+#>   <script type="text/x-template" data-shiny-vue-template><div id="el_space_08462d14-f119-4f42-a006-be67d6f44253_container" style="display: contents">
 #>   <el-space v-bind="$optional(&#39;space&#39;)">
 #>     <shiny-vue-host of="a"></shiny-vue-host>
 #>     <shiny-vue-host of="b"></shiny-vue-host>

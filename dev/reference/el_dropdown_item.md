@@ -1,6 +1,7 @@
 # An entry of [`el_dropdown()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_dropdown.md)'s menu
 
-Element Plus's `el-dropdown-item`, for `el_dropdown(items =)`.
+Element Plus's `el-dropdown-item`, for
+[`el_dropdown()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_dropdown.md).
 
 ## Usage
 
@@ -38,7 +39,8 @@ el_dropdown_item(
 
 ## Value
 
-An entry, for `el_dropdown(items =)`.
+An entry, for
+[`el_dropdown()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_dropdown.md).
 
 ## Binding
 
@@ -70,11 +72,9 @@ Other items:
 el_dropdown(
   "dd",
   "Dropdown List",
-  items = list(
-    el_dropdown_item("apple", "Apple"),
-    el_dropdown_item("pear", "Pear", disabled = TRUE),
-    el_dropdown_item("plum", "Plum", divided = TRUE)
-  )
+  el_dropdown_item("apple", "Apple"),
+  el_dropdown_item("pear", "Pear", disabled = TRUE),
+  el_dropdown_item("plum", "Plum", divided = TRUE)
 )
 #> <div id="dd" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="dd_container" style="display: contents">

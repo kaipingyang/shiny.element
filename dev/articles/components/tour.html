@@ -222,11 +222,9 @@ closing it sets the store back. From the server it is
 <span>  <span class="st">"tour"</span>,</span>
 <span>  visible <span class="op">=</span> <span class="fu"><a href="../../reference/v_bind.html">v_model</a></span><span class="op">(</span><span class="st">"$vueStore.tour_basic.open"</span><span class="op">)</span>,</span>
 <span>  current <span class="op">=</span> <span class="fu"><a href="../../reference/v_bind.html">v_model</a></span><span class="op">(</span><span class="st">"$vueStore.tour_basic.current"</span><span class="op">)</span>,</span>
-<span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_up"</span>, <span class="st">"Upload File"</span>, <span class="st">"Put you files here."</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_save"</span>, <span class="st">"Save"</span>, <span class="st">"Save your changes"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_more"</span>, <span class="st">"Other Actions"</span>, <span class="st">"Click to see other"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_up"</span>, <span class="st">"Upload File"</span>, <span class="st">"Put you files here."</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_save"</span>, <span class="st">"Save"</span>, <span class="st">"Save your changes"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_more"</span>, <span class="st">"Other Actions"</span>, <span class="st">"Click to see other"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="tour_basic" data-shiny-vue style="display: contents">
@@ -238,8 +236,8 @@ closing it sets the store back. From the server it is
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Begin Tour","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"scope":{"inputs":"basic-"},"evals":["options.methods.handleClick"]}</script>
 </div>
   <div class="el-divider el-divider--horizontal" role="separator" style="--el-border-style:solid"></div>
-  <div id="basic-el_space_f5478a20-e0b3-4228-95fd-34602bacf32f" data-shiny-vue style="display: contents">
-    <script type="text/x-template" data-shiny-vue-template><div id="basic-el_space_f5478a20-e0b3-4228-95fd-34602bacf32f_container" style="display: contents">
+  <div id="basic-el_space_9333ba71-2e1b-49ec-a146-15377b0732ec" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="basic-el_space_9333ba71-2e1b-49ec-a146-15377b0732ec_container" style="display: contents">
   <el-space v-bind="$optional(&#39;space&#39;)">
     <span id="t_up">
       <shiny-vue-host of="basic-up"></shiny-vue-host>
@@ -310,11 +308,9 @@ emphasize the guide itself.</p>
 <span>  current <span class="op">=</span> <span class="fu"><a href="../../reference/v_bind.html">v_model</a></span><span class="op">(</span><span class="st">"$vueStore.tour_non_modal.current"</span><span class="op">)</span>,</span>
 <span>  type <span class="op">=</span> <span class="st">"primary"</span>,</span>
 <span>  mask <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_up"</span>, <span class="st">"Upload File"</span>, <span class="st">"Put you files here."</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_save"</span>, <span class="st">"Save"</span>, <span class="st">"Save your changes"</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_more"</span>, <span class="st">"Other Actions"</span>, <span class="st">"Click to see other"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_up"</span>, <span class="st">"Upload File"</span>, <span class="st">"Put you files here."</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_save"</span>, <span class="st">"Save"</span>, <span class="st">"Save your changes"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_more"</span>, <span class="st">"Other Actions"</span>, <span class="st">"Click to see other"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="tour_non_modal" data-shiny-vue style="display: contents">
@@ -326,8 +322,8 @@ emphasize the guide itself.</p>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Begin Tour","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"scope":{"inputs":"non-modal-"},"evals":["options.methods.handleClick"]}</script>
 </div>
   <div class="el-divider el-divider--horizontal" role="separator" style="--el-border-style:solid"></div>
-  <div id="non-modal-el_space_8f66e06c-931a-42ea-8c47-05454442c6ae" data-shiny-vue style="display: contents">
-    <script type="text/x-template" data-shiny-vue-template><div id="non-modal-el_space_8f66e06c-931a-42ea-8c47-05454442c6ae_container" style="display: contents">
+  <div id="non-modal-el_space_769c2e21-f1e0-4edb-aba6-3403efa22de8" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="non-modal-el_space_769c2e21-f1e0-4edb-aba6-3403efa22de8_container" style="display: contents">
   <el-space v-bind="$optional(&#39;space&#39;)">
     <span id="t_up">
       <shiny-vue-host of="non-modal-up"></shiny-vue-host>
@@ -391,19 +387,17 @@ will show in the center.</p>
 <span>  <span class="st">"tour"</span>,</span>
 <span>  visible <span class="op">=</span> <span class="fu"><a href="../../reference/v_bind.html">v_model</a></span><span class="op">(</span><span class="st">"$vueStore.tour_placement.open"</span><span class="op">)</span>,</span>
 <span>  current <span class="op">=</span> <span class="fu"><a href="../../reference/v_bind.html">v_model</a></span><span class="op">(</span><span class="st">"$vueStore.tour_placement.current"</span><span class="op">)</span>,</span>
-<span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span></span>
-<span>      title <span class="op">=</span> <span class="st">"Center"</span>,</span>
-<span>      description <span class="op">=</span> <span class="st">"Displayed in the center of screen."</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span></span>
-<span>      <span class="st">"#t_btn"</span>,</span>
-<span>      <span class="st">"Right"</span>,</span>
-<span>      <span class="st">"On the right of target."</span>,</span>
-<span>      placement <span class="op">=</span> <span class="st">"right"</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_btn"</span>, <span class="st">"Top"</span>, <span class="st">"On the top of target."</span>, placement <span class="op">=</span> <span class="st">"top"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Center"</span>,</span>
+<span>    description <span class="op">=</span> <span class="st">"Displayed in the center of screen."</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span></span>
+<span>    <span class="st">"#t_btn"</span>,</span>
+<span>    <span class="st">"Right"</span>,</span>
+<span>    <span class="st">"On the right of target."</span>,</span>
+<span>    placement <span class="op">=</span> <span class="st">"right"</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_btn"</span>, <span class="st">"Top"</span>, <span class="st">"On the top of target."</span>, placement <span class="op">=</span> <span class="st">"top"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="tour_placement" data-shiny-vue style="display: contents">
@@ -456,16 +450,14 @@ and <code>color</code>.</p>
 <span>    style <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>boxShadow <span class="op">=</span> <span class="st">"inset 0 0 15px #333"</span><span class="op">)</span>,</span>
 <span>    color <span class="op">=</span> <span class="st">"rgba(80, 255, 255, .4)"</span></span>
 <span>  <span class="op">)</span>,</span>
-<span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_up"</span>, <span class="st">"Upload File"</span>, <span class="st">"Put you files here."</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span></span>
-<span>      <span class="st">"#t_save"</span>,</span>
-<span>      <span class="st">"Save"</span>,</span>
-<span>      <span class="st">"Save your changes"</span>,</span>
-<span>      mask <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>        style <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>boxShadow <span class="op">=</span> <span class="st">"inset 0 0 15px #fff"</span><span class="op">)</span>,</span>
-<span>        color <span class="op">=</span> <span class="st">"rgba(40, 0, 255, .4)"</span></span>
-<span>      <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_up"</span>, <span class="st">"Upload File"</span>, <span class="st">"Put you files here."</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span></span>
+<span>    <span class="st">"#t_save"</span>,</span>
+<span>    <span class="st">"Save"</span>,</span>
+<span>    <span class="st">"Save your changes"</span>,</span>
+<span>    mask <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>      style <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>boxShadow <span class="op">=</span> <span class="st">"inset 0 0 15px #fff"</span><span class="op">)</span>,</span>
+<span>      color <span class="op">=</span> <span class="st">"rgba(40, 0, 255, .4)"</span></span>
 <span>    <span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -479,8 +471,8 @@ and <code>color</code>.</p>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Begin Tour","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"scope":{"inputs":"mask-"},"evals":["options.methods.handleClick"]}</script>
 </div>
   <div class="el-divider el-divider--horizontal" role="separator" style="--el-border-style:solid"></div>
-  <div id="mask-el_space_6e5939ee-2442-4940-a5fa-4e2bd071a4ca" data-shiny-vue style="display: contents">
-    <script type="text/x-template" data-shiny-vue-template><div id="mask-el_space_6e5939ee-2442-4940-a5fa-4e2bd071a4ca_container" style="display: contents">
+  <div id="mask-el_space_23bfb4f8-580d-415d-ada0-c3da8c7cd416" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="mask-el_space_23bfb4f8-580d-415d-ada0-c3da8c7cd416_container" style="display: contents">
   <el-space v-bind="$optional(&#39;space&#39;)">
     <span id="t_up">
       <shiny-vue-host of="mask-up"></shiny-vue-host>
@@ -537,10 +529,8 @@ and <code>color</code>.</p>
 <span>  <span class="st">"tour"</span>,</span>
 <span>  visible <span class="op">=</span> <span class="fu"><a href="../../reference/v_bind.html">v_model</a></span><span class="op">(</span><span class="st">"$vueStore.tour_indicator.open"</span><span class="op">)</span>,</span>
 <span>  current <span class="op">=</span> <span class="fu"><a href="../../reference/v_bind.html">v_model</a></span><span class="op">(</span><span class="st">"$vueStore.tour_indicator.current"</span><span class="op">)</span>,</span>
-<span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_up"</span>, <span class="st">"Upload File"</span>, <span class="st">"Put you files here."</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_save"</span>, <span class="st">"Save"</span>, <span class="st">"Save your changes"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_up"</span>, <span class="st">"Upload File"</span>, <span class="st">"Put you files here."</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#t_save"</span>, <span class="st">"Save"</span>, <span class="st">"Save your changes"</span><span class="op">)</span>,</span>
 <span>  slots <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    indicators <span class="op">=</span> <span class="fu"><a href="../../reference/template.html">template</a></span><span class="op">(</span></span>
 <span>      <span class="va">tags</span><span class="op">$</span><span class="fu">span</span><span class="op">(</span><span class="st">"{{ current + 1 }} / {{ total }}"</span><span class="op">)</span>,</span>
@@ -559,8 +549,8 @@ and <code>color</code>.</p>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Begin Tour","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"scope":{"inputs":"indicator-"},"evals":["options.methods.handleClick"]}</script>
 </div>
   <div class="el-divider el-divider--horizontal" role="separator" style="--el-border-style:solid"></div>
-  <div id="indicator-el_space_9fedcf91-b371-43c2-a8fb-31cbf54ec124" data-shiny-vue style="display: contents">
-    <script type="text/x-template" data-shiny-vue-template><div id="indicator-el_space_9fedcf91-b371-43c2-a8fb-31cbf54ec124_container" style="display: contents">
+  <div id="indicator-el_space_54ee917a-06ac-4677-a76c-649caf7522e1" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="indicator-el_space_54ee917a-06ac-4677-a76c-649caf7522e1_container" style="display: contents">
   <el-space v-bind="$optional(&#39;space&#39;)">
     <span id="t_up">
       <shiny-vue-host of="indicator-up"></shiny-vue-host>
@@ -625,10 +615,8 @@ shown.</p>
 <span>  <span class="st">"tour"</span>,</span>
 <span>  visible <span class="op">=</span> <span class="fu"><a href="../../reference/v_bind.html">v_model</a></span><span class="op">(</span><span class="st">"$vueStore.tour_target.open"</span><span class="op">)</span>,</span>
 <span>  current <span class="op">=</span> <span class="fu"><a href="../../reference/v_bind.html">v_model</a></span><span class="op">(</span><span class="st">"$vueStore.tour_target.current"</span><span class="op">)</span>,</span>
-<span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#first"</span>, <span class="st">"By id"</span>, <span class="st">"A selector for an id."</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">".second"</span>, <span class="st">"By class"</span>, <span class="st">"A selector for a class."</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">"#first"</span>, <span class="st">"By id"</span>, <span class="st">"A selector for an id."</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../../reference/el_tour_step.html">el_tour_step</a></span><span class="op">(</span><span class="st">".second"</span>, <span class="st">"By class"</span>, <span class="st">"A selector for a class."</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div id="tour_target" data-shiny-vue style="display: contents">

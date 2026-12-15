@@ -147,8 +147,8 @@ invisibly.
 
 ``` r
 el_watermark(content = "Confidential", shiny::tags$div(style = "height: 300px"))
-#> <div id="el_watermark_25d40272-379f-4fc9-90b6-0b77d558e843" data-shiny-vue style="display: contents">
-#>   <script type="text/x-template" data-shiny-vue-template><div id="el_watermark_25d40272-379f-4fc9-90b6-0b77d558e843_container" style="display: contents">
+#> <div id="el_watermark_bb391d69-4f38-48a2-940a-7deefd828296" data-shiny-vue style="display: contents">
+#>   <script type="text/x-template" data-shiny-vue-template><div id="el_watermark_bb391d69-4f38-48a2-940a-7deefd828296_container" style="display: contents">
 #>   <el-watermark v-bind="$optional(&#39;watermark&#39;)">
 #>     <div style="height: 300px"></div>
 #>   </el-watermark>

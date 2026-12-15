@@ -1,6 +1,7 @@
 # An entry of [`el_timeline()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_timeline.md)
 
-Element Plus's `el-timeline-item`, for `el_timeline(items =)`.
+Element Plus's `el-timeline-item`, for
+[`el_timeline()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_timeline.md).
 
 ## Usage
 
@@ -65,7 +66,8 @@ el_timeline_item(
 
 ## Value
 
-An entry, for `el_timeline(items =)`.
+An entry, for
+[`el_timeline()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_timeline.md).
 
 ## Binding
 
@@ -96,10 +98,8 @@ Other items:
 ``` r
 el_timeline(
   "tl",
-  items = list(
-    el_timeline_item("Event start", timestamp = "2018-04-15"),
-    el_timeline_item("Approved", timestamp = "2018-04-13", type = "success")
-  )
+  el_timeline_item("Event start", timestamp = "2018-04-15"),
+  el_timeline_item("Approved", timestamp = "2018-04-13", type = "success")
 )
 #> <div id="tl" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="tl_container" style="display: contents">

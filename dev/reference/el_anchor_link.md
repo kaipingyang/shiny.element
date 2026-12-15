@@ -1,6 +1,7 @@
 # A link of [`el_anchor()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_anchor.md)
 
-Element Plus's `el-anchor-link`, for `el_anchor(links =)`.
+Element Plus's `el-anchor-link`, for
+[`el_anchor()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_anchor.md).
 
 ## Usage
 
@@ -24,7 +25,8 @@ el_anchor_link(title, href, ...)
 
 ## Value
 
-A link, for `el_anchor(links =)`.
+A link, for
+[`el_anchor()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_anchor.md).
 
 ## Binding
 
@@ -55,14 +57,12 @@ Other items:
 ``` r
 el_anchor(
   "an",
-  links = list(
-    el_anchor_link("Basic Usage", "#basic-usage"),
-    el_anchor_link(
-      "API",
-      "#api",
-      el_anchor_link("Attributes", "#attributes"),
-      el_anchor_link("Events", "#events")
-    )
+  el_anchor_link("Basic Usage", "#basic-usage"),
+  el_anchor_link(
+    "API",
+    "#api",
+    el_anchor_link("Attributes", "#attributes"),
+    el_anchor_link("Events", "#events")
   )
 )
 #> <div id="an" data-shiny-vue style="display: contents">

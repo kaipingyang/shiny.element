@@ -1,6 +1,8 @@
 # A tab of [`el_tabs()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tabs.md)
 
-Element Plus's `el-tab-pane`, for `el_tabs(tabs =)` and
+Element Plus's `el-tab-pane`, for
+[`el_tabs()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tabs.md)
+and
 [`update_el_tabs()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tabs.md):
 `el_tabs("t", tabs = list(el_tab_pane("One", ...), el_tab_pane("Two", ...)))`.
 
@@ -47,7 +49,8 @@ el_tab_pane(
 
 ## Value
 
-A tab, for `el_tabs(tabs =)`.
+A tab, for
+[`el_tabs()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tabs.md).
 
 ## Binding
 
@@ -78,10 +81,8 @@ Other items:
 ``` r
 el_tabs(
   "t",
-  tabs = list(
-    el_tab_pane("User", "User settings"),
-    el_tab_pane("Config", el_switch("dark"), lazy = TRUE)
-  )
+  el_tab_pane("User", "User settings"),
+  el_tab_pane("Config", el_switch("dark"), lazy = TRUE)
 )
 #> <div id="t" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="t_container" style="display: contents">

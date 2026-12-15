@@ -1,8 +1,10 @@
 # Items of [`el_menu()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_menu.md): an entry, a submenu, a group
 
 Element Plus's `el-menu-item`, `el-sub-menu` and `el-menu-item-group`,
-for `el_menu(items =)`. A submenu and a group hold items of their own in
-`...`, nested to any depth.
+for
+[`el_menu()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_menu.md).
+A submenu and a group hold items of their own in `...`, nested to any
+depth.
 
 ## Usage
 
@@ -89,7 +91,8 @@ el_menu_item_group(title, ...)
 
 ## Value
 
-An item, for `el_menu(items =)`.
+An item, for
+[`el_menu()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_menu.md).
 
 ## Binding
 
@@ -120,16 +123,14 @@ Other items:
 ``` r
 el_menu(
   "m",
-  items = list(
-    el_menu_item("Processing Center", "1"),
-    el_sub_menu(
-      "Workspace",
-      "2",
-      el_menu_item("item one", "2-1"),
-      el_menu_item_group("Group", el_menu_item("item two", "2-2"))
-    ),
-    el_menu_item("Info", "3", disabled = TRUE)
+  el_menu_item("Processing Center", "1"),
+  el_sub_menu(
+    "Workspace",
+    "2",
+    el_menu_item("item one", "2-1"),
+    el_menu_item_group("Group", el_menu_item("item two", "2-2"))
   ),
+  el_menu_item("Info", "3", disabled = TRUE),
   mode = "horizontal"
 )
 #> <div id="m" data-shiny-vue style="display: contents">

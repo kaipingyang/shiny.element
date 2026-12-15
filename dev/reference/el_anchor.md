@@ -8,7 +8,8 @@ scrolls.
 ``` r
 el_anchor(
   id = NULL,
-  links = list(),
+  ...,
+  links = lifecycle::deprecated(),
   container = NULL,
   offset = NULL,
   bound = NULL,
@@ -43,12 +44,18 @@ update_el_anchor(
 
   Anchor ID. Auto-generated if `NULL`.
 
-- links:
+- ...:
 
-  The links, each an
+  The children, as Element nests them, unnamed after the id – the links,
+  each an
   [`el_anchor_link()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_anchor_link.md)
   – or a `list(title =, href = "#section")`, each with optional
-  `children`, a list of links one level down.
+  `children`, a list of links one level down. One unnamed list of them
+  works too, as a list built in code.
+
+- links:
+
+  Deprecated in 0.4.0: the children as one list; give them in `...`.
 
 - container:
 
@@ -160,14 +167,12 @@ invisibly.
 ``` r
 el_anchor(
   "toc",
-  links = list(
-    list(title = "Basic usage", href = "#basic"),
-    list(
-      title = "API",
-      href = "#api",
-      children = list(
-        list(title = "Attributes", href = "#attributes")
-      )
+  list(title = "Basic usage", href = "#basic"),
+  list(
+    title = "API",
+    href = "#api",
+    children = list(
+      list(title = "Attributes", href = "#attributes")
     )
   )
 )

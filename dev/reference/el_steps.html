@@ -165,7 +165,8 @@
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">el_steps</span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="va">...</span>,</span>
+<span>  steps <span class="op">=</span> <span class="fu">lifecycle</span><span class="fu">::</span><span class="fu"><a href="https://lifecycle.r-lib.org/reference/deprecated.html" class="external-link">deprecated</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  active <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  space <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  direction <span class="op">=</span> <span class="st">"horizontal"</span>,</span>
@@ -201,11 +202,18 @@
 <dd><p>Steps ID (auto-generated if NULL)</p></dd>
 
 
-<dt id="arg-steps">steps<a class="anchor" aria-label="anchor" href="#arg-steps"></a></dt>
-<dd><p>A list of steps, each an <code><a href="el_step.html">el_step()</a></code> – or a list with
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>The children, as Element nests them, unnamed after the id –
+the steps, each an <code><a href="el_step.html">el_step()</a></code> – or a list with
 <code>title</code>, <code>description</code>,
 <code>icon</code> and <code>status</code>. <code>title</code>, <code>description</code> and <code>icon</code> may be markup
-rather than text, which fills the step's slot of that name.</p></dd>
+rather than text, which fills the step's slot of that name.
+One unnamed list of them works too, as a list built in code.</p></dd>
+
+
+<dt id="arg-steps">steps<a class="anchor" aria-label="anchor" href="#arg-steps"></a></dt>
+<dd><p>Deprecated in 0.4.0: the children as one list; give them in
+<code>...</code>.</p></dd>
 
 
 <dt id="arg-active">active<a class="anchor" aria-label="anchor" href="#arg-active"></a></dt>
@@ -301,11 +309,9 @@ stays as it is; <code>NA</code> returns it to Element's default.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Basic usage</span></span></span>
 <span class="r-in"><span><span class="fu">el_steps</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  id <span class="op">=</span> <span class="st">"my_steps"</span>,</span></span>
-<span class="r-in"><span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Step 1"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Step 2"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Step 3"</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  <span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Step 1"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Step 2"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Step 3"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div id="my_steps" data-shiny-vue style="display: contents"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="my_steps_container" style="display: contents"&gt;</span>
@@ -323,19 +329,17 @@ stays as it is; <code>NA</code> returns it to Element's default.</p>
 <span class="r-in"><span>  id <span class="op">=</span> <span class="st">"my_steps"</span>,</span></span>
 <span class="r-in"><span>  active <span class="op">=</span> <span class="fl">1</span>,</span></span>
 <span class="r-in"><span>  finish_status <span class="op">=</span> <span class="st">"success"</span>,</span></span>
-<span class="r-in"><span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>      title <span class="op">=</span> <span class="st">"Step 1"</span>,</span></span>
-<span class="r-in"><span>      description <span class="op">=</span> <span class="st">"Complete registration"</span>,</span></span>
-<span class="r-in"><span>      icon <span class="op">=</span> <span class="st">"el-icon-edit"</span></span></span>
-<span class="r-in"><span>    <span class="op">)</span>,</span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>      title <span class="op">=</span> <span class="st">"Step 2"</span>,</span></span>
-<span class="r-in"><span>      description <span class="op">=</span> <span class="st">"Upload documents"</span>,</span></span>
-<span class="r-in"><span>      icon <span class="op">=</span> <span class="st">"el-icon-upload"</span></span></span>
-<span class="r-in"><span>    <span class="op">)</span>,</span></span>
-<span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Step 3"</span>, description <span class="op">=</span> <span class="st">"Finish"</span>, icon <span class="op">=</span> <span class="st">"el-icon-picture"</span><span class="op">)</span></span></span>
-<span class="r-in"><span>  <span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    title <span class="op">=</span> <span class="st">"Step 1"</span>,</span></span>
+<span class="r-in"><span>    description <span class="op">=</span> <span class="st">"Complete registration"</span>,</span></span>
+<span class="r-in"><span>    icon <span class="op">=</span> <span class="st">"el-icon-edit"</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span>,</span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    title <span class="op">=</span> <span class="st">"Step 2"</span>,</span></span>
+<span class="r-in"><span>    description <span class="op">=</span> <span class="st">"Upload documents"</span>,</span></span>
+<span class="r-in"><span>    icon <span class="op">=</span> <span class="st">"el-icon-upload"</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span>,</span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Step 3"</span>, description <span class="op">=</span> <span class="st">"Finish"</span>, icon <span class="op">=</span> <span class="st">"el-icon-picture"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div id="my_steps" data-shiny-vue style="display: contents"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="my_steps_container" style="display: contents"&gt;</span>
