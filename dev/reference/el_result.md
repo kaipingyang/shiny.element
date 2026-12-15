@@ -36,8 +36,8 @@ update_el_result(
 - ...:
 
   What to do next, shown under the text – usually buttons. A
-  shiny.element component here is absorbed, not nested, and keeps
-  reporting its inputs.
+  shiny.element component here is rendered there as a component of its
+  own.
 
 - icon:
 
@@ -111,11 +111,20 @@ el_result(
 #>   <script type="text/x-template" data-shiny-vue-template><div id="done_container" style="display: contents">
 #>   <el-result v-bind="$optional(&#39;result&#39;)">
 #>     <template v-slot:extra>
-#>       <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :disabled="disabled" :native-type="native_type" @click="handleClick" ref="sv_back" id="back">{{label}}</el-button>
+#>       <shiny-vue-host of="back"></shiny-vue-host>
 #>     </template>
 #>   </el-result>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Back to the list","circle":false,"loading":false,"disabled":false,"native_type":"button","count":0,"state":"ready","size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null,"resultIcon":"success","resultTitle":"Report submitted","resultSubTitle":"It will be reviewed within a day"},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('back:shiny.action', this.count); }"},"mounted":"function() { var self = this; var send = function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue(\"back:shiny.action\", self.count); }; if (window.Shiny && Shiny.shinyapp && typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) { send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } var prev = self._svReport; self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"result":{"icon":"resultIcon","title":"resultTitle","sub-title":"resultSubTitle"},"button":{"size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"absorbed":{"back":{"fields":{"label":"label","circle":"circle","loading":"loading","disabled":"disabled","native_type":"native_type","count":"count","state":"state","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","autoInsertSpace":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loadingIcon":"loadingIcon","tag":"tag","text":"text","handleClick":"handleClick"},"ref":"sv_back"}},"evals":["options.methods.handleClick","options.mounted"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"icon":"success","title":"Report submitted","subTitle":"It will be reviewed within a day"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"result":{"icon":"icon","title":"title","sub-title":"subTitle"}},"renamed":{"resultIcon":"icon","resultTitle":"title","resultSubTitle":"subTitle"},"evals":[]}</script>
+#>   <div data-shiny-vue-islands style="display: none">
+#>     <div id="back" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+#>       <script type="text/x-template" data-shiny-vue-template><div id="back_container" style="display: contents">
+#>   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
+#> </div></script>
+#>       <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Back to the list","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"evals":["options.methods.handleClick"]}</script>
+#>       <script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
+#>     </div>
+#>   </div>
 #> </div>
 if (interactive()) {
   # inside a server function

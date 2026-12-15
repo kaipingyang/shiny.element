@@ -47,7 +47,27 @@ update_el_popover(
   title = NULL,
   content = NULL,
   disabled = NULL,
-  visible = NULL
+  visible = NULL,
+  trigger = NULL,
+  placement = NULL,
+  popover_width = NULL,
+  offset = NULL,
+  transition = NULL,
+  popper_class = NULL,
+  popper_options = NULL,
+  tabindex = NULL,
+  append_to = NULL,
+  auto_close = NULL,
+  effect = NULL,
+  hide_after = NULL,
+  persistent = NULL,
+  popper_style = NULL,
+  show_after = NULL,
+  show_arrow = NULL,
+  teleported = NULL,
+  trigger_keys = NULL,
+  virtual_ref = NULL,
+  virtual_triggering = NULL
 )
 ```
 
@@ -60,9 +80,8 @@ update_el_popover(
 - reference:
 
   The element the popover hangs off. Any Shiny UI, including another
-  shiny.element component – that component is folded into the popover's
-  Vue instance rather than nested inside it, so its inputs keep
-  reporting. Its `update_el_*()` no longer reaches it.
+  shiny.element component, rendered there as the popover's child,
+  keeping its own id and `update_el_*()`.
 
 - title:
 
@@ -74,8 +93,8 @@ update_el_popover(
 
 - body:
 
-  Body markup, used instead of `content`. Components are absorbed here
-  too.
+  Body markup, used instead of `content`. A component here is rendered
+  there as a component of its own.
 
 - trigger:
 
@@ -197,8 +216,8 @@ update_el_popover(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - events:
@@ -283,7 +302,7 @@ el_popover(
 #>     </template>
 #>   </el-popover>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"popPopoverWidth":null,"popTitle":"March","popContent":"Revenue up 4% on February.","popTrigger":null,"popPlacement":null,"popDisabled":null,"popOffset":null,"popTransition":null,"popPopperClass":null,"popPopperOptions":null,"popTabindex":null,"popAppendTo":null,"popAutoClose":null,"popEffect":null,"popHideAfter":null,"popPersistent":null,"popPopperStyle":null,"popShowAfter":null,"popShowArrow":null,"popTeleported":null,"popTriggerKeys":null,"popVirtualRef":null,"popVirtualTriggering":null,"popVisible":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"popover":{"width":"popPopoverWidth","title":"popTitle","content":"popContent","trigger":"popTrigger","placement":"popPlacement","disabled":"popDisabled","offset":"popOffset","transition":"popTransition","popper-class":"popPopperClass","popper-options":"popPopperOptions","tabindex":"popTabindex","append-to":"popAppendTo","auto-close":"popAutoClose","effect":"popEffect","hide-after":"popHideAfter","persistent":"popPersistent","popper-style":"popPopperStyle","show-after":"popShowAfter","show-arrow":"popShowArrow","teleported":"popTeleported","trigger-keys":"popTriggerKeys","virtual-ref":{"field":"popVirtualRef","wrap":"elRef"},"virtual-triggering":"popVirtualTriggering","visible":"popVisible"}},"evals":[]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"popoverWidth":null,"title":"March","content":"Revenue up 4% on February.","trigger":null,"placement":null,"disabled":null,"offset":null,"transition":null,"popperClass":null,"popperOptions":null,"tabindex":null,"appendTo":null,"autoClose":null,"effect":null,"hideAfter":null,"persistent":null,"popperStyle":null,"showAfter":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null,"visible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"popover":{"width":"popoverWidth","title":"title","content":"content","trigger":"trigger","placement":"placement","disabled":"disabled","offset":"offset","transition":"transition","popper-class":"popperClass","popper-options":"popperOptions","tabindex":"tabindex","append-to":"appendTo","auto-close":"autoClose","effect":"effect","hide-after":"hideAfter","persistent":"persistent","popper-style":"popperStyle","show-after":"showAfter","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering","visible":"visible"}},"renamed":{"popPopoverWidth":"popoverWidth","popTitle":"title","popContent":"content","popTrigger":"trigger","popPlacement":"placement","popDisabled":"disabled","popOffset":"offset","popTransition":"transition","popPopperClass":"popperClass","popPopperOptions":"popperOptions","popTabindex":"tabindex","popAppendTo":"appendTo","popAutoClose":"autoClose","popEffect":"effect","popHideAfter":"hideAfter","popPersistent":"persistent","popPopperStyle":"popperStyle","popShowAfter":"showAfter","popShowArrow":"showArrow","popTeleported":"teleported","popTriggerKeys":"triggerKeys","popVirtualRef":"virtualRef","popVirtualTriggering":"virtualTriggering","popVisible":"visible"},"evals":[]}</script>
 #> </div>
 
 # Hover, with markup in the body
@@ -308,7 +327,7 @@ el_popover(
 #>     </template>
 #>   </el-popover>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"popPopoverWidth":null,"popTitle":null,"popContent":null,"popTrigger":"hover","popPlacement":"right","popDisabled":null,"popOffset":null,"popTransition":null,"popPopperClass":null,"popPopperOptions":null,"popTabindex":null,"popAppendTo":null,"popAutoClose":null,"popEffect":null,"popHideAfter":null,"popPersistent":null,"popPopperStyle":null,"popShowAfter":null,"popShowArrow":null,"popTeleported":null,"popTriggerKeys":null,"popVirtualRef":null,"popVirtualTriggering":null,"popVisible":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"popover":{"width":"popPopoverWidth","title":"popTitle","content":"popContent","trigger":"popTrigger","placement":"popPlacement","disabled":"popDisabled","offset":"popOffset","transition":"popTransition","popper-class":"popPopperClass","popper-options":"popPopperOptions","tabindex":"popTabindex","append-to":"popAppendTo","auto-close":"popAutoClose","effect":"popEffect","hide-after":"popHideAfter","persistent":"popPersistent","popper-style":"popPopperStyle","show-after":"popShowAfter","show-arrow":"popShowArrow","teleported":"popTeleported","trigger-keys":"popTriggerKeys","virtual-ref":{"field":"popVirtualRef","wrap":"elRef"},"virtual-triggering":"popVirtualTriggering","visible":"popVisible"}},"evals":[]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"popoverWidth":null,"title":null,"content":null,"trigger":"hover","placement":"right","disabled":null,"offset":null,"transition":null,"popperClass":null,"popperOptions":null,"tabindex":null,"appendTo":null,"autoClose":null,"effect":null,"hideAfter":null,"persistent":null,"popperStyle":null,"showAfter":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null,"visible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"popover":{"width":"popoverWidth","title":"title","content":"content","trigger":"trigger","placement":"placement","disabled":"disabled","offset":"offset","transition":"transition","popper-class":"popperClass","popper-options":"popperOptions","tabindex":"tabindex","append-to":"appendTo","auto-close":"autoClose","effect":"effect","hide-after":"hideAfter","persistent":"persistent","popper-style":"popperStyle","show-after":"showAfter","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering","visible":"visible"}},"renamed":{"popPopoverWidth":"popoverWidth","popTitle":"title","popContent":"content","popTrigger":"trigger","popPlacement":"placement","popDisabled":"disabled","popOffset":"offset","popTransition":"transition","popPopperClass":"popperClass","popPopperOptions":"popperOptions","popTabindex":"tabindex","popAppendTo":"appendTo","popAutoClose":"autoClose","popEffect":"effect","popHideAfter":"hideAfter","popPersistent":"persistent","popPopperStyle":"popperStyle","popShowAfter":"showAfter","popShowArrow":"showArrow","popTeleported":"teleported","popTriggerKeys":"triggerKeys","popVirtualRef":"virtualRef","popVirtualTriggering":"virtualTriggering","popVisible":"visible"},"evals":[]}</script>
 #> </div>
 if (interactive()) {
   # inside a server function

@@ -195,7 +195,17 @@ for actions that warrant a check but not a dialog.</p>
 <span>  <span class="va">id</span>,</span>
 <span>  title <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  confirm_button_text <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  cancel_button_text <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  cancel_button_text <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  confirm_button_type <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cancel_button_type <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  icon <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  icon_color <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  hide_icon <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  effect <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  hide_after <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  persistent <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  teleported <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  placement <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -209,9 +219,8 @@ for actions that warrant a check but not a dialog.</p>
 
 <dt id="arg-reference">reference<a class="anchor" aria-label="anchor" href="#arg-reference"></a></dt>
 <dd><p>The element that opens the prompt. Any Shiny UI,
-including another shiny.element component – that component is folded
-into this one's Vue instance rather than nested inside it, so its inputs
-keep reporting. Its <code>update_el_*()</code> no longer reaches it, though.</p></dd>
+including another shiny.element component, rendered there as this one's
+child, keeping its own id and <code>update_el_*()</code>.</p></dd>
 
 
 <dt id="arg-title">title<a class="anchor" aria-label="anchor" href="#arg-title"></a></dt>
@@ -277,8 +286,8 @@ inherits, in snake_case: <code>enterable = FALSE</code>, <code>offset = 20</code
 <dt id="arg-slots">slots<a class="anchor" aria-label="anchor" href="#arg-slots"></a></dt>
 <dd><p>Named list of Element slot contents, such as
 <code>list(title = shiny::tags$b("Bold"))</code>. A shiny.element component
-given here is absorbed rather than nested. For a scoped slot, write
-the template with <code><a href="template.html">template()</a></code>.</p></dd>
+given here is rendered in the slot as a component of its own. For a
+scoped slot, write the template with <code><a href="template.html">template()</a></code>.</p></dd>
 
 
 <dt id="arg-on">on<a class="anchor" aria-label="anchor" href="#arg-on"></a></dt>
@@ -341,7 +350,7 @@ upstream passes it. Default <code>"bottom"</code>.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/template&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/el-popconfirm&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;&lt;/script&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"pcTitle":"Delete this row?","pcConfirmButtonText":null,"pcCancelButtonText":null,"pcConfirmButtonType":null,"pcCancelButtonType":null,"pcIcon":null,"pcIconColor":null,"pcHideIcon":null,"pcEffect":null,"pcHideAfter":null,"pcPersistent":null,"pcTeleported":null,"pcPlacement":null,"pcWidth":null},"methods":{"handleConfirm":"function() { window.Shiny &amp;&amp; Shiny.setInputValue &amp;&amp; Shiny.setInputValue('del_confirm', true, {priority: 'event'}); }","handleCancel":"function() { window.Shiny &amp;&amp; Shiny.setInputValue &amp;&amp; Shiny.setInputValue('del_cancel', true, {priority: 'event'}); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"popconfirm":{"title":"pcTitle","confirm-button-text":"pcConfirmButtonText","cancel-button-text":"pcCancelButtonText","confirm-button-type":"pcConfirmButtonType","cancel-button-type":"pcCancelButtonType","icon":"pcIcon","icon-color":"pcIconColor","hide-icon":"pcHideIcon","effect":"pcEffect","hide-after":"pcHideAfter","persistent":"pcPersistent","teleported":"pcTeleported","placement":"pcPlacement","width":"pcWidth"}},"evals":["options.methods.handleConfirm","options.methods.handleCancel"]}&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"title":"Delete this row?","confirmButtonText":null,"cancelButtonText":null,"confirmButtonType":null,"cancelButtonType":null,"icon":null,"iconColor":null,"hideIcon":null,"effect":null,"hideAfter":null,"persistent":null,"teleported":null,"placement":null,"width":null},"methods":{"handleConfirm":"function() { window.Shiny &amp;&amp; Shiny.setInputValue &amp;&amp; Shiny.setInputValue('del_confirm', true, {priority: 'event'}); }","handleCancel":"function() { window.Shiny &amp;&amp; Shiny.setInputValue &amp;&amp; Shiny.setInputValue('del_cancel', true, {priority: 'event'}); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"popconfirm":{"title":"title","confirm-button-text":"confirmButtonText","cancel-button-text":"cancelButtonText","confirm-button-type":"confirmButtonType","cancel-button-type":"cancelButtonType","icon":"icon","icon-color":"iconColor","hide-icon":"hideIcon","effect":"effect","hide-after":"hideAfter","persistent":"persistent","teleported":"teleported","placement":"placement","width":"width"}},"renamed":{"pcTitle":"title","pcConfirmButtonText":"confirmButtonText","pcCancelButtonText":"cancelButtonText","pcConfirmButtonType":"confirmButtonType","pcCancelButtonType":"cancelButtonType","pcIcon":"icon","pcIconColor":"iconColor","pcHideIcon":"hideIcon","pcEffect":"effect","pcHideAfter":"hideAfter","pcPersistent":"persistent","pcTeleported":"teleported","pcPlacement":"placement","pcWidth":"width"},"evals":["options.methods.handleConfirm","options.methods.handleCancel"]}&lt;/script&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>

@@ -48,7 +48,30 @@ update_el_tooltip(
   content = NULL,
   disabled = NULL,
   visible = NULL,
-  virtual_ref = NULL
+  virtual_ref = NULL,
+  trigger = NULL,
+  placement = NULL,
+  effect = NULL,
+  offset = NULL,
+  hide_after = NULL,
+  enterable = NULL,
+  transition = NULL,
+  popper_class = NULL,
+  popper_options = NULL,
+  append_to = NULL,
+  aria_label = NULL,
+  arrow_offset = NULL,
+  auto_close = NULL,
+  fallback_placements = NULL,
+  focus_on_target = NULL,
+  persistent = NULL,
+  popper_style = NULL,
+  raw_content = NULL,
+  show_after = NULL,
+  show_arrow = NULL,
+  teleported = NULL,
+  trigger_keys = NULL,
+  virtual_triggering = NULL
 )
 ```
 
@@ -61,10 +84,7 @@ update_el_tooltip(
 - reference:
 
   The element the tooltip describes. Any Shiny UI, including another
-  shiny.element component – that component is folded into the tooltip's
-  own Vue instance rather than nested inside it, so its inputs keep
-  reporting. Its `update_el_*()` no longer reaches it, though; see
-  Details.
+  shiny.element component, rendered as the tooltip's child: see Details.
 
 - content:
 
@@ -205,8 +225,8 @@ update_el_tooltip(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - events:
@@ -241,13 +261,14 @@ A Shiny UI element.
 
 ## Details
 
-A component passed as `reference` becomes part of the tooltip's Vue
-instance rather than a separate one, which is what lets it survive being
-compiled into the tooltip's markup. It reports its inputs as usual, but
-it no longer has a host of its own, so its `update_el_*()` cannot find
-it – drive it through
-[`update_vue()`](https://kaipingyang.github.io/shiny.element/dev/reference/update_vue.md)
-on the tooltip's id instead.
+A component passed as `reference` is rendered as the tooltip's Vue
+child, as its own element – a button is the tooltip's trigger itself,
+the tip placed beside it. It keeps its id: it reports `input$<id>`, and
+its `update_el_*()`,
+[`call_el()`](https://kaipingyang.github.io/shiny.element/dev/reference/call_el.md)
+and shinyjs reach it. In the page that element is `#<id>_container`,
+marked `[data-shiny-vue-of="<id>"]`; `#<id>` is its host, kept hidden,
+which carries the binding.
 
 ## Shiny inputs
 
@@ -295,7 +316,7 @@ el_tooltip(
 #>     <el-button type="primary">Save</el-button>
 #>   </el-tooltip>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"tipContent":"Writes to disk","tipPlacement":null,"tipEffect":null,"tipDisabled":null,"tipOffset":null,"tipHideAfter":null,"tipEnterable":null,"tipTransition":null,"tipPopperClass":null,"tipPopperOptions":null,"tipAppendTo":null,"tipAriaLabel":null,"tipArrowOffset":null,"tipAutoClose":null,"tipFallbackPlacements":null,"tipFocusOnTarget":null,"tipPersistent":null,"tipPopperStyle":null,"tipRawContent":null,"tipShowAfter":null,"tipShowArrow":null,"tipTeleported":null,"tipTrigger":null,"tipTriggerKeys":null,"tipVirtualRef":null,"tipVirtualTriggering":null,"tipVisible":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tooltip":{"content":"tipContent","placement":"tipPlacement","effect":"tipEffect","disabled":"tipDisabled","offset":"tipOffset","hide-after":"tipHideAfter","enterable":"tipEnterable","transition":"tipTransition","popper-class":"tipPopperClass","popper-options":"tipPopperOptions","append-to":"tipAppendTo","aria-label":"tipAriaLabel","arrow-offset":"tipArrowOffset","auto-close":"tipAutoClose","fallback-placements":"tipFallbackPlacements","focus-on-target":"tipFocusOnTarget","persistent":"tipPersistent","popper-style":"tipPopperStyle","raw-content":"tipRawContent","show-after":"tipShowAfter","show-arrow":"tipShowArrow","teleported":"tipTeleported","trigger":"tipTrigger","trigger-keys":"tipTriggerKeys","virtual-ref":{"field":"tipVirtualRef","wrap":"elRef"},"virtual-triggering":"tipVirtualTriggering","visible":"tipVisible"}},"evals":[]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"content":"Writes to disk","placement":null,"effect":null,"disabled":null,"offset":null,"hideAfter":null,"enterable":null,"transition":null,"popperClass":null,"popperOptions":null,"appendTo":null,"ariaLabel":null,"arrowOffset":null,"autoClose":null,"fallbackPlacements":null,"focusOnTarget":null,"persistent":null,"popperStyle":null,"rawContent":null,"showAfter":null,"showArrow":null,"teleported":null,"trigger":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null,"visible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tooltip":{"content":"content","placement":"placement","effect":"effect","disabled":"disabled","offset":"offset","hide-after":"hideAfter","enterable":"enterable","transition":"transition","popper-class":"popperClass","popper-options":"popperOptions","append-to":"appendTo","aria-label":"ariaLabel","arrow-offset":"arrowOffset","auto-close":"autoClose","fallback-placements":"fallbackPlacements","focus-on-target":"focusOnTarget","persistent":"persistent","popper-style":"popperStyle","raw-content":"rawContent","show-after":"showAfter","show-arrow":"showArrow","teleported":"teleported","trigger":"trigger","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering","visible":"visible"}},"renamed":{"tipContent":"content","tipPlacement":"placement","tipEffect":"effect","tipDisabled":"disabled","tipOffset":"offset","tipHideAfter":"hideAfter","tipEnterable":"enterable","tipTransition":"transition","tipPopperClass":"popperClass","tipPopperOptions":"popperOptions","tipAppendTo":"appendTo","tipAriaLabel":"ariaLabel","tipArrowOffset":"arrowOffset","tipAutoClose":"autoClose","tipFallbackPlacements":"fallbackPlacements","tipFocusOnTarget":"focusOnTarget","tipPersistent":"persistent","tipPopperStyle":"popperStyle","tipRawContent":"rawContent","tipShowAfter":"showAfter","tipShowArrow":"showArrow","tipTeleported":"teleported","tipTrigger":"trigger","tipTriggerKeys":"triggerKeys","tipVirtualRef":"virtualRef","tipVirtualTriggering":"virtualTriggering","tipVisible":"visible"},"evals":[]}</script>
 #> </div>
 
 # Or a component, which keeps working
@@ -303,10 +324,19 @@ el_tooltip("hint", el_button("save", "Save"), content = "Writes to disk")
 #> <div id="hint" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="hint_container" style="display: contents">
 #>   <el-tooltip v-bind="$optional(&#39;tooltip&#39;)">
-#>     <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :disabled="disabled" :native-type="native_type" @click="handleClick" ref="sv_save" id="save">{{label}}</el-button>
+#>     <shiny-vue-host of="save"></shiny-vue-host>
 #>   </el-tooltip>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Save","circle":false,"loading":false,"disabled":false,"native_type":"button","count":0,"state":"ready","size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null,"tipContent":"Writes to disk","tipPlacement":null,"tipEffect":null,"tipDisabled":null,"tipOffset":null,"tipHideAfter":null,"tipEnterable":null,"tipTransition":null,"tipPopperClass":null,"tipPopperOptions":null,"tipAppendTo":null,"tipAriaLabel":null,"tipArrowOffset":null,"tipAutoClose":null,"tipFallbackPlacements":null,"tipFocusOnTarget":null,"tipPersistent":null,"tipPopperStyle":null,"tipRawContent":null,"tipShowAfter":null,"tipShowArrow":null,"tipTeleported":null,"tipTrigger":null,"tipTriggerKeys":null,"tipVirtualRef":null,"tipVirtualTriggering":null,"tipVisible":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('save:shiny.action', this.count); }"},"mounted":"function() { var self = this; var send = function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue(\"save:shiny.action\", self.count); }; if (window.Shiny && Shiny.shinyapp && typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) { send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } var prev = self._svReport; self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tooltip":{"content":"tipContent","placement":"tipPlacement","effect":"tipEffect","disabled":"tipDisabled","offset":"tipOffset","hide-after":"tipHideAfter","enterable":"tipEnterable","transition":"tipTransition","popper-class":"tipPopperClass","popper-options":"tipPopperOptions","append-to":"tipAppendTo","aria-label":"tipAriaLabel","arrow-offset":"tipArrowOffset","auto-close":"tipAutoClose","fallback-placements":"tipFallbackPlacements","focus-on-target":"tipFocusOnTarget","persistent":"tipPersistent","popper-style":"tipPopperStyle","raw-content":"tipRawContent","show-after":"tipShowAfter","show-arrow":"tipShowArrow","teleported":"tipTeleported","trigger":"tipTrigger","trigger-keys":"tipTriggerKeys","virtual-ref":{"field":"tipVirtualRef","wrap":"elRef"},"virtual-triggering":"tipVirtualTriggering","visible":"tipVisible"},"button":{"size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"absorbed":{"save":{"fields":{"label":"label","circle":"circle","loading":"loading","disabled":"disabled","native_type":"native_type","count":"count","state":"state","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","autoInsertSpace":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loadingIcon":"loadingIcon","tag":"tag","text":"text","handleClick":"handleClick"},"ref":"sv_save"}},"evals":["options.methods.handleClick","options.mounted"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"content":"Writes to disk","placement":null,"effect":null,"disabled":null,"offset":null,"hideAfter":null,"enterable":null,"transition":null,"popperClass":null,"popperOptions":null,"appendTo":null,"ariaLabel":null,"arrowOffset":null,"autoClose":null,"fallbackPlacements":null,"focusOnTarget":null,"persistent":null,"popperStyle":null,"rawContent":null,"showAfter":null,"showArrow":null,"teleported":null,"trigger":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null,"visible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tooltip":{"content":"content","placement":"placement","effect":"effect","disabled":"disabled","offset":"offset","hide-after":"hideAfter","enterable":"enterable","transition":"transition","popper-class":"popperClass","popper-options":"popperOptions","append-to":"appendTo","aria-label":"ariaLabel","arrow-offset":"arrowOffset","auto-close":"autoClose","fallback-placements":"fallbackPlacements","focus-on-target":"focusOnTarget","persistent":"persistent","popper-style":"popperStyle","raw-content":"rawContent","show-after":"showAfter","show-arrow":"showArrow","teleported":"teleported","trigger":"trigger","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering","visible":"visible"}},"renamed":{"tipContent":"content","tipPlacement":"placement","tipEffect":"effect","tipDisabled":"disabled","tipOffset":"offset","tipHideAfter":"hideAfter","tipEnterable":"enterable","tipTransition":"transition","tipPopperClass":"popperClass","tipPopperOptions":"popperOptions","tipAppendTo":"appendTo","tipAriaLabel":"ariaLabel","tipArrowOffset":"arrowOffset","tipAutoClose":"autoClose","tipFallbackPlacements":"fallbackPlacements","tipFocusOnTarget":"focusOnTarget","tipPersistent":"persistent","tipPopperStyle":"popperStyle","tipRawContent":"rawContent","tipShowAfter":"showAfter","tipShowArrow":"showArrow","tipTeleported":"teleported","tipTrigger":"trigger","tipTriggerKeys":"triggerKeys","tipVirtualRef":"virtualRef","tipVirtualTriggering":"virtualTriggering","tipVisible":"visible"},"evals":[]}</script>
+#>   <div data-shiny-vue-islands style="display: none">
+#>     <div id="save" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+#>       <script type="text/x-template" data-shiny-vue-template><div id="save_container" style="display: contents">
+#>   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
+#> </div></script>
+#>       <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Save","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"evals":["options.methods.handleClick"]}</script>
+#>       <script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
+#>     </div>
+#>   </div>
 #> </div>
 
 el_tooltip(
@@ -322,7 +352,7 @@ el_tooltip(
 #>     <el-button type="danger">Delete</el-button>
 #>   </el-tooltip>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"tipContent":"This cannot be undone","tipPlacement":"right","tipEffect":"light","tipDisabled":null,"tipOffset":null,"tipHideAfter":null,"tipEnterable":null,"tipTransition":null,"tipPopperClass":null,"tipPopperOptions":null,"tipAppendTo":null,"tipAriaLabel":null,"tipArrowOffset":null,"tipAutoClose":null,"tipFallbackPlacements":null,"tipFocusOnTarget":null,"tipPersistent":null,"tipPopperStyle":null,"tipRawContent":null,"tipShowAfter":null,"tipShowArrow":null,"tipTeleported":null,"tipTrigger":null,"tipTriggerKeys":null,"tipVirtualRef":null,"tipVirtualTriggering":null,"tipVisible":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tooltip":{"content":"tipContent","placement":"tipPlacement","effect":"tipEffect","disabled":"tipDisabled","offset":"tipOffset","hide-after":"tipHideAfter","enterable":"tipEnterable","transition":"tipTransition","popper-class":"tipPopperClass","popper-options":"tipPopperOptions","append-to":"tipAppendTo","aria-label":"tipAriaLabel","arrow-offset":"tipArrowOffset","auto-close":"tipAutoClose","fallback-placements":"tipFallbackPlacements","focus-on-target":"tipFocusOnTarget","persistent":"tipPersistent","popper-style":"tipPopperStyle","raw-content":"tipRawContent","show-after":"tipShowAfter","show-arrow":"tipShowArrow","teleported":"tipTeleported","trigger":"tipTrigger","trigger-keys":"tipTriggerKeys","virtual-ref":{"field":"tipVirtualRef","wrap":"elRef"},"virtual-triggering":"tipVirtualTriggering","visible":"tipVisible"}},"evals":[]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"content":"This cannot be undone","placement":"right","effect":"light","disabled":null,"offset":null,"hideAfter":null,"enterable":null,"transition":null,"popperClass":null,"popperOptions":null,"appendTo":null,"ariaLabel":null,"arrowOffset":null,"autoClose":null,"fallbackPlacements":null,"focusOnTarget":null,"persistent":null,"popperStyle":null,"rawContent":null,"showAfter":null,"showArrow":null,"teleported":null,"trigger":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null,"visible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tooltip":{"content":"content","placement":"placement","effect":"effect","disabled":"disabled","offset":"offset","hide-after":"hideAfter","enterable":"enterable","transition":"transition","popper-class":"popperClass","popper-options":"popperOptions","append-to":"appendTo","aria-label":"ariaLabel","arrow-offset":"arrowOffset","auto-close":"autoClose","fallback-placements":"fallbackPlacements","focus-on-target":"focusOnTarget","persistent":"persistent","popper-style":"popperStyle","raw-content":"rawContent","show-after":"showAfter","show-arrow":"showArrow","teleported":"teleported","trigger":"trigger","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering","visible":"visible"}},"renamed":{"tipContent":"content","tipPlacement":"placement","tipEffect":"effect","tipDisabled":"disabled","tipOffset":"offset","tipHideAfter":"hideAfter","tipEnterable":"enterable","tipTransition":"transition","tipPopperClass":"popperClass","tipPopperOptions":"popperOptions","tipAppendTo":"appendTo","tipAriaLabel":"ariaLabel","tipArrowOffset":"arrowOffset","tipAutoClose":"autoClose","tipFallbackPlacements":"fallbackPlacements","tipFocusOnTarget":"focusOnTarget","tipPersistent":"persistent","tipPopperStyle":"popperStyle","tipRawContent":"rawContent","tipShowAfter":"showAfter","tipShowArrow":"showArrow","tipTeleported":"teleported","tipTrigger":"trigger","tipTriggerKeys":"triggerKeys","tipVirtualRef":"virtualRef","tipVirtualTriggering":"virtualTriggering","tipVisible":"visible"},"evals":[]}</script>
 #> </div>
 if (interactive()) {
   # inside a server function

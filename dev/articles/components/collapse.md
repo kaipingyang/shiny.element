@@ -41,25 +41,6 @@ panels <- list(
 el_collapse("coll", items = panels, value = "1")
 ```
 
-Consistency
-
-Consistent with real life: in line with the process and logic of real
-life, and comply with languages and habits that the users are used to;
-
-Feedback
-
-Operation feedback: enable the users to clearly perceive their
-operations by style updates and interactive effects;
-
-Efficiency
-
-Simplify the process: keep operating process simple and intuitive;
-
-Controllability
-
-Decision making: giving advices about operations is acceptable, but do
-not make decisions for the users;
-
 ## Accordion
 
 In accordion mode, only one panel can be expanded at once
@@ -93,22 +74,6 @@ el_collapse(
 )
 ```
 
-Consistency
-
-Consistent with real life.
-
-Feedback
-
-Operation feedback.
-
-Efficiency
-
-Simplify the process.
-
-Controllability
-
-Decision making.
-
 ## Custom title
 
 Besides using the `title` attribute, you can customize panel title with
@@ -140,14 +105,6 @@ el_collapse(
 )
 ```
 
-Consistency
-
-Consistent with real life.
-
-Feedback
-
-Operation feedback.
-
 ## Custom icon
 
 Besides using the `icon` attribute, you can customize icon of panel item
@@ -174,14 +131,6 @@ el_collapse(
   )
 )
 ```
-
-Consistency
-
-Consistent with real life.
-
-Feedback
-
-Operation feedback.
 
 ## Custom icon position
 
@@ -252,29 +201,6 @@ el_collapse(
 
 expand icon position:
 
-Consistency
-
-Consistent with real life: in line with the process and logic of real
-life, and comply with languages and habits that the users are used to;
-
-Consistent within interface: all elements should be consistent, such as:
-design style, icons and texts, position of elements, etc.
-
-Feedback
-
-Operation feedback: enable the users to clearly perceive their
-operations by style updates and interactive effects;
-
-Visual feedback: reflect current state by updating or rearranging
-elements of the page.
-
-Efficiency
-
-Simplify the process: keep operating process simple and intuitive;
-
-Definite and clear: enunciate your intentions clearly so that the users
-can quickly understand and make decisions;
-
 ## Prevent collapsing
 
 set the `before-collapse` property, If `false` is returned or a
@@ -331,16 +257,6 @@ el_collapse(
 ```
 
 before collapse return:
-
-Consistency
-
-Consistent with real life: in line with the process and logic of real
-life, and comply with languages and habits that the users are used to;
-
-Feedback
-
-Operation feedback: enable the users to clearly perceive their
-operations by style updates and interactive effects;
 
 ## API
 

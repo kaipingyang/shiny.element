@@ -191,7 +191,8 @@ switch it off from the server once the work is done.</p>
 <span>  loading <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  animated <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  count <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  count <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  throttle <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -205,7 +206,8 @@ switch it off from the server once the work is done.</p>
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>The real content, shown once <code>loading</code> is <code>FALSE</code>. A
-shiny.element component here is absorbed, not nested.</p></dd>
+shiny.element component here is rendered there as a component of its
+own.</p></dd>
 
 
 <dt id="arg-loading">loading<a class="anchor" aria-label="anchor" href="#arg-loading"></a></dt>
@@ -282,13 +284,13 @@ placeholder for the real content.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">el_skeleton</span><span class="op">(</span><span class="st">"report"</span>, rows <span class="op">=</span> <span class="fl">4</span>, animated <span class="op">=</span> <span class="cn">TRUE</span>, <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/renderTable.html" class="external-link">tableOutput</a></span><span class="op">(</span><span class="st">"summary"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div id="report" data-shiny-vue style="display: contents"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="report_container" style="display: contents"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;el-skeleton v-bind="$optional(&amp;#39;skeleton&amp;#39;)" :loading="skLoading"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;el-skeleton v-bind="$optional(&amp;#39;skeleton&amp;#39;)" :loading="loading"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;shiny-island name="1"&gt;&lt;/shiny-island&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/el-skeleton&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;&lt;/script&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"skLoading":true,"skRows":4,"skAnimated":true,"skCount":null,"skThrottle":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"skeleton":{"rows":"skRows","animated":"skAnimated","count":"skCount","throttle":"skThrottle"}},"evals":[]}&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"loading":true,"rows":4,"animated":true,"count":null,"throttle":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"skeleton":{"rows":"rows","animated":"animated","count":"count","throttle":"throttle"}},"renamed":{"skLoading":"loading","skRows":"rows","skAnimated":"animated","skCount":"count","skThrottle":"throttle"},"evals":[]}&lt;/script&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;div data-shiny-vue-islands style="display: none"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div data-shiny-island-of="1" style="display: contents"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div id="summary" class="shiny-html-output shiny-table-output"&gt;&lt;/div&gt;</span>

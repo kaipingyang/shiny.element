@@ -173,8 +173,7 @@ Shadow:
 
 The switches set the provider’s `dialog` settings through a store’s
 getter, which the dialog inside takes as its defaults; `overflow` is off
-while the dialog cannot be dragged. Element’s `transition` setting is
-not taken: the dialog is markup and plays Element’s own `dialog-fade`.
+while the dialog cannot be dragged.
 
 ``` r
 

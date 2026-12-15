@@ -16,9 +16,10 @@ Starting a page has three parts:
     also draws the page’s Bootstrap theme.
 2.  **The browser loads the libraries**: Vue and Element Plus, about 620
     KB, where a plain Shiny page loads about 240 KB.
-3.  **The browser draws each component.** Every component is a Vue
-    application of its own: its template is compiled and Element renders
-    it. This is the part that grows with the number of components.
+3.  **The browser draws each component.** Every component is mounted on
+    its own, in the context of the page’s one Vue app: its template is
+    compiled and Element renders it. This is the part that grows with
+    the number of components.
 
 | Page                   | All components drawn |
 |------------------------|----------------------|

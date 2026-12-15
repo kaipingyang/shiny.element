@@ -41,10 +41,8 @@ update_el_watermark(
 
 - ...:
 
-  Its content: any Shiny UI. Components of this package are folded into
-  this one's Vue instance, as
-  [`el_button_group()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_button_group.md)
-  folds its buttons.
+  Its content: any Shiny UI. Components of this package are rendered
+  there as its children, each keeping its own id and `update_el_*()`.
 
 - id:
 
@@ -149,12 +147,12 @@ invisibly.
 
 ``` r
 el_watermark(content = "Confidential", shiny::tags$div(style = "height: 300px"))
-#> <div id="el_watermark_d75cab13-6537-4992-ba2a-86aa1cfc6bbe" data-shiny-vue style="display: contents">
-#>   <script type="text/x-template" data-shiny-vue-template><div id="el_watermark_d75cab13-6537-4992-ba2a-86aa1cfc6bbe_container" style="display: contents">
+#> <div id="el_watermark_25d40272-379f-4fc9-90b6-0b77d558e843" data-shiny-vue style="display: contents">
+#>   <script type="text/x-template" data-shiny-vue-template><div id="el_watermark_25d40272-379f-4fc9-90b6-0b77d558e843_container" style="display: contents">
 #>   <el-watermark v-bind="$optional(&#39;watermark&#39;)">
 #>     <div style="height: 300px"></div>
 #>   </el-watermark>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"width":null,"height":null,"rotate":null,"zIndex":null,"image":null,"content":"Confidential","font":null,"gap":null,"offset":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"watermark":{"width":"width","height":"height","rotate":"rotate","z-index":"zIndex","image":"image","content":"content","font":"font","gap":"gap","offset":"offset"}},"generated":true,"evals":[]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"width":null,"height":null,"rotate":null,"zIndex":null,"image":null,"content":"Confidential","font":null,"gap":null,"offset":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"watermark":{"width":"width","height":"height","rotate":"rotate","z-index":"zIndex","image":"image","content":"content","font":"font","gap":"gap","offset":"offset"}},"generated":true,"evals":[]}</script>
 #> </div>
 ```

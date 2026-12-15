@@ -14,7 +14,7 @@ el_input_number(
   step_strictly = FALSE,
   precision = NULL,
   size = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   controls = TRUE,
   controls_position = "",
   placeholder = NULL,
@@ -111,7 +111,8 @@ update_el_input_number(
 
 - disabled:
 
-  Whether the component is disabled. Default `FALSE`.
+  Whether the component is disabled. `NULL`, the default, leaves it to
+  Element: not disabled, or the enclosing form's `disabled`.
 
 - controls:
 
@@ -232,8 +233,8 @@ update_el_input_number(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - events:
@@ -314,16 +315,16 @@ stays as it is; `NA` returns it to Element's default.
 el_input_number("n1", value = 5, min = 0, max = 100)
 #> <div id="n1" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="n1_container" style="display: contents">
-#>   <el-input-number v-bind="$optional(&#39;input-number&#39;)" v-model="value" :min="min" :max="max" :step="step" :step-strictly="stepStrictly" :disabled="disabled" :controls="controls" :controls-position="controlsPosition" @change="handleChange"></el-input-number>
+#>   <el-input-number v-bind="$optional(&#39;input-number&#39;)" v-model="value" :min="min" :max="max" :step="step" :step-strictly="stepStrictly" :controls="controls" :controls-position="controlsPosition" @change="handleChange"></el-input-number>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":5,"min":0,"max":100,"step":1,"stepStrictly":false,"disabled":false,"controls":true,"controlsPosition":"","size":null,"precision":null,"placeholder":null,"label":null,"name":null,"align":null,"ariaLabel":null,"disabledScientific":null,"formatter":null,"inputmode":null,"parser":null,"readonly":null,"tabindex":null,"validateEvent":null,"valueOnClear":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"input-number":{"size":"size","precision":"precision","placeholder":"placeholder","label":"label","name":"name","align":"align","aria-label":"ariaLabel","disabled-scientific":"disabledScientific","formatter":"formatter","inputmode":"inputmode","parser":"parser","readonly":"readonly","tabindex":"tabindex","validate-event":"validateEvent","value-on-clear":"valueOnClear"}},"evals":["options.methods.handleChange"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":5,"min":0,"max":100,"step":1,"stepStrictly":false,"controls":true,"controlsPosition":"","disabled":null,"size":null,"precision":null,"placeholder":null,"label":null,"name":null,"align":null,"ariaLabel":null,"disabledScientific":null,"formatter":null,"inputmode":null,"parser":null,"readonly":null,"tabindex":null,"validateEvent":null,"valueOnClear":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"input-number":{"disabled":"disabled","size":"size","precision":"precision","placeholder":"placeholder","label":"label","name":"name","align":"align","aria-label":"ariaLabel","disabled-scientific":"disabledScientific","formatter":"formatter","inputmode":"inputmode","parser":"parser","readonly":"readonly","tabindex":"tabindex","validate-event":"validateEvent","value-on-clear":"valueOnClear"}},"evals":["options.methods.handleChange"]}</script>
 #> </div>
 el_input_number("n2", value = 1.5, step = 0.5, precision = 1)
 #> <div id="n2" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="n2_container" style="display: contents">
-#>   <el-input-number v-bind="$optional(&#39;input-number&#39;)" v-model="value" :min="min" :max="max" :step="step" :step-strictly="stepStrictly" :disabled="disabled" :controls="controls" :controls-position="controlsPosition" @change="handleChange"></el-input-number>
+#>   <el-input-number v-bind="$optional(&#39;input-number&#39;)" v-model="value" :min="min" :max="max" :step="step" :step-strictly="stepStrictly" :controls="controls" :controls-position="controlsPosition" @change="handleChange"></el-input-number>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":1.5,"min":"-Infinity","max":"Infinity","step":0.5,"stepStrictly":false,"disabled":false,"controls":true,"controlsPosition":"","size":null,"precision":1,"placeholder":null,"label":null,"name":null,"align":null,"ariaLabel":null,"disabledScientific":null,"formatter":null,"inputmode":null,"parser":null,"readonly":null,"tabindex":null,"validateEvent":null,"valueOnClear":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"input-number":{"size":"size","precision":"precision","placeholder":"placeholder","label":"label","name":"name","align":"align","aria-label":"ariaLabel","disabled-scientific":"disabledScientific","formatter":"formatter","inputmode":"inputmode","parser":"parser","readonly":"readonly","tabindex":"tabindex","validate-event":"validateEvent","value-on-clear":"valueOnClear"}},"evals":["options.data.min","options.data.max","options.methods.handleChange"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":1.5,"min":"-Infinity","max":"Infinity","step":0.5,"stepStrictly":false,"controls":true,"controlsPosition":"","disabled":null,"size":null,"precision":1,"placeholder":null,"label":null,"name":null,"align":null,"ariaLabel":null,"disabledScientific":null,"formatter":null,"inputmode":null,"parser":null,"readonly":null,"tabindex":null,"validateEvent":null,"valueOnClear":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"input-number":{"disabled":"disabled","size":"size","precision":"precision","placeholder":"placeholder","label":"label","name":"name","align":"align","aria-label":"ariaLabel","disabled-scientific":"disabledScientific","formatter":"formatter","inputmode":"inputmode","parser":"parser","readonly":"readonly","tabindex":"tabindex","validate-event":"validateEvent","value-on-clear":"valueOnClear"}},"evals":["options.data.min","options.data.max","options.methods.handleChange"]}</script>
 #> </div>
 if (interactive()) {
   # inside a server function

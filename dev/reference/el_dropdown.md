@@ -16,7 +16,7 @@ el_dropdown(
   split_button = FALSE,
   hide_on_click = TRUE,
   placement = "bottom-end",
-  disabled = FALSE,
+  disabled = NULL,
   show_timeout = NULL,
   hide_timeout = NULL,
   tabindex = NULL,
@@ -137,7 +137,8 @@ update_el_dropdown(
 
 - disabled:
 
-  Whether the entire dropdown is disabled. Default `FALSE`.
+  Whether the entire dropdown is disabled. `NULL`, the default, leaves
+  it to Element: not disabled.
 
 - show_timeout:
 
@@ -232,8 +233,8 @@ update_el_dropdown(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - events:
@@ -318,7 +319,7 @@ el_dropdown(
 )
 #> <div id="dd1" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="dd1_container" style="display: contents">
-#>   <el-dropdown v-bind="$optional(&#39;dropdown&#39;)" :trigger="trigger" :hide-on-click="hideOnClick" :placement="placement" :disabled="disabled" :split-button="splitButton" @command="handleCommand" @click="svEmitClick">
+#>   <el-dropdown v-bind="$optional(&#39;dropdown&#39;)" :trigger="trigger" :hide-on-click="hideOnClick" :placement="placement" :split-button="splitButton" @command="handleCommand" @click="svEmitClick">
 #>     <span class="el-dropdown-link">
 #>       Actions
 #>       <el-icon class="el-icon--right"><arrow-down /></el-icon>
@@ -332,7 +333,7 @@ el_dropdown(
 #>     </template>
 #>   </el-dropdown>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"trigger":"hover","hideOnClick":true,"placement":"bottom-end","disabled":false,"splitButton":false,"count":0,"type":null,"size":null,"showTimeout":null,"hideTimeout":null,"tabindex":null,"appendTo":null,"buttonProps":null,"effect":null,"maxHeight":null,"persistent":null,"popperClass":null,"popperOptions":null,"popperStyle":null,"role":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null},"methods":{"svEmitClick":"function() { window.shinyVue.emit('dd1', 'click', arguments); }","handleCommand":"function(cmd) { this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('dd1', cmd, {priority: 'event'}); window.Shiny && Shiny.setInputValue && Shiny.setInputValue('dd1_count', this.count); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dropdown":{"type":"type","size":"size","show-timeout":"showTimeout","hide-timeout":"hideTimeout","tabindex":"tabindex","append-to":"appendTo","button-props":"buttonProps","effect":"effect","max-height":"maxHeight","persistent":"persistent","popper-class":"popperClass","popper-options":"popperOptions","popper-style":"popperStyle","role":"role","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering"}},"evals":["options.methods.svEmitClick","options.methods.handleCommand"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"trigger":"hover","hideOnClick":true,"placement":"bottom-end","splitButton":false,"count":0,"disabled":null,"type":null,"size":null,"showTimeout":null,"hideTimeout":null,"tabindex":null,"appendTo":null,"buttonProps":null,"effect":null,"maxHeight":null,"persistent":null,"popperClass":null,"popperOptions":null,"popperStyle":null,"role":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null},"methods":{"svEmitClick":"function() { window.shinyVue.emit('dd1', 'click', arguments); }","handleCommand":"function(cmd) { this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('dd1', cmd, {priority: 'event'}); window.Shiny && Shiny.setInputValue && Shiny.setInputValue('dd1_count', this.count); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dropdown":{"disabled":"disabled","type":"type","size":"size","show-timeout":"showTimeout","hide-timeout":"hideTimeout","tabindex":"tabindex","append-to":"appendTo","button-props":"buttonProps","effect":"effect","max-height":"maxHeight","persistent":"persistent","popper-class":"popperClass","popper-options":"popperOptions","popper-style":"popperStyle","role":"role","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering"}},"evals":["options.methods.svEmitClick","options.methods.handleCommand"]}</script>
 #> </div>
 if (interactive()) {
   # inside a server function

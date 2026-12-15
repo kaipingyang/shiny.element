@@ -18,7 +18,7 @@ use_element()
 
 **Vue layer — `R/vue_*.R`, `inst/js/shiny-vue.js`** Any Vue 3 component
 as a Shiny input, output or both, knowing no component library — to
-become the shiny.vue package.
+become the shinyvue package.
 
 vue_app()vue_component() vue_store()render_vue()
 render_vue_data()update_vue() call_vue()flush_vue() vue_answer()
@@ -55,7 +55,11 @@ the host's HTML
 ##### The host, mounted
 
 - `<script type="text/x-template">`, options JSON, the islands' holder
-- `Vue.createApp()` on its own box; `app.use()` each plugin
+- one root app for the page; each host rendered on its own box with
+  `Vue.render()` in a context made from the root's (as Element mounts
+  its message boxes), its plugins installed there
+- a component placed in another rendered as its child
+  (`<shiny-vue-host>`), its host kept hidden for its id
 - globals: `$setInput` `$vueStore` `$inputs` `$errors` `$busy`
   `$recalculating`; `<shiny-island>` moves Shiny UI in and out
 
@@ -100,8 +104,8 @@ after the outputs
 
 ##### `sv.update()`, `sv.call()`
 
-- host by id, bound or not; a component folded into another through its
-  wrapper
+- host by id, bound or not, nested or not; a nested one not shown yet
+  keeps the update for when it is
 - `.edit` / `.set`, hooks, `shinyVueReceive()`, then declared fields; a
   method's result as `input$<id>_<method>`
 
@@ -147,7 +151,7 @@ Every Element component is built on the Vue layer. What the layer adds
 is Element’s: its components and their props, the inputs each one
 reports, its containers, its theme and locale.
 
-R Shiny's channel The browser: `el-events.js`, the containers' bindings
+R Shiny's channel The browser: `shiny-vue.js`, `el-events.js`
 
 ##### Controls
 
@@ -161,15 +165,15 @@ R Shiny's channel The browser: `el-events.js`, the containers' bindings
   default), the label, slots
 - built by `.vue_host()` with `use = "shinyElement.plugin"`
 
-##### Wrappers, folding others in
+##### Wrappers, holding others
 
 [`el_space()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_space.md),
 [`el_tooltip()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tooltip.md),
-[`el_card()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_card.md),
+[`el_form()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_form.md),
 ...
 
-- `.el_absorb()`: the components inside join the wrapper's Vue instance,
-  their fields renamed, their ids kept in a registry
+- a component inside is rendered as the wrapper's Vue child
+  (`<shiny-vue-host>`), its host kept for its id, binding and updates
 
 ##### Containers
 
@@ -178,8 +182,8 @@ R Shiny's channel The browser: `el-events.js`, the containers' bindings
 [`el_dialog()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_dialog.md),
 [`el_drawer()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_drawer.md)
 
-- Element's markup and classes, a Shiny binding of their own, no Vue
-  instance — the components inside stay theirs
+- Element's own components; what they hold is their children, Shiny UI
+  islands placed while shown
 
 ##### Data components
 
@@ -235,7 +239,6 @@ Element's events
 ##### The component's Vue instance
 
 - `@<event>="svEmit..."` on Element's tag
-- containers report what `data-el-events` lists
 - task buttons speak bslib's `bslib.taskbutton`
 
 The server changes it
@@ -255,22 +258,24 @@ the Vue layer's
 
 ##### `shinyElement.plugin` (`el-events.js`)
 
-- installs Element Plus and its icons on each app; `$elRef`, `$elDate`
+- installs Element Plus on each host's context, its components and icons
+  registered once on the root; `$elRef`, `$elDate`
 - labels and errors (`.label`, `.error`, shinyvalidate)
 - config providers, nested, for components drawn later too
 
 Containers
 
-##### `el_tabs()` · `insert_el_tab()` · `update_el_dialog()`
+##### `el_tabs()` · `el_collapse()` · `el_dialog()` · `el_drawer()`
 
-- markup with `data-el-*`; Shiny's input messages
+- Element's own components, built with
+  [`el_widget()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_widget.md)
 
-`sendInputMessage`
+`shinyVueUpdate`
 
-##### `el-tabs-binding.js`, `el-collapse-binding.js`, `el-overlay-binding.js`
+##### `<shiny-vue-host>` · `<shiny-island>`
 
-- Element's behaviour in plain markup: the active bar, focus trap,
-  Escape, Element's z-index counter
+- what they hold: components as their children, Shiny UI as islands
+  moved in while shown
 
 ## Where to read more
 

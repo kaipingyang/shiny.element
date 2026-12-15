@@ -35,7 +35,17 @@ update_el_popconfirm(
   id,
   title = NULL,
   confirm_button_text = NULL,
-  cancel_button_text = NULL
+  cancel_button_text = NULL,
+  confirm_button_type = NULL,
+  cancel_button_type = NULL,
+  icon = NULL,
+  icon_color = NULL,
+  hide_icon = NULL,
+  effect = NULL,
+  hide_after = NULL,
+  persistent = NULL,
+  teleported = NULL,
+  placement = NULL
 )
 ```
 
@@ -48,9 +58,8 @@ update_el_popconfirm(
 - reference:
 
   The element that opens the prompt. Any Shiny UI, including another
-  shiny.element component – that component is folded into this one's Vue
-  instance rather than nested inside it, so its inputs keep reporting.
-  Its `update_el_*()` no longer reaches it, though.
+  shiny.element component, rendered there as this one's child, keeping
+  its own id and `update_el_*()`.
 
 - title:
 
@@ -118,8 +127,8 @@ update_el_popconfirm(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - on:
@@ -195,7 +204,7 @@ el_popconfirm(
 #>     </template>
 #>   </el-popconfirm>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"pcTitle":"Delete this row?","pcConfirmButtonText":null,"pcCancelButtonText":null,"pcConfirmButtonType":null,"pcCancelButtonType":null,"pcIcon":null,"pcIconColor":null,"pcHideIcon":null,"pcEffect":null,"pcHideAfter":null,"pcPersistent":null,"pcTeleported":null,"pcPlacement":null,"pcWidth":null},"methods":{"handleConfirm":"function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('del_confirm', true, {priority: 'event'}); }","handleCancel":"function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('del_cancel', true, {priority: 'event'}); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"popconfirm":{"title":"pcTitle","confirm-button-text":"pcConfirmButtonText","cancel-button-text":"pcCancelButtonText","confirm-button-type":"pcConfirmButtonType","cancel-button-type":"pcCancelButtonType","icon":"pcIcon","icon-color":"pcIconColor","hide-icon":"pcHideIcon","effect":"pcEffect","hide-after":"pcHideAfter","persistent":"pcPersistent","teleported":"pcTeleported","placement":"pcPlacement","width":"pcWidth"}},"evals":["options.methods.handleConfirm","options.methods.handleCancel"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"title":"Delete this row?","confirmButtonText":null,"cancelButtonText":null,"confirmButtonType":null,"cancelButtonType":null,"icon":null,"iconColor":null,"hideIcon":null,"effect":null,"hideAfter":null,"persistent":null,"teleported":null,"placement":null,"width":null},"methods":{"handleConfirm":"function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('del_confirm', true, {priority: 'event'}); }","handleCancel":"function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('del_cancel', true, {priority: 'event'}); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"popconfirm":{"title":"title","confirm-button-text":"confirmButtonText","cancel-button-text":"cancelButtonText","confirm-button-type":"confirmButtonType","cancel-button-type":"cancelButtonType","icon":"icon","icon-color":"iconColor","hide-icon":"hideIcon","effect":"effect","hide-after":"hideAfter","persistent":"persistent","teleported":"teleported","placement":"placement","width":"width"}},"renamed":{"pcTitle":"title","pcConfirmButtonText":"confirmButtonText","pcCancelButtonText":"cancelButtonText","pcConfirmButtonType":"confirmButtonType","pcCancelButtonType":"cancelButtonType","pcIcon":"icon","pcIconColor":"iconColor","pcHideIcon":"hideIcon","pcEffect":"effect","pcHideAfter":"hideAfter","pcPersistent":"persistent","pcTeleported":"teleported","pcPlacement":"placement","pcWidth":"width"},"evals":["options.methods.handleConfirm","options.methods.handleCancel"]}</script>
 #> </div>
 
 if (interactive()) {

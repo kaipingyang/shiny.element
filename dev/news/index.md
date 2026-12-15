@@ -2,7 +2,111 @@
 
 ## shiny.element (development version)
 
+### Breaking changes
+
+- The fields of
+  [`el_tooltip()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tooltip.md),
+  [`el_popover()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_popover.md),
+  [`el_popconfirm()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_popconfirm.md),
+  [`el_badge()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_badge.md),
+  [`el_button_group()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_button_group.md),
+  [`el_carousel()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_carousel.md),
+  [`el_descriptions()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_descriptions.md),
+  [`el_empty()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_empty.md),
+  [`el_result()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_result.md)
+  and
+  [`el_skeleton()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_skeleton.md)
+  carry Element’s prop names, without the prefix that kept them apart
+  from a component folded into them (`tipContent` is `content`,
+  `skLoading` is `loading`): the component inside is a component of its
+  own now. Only code that names a field itself is affected –
+  `update_vue(session, "tip", tipContent = ...)`, a template or a
+  handler reading `tipContent`. An update by the old name still reaches
+  the field, and is soft-deprecated:
+  [`update_vue()`](https://kaipingyang.github.io/shiny.element/dev/reference/update_vue.md)
+  says so with lifecycle, the browser’s console once. lifecycle joins
+  Imports. The update functions of these components take every argument
+  their UI functions hold in data (`update_el_tooltip(placement =)`,
+  `update_el_popover(trigger =)`, `update_el_carousel(type =)`,
+  `update_el_empty(image_size =)`, …).
+
+- The page has one root Vue app, with Pinia and the router installed on
+  it once; each host is rendered with `Vue.render()` in a context made
+  from the root’s, as Element mounts its message boxes. A component
+  library’s components a plugin registers through `use =` are now
+  registered once, on the root, so every host on the page sees them;
+  `globalProperties`, mixins and provides stay the host’s own.
+
+- A component placed in another (a button in a tooltip, an input in a
+  form item, anything in a slot) is a real Vue child of the outer one,
+  no longer folded into its instance. `el_widget(absorbed =)` is gone.
+  The child’s element in the page is `#<id>_container`, also marked
+  `[data-shiny-vue-of=<id>]`; its host stays hidden and carries the
+  binding, so `update_el_*()` and shinyjs reach it as before.
+
+- [`el_collapse()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_collapse.md),
+  [`el_tabs()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tabs.md),
+  [`el_dialog()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_dialog.md)
+  and
+  [`el_drawer()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_drawer.md)
+  render Element’s own components instead of markup with a Shiny binding
+  of their own (the three binding scripts are deleted). What changes in
+  the page and in what they report:
+
+  - a dialog’s or drawer’s overlay is `#<id> .el-overlay`, and its body
+    is drawn on first open, as Element’s `rendered`. The components in
+    it are bound from the start: they report their value, and an update
+    sent before the first open is shown once it opens;
+  - a tab’s and a pane’s ids are Element’s, `tab-<name>` and
+    `pane-<name>`, with its keyboard (arrows, Delete);
+  - `input$<collapse>` lists the open panels in the order they were
+    opened, as Element’s `activeNames` does, no longer in the panels’
+    order.
+
 ### New features
+
+- [`el_form_item()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_form_item.md)
+  holds the package’s own components, as upstream’s
+  `<el-form-item prop>` holds `<el-input v-model>`:
+  `el_form(el_form_item("Name", el_input("name"), rules = el_rule(...)))`.
+  The component’s value is the form’s `model[prop]` (new `prop =`, the
+  component’s id by default), kept in step both ways, checked by the
+  item’s new `rules =` and reported on submit; the form’s `size` and
+  `disabled` reach it, and it keeps its own `input$<id>` and
+  `update_el_*()`. An item with no component holds markup. The Vue
+  layer’s `<shiny-vue-host>` takes `v-model` for this, following the
+  nested component’s value.
+
+- [`el_table_v2()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_table_v2.md)
+  edits cells, ticks rows and changes rows by key, as Element’s own
+  table-v2 examples build them with cell renderers, so they need no
+  JavaScript: `el_table_v2_column(editable =, editor =)` (as
+  [`el_table_column()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_table_column.md)’s,
+  reported as `input$<id>_cell_edit` by the row’s key),
+  `selection = TRUE` (the ticked keys in `input$<id>_selection_change`,
+  kept when the data is replaced; with tree data a parent ticks its rows
+  and shows them half ticked, and is reported when all are, as Element’s
+  tree), and
+  `update_el_table_v2(insert =, replace =, delete =, at =, selected =)`
+  by `row_key` – `replace` changing only the columns it gives, in a tree
+  too. At 5000 rows an edit, a tick or a row from the server takes 13 to
+  94 ms.
+
+- [`update_el_dialog()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_dialog.md)
+  and
+  [`update_el_drawer()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_drawer.md)
+  set every Element prop (`NA` for Element’s default), not only those
+  the binding knew; a title of markup goes in Element’s `header` slot.
+
+- [`update_el_tabs()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tabs.md)
+  sets `before_leave` and `add_icon`, Element’s props.
+
+- What Vue and Element pass down a tree reaches a nested component: a
+  form’s `size` and `disabled` and a config provider’s settings reach
+  it, a tooltip’s trigger is the button itself.
+
+- A closed collapse panel or tab holding a plot or an htmlwidget draws
+  it when opened.
 
 - [`el_select()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_select.md)’s
   options are one list, as upstream’s grouped select iterates them: a
@@ -33,12 +137,79 @@
 
 ### Bug fixes
 
+- DESCRIPTION names the oldest shiny, bslib, htmltools and sass the
+  package is tested on: shiny 1.8.1, bslib 0.7.0, htmltools 0.5.8, sass
+  0.4.9. On shiny before 1.9 a table output with `loading = TRUE` faded
+  under its mask, as Shiny’s fixed `.recalculating` opacity overrode it;
+  it no longer does.
+
+- A component in an
+  [`el_timeline()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_timeline.md)
+  entry’s content – `el_timeline_item(el_button(...))` – is drawn in the
+  entry as the timeline’s child, and works: it was given to `v-html`,
+  which Vue does not compile, so it never mounted.
+
+- A page mounts faster: Element Plus’s components and icons are
+  installed once on the page’s root app instead of once per component
+  (300 inputs mount in about 400 ms after the page is parsed, against
+  about 580 ms in 0.3.2).
+
+- `disabled` is unset by default in
+  [`el_button()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_button.md),
+  [`el_cascader()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_cascader.md),
+  [`el_checkbox_group()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_checkbox_group.md),
+  [`el_color_picker()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_color_picker.md),
+  [`el_date_picker()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_date_picker.md),
+  [`el_dropdown()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_dropdown.md),
+  [`el_input()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_input.md),
+  [`el_input_number()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_input_number.md),
+  [`el_link()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_link.md),
+  [`el_pagination()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_pagination.md),
+  [`el_radio_group()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_radio_group.md),
+  [`el_rate()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_rate.md),
+  [`el_select()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_select.md),
+  [`el_slider()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_slider.md),
+  [`el_switch()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_switch.md)
+  and
+  [`el_upload()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_upload.md),
+  as Element’s `default: undefined` and the other components already had
+  it: a disabled Element form now disables them, where the `false` each
+  sent overrode it. One given `disabled = FALSE` keeps it, as the prop
+  wins upstream. `update_el_*(disabled = NA)` unsets it again, and
+  [`shinyjs::enable()`](https://rdrr.io/pkg/shinyjs/man/stateFuncs.html)
+  puts back what `disable()` found rather than `false`. A loading
+  [`el_switch()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_switch.md)
+  is drawn disabled, as Element’s is: the `false` it sent had kept it
+  clickable.
+
 - [`el_input_number()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_input_number.md)’s
   infinite bounds are Element’s `Infinity`, not `1e308`, which yyjsonr
   wrote inexactly on macOS arm64 (the R CMD check failure there);
   `update_el_input_number(max = Inf)` sent `null`.
 
+- `shinyVue.ask()` waits for Shiny’s connection, so a lazy tree’s or
+  cascader’s first question, asked as it mounts, is no longer lost.
+
+- [`render_vue()`](https://kaipingyang.github.io/shiny.element/dev/reference/vue_output.md)
+  patches a component held in a host’s holder by id, rather than leaving
+  it stale.
+
+- `el_page(loading = TRUE)`’s mask counts the hosts on the page, not the
+  nested ones, so it lifts when the page has mounted.
+
 ### Documentation
+
+- The popover page has upstream’s `v-popover` directive example, written
+  in a
+  [`vue_app()`](https://kaipingyang.github.io/shiny.element/dev/reference/vue_app.md)
+  template as upstream writes it: every example in Element Plus’s
+  documentation now has an R version.
+
+- The Shiny guide’s “Nesting components” and the articles on
+  combinations, limitations and the architecture describe a component
+  placed in another as its Vue child, and the containers as Element’s
+  own components; the help pages that said a component is folded into a
+  wrapper and loses its `update_el_*()` are corrected.
 
 - [`el_table()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_table.md)’s
   help says that Element’s table draws every row again on one changed

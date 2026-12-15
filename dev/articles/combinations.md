@@ -12,19 +12,17 @@ run as it stands –
 In the package’s sources, `tools/combinations.R` drives each one in a
 browser, step by step, and checks what every step should do.
 
-## Folded in, and nested
+## Nested
 
 A component given to another – a button to a tooltip, controls to a
-space, a select to an input’s slot – becomes part of its Vue instance.
-It keeps its id all the same: it reports `input$<id>`, `update_el_*()`
-and
+space, a select to an input’s slot – is rendered there as its Vue child.
+It keeps its id: it reports `input$<id>`, and `update_el_*()`,
 [`call_el()`](https://kaipingyang.github.io/shiny.element/dev/reference/call_el.md)
-reach it by that id, and in the page the id is where Element puts it – a
-button’s `<button>`, a select’s or an input’s `<input>`, as Shiny’s own
-inputs have it – for CSS or `shinyjs`. Here controls sit in a space in a
-collapse in a tab, inside a config provider, beside a module whose
-button is wrapped in a tooltip; a dialog holds a form, and a popover
-filters a table output.
+and `shinyjs` reach it by that id. In the page, the element that shows
+it is `#<id>_container`, marked `[data-shiny-vue-of="<id>"]`, for CSS.
+Here controls sit in a space in a collapse in a tab, inside a config
+provider, beside a module whose button is wrapped in a tooltip; a dialog
+holds a form, and a popover filters a table output.
 
 A select in a space, or anywhere else that is only as wide as its
 content, wants a width – `el_select(width = "160px")`, as Element’s
@@ -867,10 +865,9 @@ running](../shots/combinations-modules-and-forms.png)
 ## Components that ask the server
 
 A select searching remotely, a tree and a cascader loading their
-children lazily – all three folded into a space inside a config
-provider, the server’s answers finding them by their ids. A form in a
-dialog gains fields from the server, which are validated with their own
-rules.
+children lazily – all three in a space inside a config provider, the
+server’s answers finding them by their ids. A form in a dialog gains
+fields from the server, which are validated with their own rules.
 
 ``` r
 

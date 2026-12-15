@@ -45,10 +45,8 @@ update_el_avatar_group(
 
 - ...:
 
-  Its content: any Shiny UI. Components of this package are folded into
-  this one's Vue instance, as
-  [`el_button_group()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_button_group.md)
-  folds its buttons.
+  Its content: any Shiny UI. Components of this package are rendered
+  there as its children, each keeping its own id and `update_el_*()`.
 
 - id:
 
@@ -166,13 +164,29 @@ el_avatar_group(
   el_avatar("B"),
   collapse_avatars = TRUE
 )
-#> <div id="el_avatar_group_27a4c1b1-50c3-4abb-83e9-eda59d6e0e82" data-shiny-vue style="display: contents">
-#>   <script type="text/x-template" data-shiny-vue-template><div id="el_avatar_group_27a4c1b1-50c3-4abb-83e9-eda59d6e0e82_container" style="display: contents">
+#> <div id="el_avatar_group_ddbc6abc-5e01-4344-a9e3-c3fc23b213bb" data-shiny-vue style="display: contents">
+#>   <script type="text/x-template" data-shiny-vue-template><div id="el_avatar_group_ddbc6abc-5e01-4344-a9e3-c3fc23b213bb_container" style="display: contents">
 #>   <el-avatar-group v-bind="$optional(&#39;avatar-group&#39;)">
-#>     <el-avatar v-bind="$optional(&#39;el2_avatar&#39;)" @error="el2_svEmitError" ref="sv_el_avatar_b98bbf50_1d0a_4455_8cf3_1bd900a3d543" id="el_avatar_b98bbf50-1d0a-4455-8cf3-1bd900a3d543">{{el2_content}}</el-avatar>
-#>     <el-avatar v-bind="$optional(&#39;el3_avatar&#39;)" @error="el3_svEmitError" ref="sv_B" id="B">{{el3_content}}</el-avatar>
+#>     <shiny-vue-host of="el_avatar_47bbf00e-1e19-4988-ac86-15a7f643b4d2"></shiny-vue-host>
+#>     <shiny-vue-host of="B"></shiny-vue-host>
 #>   </el-avatar-group>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"shape":null,"collapseAvatars":true,"collapseAvatarsTooltip":null,"maxCollapseAvatars":null,"effect":null,"placement":null,"popperClass":null,"popperStyle":null,"collapseClass":null,"collapseStyle":null,"el2_content":null,"el2_src":"https://example.com/a.png","el2_icon":null,"el2_size":null,"el2_shape":null,"el2_fit":null,"el2_srcSet":null,"el2_alt":null,"el3_content":null,"el3_src":null,"el3_icon":null,"el3_size":null,"el3_shape":null,"el3_fit":null,"el3_srcSet":null,"el3_alt":null},"methods":{"el2_svEmitError":"function() { window.shinyVue.emit('el_avatar_b98bbf50-1d0a-4455-8cf3-1bd900a3d543', 'error', arguments); }","el3_svEmitError":"function() { window.shinyVue.emit('B', 'error', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"avatar-group":{"size":"size","shape":"shape","collapse-avatars":"collapseAvatars","collapse-avatars-tooltip":"collapseAvatarsTooltip","max-collapse-avatars":"maxCollapseAvatars","effect":"effect","placement":"placement","popper-class":"popperClass","popper-style":"popperStyle","collapse-class":"collapseClass","collapse-style":"collapseStyle"},"el2_avatar":{"src":"el2_src","icon":"el2_icon","size":"el2_size","shape":"el2_shape","fit":"el2_fit","src-set":"el2_srcSet","alt":"el2_alt"},"el3_avatar":{"src":"el3_src","icon":"el3_icon","size":"el3_size","shape":"el3_shape","fit":"el3_fit","src-set":"el3_srcSet","alt":"el3_alt"}},"absorbed":{"el_avatar_b98bbf50-1d0a-4455-8cf3-1bd900a3d543":{"fields":{"content":"el2_content","src":"el2_src","icon":"el2_icon","size":"el2_size","shape":"el2_shape","fit":"el2_fit","srcSet":"el2_srcSet","alt":"el2_alt","svEmitError":"el2_svEmitError"},"ref":"sv_el_avatar_b98bbf50_1d0a_4455_8cf3_1bd900a3d543"},"B":{"fields":{"content":"el3_content","src":"el3_src","icon":"el3_icon","size":"el3_size","shape":"el3_shape","fit":"el3_fit","srcSet":"el3_srcSet","alt":"el3_alt","svEmitError":"el3_svEmitError"},"ref":"sv_B"}},"generated":true,"evals":["options.methods.el2_svEmitError","options.methods.el3_svEmitError"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"shape":null,"collapseAvatars":true,"collapseAvatarsTooltip":null,"maxCollapseAvatars":null,"effect":null,"placement":null,"popperClass":null,"popperStyle":null,"collapseClass":null,"collapseStyle":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"avatar-group":{"size":"size","shape":"shape","collapse-avatars":"collapseAvatars","collapse-avatars-tooltip":"collapseAvatarsTooltip","max-collapse-avatars":"maxCollapseAvatars","effect":"effect","placement":"placement","popper-class":"popperClass","popper-style":"popperStyle","collapse-class":"collapseClass","collapse-style":"collapseStyle"}},"generated":true,"evals":[]}</script>
+#>   <div data-shiny-vue-islands style="display: none">
+#>     <div id="el_avatar_47bbf00e-1e19-4988-ac86-15a7f643b4d2" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+#>       <script type="text/x-template" data-shiny-vue-template><div id="el_avatar_47bbf00e-1e19-4988-ac86-15a7f643b4d2_container" style="display: contents">
+#>   <el-avatar v-bind="$optional(&#39;avatar&#39;)" @error="svEmitError">{{content}}</el-avatar>
+#> </div></script>
+#>       <script type="application/json" data-shiny-vue-options>{"options":{"data":{"content":null,"src":"https://example.com/a.png","icon":null,"size":null,"shape":null,"fit":null,"srcSet":null,"alt":null},"methods":{"svEmitError":"function() { window.shinyVue.emit('el_avatar_47bbf00e-1e19-4988-ac86-15a7f643b4d2', 'error', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"avatar":{"src":"src","icon":"icon","size":"size","shape":"shape","fit":"fit","src-set":"srcSet","alt":"alt"}},"generated":true,"evals":["options.methods.svEmitError"]}</script>
+#>       <script type="text/x-template" data-shiny-vue-bare><el-avatar v-bind="$optional(&#39;avatar&#39;)" @error="svEmitError">{{content}}</el-avatar></script>
+#>     </div>
+#>     <div id="B" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+#>       <script type="text/x-template" data-shiny-vue-template><div id="B_container" style="display: contents">
+#>   <el-avatar v-bind="$optional(&#39;avatar&#39;)" @error="svEmitError">{{content}}</el-avatar>
+#> </div></script>
+#>       <script type="application/json" data-shiny-vue-options>{"options":{"data":{"content":null,"src":null,"icon":null,"size":null,"shape":null,"fit":null,"srcSet":null,"alt":null},"methods":{"svEmitError":"function() { window.shinyVue.emit('B', 'error', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"avatar":{"src":"src","icon":"icon","size":"size","shape":"shape","fit":"fit","src-set":"srcSet","alt":"alt"}},"evals":["options.methods.svEmitError"]}</script>
+#>       <script type="text/x-template" data-shiny-vue-bare><el-avatar v-bind="$optional(&#39;avatar&#39;)" @error="svEmitError">{{content}}</el-avatar></script>
+#>     </div>
+#>   </div>
 #> </div>
 ```

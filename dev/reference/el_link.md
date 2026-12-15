@@ -10,7 +10,7 @@ el_link(
   href = NULL,
   type = NULL,
   underline = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   icon = NULL,
   id = NULL,
   ...,
@@ -55,7 +55,8 @@ update_el_link(
 
 - disabled:
 
-  Whether the link is disabled. Default `FALSE`.
+  Whether the link is disabled. `NULL`, the default, leaves it to
+  Element: not disabled.
 
 - icon:
 
@@ -143,9 +144,9 @@ el_link("With icon", icon = "el-icon-edit", type = "success")
 el_link("Show more", id = "more", type = "primary")
 #> <div id="more" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="more_container" style="display: contents">
-#>   <el-link v-bind="$optional(&#39;link&#39;)" :target="target" :disabled="disabled" @click="handleClick">{{ text }}</el-link>
+#>   <el-link v-bind="$optional(&#39;link&#39;)" :target="target" @click="handleClick">{{ text }}</el-link>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"text":"Show more","target":"_self","disabled":false,"count":0,"href":null,"type":"primary","underline":null,"icon":null},"methods":{"handleClick":"function() { if (this.disabled) return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"link":{"href":"href","type":"type","underline":"underline","icon":"icon"}},"evals":["options.methods.handleClick"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"text":"Show more","target":"_self","count":0,"disabled":null,"href":null,"type":"primary","underline":null,"icon":null},"methods":{"handleClick":"function() { if (this.disabled) return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"link":{"disabled":"disabled","href":"href","type":"type","underline":"underline","icon":"icon"}},"evals":["options.methods.handleClick"]}</script>
 #> </div>
 if (interactive()) {
   # inside a server function

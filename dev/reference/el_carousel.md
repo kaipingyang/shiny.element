@@ -39,7 +39,11 @@ update_el_carousel(
   indicator_position = NULL,
   arrow = NULL,
   loop = NULL,
-  direction = NULL
+  direction = NULL,
+  type = NULL,
+  card_scale = NULL,
+  motion_blur = NULL,
+  pause_on_hover = NULL
 )
 ```
 
@@ -56,8 +60,8 @@ update_el_carousel(
   – or a list with `content` (a tag, tagList or string) and optionally
   `name`, used as the value reported when that slide is showing, and
   `label`, shown on its indicator. A slide's content may hold this
-  package's components: they are folded into the carousel's own Vue
-  instance and keep reporting their inputs.
+  package's components: they are rendered there as the carousel's
+  children, each keeping its own id and `update_el_*()`.
 
 - height:
 
@@ -124,8 +128,8 @@ update_el_carousel(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - on:
@@ -222,7 +226,7 @@ el_carousel(
 #>     </el-carousel-item>
 #>   </el-carousel>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"height":"200px","initialIndex":0,"autoplay":true,"interval":3000,"trigger":"hover","arrow":"hover","loop":true,"direction":"horizontal","itemNames":["one","two","three"],"active":0,"activeName":"one","indicatorPosition":null,"carouselType":null,"carouselCardScale":null,"carouselMotionBlur":null,"carouselPauseOnHover":null},"methods":{"handleChange":"function(index) { var self = this; self.active = index; self.activeName = self.itemNames[index] || ''; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('banner_name', self.activeName); }","shinyVueReceive":"function(d) { if ('active' in d) { if (this.$refs.carousel) this.$refs.carousel.setActiveItem(d.active); delete d.active; } return d; }"},"mounted":"function() { var self = this; var send = function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue(\"banner_name\", self.activeName); }; if (window.Shiny && Shiny.shinyapp && typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) { send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } var prev = self._svReport; self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"},"input":"active","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"carousel":{"indicator-position":"indicatorPosition","type":"carouselType","card-scale":"carouselCardScale","motion-blur":"carouselMotionBlur","pause-on-hover":"carouselPauseOnHover"}},"evals":["options.methods.handleChange","options.methods.shinyVueReceive","options.mounted"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"height":"200px","initialIndex":0,"autoplay":true,"interval":3000,"trigger":"hover","arrow":"hover","loop":true,"direction":"horizontal","itemNames":["one","two","three"],"active":0,"activeName":"one","indicatorPosition":null,"type":null,"cardScale":null,"motionBlur":null,"pauseOnHover":null},"methods":{"handleChange":"function(index) { var self = this; self.active = index; self.activeName = self.itemNames[index] || ''; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('banner_name', self.activeName); }","shinyVueReceive":"function(d) { if ('active' in d) { if (this.$refs.carousel) this.$refs.carousel.setActiveItem(d.active); delete d.active; } return d; }"},"mounted":"function() { var self = this; var send = function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue(\"banner_name\", self.activeName); }; if (window.Shiny && Shiny.shinyapp && typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) { send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } var prev = self._svReport; self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"},"input":"active","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"carousel":{"indicator-position":"indicatorPosition","type":"type","card-scale":"cardScale","motion-blur":"motionBlur","pause-on-hover":"pauseOnHover"}},"renamed":{"carouselType":"type","carouselCardScale":"cardScale","carouselMotionBlur":"motionBlur","carouselPauseOnHover":"pauseOnHover"},"evals":["options.methods.handleChange","options.methods.shinyVueReceive","options.mounted"]}</script>
 #> </div>
 
 # Card layout, switching on click rather than hover
@@ -242,7 +246,7 @@ el_carousel(
 #>     <el-carousel-item>Card 4</el-carousel-item>
 #>   </el-carousel>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"height":"180px","initialIndex":0,"autoplay":true,"interval":3000,"trigger":"click","arrow":"hover","loop":true,"direction":"horizontal","itemNames":["","","",""],"active":0,"activeName":"","indicatorPosition":null,"carouselType":"card","carouselCardScale":null,"carouselMotionBlur":null,"carouselPauseOnHover":null},"methods":{"handleChange":"function(index) { var self = this; self.active = index; self.activeName = self.itemNames[index] || ''; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('cards_name', self.activeName); }","shinyVueReceive":"function(d) { if ('active' in d) { if (this.$refs.carousel) this.$refs.carousel.setActiveItem(d.active); delete d.active; } return d; }"},"mounted":"function() { var self = this; var send = function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue(\"cards_name\", self.activeName); }; if (window.Shiny && Shiny.shinyapp && typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) { send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } var prev = self._svReport; self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"},"input":"active","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"carousel":{"indicator-position":"indicatorPosition","type":"carouselType","card-scale":"carouselCardScale","motion-blur":"carouselMotionBlur","pause-on-hover":"carouselPauseOnHover"}},"evals":["options.methods.handleChange","options.methods.shinyVueReceive","options.mounted"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"height":"180px","initialIndex":0,"autoplay":true,"interval":3000,"trigger":"click","arrow":"hover","loop":true,"direction":"horizontal","itemNames":["","","",""],"active":0,"activeName":"","indicatorPosition":null,"type":"card","cardScale":null,"motionBlur":null,"pauseOnHover":null},"methods":{"handleChange":"function(index) { var self = this; self.active = index; self.activeName = self.itemNames[index] || ''; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('cards_name', self.activeName); }","shinyVueReceive":"function(d) { if ('active' in d) { if (this.$refs.carousel) this.$refs.carousel.setActiveItem(d.active); delete d.active; } return d; }"},"mounted":"function() { var self = this; var send = function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue(\"cards_name\", self.activeName); }; if (window.Shiny && Shiny.shinyapp && typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) { send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } var prev = self._svReport; self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"},"input":"active","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"carousel":{"indicator-position":"indicatorPosition","type":"type","card-scale":"cardScale","motion-blur":"motionBlur","pause-on-hover":"pauseOnHover"}},"renamed":{"carouselType":"type","carouselCardScale":"cardScale","carouselMotionBlur":"motionBlur","carouselPauseOnHover":"pauseOnHover"},"evals":["options.methods.handleChange","options.methods.shinyVueReceive","options.mounted"]}</script>
 #> </div>
 if (interactive()) {
   # inside a server function

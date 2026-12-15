@@ -229,8 +229,8 @@ like the <code>width</code> argument of a Shiny input.</p></dd>
 <dt id="arg-slots">slots<a class="anchor" aria-label="anchor" href="#arg-slots"></a></dt>
 <dd><p>Named list of Element slot contents, such as
 <code>list(title = shiny::tags$b("Bold"))</code>. A shiny.element component
-given here is absorbed rather than nested. For a scoped slot, write
-the template with <code><a href="template.html">template()</a></code>.</p></dd>
+given here is rendered in the slot as a component of its own. For a
+scoped slot, write the template with <code><a href="template.html">template()</a></code>.</p></dd>
 
 
 <dt id="arg-on">on<a class="anchor" aria-label="anchor" href="#arg-on"></a></dt>
@@ -255,8 +255,11 @@ current one by default, as for <code><a href="https://rdrr.io/pkg/shiny/man/upda
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Entries are rendered with <code>v-for</code> from a data field, so
 <code>update_el_timeline()</code> can replace them – useful for a log that grows.
-Content given as tags – <code>el_card(...)</code> – is drawn as markup; a string
-is text unless <code>html = TRUE</code>.</p>
+Content given as tags – <code>el_card(...)</code> – is drawn as markup in the
+entry, and may hold this package's components: they are rendered there as
+the timeline's children, with their own inputs and updates. A string is
+text unless <code>html = TRUE</code>. Entries <code>update_el_timeline()</code> sends later
+draw tags as HTML, with no components in them.</p>
     </div>
     <div class="section level2">
     <h2 id="binding">Binding<a class="anchor" aria-label="anchor" href="#binding"></a></h2>

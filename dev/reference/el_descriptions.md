@@ -46,8 +46,8 @@ update_el_descriptions(
   [`el_descriptions_item()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_descriptions_item.md)
   – or a `list(label =, content =)` – or a named list or vector whose
   names are the labels. `content` may be any Shiny UI, a shiny.element
-  component included, which is absorbed rather than nested. An item may
-  also carry Element Plus's item props: `span`, `rowspan`, `width`,
+  component included, rendered there as a component of its own. An item
+  may also carry Element Plus's item props: `span`, `rowspan`, `width`,
   `min_width`, `label_width`, `align`, `label_align`, `class_name` and
   `label_class_name`. A `label` that is markup rather than text fills
   the item's label slot.
@@ -149,12 +149,21 @@ el_descriptions(
 #>   <el-descriptions v-bind="$optional(&#39;descriptions&#39;)">
 #>     <el-descriptions-item label="Name">Ada Lovelace</el-descriptions-item>
 #>     <el-descriptions-item label="Plan">
-#>       <el-tag v-bind="$optional(&#39;tag&#39;)" :type="type" :closable="closable" :effect="effect" :hit="hit" :disable-transitions="disableTransitions" @click="handleClick" @close="handleClose" ref="sv_plan" id="plan">{{label}}</el-tag>
+#>       <shiny-vue-host of="plan"></shiny-vue-host>
 #>     </el-descriptions-item>
 #>     <el-descriptions-item label="Address" :span="2">12 St James's Square, London</el-descriptions-item>
 #>   </el-descriptions>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Pro","type":"success","closable":false,"effect":"light","hit":false,"disableTransitions":false,"count":0,"size":null,"color":null,"round":null,"dTitle":"Account","dExtra":null,"dColumn":null,"dDirection":null,"dBorder":true,"dSize":null,"dLabelWidth":null},"methods":{"handleClick":"function() { this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('plan:shiny.action', this.count); }","handleClose":"function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('plan_close', 1, {priority: 'event'}); }"},"mounted":"function() { var self = this; var send = function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue(\"plan:shiny.action\", self.count); }; if (window.Shiny && Shiny.shinyapp && typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) { send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } var prev = self._svReport; self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"descriptions":{"title":"dTitle","extra":"dExtra","column":"dColumn","direction":"dDirection","border":"dBorder","size":"dSize","label-width":"dLabelWidth"},"tag":{"size":"size","color":"color","round":"round"}},"absorbed":{"plan":{"fields":{"label":"label","type":"type","closable":"closable","effect":"effect","hit":"hit","disableTransitions":"disableTransitions","count":"count","size":"size","color":"color","round":"round","handleClick":"handleClick","handleClose":"handleClose"},"ref":"sv_plan"}},"evals":["options.methods.handleClick","options.methods.handleClose","options.mounted"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"title":"Account","extra":null,"column":null,"direction":null,"border":true,"size":null,"labelWidth":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"descriptions":{"title":"title","extra":"extra","column":"column","direction":"direction","border":"border","size":"size","label-width":"labelWidth"}},"renamed":{"dTitle":"title","dExtra":"extra","dColumn":"column","dDirection":"direction","dBorder":"border","dSize":"size","dLabelWidth":"labelWidth"},"evals":[]}</script>
+#>   <div data-shiny-vue-islands style="display: none">
+#>     <div id="plan" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+#>       <script type="text/x-template" data-shiny-vue-template><div id="plan_container" style="display: contents">
+#>   <el-tag v-bind="$optional(&#39;tag&#39;)" :type="type" :closable="closable" :effect="effect" :hit="hit" :disable-transitions="disableTransitions" @click="handleClick" @close="handleClose">{{label}}</el-tag>
+#> </div></script>
+#>       <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Pro","type":"success","closable":false,"effect":"light","hit":false,"disableTransitions":false,"count":0,"size":null,"color":null,"round":null},"methods":{"handleClick":"function() { this.count++; }","handleClose":"function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('plan_close', 1, {priority: 'event'}); }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"tag":{"size":"size","color":"color","round":"round"}},"evals":["options.methods.handleClick","options.methods.handleClose"]}</script>
+#>       <script type="text/x-template" data-shiny-vue-bare><el-tag v-bind="$optional(&#39;tag&#39;)" :type="type" :closable="closable" :effect="effect" :hit="hit" :disable-transitions="disableTransitions" @click="handleClick" @close="handleClose">{{label}}</el-tag></script>
+#>     </div>
+#>   </div>
 #> </div>
 
 # The quick form: names are labels
@@ -170,7 +179,7 @@ el_descriptions("car", items = as.list(mtcars[1, 1:6]))
 #>     <el-descriptions-item label="wt">2.62</el-descriptions-item>
 #>   </el-descriptions>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"dTitle":null,"dExtra":null,"dColumn":null,"dDirection":null,"dBorder":null,"dSize":null,"dLabelWidth":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"descriptions":{"title":"dTitle","extra":"dExtra","column":"dColumn","direction":"dDirection","border":"dBorder","size":"dSize","label-width":"dLabelWidth"}},"evals":[]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"title":null,"extra":null,"column":null,"direction":null,"border":null,"size":null,"labelWidth":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"descriptions":{"title":"title","extra":"extra","column":"column","direction":"direction","border":"border","size":"size","label-width":"labelWidth"}},"renamed":{"dTitle":"title","dExtra":"extra","dColumn":"column","dDirection":"direction","dBorder":"border","dSize":"size","dLabelWidth":"labelWidth"},"evals":[]}</script>
 #> </div>
 if (interactive()) {
   # inside a server function

@@ -178,7 +178,7 @@
 <script src="splitter_files/vue-3.5.43/vue.global.prod.js"></script><link href="splitter_files/element-plus-2.14.7/theme-chalk/index.css" rel="stylesheet">
 <link href="splitter_files/element-plus-2.14.7/theme-chalk/dark/css-vars.css" rel="stylesheet">
 <link href="splitter_files/element-plus-2.14.7/theme-chalk/display.css" rel="stylesheet">
-<script src="splitter_files/element-plus-2.14.7/dist/index.full.min.js"></script><script src="splitter_files/element-plus-icons-2.3.2/icons-vue.iife.min.js"></script><script src="splitter_files/shiny-vue-1.0.0/shiny-vue.js"></script><script src="splitter_files/shiny-element-1.0.0/el-events.js"></script><script src="splitter_files/shiny-element-1.0.0/el-collapse-binding.js"></script><script src="splitter_files/shiny-element-1.0.0/el-tabs-binding.js"></script><script src="splitter_files/shiny-element-1.0.0/el-overlay-binding.js"></script><script src="splitter_files/el-feedback-handler-1.0.0/el-feedback-handler.js"></script><link href="splitter_files/el-layout-css-1.0.0/el-layout.css" rel="stylesheet">
+<script src="splitter_files/element-plus-2.14.7/dist/index.full.min.js"></script><script src="splitter_files/element-plus-icons-2.3.2/icons-vue.iife.min.js"></script><script src="splitter_files/shiny-vue-1.0.0/shiny-vue.js"></script><script src="splitter_files/shiny-element-1.0.0/el-events.js"></script><script src="splitter_files/shiny-element-1.0.0/el-table-v2.js"></script><script src="splitter_files/el-feedback-handler-1.0.0/el-feedback-handler.js"></script><link href="splitter_files/el-layout-css-1.0.0/el-layout.css" rel="stylesheet">
 <script src="splitter_files/pinia-4.1.0/pinia.iife.prod.js"></script><div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
@@ -214,18 +214,33 @@ automatically divided equally.</p>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div style="height: 250px; box-shadow: var(--el-border-color-light) 0px 0px 10px">
-    <div id="basic-el_splitter_2f74b162-9d01-4a7f-9270-825d26e36f29" data-shiny-vue style="display: contents">
-      <script type="text/x-template" data-shiny-vue-template><div id="basic-el_splitter_2f74b162-9d01-4a7f-9270-825d26e36f29_container" style="display: contents">
+    <div id="basic-el_splitter_cbc5ca56-146e-4195-b390-5b580fa5ccb4" data-shiny-vue style="display: contents">
+      <script type="text/x-template" data-shiny-vue-template><div id="basic-el_splitter_cbc5ca56-146e-4195-b390-5b580fa5ccb4_container" style="display: contents">
   <el-splitter v-bind="$optional(&#39;splitter&#39;)" @resize-end="svEmitResizeEnd" @collapse="svEmitCollapse">
-    <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)" ref="sv_basic_el_splitter_panel_cc5b7fb6_e26a_4a0e_a3ac_e5be8586fc7d" id="basic-el_splitter_panel_cc5b7fb6-e26a-4a0e-a3ac-e5be8586fc7d">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
-    </el-splitter-panel>
-    <el-splitter-panel v-bind="$optional(&#39;el3_splitter-panel&#39;)" ref="sv_basic_el_splitter_panel_f8c7c204_3bfe_4bc2_bdfb_a72084db73c4" id="basic-el_splitter_panel_f8c7c204-3bfe-4bc2-bdfb-a72084db73c4">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
-    </el-splitter-panel>
+    <shiny-vue-host of="basic-el_splitter_panel_bbd4d252-e0c7-4015-910a-d5145ce477ed"></shiny-vue-host>
+    <shiny-vue-host of="basic-el_splitter_panel_3b06adcb-761e-4e74-8339-42c5185bfe01"></shiny-vue-host>
   </el-splitter>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":null,"lazy":null,"size":"30%","min":null,"max":null,"resizable":null,"collapsible":null,"el3_size":null,"el3_min":null,"el3_max":null,"el3_resizable":null,"el3_collapsible":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('basic-el_splitter_2f74b162-9d01-4a7f-9270-825d26e36f29', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('basic-el_splitter_2f74b162-9d01-4a7f-9270-825d26e36f29', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"},"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"el3_splitter-panel":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"}},"absorbed":{"basic-el_splitter_panel_cc5b7fb6-e26a-4a0e-a3ac-e5be8586fc7d":{"fields":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"ref":"sv_basic_el_splitter_panel_cc5b7fb6_e26a_4a0e_a3ac_e5be8586fc7d"},"basic-el_splitter_panel_f8c7c204-3bfe-4bc2-bdfb-a72084db73c4":{"fields":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"},"ref":"sv_basic_el_splitter_panel_f8c7c204_3bfe_4bc2_bdfb_a72084db73c4"}},"generated":true,"scope":{"inputs":"basic-"},"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":null,"lazy":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('basic-el_splitter_cbc5ca56-146e-4195-b390-5b580fa5ccb4', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('basic-el_splitter_cbc5ca56-146e-4195-b390-5b580fa5ccb4', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"}},"generated":true,"scope":{"inputs":"basic-"},"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script><div data-shiny-vue-islands style="display: none">
+        <div id="basic-el_splitter_panel_bbd4d252-e0c7-4015-910a-d5145ce477ed" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="basic-el_splitter_panel_bbd4d252-e0c7-4015-910a-d5145ce477ed_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":"30%","min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"generated":true,"scope":{"inputs":"basic-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
+</el-splitter-panel></script>
 </div>
+        <div id="basic-el_splitter_panel_3b06adcb-761e-4e74-8339-42c5185bfe01" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="basic-el_splitter_panel_3b06adcb-761e-4e74-8339-42c5185bfe01_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"generated":true,"scope":{"inputs":"basic-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
+</el-splitter-panel></script>
+</div>
+      </div>
+    </div>
   </div>
 </div>
 </div>
@@ -250,18 +265,33 @@ automatically divided equally.</p>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div style="height: 250px; box-shadow: var(--el-border-color-light) 0px 0px 10px">
-    <div id="vertical-el_splitter_b2d80c6f-da1c-46e0-955e-38d1d9729359" data-shiny-vue style="display: contents">
-      <script type="text/x-template" data-shiny-vue-template><div id="vertical-el_splitter_b2d80c6f-da1c-46e0-955e-38d1d9729359_container" style="display: contents">
+    <div id="vertical-el_splitter_b400fa19-0a75-4ed1-b01b-4ebb8182dc06" data-shiny-vue style="display: contents">
+      <script type="text/x-template" data-shiny-vue-template><div id="vertical-el_splitter_b400fa19-0a75-4ed1-b01b-4ebb8182dc06_container" style="display: contents">
   <el-splitter v-bind="$optional(&#39;splitter&#39;)" @resize-end="svEmitResizeEnd" @collapse="svEmitCollapse">
-    <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)" ref="sv_vertical_el_splitter_panel_7c98f674_b13a_4d2a_8cf6_15b0fb77c24d" id="vertical-el_splitter_panel_7c98f674-b13a-4d2a-8cf6-15b0fb77c24d">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
-    </el-splitter-panel>
-    <el-splitter-panel v-bind="$optional(&#39;el3_splitter-panel&#39;)" ref="sv_vertical_el_splitter_panel_c91956e4_a00e_4e7c_9106_b178099fc797" id="vertical-el_splitter_panel_c91956e4-a00e-4e7c-9106-b178099fc797">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
-    </el-splitter-panel>
+    <shiny-vue-host of="vertical-el_splitter_panel_a46bcfa4-c749-4a7d-886c-950edfa4ff7b"></shiny-vue-host>
+    <shiny-vue-host of="vertical-el_splitter_panel_67931047-cd87-4449-add8-fdf939b4c075"></shiny-vue-host>
   </el-splitter>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":"vertical","lazy":null,"size":null,"min":null,"max":null,"resizable":null,"collapsible":null,"el3_size":null,"el3_min":null,"el3_max":null,"el3_resizable":null,"el3_collapsible":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('vertical-el_splitter_b2d80c6f-da1c-46e0-955e-38d1d9729359', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('vertical-el_splitter_b2d80c6f-da1c-46e0-955e-38d1d9729359', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"},"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"el3_splitter-panel":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"}},"absorbed":{"vertical-el_splitter_panel_7c98f674-b13a-4d2a-8cf6-15b0fb77c24d":{"fields":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"ref":"sv_vertical_el_splitter_panel_7c98f674_b13a_4d2a_8cf6_15b0fb77c24d"},"vertical-el_splitter_panel_c91956e4-a00e-4e7c-9106-b178099fc797":{"fields":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"},"ref":"sv_vertical_el_splitter_panel_c91956e4_a00e_4e7c_9106_b178099fc797"}},"generated":true,"scope":{"inputs":"vertical-"},"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":"vertical","lazy":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('vertical-el_splitter_b400fa19-0a75-4ed1-b01b-4ebb8182dc06', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('vertical-el_splitter_b400fa19-0a75-4ed1-b01b-4ebb8182dc06', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"}},"generated":true,"scope":{"inputs":"vertical-"},"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script><div data-shiny-vue-islands style="display: none">
+        <div id="vertical-el_splitter_panel_a46bcfa4-c749-4a7d-886c-950edfa4ff7b" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="vertical-el_splitter_panel_a46bcfa4-c749-4a7d-886c-950edfa4ff7b_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"generated":true,"scope":{"inputs":"vertical-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
+</el-splitter-panel></script>
 </div>
+        <div id="vertical-el_splitter_panel_67931047-cd87-4449-add8-fdf939b4c075" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="vertical-el_splitter_panel_67931047-cd87-4449-add8-fdf939b4c075_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"generated":true,"scope":{"inputs":"vertical-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
+</el-splitter-panel></script>
+</div>
+      </div>
+    </div>
   </div>
 </div>
 </div>
@@ -313,36 +343,91 @@ inner splitter’s too.</p>
   <div style="margin-bottom: 8px">
     <div id="collapsible-spl_collapsible" data-shiny-vue style="display: contents">
       <script type="text/x-template" data-shiny-vue-template><div id="collapsible-spl_collapsible_container" style="display: contents">
-  <el-switch v-bind="$optional(&#39;switch&#39;)" v-model="value" :disabled="disabled" :active-text="activeText" :inactive-text="inactiveText" :style="{ &#39;--el-switch-on-color&#39;: activeColor || undefined, &#39;--el-switch-off-color&#39;: inactiveColor || undefined, &#39;--el-switch-border-color&#39;: borderColor || undefined }" :active-value="activeValue" :inactive-value="inactiveValue" @change="handleChange"></el-switch>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":true,"disabled":false,"activeText":"enable","inactiveText":"disable","activeColor":"","inactiveColor":"","activeValue":true,"inactiveValue":false,"width":null,"name":null,"validateEvent":null,"activeActionIcon":null,"activeIcon":null,"ariaLabel":null,"beforeChange":null,"borderColor":null,"inactiveActionIcon":null,"inactiveIcon":null,"inlinePrompt":true,"loading":null,"size":null,"tabindex":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"switch":{"width":"width","name":"name","validate-event":"validateEvent","active-action-icon":"activeActionIcon","active-icon":"activeIcon","aria-label":"ariaLabel","before-change":"beforeChange","border-color":"borderColor","inactive-action-icon":"inactiveActionIcon","inactive-icon":"inactiveIcon","inline-prompt":"inlinePrompt","loading":"loading","size":"size","tabindex":"tabindex"}},"scope":{"inputs":"collapsible-"},"evals":["options.methods.handleChange"]}</script>
+  <el-switch v-bind="$optional(&#39;switch&#39;)" v-model="value" :active-text="activeText" :inactive-text="inactiveText" :style="{ &#39;--el-switch-on-color&#39;: activeColor || undefined, &#39;--el-switch-off-color&#39;: inactiveColor || undefined, &#39;--el-switch-border-color&#39;: borderColor || undefined }" :active-value="activeValue" :inactive-value="inactiveValue" @change="handleChange"></el-switch>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":true,"activeText":"enable","inactiveText":"disable","activeColor":"","inactiveColor":"","activeValue":true,"inactiveValue":false,"disabled":null,"width":null,"name":null,"validateEvent":null,"activeActionIcon":null,"activeIcon":null,"ariaLabel":null,"beforeChange":null,"borderColor":null,"inactiveActionIcon":null,"inactiveIcon":null,"inlinePrompt":true,"loading":null,"size":null,"tabindex":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"switch":{"disabled":"disabled","width":"width","name":"name","validate-event":"validateEvent","active-action-icon":"activeActionIcon","active-icon":"activeIcon","aria-label":"ariaLabel","before-change":"beforeChange","border-color":"borderColor","inactive-action-icon":"inactiveActionIcon","inactive-icon":"inactiveIcon","inline-prompt":"inlinePrompt","loading":"loading","size":"size","tabindex":"tabindex"}},"scope":{"inputs":"collapsible-"},"evals":["options.methods.handleChange"]}</script>
 </div>
   </div>
   <div style="height: 250px; box-shadow: var(--el-border-color-light) 0px 0px 10px">
-    <div id="collapsible-el_splitter_bb3ef049-76ef-42ea-98c1-b4cbc9f6e815" data-shiny-vue style="display: contents">
-      <script type="text/x-template" data-shiny-vue-template><div id="collapsible-el_splitter_bb3ef049-76ef-42ea-98c1-b4cbc9f6e815_container" style="display: contents">
+    <div id="collapsible-el_splitter_a650a382-74d3-4e45-9d1a-bd8a993fdcdb" data-shiny-vue style="display: contents">
+      <script type="text/x-template" data-shiny-vue-template><div id="collapsible-el_splitter_a650a382-74d3-4e45-9d1a-bd8a993fdcdb_container" style="display: contents">
   <el-splitter v-bind="$optional(&#39;splitter&#39;)" @resize-end="svEmitResizeEnd" @collapse="svEmitCollapse">
-    <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)" ref="sv_collapsible_spl_p1" id="collapsible-spl_p1">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
-    </el-splitter-panel>
-    <el-splitter-panel v-bind="$optional(&#39;el3_splitter-panel&#39;)" ref="sv_collapsible_spl_p2" id="collapsible-spl_p2">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
-    </el-splitter-panel>
-    <el-splitter-panel v-bind="$optional(&#39;el4_splitter-panel&#39;)" ref="sv_collapsible_el_splitter_panel_01674192_9a3f_4387_a996_01c34d1318e2" id="collapsible-el_splitter_panel_01674192-9a3f-4387-a996-01c34d1318e2">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">3</div>
-    </el-splitter-panel>
-    <el-splitter-panel v-bind="$optional(&#39;el5_splitter-panel&#39;)" ref="sv_collapsible_spl_p4" id="collapsible-spl_p4">
-      <el-splitter v-bind="$optional(&#39;el5_el2_splitter&#39;)" @resize-end="el5_el2_svEmitResizeEnd" @collapse="el5_el2_svEmitCollapse" ref="sv_collapsible_el_splitter_b64519d9_8ee7_4264_a58f_cd54c3d8899e" id="collapsible-el_splitter_b64519d9-8ee7-4264-a58f-cd54c3d8899e">
-        <el-splitter-panel v-bind="$optional(&#39;el5_el2_splitter-panel&#39;)" ref="sv_collapsible_spl_p4a" id="collapsible-spl_p4a">
-          <div style="display: flex; align-items: center; justify-content: center; height: 100%">4</div>
-        </el-splitter-panel>
-        <el-splitter-panel v-bind="$optional(&#39;el5_el2_el3_splitter-panel&#39;)" ref="sv_collapsible_spl_p4b" id="collapsible-spl_p4b">
-          <div style="display: flex; align-items: center; justify-content: center; height: 100%">5</div>
-        </el-splitter-panel>
-      </el-splitter>
-    </el-splitter-panel>
+    <shiny-vue-host of="collapsible-spl_p1"></shiny-vue-host>
+    <shiny-vue-host of="collapsible-spl_p2"></shiny-vue-host>
+    <shiny-vue-host of="collapsible-el_splitter_panel_c23cae1a-6459-43f1-be9b-b3f3e19e1448"></shiny-vue-host>
+    <shiny-vue-host of="collapsible-spl_p4"></shiny-vue-host>
   </el-splitter>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":null,"lazy":null,"size":null,"min":50,"max":null,"resizable":null,"collapsible":null,"el3_size":null,"el3_min":null,"el3_max":null,"el3_resizable":null,"el3_collapsible":null,"el4_size":null,"el4_min":null,"el4_max":null,"el4_resizable":null,"el4_collapsible":null,"el5_size":null,"el5_min":null,"el5_max":null,"el5_resizable":null,"el5_collapsible":null,"el5_el2_layout":"vertical","el5_el2_lazy":null,"el5_el2_size":null,"el5_el2_min":null,"el5_el2_max":null,"el5_el2_resizable":null,"el5_el2_collapsible":null,"el5_el2_el3_size":null,"el5_el2_el3_min":null,"el5_el2_el3_max":null,"el5_el2_el3_resizable":null,"el5_el2_el3_collapsible":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('collapsible-el_splitter_bb3ef049-76ef-42ea-98c1-b4cbc9f6e815', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('collapsible-el_splitter_bb3ef049-76ef-42ea-98c1-b4cbc9f6e815', 'collapse', arguments); }","el5_el2_svEmitResizeEnd":"function() { window.shinyVue.emit('collapsible-el_splitter_b64519d9-8ee7-4264-a58f-cd54c3d8899e', 'resize_end', arguments); }","el5_el2_svEmitCollapse":"function() { window.shinyVue.emit('collapsible-el_splitter_b64519d9-8ee7-4264-a58f-cd54c3d8899e', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"},"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"el3_splitter-panel":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"},"el4_splitter-panel":{"size":"el4_size","min":"el4_min","max":"el4_max","resizable":"el4_resizable","collapsible":"el4_collapsible"},"el5_splitter-panel":{"size":"el5_size","min":"el5_min","max":"el5_max","resizable":"el5_resizable","collapsible":"el5_collapsible"},"el5_el2_splitter":{"layout":"el5_el2_layout","lazy":"el5_el2_lazy"},"el5_el2_splitter-panel":{"size":"el5_el2_size","min":"el5_el2_min","max":"el5_el2_max","resizable":"el5_el2_resizable","collapsible":"el5_el2_collapsible"},"el5_el2_el3_splitter-panel":{"size":"el5_el2_el3_size","min":"el5_el2_el3_min","max":"el5_el2_el3_max","resizable":"el5_el2_el3_resizable","collapsible":"el5_el2_el3_collapsible"}},"absorbed":{"collapsible-spl_p1":{"fields":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"ref":"sv_collapsible_spl_p1"},"collapsible-spl_p2":{"fields":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"},"ref":"sv_collapsible_spl_p2"},"collapsible-el_splitter_panel_01674192-9a3f-4387-a996-01c34d1318e2":{"fields":{"size":"el4_size","min":"el4_min","max":"el4_max","resizable":"el4_resizable","collapsible":"el4_collapsible"},"ref":"sv_collapsible_el_splitter_panel_01674192_9a3f_4387_a996_01c34d1318e2"},"collapsible-spl_p4":{"fields":{"size":"el5_size","min":"el5_min","max":"el5_max","resizable":"el5_resizable","collapsible":"el5_collapsible","el2_layout":"el5_el2_layout","el2_lazy":"el5_el2_lazy","el2_size":"el5_el2_size","el2_min":"el5_el2_min","el2_max":"el5_el2_max","el2_resizable":"el5_el2_resizable","el2_collapsible":"el5_el2_collapsible","el2_el3_size":"el5_el2_el3_size","el2_el3_min":"el5_el2_el3_min","el2_el3_max":"el5_el2_el3_max","el2_el3_resizable":"el5_el2_el3_resizable","el2_el3_collapsible":"el5_el2_el3_collapsible","el2_svEmitResizeEnd":"el5_el2_svEmitResizeEnd","el2_svEmitCollapse":"el5_el2_svEmitCollapse"},"ref":"sv_collapsible_spl_p4"},"collapsible-el_splitter_b64519d9-8ee7-4264-a58f-cd54c3d8899e":{"fields":{"layout":"el5_el2_layout","lazy":"el5_el2_lazy","size":"el5_el2_size","min":"el5_el2_min","max":"el5_el2_max","resizable":"el5_el2_resizable","collapsible":"el5_el2_collapsible","el3_size":"el5_el2_el3_size","el3_min":"el5_el2_el3_min","el3_max":"el5_el2_el3_max","el3_resizable":"el5_el2_el3_resizable","el3_collapsible":"el5_el2_el3_collapsible","svEmitResizeEnd":"el5_el2_svEmitResizeEnd","svEmitCollapse":"el5_el2_svEmitCollapse"},"ref":"sv_collapsible_el_splitter_b64519d9_8ee7_4264_a58f_cd54c3d8899e"},"collapsible-spl_p4a":{"fields":{"size":"el5_el2_size","min":"el5_el2_min","max":"el5_el2_max","resizable":"el5_el2_resizable","collapsible":"el5_el2_collapsible"},"ref":"sv_collapsible_spl_p4a"},"collapsible-spl_p4b":{"fields":{"size":"el5_el2_el3_size","min":"el5_el2_el3_min","max":"el5_el2_el3_max","resizable":"el5_el2_el3_resizable","collapsible":"el5_el2_el3_collapsible"},"ref":"sv_collapsible_spl_p4b"}},"generated":true,"bound":{"collapsible":{"expr":"$inputs.spl_collapsible","scope":{"inputs":"collapsible-"}},"el3_collapsible":{"expr":"$inputs.spl_collapsible","scope":{"inputs":"collapsible-"}},"el5_collapsible":{"expr":"$inputs.spl_collapsible","scope":{"inputs":"collapsible-"}},"el5_el2_collapsible":{"expr":"$inputs.spl_collapsible","scope":{"inputs":"collapsible-"}},"el5_el2_el3_collapsible":{"expr":"$inputs.spl_collapsible","scope":{"inputs":"collapsible-"}}},"scope":{"inputs":"collapsible-"},"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse","options.methods.el5_el2_svEmitResizeEnd","options.methods.el5_el2_svEmitCollapse"]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":null,"lazy":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('collapsible-el_splitter_a650a382-74d3-4e45-9d1a-bd8a993fdcdb', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('collapsible-el_splitter_a650a382-74d3-4e45-9d1a-bd8a993fdcdb', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"}},"generated":true,"scope":{"inputs":"collapsible-"},"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script><div data-shiny-vue-islands style="display: none">
+        <div id="collapsible-spl_p1" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="collapsible-spl_p1_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":50,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"bound":{"collapsible":{"expr":"$inputs.spl_collapsible","scope":{"inputs":"collapsible-"}}},"scope":{"inputs":"collapsible-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
+</el-splitter-panel></script>
 </div>
+        <div id="collapsible-spl_p2" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="collapsible-spl_p2_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"bound":{"collapsible":{"expr":"$inputs.spl_collapsible","scope":{"inputs":"collapsible-"}}},"scope":{"inputs":"collapsible-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
+</el-splitter-panel></script>
+</div>
+        <div id="collapsible-el_splitter_panel_c23cae1a-6459-43f1-be9b-b3f3e19e1448" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="collapsible-el_splitter_panel_c23cae1a-6459-43f1-be9b-b3f3e19e1448_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">3</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"generated":true,"scope":{"inputs":"collapsible-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">3</div>
+</el-splitter-panel></script>
+</div>
+        <div id="collapsible-spl_p4" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="collapsible-spl_p4_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <shiny-vue-host of="collapsible-el_splitter_af32d439-216e-461e-b23e-2b717998232f"></shiny-vue-host>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"bound":{"collapsible":{"expr":"$inputs.spl_collapsible","scope":{"inputs":"collapsible-"}}},"scope":{"inputs":"collapsible-"},"evals":[]}</script><div data-shiny-vue-islands style="display: none">
+            <div id="collapsible-el_splitter_af32d439-216e-461e-b23e-2b717998232f" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+              <script type="text/x-template" data-shiny-vue-template><div id="collapsible-el_splitter_af32d439-216e-461e-b23e-2b717998232f_container" style="display: contents">
+  <el-splitter v-bind="$optional(&#39;splitter&#39;)" @resize-end="svEmitResizeEnd" @collapse="svEmitCollapse">
+    <shiny-vue-host of="collapsible-spl_p4a"></shiny-vue-host>
+    <shiny-vue-host of="collapsible-spl_p4b"></shiny-vue-host>
+  </el-splitter>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":"vertical","lazy":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('collapsible-el_splitter_af32d439-216e-461e-b23e-2b717998232f', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('collapsible-el_splitter_af32d439-216e-461e-b23e-2b717998232f', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"}},"generated":true,"scope":{"inputs":"collapsible-"},"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script><div data-shiny-vue-islands style="display: none">
+                <div id="collapsible-spl_p4a" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+                  <script type="text/x-template" data-shiny-vue-template><div id="collapsible-spl_p4a_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">4</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"bound":{"collapsible":{"expr":"$inputs.spl_collapsible","scope":{"inputs":"collapsible-"}}},"scope":{"inputs":"collapsible-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">4</div>
+</el-splitter-panel></script>
+</div>
+                <div id="collapsible-spl_p4b" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+                  <script type="text/x-template" data-shiny-vue-template><div id="collapsible-spl_p4b_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">5</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"bound":{"collapsible":{"expr":"$inputs.spl_collapsible","scope":{"inputs":"collapsible-"}}},"scope":{"inputs":"collapsible-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">5</div>
+</el-splitter-panel></script>
+</div>
+              </div>
+              <script type="text/x-template" data-shiny-vue-bare><el-splitter v-bind="$optional(&#39;splitter&#39;)" @resize-end="svEmitResizeEnd" @collapse="svEmitCollapse">
+  <shiny-vue-host of="collapsible-spl_p4a"></shiny-vue-host>
+  <shiny-vue-host of="collapsible-spl_p4b"></shiny-vue-host>
+</el-splitter></script>
+</div>
+          </div>
+          <script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <shiny-vue-host of="collapsible-el_splitter_af32d439-216e-461e-b23e-2b717998232f"></shiny-vue-host>
+</el-splitter-panel></script>
+</div>
+      </div>
+    </div>
   </div>
 </div>
 </div>
@@ -398,32 +483,55 @@ value is a store’s field, [v_model()], which the panel’s
   <div style="margin-bottom: 8px">
     <div id="disabledrag-spl_resizable" data-shiny-vue style="display: contents">
       <script type="text/x-template" data-shiny-vue-template><div id="disabledrag-spl_resizable_container" style="display: contents">
-  <el-switch v-bind="$optional(&#39;switch&#39;)" v-model="value" :disabled="disabled" :active-text="activeText" :inactive-text="inactiveText" :style="{ &#39;--el-switch-on-color&#39;: activeColor || undefined, &#39;--el-switch-off-color&#39;: inactiveColor || undefined, &#39;--el-switch-border-color&#39;: borderColor || undefined }" :active-value="activeValue" :inactive-value="inactiveValue" @change="handleChange"></el-switch>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":null,"disabled":false,"activeText":"enable","inactiveText":"disable","activeColor":"","inactiveColor":"","activeValue":true,"inactiveValue":false,"width":null,"name":null,"validateEvent":null,"activeActionIcon":null,"activeIcon":null,"ariaLabel":null,"beforeChange":null,"borderColor":null,"inactiveActionIcon":null,"inactiveIcon":null,"inlinePrompt":true,"loading":null,"size":null,"tabindex":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"switch":{"width":"width","name":"name","validate-event":"validateEvent","active-action-icon":"activeActionIcon","active-icon":"activeIcon","aria-label":"ariaLabel","before-change":"beforeChange","border-color":"borderColor","inactive-action-icon":"inactiveActionIcon","inactive-icon":"inactiveIcon","inline-prompt":"inlinePrompt","loading":"loading","size":"size","tabindex":"tabindex"}},"bound":{"value":{"expr":"$vueStore.drag.on","model":true,"scope":{"inputs":"disabledrag-"}}},"scope":{"inputs":"disabledrag-"},"evals":["options.methods.handleChange"]}</script>
+  <el-switch v-bind="$optional(&#39;switch&#39;)" v-model="value" :active-text="activeText" :inactive-text="inactiveText" :style="{ &#39;--el-switch-on-color&#39;: activeColor || undefined, &#39;--el-switch-off-color&#39;: inactiveColor || undefined, &#39;--el-switch-border-color&#39;: borderColor || undefined }" :active-value="activeValue" :inactive-value="inactiveValue" @change="handleChange"></el-switch>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":null,"activeText":"enable","inactiveText":"disable","activeColor":"","inactiveColor":"","activeValue":true,"inactiveValue":false,"disabled":null,"width":null,"name":null,"validateEvent":null,"activeActionIcon":null,"activeIcon":null,"ariaLabel":null,"beforeChange":null,"borderColor":null,"inactiveActionIcon":null,"inactiveIcon":null,"inlinePrompt":true,"loading":null,"size":null,"tabindex":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"switch":{"disabled":"disabled","width":"width","name":"name","validate-event":"validateEvent","active-action-icon":"activeActionIcon","active-icon":"activeIcon","aria-label":"ariaLabel","before-change":"beforeChange","border-color":"borderColor","inactive-action-icon":"inactiveActionIcon","inactive-icon":"inactiveIcon","inline-prompt":"inlinePrompt","loading":"loading","size":"size","tabindex":"tabindex"}},"bound":{"value":{"expr":"$vueStore.drag.on","model":true,"scope":{"inputs":"disabledrag-"}}},"scope":{"inputs":"disabledrag-"},"evals":["options.methods.handleChange"]}</script>
 </div>
   </div>
   <div style="height: 250px; box-shadow: var(--el-border-color-light) 0px 0px 10px">
-    <div id="disabledrag-el_splitter_1d9a809b-6624-4dff-95ad-4b269fce65e2" data-shiny-vue style="display: contents">
-      <script type="text/x-template" data-shiny-vue-template><div id="disabledrag-el_splitter_1d9a809b-6624-4dff-95ad-4b269fce65e2_container" style="display: contents">
+    <div id="disabledrag-el_splitter_260b83ff-e287-4de6-ba52-91f87b8e3115" data-shiny-vue style="display: contents">
+      <script type="text/x-template" data-shiny-vue-template><div id="disabledrag-el_splitter_260b83ff-e287-4de6-ba52-91f87b8e3115_container" style="display: contents">
   <el-splitter v-bind="$optional(&#39;splitter&#39;)" @resize-end="svEmitResizeEnd" @collapse="svEmitCollapse">
-    <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)" ref="sv_disabledrag_el_splitter_panel_be201019_24b9_411a_9850_547a9cae74f9" id="disabledrag-el_splitter_panel_be201019-24b9-411a-9850-547a9cae74f9">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
-    </el-splitter-panel>
-    <el-splitter-panel v-bind="$optional(&#39;el3_splitter-panel&#39;)" ref="sv_disabledrag_spl_middle" id="disabledrag-spl_middle">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">
-        <shiny-island name="1"></shiny-island>
-      </div>
-    </el-splitter-panel>
-    <el-splitter-panel v-bind="$optional(&#39;el4_splitter-panel&#39;)" ref="sv_disabledrag_el_splitter_panel_cf140b24_7842_4362_9a78_ed9afc6a1a04" id="disabledrag-el_splitter_panel_cf140b24-7842-4362-9a78-ed9afc6a1a04">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">3</div>
-    </el-splitter-panel>
+    <shiny-vue-host of="disabledrag-el_splitter_panel_4dfb274f-7ad4-498f-bce2-38334947aa6c"></shiny-vue-host>
+    <shiny-vue-host of="disabledrag-spl_middle"></shiny-vue-host>
+    <shiny-vue-host of="disabledrag-el_splitter_panel_a962c40c-3ccc-42af-a640-d10d73206d80"></shiny-vue-host>
   </el-splitter>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":null,"lazy":null,"size":null,"min":null,"max":null,"resizable":null,"collapsible":null,"el3_size":null,"el3_min":null,"el3_max":null,"el3_resizable":null,"el3_collapsible":null,"el4_size":null,"el4_min":null,"el4_max":null,"el4_resizable":null,"el4_collapsible":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('disabledrag-el_splitter_1d9a809b-6624-4dff-95ad-4b269fce65e2', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('disabledrag-el_splitter_1d9a809b-6624-4dff-95ad-4b269fce65e2', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"},"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"el3_splitter-panel":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"},"el4_splitter-panel":{"size":"el4_size","min":"el4_min","max":"el4_max","resizable":"el4_resizable","collapsible":"el4_collapsible"}},"absorbed":{"disabledrag-el_splitter_panel_be201019-24b9-411a-9850-547a9cae74f9":{"fields":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"ref":"sv_disabledrag_el_splitter_panel_be201019_24b9_411a_9850_547a9cae74f9"},"disabledrag-spl_middle":{"fields":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"},"ref":"sv_disabledrag_spl_middle"},"disabledrag-el_splitter_panel_cf140b24-7842-4362-9a78-ed9afc6a1a04":{"fields":{"size":"el4_size","min":"el4_min","max":"el4_max","resizable":"el4_resizable","collapsible":"el4_collapsible"},"ref":"sv_disabledrag_el_splitter_panel_cf140b24_7842_4362_9a78_ed9afc6a1a04"}},"generated":true,"bound":{"el3_resizable":{"expr":"$vueStore.drag.on","scope":{"inputs":"disabledrag-"}}},"scope":{"inputs":"disabledrag-"},"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script><div data-shiny-vue-islands style="display: none">
-        <div data-shiny-island-of="1" style="display: contents">
-          <div id="spl_drag_text" data-shiny-vue style="display: contents">
-            <script type="text/x-template" data-shiny-vue-template><span id="spl_drag">drag {{ $vueStore.drag.on ? 'enable' : 'disable' }}</span></script><script type="application/json" data-shiny-vue-options>{"options":{"data":[]},"scope":{"inputs":"disabledrag-"},"evals":[]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":null,"lazy":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('disabledrag-el_splitter_260b83ff-e287-4de6-ba52-91f87b8e3115', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('disabledrag-el_splitter_260b83ff-e287-4de6-ba52-91f87b8e3115', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"}},"generated":true,"scope":{"inputs":"disabledrag-"},"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script><div data-shiny-vue-islands style="display: none">
+        <div id="disabledrag-el_splitter_panel_4dfb274f-7ad4-498f-bce2-38334947aa6c" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="disabledrag-el_splitter_panel_4dfb274f-7ad4-498f-bce2-38334947aa6c_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"generated":true,"scope":{"inputs":"disabledrag-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
+</el-splitter-panel></script>
 </div>
-        </div>
+        <div id="disabledrag-spl_middle" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="disabledrag-spl_middle_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">
+      <shiny-vue-host of="spl_drag_text"></shiny-vue-host>
+    </div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"bound":{"resizable":{"expr":"$vueStore.drag.on","scope":{"inputs":"disabledrag-"}}},"scope":{"inputs":"disabledrag-"},"evals":[]}</script><div data-shiny-vue-islands style="display: none">
+            <div id="spl_drag_text" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+              <script type="text/x-template" data-shiny-vue-template><span id="spl_drag">drag {{ $vueStore.drag.on ? 'enable' : 'disable' }}</span></script><script type="application/json" data-shiny-vue-options>{"options":{"data":[]},"scope":{"inputs":"disabledrag-"},"evals":[]}</script>
+</div>
+          </div>
+          <script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">
+    <shiny-vue-host of="spl_drag_text"></shiny-vue-host>
+  </div>
+</el-splitter-panel></script>
+</div>
+        <div id="disabledrag-el_splitter_panel_a962c40c-3ccc-42af-a640-d10d73206d80" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="disabledrag-el_splitter_panel_a962c40c-3ccc-42af-a640-d10d73206d80_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">3</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"generated":true,"scope":{"inputs":"disabledrag-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">3</div>
+</el-splitter-panel></script>
+</div>
       </div>
     </div>
   </div>
@@ -455,15 +563,30 @@ value is a store’s field, [v_model()], which the panel’s
     <div id="size-split_size" data-shiny-vue style="display: contents">
       <script type="text/x-template" data-shiny-vue-template><div id="size-split_size_container" style="display: contents">
   <el-splitter v-bind="$optional(&#39;splitter&#39;)" @resize-end="svEmitResizeEnd" @collapse="svEmitCollapse">
-    <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)" ref="sv_size_el_splitter_panel_38350c8b_4df1_46e9_9d27_4bbd5b14dadd" id="size-el_splitter_panel_38350c8b-4df1-46e9-9d27-4bbd5b14dadd">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
-    </el-splitter-panel>
-    <el-splitter-panel v-bind="$optional(&#39;el3_splitter-panel&#39;)" ref="sv_size_el_splitter_panel_3ce926c0_f17b_4a41_bcbe_b5d442903c9a" id="size-el_splitter_panel_3ce926c0-f17b-4a41-bcbe-b5d442903c9a">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
-    </el-splitter-panel>
+    <shiny-vue-host of="size-el_splitter_panel_fed94ecb-a29d-42e8-8009-d6104b25e2c8"></shiny-vue-host>
+    <shiny-vue-host of="size-el_splitter_panel_ad4720e9-d344-4524-9344-e095ee14017d"></shiny-vue-host>
   </el-splitter>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":null,"lazy":null,"size":"200px","min":null,"max":null,"resizable":null,"collapsible":null,"el3_size":null,"el3_min":null,"el3_max":null,"el3_resizable":null,"el3_collapsible":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('size-split_size', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('size-split_size', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"},"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"el3_splitter-panel":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"}},"absorbed":{"size-el_splitter_panel_38350c8b-4df1-46e9-9d27-4bbd5b14dadd":{"fields":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"ref":"sv_size_el_splitter_panel_38350c8b_4df1_46e9_9d27_4bbd5b14dadd"},"size-el_splitter_panel_3ce926c0-f17b-4a41-bcbe-b5d442903c9a":{"fields":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"},"ref":"sv_size_el_splitter_panel_3ce926c0_f17b_4a41_bcbe_b5d442903c9a"}},"scope":{"inputs":"size-"},"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":null,"lazy":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('size-split_size', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('size-split_size', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"}},"scope":{"inputs":"size-"},"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script><div data-shiny-vue-islands style="display: none">
+        <div id="size-el_splitter_panel_fed94ecb-a29d-42e8-8009-d6104b25e2c8" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="size-el_splitter_panel_fed94ecb-a29d-42e8-8009-d6104b25e2c8_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":"200px","min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"generated":true,"scope":{"inputs":"size-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
+</el-splitter-panel></script>
 </div>
+        <div id="size-el_splitter_panel_ad4720e9-d344-4524-9344-e095ee14017d" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="size-el_splitter_panel_ad4720e9-d344-4524-9344-e095ee14017d_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"generated":true,"scope":{"inputs":"size-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
+</el-splitter-panel></script>
+</div>
+      </div>
+    </div>
   </div>
 </div>
 </div>
@@ -489,18 +612,33 @@ real time during dragging, but only after the drag ends.</p>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
   <div style="height: 250px; box-shadow: var(--el-border-color-light) 0px 0px 10px">
-    <div id="lazy-el_splitter_97ec4569-fc9d-4bde-b016-00cff8ee1dda" data-shiny-vue style="display: contents">
-      <script type="text/x-template" data-shiny-vue-template><div id="lazy-el_splitter_97ec4569-fc9d-4bde-b016-00cff8ee1dda_container" style="display: contents">
+    <div id="lazy-el_splitter_25d601d1-b1bf-4ede-aec3-535e105b3a81" data-shiny-vue style="display: contents">
+      <script type="text/x-template" data-shiny-vue-template><div id="lazy-el_splitter_25d601d1-b1bf-4ede-aec3-535e105b3a81_container" style="display: contents">
   <el-splitter v-bind="$optional(&#39;splitter&#39;)" @resize-end="svEmitResizeEnd" @collapse="svEmitCollapse">
-    <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)" ref="sv_lazy_el_splitter_panel_cf2eb9fd_a3cc_41c1_9ea0_6e5581706708" id="lazy-el_splitter_panel_cf2eb9fd-a3cc-41c1-9ea0-6e5581706708">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
-    </el-splitter-panel>
-    <el-splitter-panel v-bind="$optional(&#39;el3_splitter-panel&#39;)" ref="sv_lazy_el_splitter_panel_98dde6c5_9993_4286_8c23_490d5210cafc" id="lazy-el_splitter_panel_98dde6c5-9993-4286-8c23-490d5210cafc">
-      <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
-    </el-splitter-panel>
+    <shiny-vue-host of="lazy-el_splitter_panel_200618ac-f7bf-416d-968f-92fe55d49a3a"></shiny-vue-host>
+    <shiny-vue-host of="lazy-el_splitter_panel_f52f4c4a-069b-43d2-94d2-8feba1696e5f"></shiny-vue-host>
   </el-splitter>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":null,"lazy":true,"size":null,"min":null,"max":null,"resizable":null,"collapsible":null,"el3_size":null,"el3_min":null,"el3_max":null,"el3_resizable":null,"el3_collapsible":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('lazy-el_splitter_97ec4569-fc9d-4bde-b016-00cff8ee1dda', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('lazy-el_splitter_97ec4569-fc9d-4bde-b016-00cff8ee1dda', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"},"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"el3_splitter-panel":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"}},"absorbed":{"lazy-el_splitter_panel_cf2eb9fd-a3cc-41c1-9ea0-6e5581706708":{"fields":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"ref":"sv_lazy_el_splitter_panel_cf2eb9fd_a3cc_41c1_9ea0_6e5581706708"},"lazy-el_splitter_panel_98dde6c5-9993-4286-8c23-490d5210cafc":{"fields":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"},"ref":"sv_lazy_el_splitter_panel_98dde6c5_9993_4286_8c23_490d5210cafc"}},"generated":true,"scope":{"inputs":"lazy-"},"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":null,"lazy":true},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('lazy-el_splitter_25d601d1-b1bf-4ede-aec3-535e105b3a81', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('lazy-el_splitter_25d601d1-b1bf-4ede-aec3-535e105b3a81', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"}},"generated":true,"scope":{"inputs":"lazy-"},"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script><div data-shiny-vue-islands style="display: none">
+        <div id="lazy-el_splitter_panel_200618ac-f7bf-416d-968f-92fe55d49a3a" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="lazy-el_splitter_panel_200618ac-f7bf-416d-968f-92fe55d49a3a_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"generated":true,"scope":{"inputs":"lazy-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">1</div>
+</el-splitter-panel></script>
 </div>
+        <div id="lazy-el_splitter_panel_f52f4c4a-069b-43d2-94d2-8feba1696e5f" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+          <script type="text/x-template" data-shiny-vue-template><div id="lazy-el_splitter_panel_f52f4c4a-069b-43d2-94d2-8feba1696e5f_container" style="display: contents">
+  <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+    <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
+  </el-splitter-panel>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"generated":true,"scope":{"inputs":"lazy-"},"evals":[]}</script><script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%">2</div>
+</el-splitter-panel></script>
+</div>
+      </div>
+    </div>
   </div>
 </div>
 </div>

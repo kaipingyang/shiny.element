@@ -205,7 +205,27 @@
 <span>  title <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  content <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  disabled <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  visible <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  visible <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  trigger <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  placement <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  popover_width <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  offset <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  transition <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  popper_class <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  popper_options <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  tabindex <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  append_to <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  auto_close <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  effect <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  hide_after <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  persistent <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  popper_style <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  show_after <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  show_arrow <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  teleported <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  trigger_keys <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  virtual_ref <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  virtual_triggering <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -219,9 +239,8 @@
 
 <dt id="arg-reference">reference<a class="anchor" aria-label="anchor" href="#arg-reference"></a></dt>
 <dd><p>The element the popover hangs off. Any Shiny UI,
-including another shiny.element component – that component is folded
-into the popover's Vue instance rather than nested inside it, so its
-inputs keep reporting. Its <code>update_el_*()</code> no longer reaches it.</p></dd>
+including another shiny.element component, rendered there as the
+popover's child, keeping its own id and <code>update_el_*()</code>.</p></dd>
 
 
 <dt id="arg-title">title<a class="anchor" aria-label="anchor" href="#arg-title"></a></dt>
@@ -233,8 +252,8 @@ inputs keep reporting. Its <code>update_el_*()</code> no longer reaches it.</p><
 
 
 <dt id="arg-body">body<a class="anchor" aria-label="anchor" href="#arg-body"></a></dt>
-<dd><p>Body markup, used instead of <code>content</code>. Components are
-absorbed here too.</p></dd>
+<dd><p>Body markup, used instead of <code>content</code>. A component here is
+rendered there as a component of its own.</p></dd>
 
 
 <dt id="arg-trigger">trigger<a class="anchor" aria-label="anchor" href="#arg-trigger"></a></dt>
@@ -359,8 +378,8 @@ inherits, in snake_case: <code>enterable = FALSE</code>, <code>offset = 20</code
 <dt id="arg-slots">slots<a class="anchor" aria-label="anchor" href="#arg-slots"></a></dt>
 <dd><p>Named list of Element slot contents, such as
 <code>list(title = shiny::tags$b("Bold"))</code>. A shiny.element component
-given here is absorbed rather than nested. For a scoped slot, write
-the template with <code><a href="template.html">template()</a></code>.</p></dd>
+given here is rendered in the slot as a component of its own. For a
+scoped slot, write the template with <code><a href="template.html">template()</a></code>.</p></dd>
 
 
 <dt id="arg-events">events<a class="anchor" aria-label="anchor" href="#arg-events"></a></dt>
@@ -427,7 +446,7 @@ its <code>visible</code> once that is given.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/template&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/el-popover&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;&lt;/script&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"popPopoverWidth":null,"popTitle":"March","popContent":"Revenue up 4% on February.","popTrigger":null,"popPlacement":null,"popDisabled":null,"popOffset":null,"popTransition":null,"popPopperClass":null,"popPopperOptions":null,"popTabindex":null,"popAppendTo":null,"popAutoClose":null,"popEffect":null,"popHideAfter":null,"popPersistent":null,"popPopperStyle":null,"popShowAfter":null,"popShowArrow":null,"popTeleported":null,"popTriggerKeys":null,"popVirtualRef":null,"popVirtualTriggering":null,"popVisible":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"popover":{"width":"popPopoverWidth","title":"popTitle","content":"popContent","trigger":"popTrigger","placement":"popPlacement","disabled":"popDisabled","offset":"popOffset","transition":"popTransition","popper-class":"popPopperClass","popper-options":"popPopperOptions","tabindex":"popTabindex","append-to":"popAppendTo","auto-close":"popAutoClose","effect":"popEffect","hide-after":"popHideAfter","persistent":"popPersistent","popper-style":"popPopperStyle","show-after":"popShowAfter","show-arrow":"popShowArrow","teleported":"popTeleported","trigger-keys":"popTriggerKeys","virtual-ref":{"field":"popVirtualRef","wrap":"elRef"},"virtual-triggering":"popVirtualTriggering","visible":"popVisible"}},"evals":[]}&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"popoverWidth":null,"title":"March","content":"Revenue up 4% on February.","trigger":null,"placement":null,"disabled":null,"offset":null,"transition":null,"popperClass":null,"popperOptions":null,"tabindex":null,"appendTo":null,"autoClose":null,"effect":null,"hideAfter":null,"persistent":null,"popperStyle":null,"showAfter":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null,"visible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"popover":{"width":"popoverWidth","title":"title","content":"content","trigger":"trigger","placement":"placement","disabled":"disabled","offset":"offset","transition":"transition","popper-class":"popperClass","popper-options":"popperOptions","tabindex":"tabindex","append-to":"appendTo","auto-close":"autoClose","effect":"effect","hide-after":"hideAfter","persistent":"persistent","popper-style":"popperStyle","show-after":"showAfter","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering","visible":"visible"}},"renamed":{"popPopoverWidth":"popoverWidth","popTitle":"title","popContent":"content","popTrigger":"trigger","popPlacement":"placement","popDisabled":"disabled","popOffset":"offset","popTransition":"transition","popPopperClass":"popperClass","popPopperOptions":"popperOptions","popTabindex":"tabindex","popAppendTo":"appendTo","popAutoClose":"autoClose","popEffect":"effect","popHideAfter":"hideAfter","popPersistent":"persistent","popPopperStyle":"popperStyle","popShowAfter":"showAfter","popShowArrow":"showArrow","popTeleported":"teleported","popTriggerKeys":"triggerKeys","popVirtualRef":"virtualRef","popVirtualTriggering":"virtualTriggering","popVisible":"visible"},"evals":[]}&lt;/script&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Hover, with markup in the body</span></span></span>
@@ -452,7 +471,7 @@ its <code>visible</code> once that is given.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/template&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/el-popover&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;&lt;/script&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"popPopoverWidth":null,"popTitle":null,"popContent":null,"popTrigger":"hover","popPlacement":"right","popDisabled":null,"popOffset":null,"popTransition":null,"popPopperClass":null,"popPopperOptions":null,"popTabindex":null,"popAppendTo":null,"popAutoClose":null,"popEffect":null,"popHideAfter":null,"popPersistent":null,"popPopperStyle":null,"popShowAfter":null,"popShowArrow":null,"popTeleported":null,"popTriggerKeys":null,"popVirtualRef":null,"popVirtualTriggering":null,"popVisible":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"popover":{"width":"popPopoverWidth","title":"popTitle","content":"popContent","trigger":"popTrigger","placement":"popPlacement","disabled":"popDisabled","offset":"popOffset","transition":"popTransition","popper-class":"popPopperClass","popper-options":"popPopperOptions","tabindex":"popTabindex","append-to":"popAppendTo","auto-close":"popAutoClose","effect":"popEffect","hide-after":"popHideAfter","persistent":"popPersistent","popper-style":"popPopperStyle","show-after":"popShowAfter","show-arrow":"popShowArrow","teleported":"popTeleported","trigger-keys":"popTriggerKeys","virtual-ref":{"field":"popVirtualRef","wrap":"elRef"},"virtual-triggering":"popVirtualTriggering","visible":"popVisible"}},"evals":[]}&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"popoverWidth":null,"title":null,"content":null,"trigger":"hover","placement":"right","disabled":null,"offset":null,"transition":null,"popperClass":null,"popperOptions":null,"tabindex":null,"appendTo":null,"autoClose":null,"effect":null,"hideAfter":null,"persistent":null,"popperStyle":null,"showAfter":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null,"visible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"popover":{"width":"popoverWidth","title":"title","content":"content","trigger":"trigger","placement":"placement","disabled":"disabled","offset":"offset","transition":"transition","popper-class":"popperClass","popper-options":"popperOptions","tabindex":"tabindex","append-to":"appendTo","auto-close":"autoClose","effect":"effect","hide-after":"hideAfter","persistent":"persistent","popper-style":"popperStyle","show-after":"showAfter","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering","visible":"visible"}},"renamed":{"popPopoverWidth":"popoverWidth","popTitle":"title","popContent":"content","popTrigger":"trigger","popPlacement":"placement","popDisabled":"disabled","popOffset":"offset","popTransition":"transition","popPopperClass":"popperClass","popPopperOptions":"popperOptions","popTabindex":"tabindex","popAppendTo":"appendTo","popAutoClose":"autoClose","popEffect":"effect","popHideAfter":"hideAfter","popPersistent":"persistent","popPopperStyle":"popperStyle","popShowAfter":"showAfter","popShowArrow":"showArrow","popTeleported":"teleported","popTriggerKeys":"triggerKeys","popVirtualRef":"virtualRef","popVirtualTriggering":"virtualTriggering","popVisible":"visible"},"evals":[]}&lt;/script&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;</span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
 <span class="r-in"><span>  <span class="co"># inside a server function</span></span></span>

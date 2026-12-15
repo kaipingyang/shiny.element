@@ -34,10 +34,8 @@ update_el_splitter_panel(
 
 - ...:
 
-  Its content: any Shiny UI. Components of this package are folded into
-  this one's Vue instance, as
-  [`el_button_group()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_button_group.md)
-  folds its buttons.
+  Its content: any Shiny UI. Components of this package are rendered
+  there as its children, each keeping its own id and `update_el_*()`.
 
 - id:
 
@@ -113,9 +111,8 @@ except `width` (the mount point's style).
 
 `update_el_splitter_panel()` changes a panel's settings: one inside an
 [`el_splitter()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_splitter.md)
-is folded into the splitter's instance and still answers to its own
-`id`. One left `NULL` stays as it is; `NA` returns it to Element's
-default.
+is rendered as the splitter's child and answers to its own `id`. One
+left `NULL` stays as it is; `NA` returns it to Element's default.
 
 `update_el_splitter_panel()` is called for its side effect and returns
 `NULL` invisibly.

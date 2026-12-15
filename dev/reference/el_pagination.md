@@ -15,7 +15,7 @@ el_pagination(
   layout = "total, sizes, prev, pager, next, jumper",
   background = FALSE,
   small = FALSE,
-  disabled = FALSE,
+  disabled = NULL,
   pager_count = 7,
   prev_text = NULL,
   next_text = NULL,
@@ -102,7 +102,8 @@ update_el_pagination(
 
 - disabled:
 
-  Whether the pagination is disabled. Default `FALSE`.
+  Whether the pagination is disabled. `NULL`, the default, leaves it to
+  Element: not disabled.
 
 - pager_count:
 
@@ -180,8 +181,8 @@ update_el_pagination(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - events:
@@ -255,9 +256,9 @@ stays as it is; `NA` returns it to Element's default.
 el_pagination("pg1", total = 100)
 #> <div id="pg1" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="pg1_container" style="display: contents">
-#>   <el-pagination v-bind="$optional(&#39;pagination&#39;)" :total="total" v-model:page-size="pageSize" v-model:current-page="currentPage" :page-sizes="pageSizes" :layout="layout" :background="background" :small="small" :disabled="disabled" :pager-count="pagerCount" @current-change="handlePageChange" @size-change="handleSizeChange"></el-pagination>
+#>   <el-pagination v-bind="$optional(&#39;pagination&#39;)" :total="total" v-model:page-size="pageSize" v-model:current-page="currentPage" :page-sizes="pageSizes" :layout="layout" :background="background" :small="small" :pager-count="pagerCount" @current-change="handlePageChange" @size-change="handleSizeChange"></el-pagination>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"total":100,"pageSize":10,"currentPage":1,"pageSizes":[10,20,30,50],"layout":"total, sizes, prev, pager, next, jumper","background":false,"small":false,"disabled":false,"pagerCount":7,"prevText":null,"nextText":null,"hideOnSinglePage":null,"pageCount":null,"popperClass":null,"appendSizeTo":null,"defaultCurrentPage":null,"defaultPageSize":null,"nextIcon":null,"popperStyle":null,"prevIcon":null,"size":null,"teleported":null},"methods":{"handlePageChange":"function(page) { }","handleSizeChange":"function(size) { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('pg1_page_size', size); }"},"mounted":"function() { var self = this; var send = function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue(\"pg1_page_size\", self.pageSize); }; if (window.Shiny && Shiny.shinyapp && typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) { send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } var prev = self._svReport; self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"},"input":"currentPage","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"pagination":{"prev-text":"prevText","next-text":"nextText","hide-on-single-page":"hideOnSinglePage","page-count":"pageCount","popper-class":"popperClass","append-size-to":"appendSizeTo","default-current-page":"defaultCurrentPage","default-page-size":"defaultPageSize","next-icon":"nextIcon","popper-style":"popperStyle","prev-icon":"prevIcon","size":"size","teleported":"teleported"}},"evals":["options.methods.handlePageChange","options.methods.handleSizeChange","options.mounted"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"total":100,"pageSize":10,"currentPage":1,"pageSizes":[10,20,30,50],"layout":"total, sizes, prev, pager, next, jumper","background":false,"small":false,"pagerCount":7,"disabled":null,"prevText":null,"nextText":null,"hideOnSinglePage":null,"pageCount":null,"popperClass":null,"appendSizeTo":null,"defaultCurrentPage":null,"defaultPageSize":null,"nextIcon":null,"popperStyle":null,"prevIcon":null,"size":null,"teleported":null},"methods":{"handlePageChange":"function(page) { }","handleSizeChange":"function(size) { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('pg1_page_size', size); }"},"mounted":"function() { var self = this; var send = function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue(\"pg1_page_size\", self.pageSize); }; if (window.Shiny && Shiny.shinyapp && typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) { send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } var prev = self._svReport; self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"},"input":"currentPage","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"pagination":{"disabled":"disabled","prev-text":"prevText","next-text":"nextText","hide-on-single-page":"hideOnSinglePage","page-count":"pageCount","popper-class":"popperClass","append-size-to":"appendSizeTo","default-current-page":"defaultCurrentPage","default-page-size":"defaultPageSize","next-icon":"nextIcon","popper-style":"popperStyle","prev-icon":"prevIcon","size":"size","teleported":"teleported"}},"evals":["options.methods.handlePageChange","options.methods.handleSizeChange","options.mounted"]}</script>
 #> </div>
 
 # With custom page sizes and layout
@@ -270,9 +271,9 @@ el_pagination(
 )
 #> <div id="pg2" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="pg2_container" style="display: contents">
-#>   <el-pagination v-bind="$optional(&#39;pagination&#39;)" :total="total" v-model:page-size="pageSize" v-model:current-page="currentPage" :page-sizes="pageSizes" :layout="layout" :background="background" :small="small" :disabled="disabled" :pager-count="pagerCount" @current-change="handlePageChange" @size-change="handleSizeChange"></el-pagination>
+#>   <el-pagination v-bind="$optional(&#39;pagination&#39;)" :total="total" v-model:page-size="pageSize" v-model:current-page="currentPage" :page-sizes="pageSizes" :layout="layout" :background="background" :small="small" :pager-count="pagerCount" @current-change="handlePageChange" @size-change="handleSizeChange"></el-pagination>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"total":500,"pageSize":20,"currentPage":1,"pageSizes":[10,20,50,100],"layout":"total, sizes, prev, pager, next","background":false,"small":false,"disabled":false,"pagerCount":7,"prevText":null,"nextText":null,"hideOnSinglePage":null,"pageCount":null,"popperClass":null,"appendSizeTo":null,"defaultCurrentPage":null,"defaultPageSize":null,"nextIcon":null,"popperStyle":null,"prevIcon":null,"size":null,"teleported":null},"methods":{"handlePageChange":"function(page) { }","handleSizeChange":"function(size) { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('pg2_page_size', size); }"},"mounted":"function() { var self = this; var send = function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue(\"pg2_page_size\", self.pageSize); }; if (window.Shiny && Shiny.shinyapp && typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) { send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } var prev = self._svReport; self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"},"input":"currentPage","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"pagination":{"prev-text":"prevText","next-text":"nextText","hide-on-single-page":"hideOnSinglePage","page-count":"pageCount","popper-class":"popperClass","append-size-to":"appendSizeTo","default-current-page":"defaultCurrentPage","default-page-size":"defaultPageSize","next-icon":"nextIcon","popper-style":"popperStyle","prev-icon":"prevIcon","size":"size","teleported":"teleported"}},"evals":["options.methods.handlePageChange","options.methods.handleSizeChange","options.mounted"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"total":500,"pageSize":20,"currentPage":1,"pageSizes":[10,20,50,100],"layout":"total, sizes, prev, pager, next","background":false,"small":false,"pagerCount":7,"disabled":null,"prevText":null,"nextText":null,"hideOnSinglePage":null,"pageCount":null,"popperClass":null,"appendSizeTo":null,"defaultCurrentPage":null,"defaultPageSize":null,"nextIcon":null,"popperStyle":null,"prevIcon":null,"size":null,"teleported":null},"methods":{"handlePageChange":"function(page) { }","handleSizeChange":"function(size) { window.Shiny && Shiny.setInputValue && Shiny.setInputValue('pg2_page_size', size); }"},"mounted":"function() { var self = this; var send = function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue(\"pg2_page_size\", self.pageSize); }; if (window.Shiny && Shiny.shinyapp && typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) { send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } var prev = self._svReport; self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"},"input":"currentPage","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"pagination":{"disabled":"disabled","prev-text":"prevText","next-text":"nextText","hide-on-single-page":"hideOnSinglePage","page-count":"pageCount","popper-class":"popperClass","append-size-to":"appendSizeTo","default-current-page":"defaultCurrentPage","default-page-size":"defaultPageSize","next-icon":"nextIcon","popper-style":"popperStyle","prev-icon":"prevIcon","size":"size","teleported":"teleported"}},"evals":["options.methods.handlePageChange","options.methods.handleSizeChange","options.mounted"]}</script>
 #> </div>
 
 # Shiny app example

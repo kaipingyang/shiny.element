@@ -8,7 +8,7 @@ A colour picker input that returns a CSS colour string.
 el_color_picker(
   id = NULL,
   value = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   size = NULL,
   show_alpha = FALSE,
   color_format = NULL,
@@ -76,7 +76,8 @@ update_el_color_picker(
 
 - disabled:
 
-  Whether the picker is disabled. Default `FALSE`.
+  Whether the picker is disabled. `NULL`, the default, leaves it to
+  Element: not disabled, or the enclosing form's `disabled`.
 
 - size:
 
@@ -201,8 +202,8 @@ update_el_color_picker(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - events:
@@ -276,16 +277,16 @@ stays as it is; `NA` returns it to Element's default.
 el_color_picker("cp1", value = "#409EFF")
 #> <div id="cp1" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="cp1_container" style="display: contents">
-#>   <el-color-picker v-bind="$optional(&#39;color-picker&#39;)" v-model="value" :disabled="disabled" :show-alpha="showAlpha" @change="handleChange"></el-color-picker>
+#>   <el-color-picker v-bind="$optional(&#39;color-picker&#39;)" v-model="value" :show-alpha="showAlpha" @change="handleChange"></el-color-picker>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"#409EFF","disabled":false,"showAlpha":false,"predefine":null,"size":null,"colorFormat":null,"popperClass":null,"appendTo":null,"ariaLabel":null,"clearable":null,"emptyValues":null,"persistent":null,"popperStyle":null,"tabindex":null,"teleported":null,"validateEvent":null,"valueOnClear":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"color-picker":{"predefine":"predefine","size":"size","color-format":"colorFormat","popper-class":"popperClass","append-to":"appendTo","aria-label":"ariaLabel","clearable":"clearable","empty-values":"emptyValues","persistent":"persistent","popper-style":"popperStyle","tabindex":"tabindex","teleported":"teleported","validate-event":"validateEvent","value-on-clear":"valueOnClear"}},"evals":["options.methods.handleChange"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"#409EFF","showAlpha":false,"disabled":null,"predefine":null,"size":null,"colorFormat":null,"popperClass":null,"appendTo":null,"ariaLabel":null,"clearable":null,"emptyValues":null,"persistent":null,"popperStyle":null,"tabindex":null,"teleported":null,"validateEvent":null,"valueOnClear":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"color-picker":{"disabled":"disabled","predefine":"predefine","size":"size","color-format":"colorFormat","popper-class":"popperClass","append-to":"appendTo","aria-label":"ariaLabel","clearable":"clearable","empty-values":"emptyValues","persistent":"persistent","popper-style":"popperStyle","tabindex":"tabindex","teleported":"teleported","validate-event":"validateEvent","value-on-clear":"valueOnClear"}},"evals":["options.methods.handleChange"]}</script>
 #> </div>
 el_color_picker("cp2", show_alpha = TRUE, predefine = c("#ff4500", "#ff8c00"))
 #> <div id="cp2" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="cp2_container" style="display: contents">
-#>   <el-color-picker v-bind="$optional(&#39;color-picker&#39;)" v-model="value" :disabled="disabled" :show-alpha="showAlpha" @change="handleChange"></el-color-picker>
+#>   <el-color-picker v-bind="$optional(&#39;color-picker&#39;)" v-model="value" :show-alpha="showAlpha" @change="handleChange"></el-color-picker>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":null,"disabled":false,"showAlpha":true,"predefine":["#ff4500","#ff8c00"],"size":null,"colorFormat":null,"popperClass":null,"appendTo":null,"ariaLabel":null,"clearable":null,"emptyValues":null,"persistent":null,"popperStyle":null,"tabindex":null,"teleported":null,"validateEvent":null,"valueOnClear":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"color-picker":{"predefine":"predefine","size":"size","color-format":"colorFormat","popper-class":"popperClass","append-to":"appendTo","aria-label":"ariaLabel","clearable":"clearable","empty-values":"emptyValues","persistent":"persistent","popper-style":"popperStyle","tabindex":"tabindex","teleported":"teleported","validate-event":"validateEvent","value-on-clear":"valueOnClear"}},"evals":["options.methods.handleChange"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":null,"showAlpha":true,"disabled":null,"predefine":["#ff4500","#ff8c00"],"size":null,"colorFormat":null,"popperClass":null,"appendTo":null,"ariaLabel":null,"clearable":null,"emptyValues":null,"persistent":null,"popperStyle":null,"tabindex":null,"teleported":null,"validateEvent":null,"valueOnClear":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"color-picker":{"disabled":"disabled","predefine":"predefine","size":"size","color-format":"colorFormat","popper-class":"popperClass","append-to":"appendTo","aria-label":"ariaLabel","clearable":"clearable","empty-values":"emptyValues","persistent":"persistent","popper-style":"popperStyle","tabindex":"tabindex","teleported":"teleported","validate-event":"validateEvent","value-on-clear":"valueOnClear"}},"evals":["options.methods.handleChange"]}</script>
 #> </div>
 if (interactive()) {
   # inside a server function

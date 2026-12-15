@@ -30,10 +30,8 @@ update_el_splitter(
 
 - ...:
 
-  Its content: any Shiny UI. Components of this package are folded into
-  this one's Vue instance, as
-  [`el_button_group()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_button_group.md)
-  folds its buttons.
+  Its content: any Shiny UI. Components of this package are rendered
+  there as its children, each keeping its own id and `update_el_*()`.
 
 - id:
 
@@ -119,13 +117,29 @@ invisibly.
 
 ``` r
 el_splitter(el_splitter_panel("Left", size = "30%"), el_splitter_panel("Right"))
-#> <div id="el_splitter_a7c3a8fe-f7aa-480c-9c65-532357bcea18" data-shiny-vue style="display: contents">
-#>   <script type="text/x-template" data-shiny-vue-template><div id="el_splitter_a7c3a8fe-f7aa-480c-9c65-532357bcea18_container" style="display: contents">
+#> <div id="el_splitter_755de0ad-3eb6-48d0-9c6b-395c46fabd63" data-shiny-vue style="display: contents">
+#>   <script type="text/x-template" data-shiny-vue-template><div id="el_splitter_755de0ad-3eb6-48d0-9c6b-395c46fabd63_container" style="display: contents">
 #>   <el-splitter v-bind="$optional(&#39;splitter&#39;)" @resize-end="svEmitResizeEnd" @collapse="svEmitCollapse">
-#>     <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)" ref="sv_el_splitter_panel_75975b24_08c7_4d0f_9562_e7c0a114721a" id="el_splitter_panel_75975b24-08c7-4d0f-9562-e7c0a114721a">Left</el-splitter-panel>
-#>     <el-splitter-panel v-bind="$optional(&#39;el3_splitter-panel&#39;)" ref="sv_el_splitter_panel_640aa9a6_8e24_4d36_8cee_5bd71c686af8" id="el_splitter_panel_640aa9a6-8e24-4d36-8cee-5bd71c686af8">Right</el-splitter-panel>
+#>     <shiny-vue-host of="el_splitter_panel_d981e652-bfe4-46cd-9eaa-7ad774ccdf43"></shiny-vue-host>
+#>     <shiny-vue-host of="el_splitter_panel_6d824ed7-44ca-4d46-9779-18f5013d6b73"></shiny-vue-host>
 #>   </el-splitter>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":null,"lazy":null,"size":"30%","min":null,"max":null,"resizable":null,"collapsible":null,"el3_size":null,"el3_min":null,"el3_max":null,"el3_resizable":null,"el3_collapsible":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('el_splitter_a7c3a8fe-f7aa-480c-9c65-532357bcea18', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('el_splitter_a7c3a8fe-f7aa-480c-9c65-532357bcea18', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"},"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"el3_splitter-panel":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"}},"absorbed":{"el_splitter_panel_75975b24-08c7-4d0f-9562-e7c0a114721a":{"fields":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"},"ref":"sv_el_splitter_panel_75975b24_08c7_4d0f_9562_e7c0a114721a"},"el_splitter_panel_640aa9a6-8e24-4d36-8cee-5bd71c686af8":{"fields":{"size":"el3_size","min":"el3_min","max":"el3_max","resizable":"el3_resizable","collapsible":"el3_collapsible"},"ref":"sv_el_splitter_panel_640aa9a6_8e24_4d36_8cee_5bd71c686af8"}},"generated":true,"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"layout":null,"lazy":null},"methods":{"svEmitResizeEnd":"function() { window.shinyVue.emit('el_splitter_755de0ad-3eb6-48d0-9c6b-395c46fabd63', 'resize_end', arguments); }","svEmitCollapse":"function() { window.shinyVue.emit('el_splitter_755de0ad-3eb6-48d0-9c6b-395c46fabd63', 'collapse', arguments); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter":{"layout":"layout","lazy":"lazy"}},"generated":true,"evals":["options.methods.svEmitResizeEnd","options.methods.svEmitCollapse"]}</script>
+#>   <div data-shiny-vue-islands style="display: none">
+#>     <div id="el_splitter_panel_d981e652-bfe4-46cd-9eaa-7ad774ccdf43" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+#>       <script type="text/x-template" data-shiny-vue-template><div id="el_splitter_panel_d981e652-bfe4-46cd-9eaa-7ad774ccdf43_container" style="display: contents">
+#>   <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">Left</el-splitter-panel>
+#> </div></script>
+#>       <script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":"30%","min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"generated":true,"evals":[]}</script>
+#>       <script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">Left</el-splitter-panel></script>
+#>     </div>
+#>     <div id="el_splitter_panel_6d824ed7-44ca-4d46-9779-18f5013d6b73" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+#>       <script type="text/x-template" data-shiny-vue-template><div id="el_splitter_panel_6d824ed7-44ca-4d46-9779-18f5013d6b73_container" style="display: contents">
+#>   <el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">Right</el-splitter-panel>
+#> </div></script>
+#>       <script type="application/json" data-shiny-vue-options>{"options":{"data":{"size":null,"min":null,"max":null,"resizable":null,"collapsible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"splitter-panel":{"size":"size","min":"min","max":"max","resizable":"resizable","collapsible":"collapsible"}},"generated":true,"evals":[]}</script>
+#>       <script type="text/x-template" data-shiny-vue-bare><el-splitter-panel v-bind="$optional(&#39;splitter-panel&#39;)">Right</el-splitter-panel></script>
+#>     </div>
+#>   </div>
 #> </div>
 ```

@@ -35,8 +35,7 @@ el_widget(
   error = NULL,
   show_message = TRUE,
   inline_message = FALSE,
-  props = NULL,
-  absorbed = NULL
+  props = NULL
 )
 ```
 
@@ -104,7 +103,7 @@ el_widget(
 
   Named list of slot contents, one entry per Element slot:
   `list(title = tags$b("Bold"))` fills the `title` slot. A component
-  given here is absorbed like any other (`.el_absorb()`). For a scoped
+  given here is rendered there as a child of this one. For a scoped
   slot, where Element hands the template its own data, write the
   template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md)
@@ -180,12 +179,6 @@ el_widget(
   as one group, `v-bind="$optional('<tag>')"`, with their fields added
   to `data`; or already bound on another tag (`.el_bind_props()`), whose
   groups are kept.
-
-- absorbed:
-
-  The components folded into this one, by id: their fields as named here
-  and the ref on each, so their updates reach them. Built by the
-  package's wrappers; leave it `NULL`.
 
 ## Value
 

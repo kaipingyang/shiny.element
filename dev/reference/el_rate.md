@@ -10,7 +10,7 @@ el_rate(
   id = NULL,
   value = 0,
   max = 5L,
-  disabled = FALSE,
+  disabled = NULL,
   allow_half = FALSE,
   show_text = FALSE,
   show_score = FALSE,
@@ -85,7 +85,8 @@ update_el_rate(
 
 - disabled:
 
-  Read-only display mode. Default `FALSE`.
+  Read-only display mode. `NULL`, the default, leaves it to Element: not
+  disabled, or the enclosing form's `disabled`.
 
 - allow_half:
 
@@ -221,8 +222,8 @@ update_el_rate(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - on:
@@ -284,16 +285,16 @@ invisibly.
 el_rate("rate1", value = 3)
 #> <div id="rate1" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="rate1_container" style="display: contents">
-#>   <el-rate v-bind="$optional(&#39;rate&#39;)" v-model="value" :max="max" :disabled="disabled" :allow-half="allowHalf" :show-text="showText" :show-score="showScore" :score-template="scoreTemplate" @change="handleChange"></el-rate>
+#>   <el-rate v-bind="$optional(&#39;rate&#39;)" v-model="value" :max="max" :allow-half="allowHalf" :show-text="showText" :show-score="showScore" :score-template="scoreTemplate" @change="handleChange"></el-rate>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":3,"max":5,"disabled":false,"allowHalf":false,"showText":false,"showScore":false,"scoreTemplate":"{value}","texts":null,"colors":null,"voidColor":null,"disabledVoidColor":null,"lowThreshold":null,"highThreshold":null,"textColor":null,"ariaLabel":null,"clearable":null,"disabledVoidIcon":null,"icons":null,"size":null,"voidIcon":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"rate":{"texts":"texts","colors":"colors","void-color":"voidColor","disabled-void-color":"disabledVoidColor","low-threshold":"lowThreshold","high-threshold":"highThreshold","text-color":"textColor","aria-label":"ariaLabel","clearable":"clearable","disabled-void-icon":"disabledVoidIcon","icons":"icons","size":"size","void-icon":"voidIcon"}},"evals":["options.methods.handleChange"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":3,"max":5,"allowHalf":false,"showText":false,"showScore":false,"scoreTemplate":"{value}","disabled":null,"texts":null,"colors":null,"voidColor":null,"disabledVoidColor":null,"lowThreshold":null,"highThreshold":null,"textColor":null,"ariaLabel":null,"clearable":null,"disabledVoidIcon":null,"icons":null,"size":null,"voidIcon":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"rate":{"disabled":"disabled","texts":"texts","colors":"colors","void-color":"voidColor","disabled-void-color":"disabledVoidColor","low-threshold":"lowThreshold","high-threshold":"highThreshold","text-color":"textColor","aria-label":"ariaLabel","clearable":"clearable","disabled-void-icon":"disabledVoidIcon","icons":"icons","size":"size","void-icon":"voidIcon"}},"evals":["options.methods.handleChange"]}</script>
 #> </div>
 el_rate("rate2", allow_half = TRUE, show_score = TRUE)
 #> <div id="rate2" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="rate2_container" style="display: contents">
-#>   <el-rate v-bind="$optional(&#39;rate&#39;)" v-model="value" :max="max" :disabled="disabled" :allow-half="allowHalf" :show-text="showText" :show-score="showScore" :score-template="scoreTemplate" @change="handleChange"></el-rate>
+#>   <el-rate v-bind="$optional(&#39;rate&#39;)" v-model="value" :max="max" :allow-half="allowHalf" :show-text="showText" :show-score="showScore" :score-template="scoreTemplate" @change="handleChange"></el-rate>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":0,"max":5,"disabled":false,"allowHalf":true,"showText":false,"showScore":true,"scoreTemplate":"{value}","texts":null,"colors":null,"voidColor":null,"disabledVoidColor":null,"lowThreshold":null,"highThreshold":null,"textColor":null,"ariaLabel":null,"clearable":null,"disabledVoidIcon":null,"icons":null,"size":null,"voidIcon":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"rate":{"texts":"texts","colors":"colors","void-color":"voidColor","disabled-void-color":"disabledVoidColor","low-threshold":"lowThreshold","high-threshold":"highThreshold","text-color":"textColor","aria-label":"ariaLabel","clearable":"clearable","disabled-void-icon":"disabledVoidIcon","icons":"icons","size":"size","void-icon":"voidIcon"}},"evals":["options.methods.handleChange"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":0,"max":5,"allowHalf":true,"showText":false,"showScore":true,"scoreTemplate":"{value}","disabled":null,"texts":null,"colors":null,"voidColor":null,"disabledVoidColor":null,"lowThreshold":null,"highThreshold":null,"textColor":null,"ariaLabel":null,"clearable":null,"disabledVoidIcon":null,"icons":null,"size":null,"voidIcon":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"rate":{"disabled":"disabled","texts":"texts","colors":"colors","void-color":"voidColor","disabled-void-color":"disabledVoidColor","low-threshold":"lowThreshold","high-threshold":"highThreshold","text-color":"textColor","aria-label":"ariaLabel","clearable":"clearable","disabled-void-icon":"disabledVoidIcon","icons":"icons","size":"size","void-icon":"voidIcon"}},"evals":["options.methods.handleChange"]}</script>
 #> </div>
 if (interactive()) {
   # inside a server function

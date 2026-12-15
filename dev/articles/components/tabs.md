@@ -32,14 +32,6 @@ Role
 
 Task
 
-User
-
-Config
-
-Role
-
-Task
-
 ## Card Style
 
 Tabs styled as cards.
@@ -68,14 +60,6 @@ Role
 
 Task
 
-User
-
-Config
-
-Role
-
-Task
-
 ## Border card
 
 Border card tabs.
@@ -95,14 +79,6 @@ el_tabs(
   )
 )
 ```
-
-User
-
-Config
-
-Role
-
-Task
 
 User
 
@@ -151,14 +127,6 @@ Role
 
 Task
 
-User
-
-Config
-
-Role
-
-Task
-
 ## Custom Tab
 
 You can use named slot to customize the tab label content.
@@ -182,14 +150,6 @@ el_tabs(
   )
 )
 ```
-
-Route
-
-Config
-
-Role
-
-Task
 
 Route
 
@@ -283,10 +243,6 @@ el_tabs(
   )
 )
 ```
-
-Tab 1
-
-Tab 2
 
 Tab 1 content
 
@@ -383,14 +339,6 @@ el_tabs(
   )
 )
 ```
-
-User
-
-Config
-
-Role
-
-Task
 
 User
 

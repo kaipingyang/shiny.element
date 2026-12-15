@@ -69,24 +69,17 @@ el_collapse(
     el_collapse_item("Feedback", "Operation feedback.", disabled = TRUE)
   )
 )
-#> <div id="c" class="el-collapse el-collapse-icon-position-right" data-el-collapse="true" data-shiny-island data-accordion="false">
-#>   <div class="el-collapse-item" data-el-name="Consistency">
-#>     <div id="c-head-Consistency" role="button" tabindex="0" aria-expanded="false" aria-controls="c-content-Consistency" aria-describedby="c-content-Consistency" class="el-collapse-item__header">
-#>       <span class="el-collapse-item__title">Consistency</span>
-#>       <i class="el-icon el-collapse-item__arrow" data-el-icon="ArrowRight"></i>
-#>     </div>
-#>     <div id="c-content-Consistency" role="region" aria-hidden="true" aria-labelledby="c-head-Consistency" class="el-collapse-item__wrap" style="display:none">
-#>       <div class="el-collapse-item__content">Consistent with real life.</div>
-#>     </div>
-#>   </div>
-#>   <div class="el-collapse-item is-disabled" data-el-name="Feedback">
-#>     <div id="c-head-Feedback" role="button" aria-expanded="false" aria-controls="c-content-Feedback" aria-describedby="c-content-Feedback" aria-disabled="true" class="el-collapse-item__header">
-#>       <span class="el-collapse-item__title">Feedback</span>
-#>       <i class="el-icon el-collapse-item__arrow" data-el-icon="ArrowRight"></i>
-#>     </div>
-#>     <div id="c-content-Feedback" role="region" aria-hidden="true" aria-labelledby="c-head-Feedback" class="el-collapse-item__wrap" style="display:none">
-#>       <div class="el-collapse-item__content">Operation feedback.</div>
-#>     </div>
-#>   </div>
+#> <div id="c" data-shiny-vue style="display: contents">
+#>   <script type="text/x-template" data-shiny-vue-template><div id="c_container" style="display: contents">
+#>   <el-collapse v-bind="$optional(&#39;collapse&#39;)" v-model="value" :accordion="accordion" :expand-icon-position="expandIconPosition" @change="handleChange">
+#>     <el-collapse-item name="Consistency" title="Consistency">
+#>       <span v-pre>Consistent with real life.</span>
+#>     </el-collapse-item>
+#>     <el-collapse-item name="Feedback" :disabled="true" title="Feedback">
+#>       <span v-pre>Operation feedback.</span>
+#>     </el-collapse-item>
+#>   </el-collapse>
+#> </div></script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":[],"accordion":false,"expandIconPosition":"right","beforeCollapse":null},"methods":{"handleChange":"function() { var el = this.$el; this.$nextTick(function() { if (window.jQuery && el) jQuery(el).trigger('shown'); }); }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"collapse":{"before-collapse":"beforeCollapse"}},"evals":["options.methods.handleChange"]}</script>
 #> </div>
 ```

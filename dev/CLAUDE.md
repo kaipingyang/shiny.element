@@ -93,8 +93,8 @@ so updates, calls and outputs reach it),
 [`call_vue()`](https://kaipingyang.github.io/shiny.element/dev/reference/call_vue.md),
 [`vue_answer()`](https://kaipingyang.github.io/shiny.element/dev/reference/vue_answer.md),
 [`vue_router()`](https://kaipingyang.github.io/shiny.element/dev/reference/vue_router.md)
-(vue-router 5.4.0, `inst/vue-router`: one router per page, in every app,
-the route in the hash and as `input$<id>`),
+(vue-router 5.4.0, `inst/vue-router`: one router per page, on the root
+app, the route in the hash and as `input$<id>`),
 [`vueuse_dependency()`](https://kaipingyang.github.io/shiny.element/dev/reference/vueuse_dependency.md)
 (VueUse 15.0.0, Element’s own version, `inst/vueuse/vueuse.tar.xz`,
 taken out into [`tempdir()`](https://rdrr.io/r/base/tempfile.html) on
@@ -105,16 +105,13 @@ an expression over `$vueStore`, `$inputs`, `$route`, one way or written
 back to a store; `ns =` scopes those names to a module, the expression
 untouched. `.vue_host()` moves a bound field to the spec’s `bound`
 (`{expr, model, scope}`), the bridge evaluates it with `with` over the
-page’s names and keeps field and state in step; containers bind what
-their update can set, `.vue_bound_markup()` writing
-`data-shiny-vue-bind` and their bindings applying it through
-`shinyVue.bindElement()`; what each argument is – a prop, R’s markup,
-data, an alias – is the arguments registry, `R/el_args_registry.R`, read
-first in each component by `.el_check_bindings()` through the Vue
-layer’s `.vue_check_bindings()`, and `test-args-registry.R` holds every
-component to it; the Vue layer’s own functions have theirs,
-`.vue_arg_registry`). Template names follow the function that made them:
-`$vueStore` (was `$store`, kept a version),
+page’s names and keeps field and state in step; what each argument is –
+a prop, R’s markup, data, an alias – is the arguments registry,
+`R/el_args_registry.R`, read first in each component by
+`.el_check_bindings()` through the Vue layer’s `.vue_check_bindings()`,
+and `test-args-registry.R` holds every component to it; the Vue layer’s
+own functions have theirs, `.vue_arg_registry`). Template names follow
+the function that made them: `$vueStore` (was `$store`, kept a version),
 [`vue_ref()`](https://kaipingyang.github.io/shiny.element/dev/reference/vue_reactivity.md)/[`vue_reactive()`](https://kaipingyang.github.io/shiny.element/dev/reference/vue_reactivity.md)/[`vue_computed()`](https://kaipingyang.github.io/shiny.element/dev/reference/vue_reactivity.md)/[`vue_watch()`](https://kaipingyang.github.io/shiny.element/dev/reference/vue_reactivity.md)
 (`R/vue_state.R`: hosts with no markup whose `state` the bridge makes in
 `setup()`, read as `$vueRef` and the rest, mounted first with the
@@ -132,7 +129,9 @@ it:
 [`el_widget()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_widget.md)
 builds through `.vue_host()` with `use = "shinyElement.plugin"` (Element
 Plus, its icons, `$elRef`, `$elDate`). Design record:
-`.claude/plans/2026-10-04-vue-layer.md`.
+`.claude/plans/2026-10-04-vue-layer.md`. The protocol between R and the
+bridge – a host’s markup and spec, the messages, the inputs – is
+`PROTOCOL.md` (version 1); a change to it says so there.
 
 **Calling the Vue layer.** Element code calls a `.vue_*` helper
 directly; an `.el_*` helper exists only where the Element layer adds
@@ -162,14 +161,13 @@ object rather than two, the user’s explicit attributes placed after ours
 slots and cells are never rewritten – except values the user made with
 `v_*()` (`R/vue_directives.R`), which `.vue_directives()` turns into the
 attributes they stand for on every template’s way out (`.vue_islands()`,
-`.vue_template()`, `.vue_tags_as_html()`, `.el_absorb()`); `vtags$` are
-Vue’s built-in components (`R/vue_tags.R`). Values keep Vue’s meaning:
-an R `NULL` or `NA` is “unset”, the component’s own default (`undefined`
-in the browser); a deliberate `null` – Element’s own `value-on-clear`
-takes one – is `JS("null")`, reachable once props bind through
-`$optional()` (`.claude/plans/2026-10-26-optional-props.md`). A change
-that cannot keep all of this says which part and why, in its plan,
-before any code.
+`.vue_template()`, `.vue_tags_as_html()`); `vtags$` are Vue’s built-in
+components (`R/vue_tags.R`). Values keep Vue’s meaning: an R `NULL` or
+`NA` is “unset”, the component’s own default (`undefined` in the
+browser); a deliberate `null` – Element’s own `value-on-clear` takes one
+– is `JS("null")`, reachable once props bind through `$optional()`
+(`.claude/plans/2026-10-26-optional-props.md`). A change that cannot
+keep all of this says which part and why, in its plan, before any code.
 
 Internal helpers are documented with roxygen and `@noRd`: the docs are
 read in the source, not installed (the help pages counted 1.3 MB of the
@@ -205,11 +203,24 @@ pieces with no job of their own only make the reader jump. Before
 splitting, name what the part does that the rest does not; if the answer
 is only “it is long”, leave it.
 
-### Two kinds of component
+### One root app, components nested as children
 
-**Controls** (input, select, table, form, …) are Vue apps on a host
-element – one `Vue.createApp()` each, Element Plus installed on each by
-`sv.install()` – built by
+The page has **one root Vue app** (`theRoot()` in `shiny-vue.js`), never
+mounted itself: Pinia and the router are installed on it once, and a
+component library’s components, which each host’s plugin registers, are
+kept once in its registry. Each host is rendered **synchronously** with
+`Vue.render(vnode, box)`, `vnode.appContext` a context derived from the
+root’s (`hostApp()`: registries read through; `globalProperties`,
+mixins, provides and plugins the host’s own), as Element mounts its
+message boxes – synchronous because Shiny reads a host’s value right
+after [`find()`](https://rdrr.io/r/utils/apropos.html). Top-level hosts
+are so many render trees; components written one inside another in R are
+one tree. Design record: `.claude/plans/2026-11-30-single-root-app.md`.
+
+**Controls and containers** (input, select, table, form, …, and
+`el_tabs`, `el_collapse`, `el_dialog`, `el_drawer`) are Vue components
+on a host element, Element Plus installed on each host’s context by
+`shinyElement.plugin`, built by
 [`el_widget()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_widget.md)
 (`R/el_widget.R`):
 
@@ -223,19 +234,40 @@ element – one `Vue.createApp()` each, Element Plus installed on each by
 ```
 
 `inst/js/shiny-vue.js` (generic, Element-free – meant to become
-shinyvue) compiles the template off-page and appends it to the host, and
-registers one Shiny InputBinding, `shiny.vue`, on every host with a
+shinyvue) compiles the template and renders it into a box in the host,
+and registers one Shiny InputBinding, `shiny.vue`, on every host with a
 value (`input` names the reported field; `type` an input handler such as
 `shiny.element.date` or `shiny.action`; `rate` a debounce).
 `inst/js/el-events.js` is Element’s side: error drawing for
 shinyvalidate and `update_el_*(error =)`, label updates, row indexes,
 the raw-`<el-*>`-tag warning.
 
-**Containers** (`el_tabs`, `el_collapse`, `el_dialog`, `el_drawer`,
-`el_row`, `el_col`, `el_container`) are plain markup with Element’s
-classes and a Shiny input binding of their own
-(`inst/js/el-*-binding.js`). A Vue instance mounted over a container
-would recompile and detach the components inside.
+**A component inside another** – in a template, a slot, a wrapper, a
+container – is the outer one’s Vue child: `.vue_islands()` leaves
+`<shiny-vue-host of="id">` and moves its host into the outer host’s
+hidden holder, marked `data-shiny-vue-nested`; the bridge prepares it
+with the outer one’s app and renders it there as its own element (its
+template without the box-less root, `data-shiny-vue-bare`), with
+`id="<id>_container"` and `data-shiny-vue-of="<id>"`. Its host stays
+hidden and carries the binding, `update_*()`, `call_*()` and shinyjs
+(`disable` through `watchDisabled()`, `hide`/`show` through
+`mirrorHidden()`). One its parent does not show yet is bound from the
+start; an update before it is shown goes into the data it starts from
+(`holdUpdate()`). Each mounting gets a fresh copy of the data as the
+server last set it, as Vue’s
+[`data()`](https://rdrr.io/r/utils/data.html). Element’s provide/inject
+reaches it, so a prop Element inherits (declared `default: undefined`:
+`disabled`, `size`) is an optional prop, `NULL` in R: an explicit
+`false` would block the form’s.
+
+**Containers’ content**: tabs’ panes are a `v-for` over data, each tab’s
+content a named island `tab:<name>` (`data-shiny-vue-island`), inserted
+by
+[`insert_el_tab()`](https://kaipingyang.github.io/shiny.element/dev/reference/insert_el_tab.md)
+into a holder of its own in the host; a lazy tab’s waits in
+`<template data-shiny-vue-lazy>`. A dialog’s or drawer’s body is drawn
+on first open, as Element’s. `el_row`, `el_col`, `el_container` are
+plain markup with Element’s classes.
 
 **Data components** (`el_table` now; table_v2, tree, transfer to follow)
 are outputs in an app: `el_table_output(id)` +
@@ -357,16 +389,16 @@ input handler, which converts the value to the column’s type.
   `.el_dependencies()`: the Vue host’s (`.vue_host_dependencies()`:
   jQuery, `.vue_core_dependency()`, `.vue_bridge_dependency()`), Element
   Plus, and Element’s side of the bridge in one dependency,
-  `shiny-element` (`.el_bridge_dependency()`: `el-events.js` and the
-  collapse, tabs and overlay bindings), as shinyWidgets keeps its
-  bindings in one file and bslib’s components share one set. One
-  function per resource, one set for all: a new component adds none.
-  Made once per R session (`.vue_memo()`). Shiny’s inputs carry
-  selectize and htmlwidgets their libraries the same way, so a component
-  works on any page and without Shiny (static R Markdown);
-  `test-browser-bare-page.R` runs them on a `fluidPage()` with neither.
-  htmltools keeps the first copy, so a page that loads Element from the
-  CDN keeps it. The feedback handlers come in the set too
+  `shiny-element` (`.el_bridge_dependency()`: `el-events.js`), as
+  shinyWidgets keeps its bindings in one file and bslib’s components
+  share one set. One function per resource, one set for all: a new
+  component adds none. Made once per R session (`.vue_memo()`). Shiny’s
+  inputs carry selectize and htmlwidgets their libraries the same way,
+  so a component works on any page and without Shiny (static R
+  Markdown); `test-browser-bare-page.R` runs them on a `fluidPage()`
+  with neither. htmltools keeps the first copy, so a page that loads
+  Element from the CDN keeps it. The feedback handlers come in the set
+  too
   ([`el_message()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_message.md)
   works on any page with a component); the theme, locale and global
   config belong to the page:
@@ -381,12 +413,15 @@ input handler, which converts the value to the column’s type.
 and
 [`el_widget()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_widget.md),
 takes Shiny UI out of a template – a tag with a Shiny input’s, output’s
-or htmlwidget’s class, a host (`data-shiny-vue`), `data-display-if`, or
-`data-shiny-island` (the Element containers carry it) – into a hidden
-holder in the host, and leaves `<shiny-island name="k">`, which the
-bridge registers in every app: it moves the UI in when Vue shows it and
-back out when Vue removes it. Loose `<script>`/`<style>` go to the
-holder too.
+or htmlwidget’s class, `data-display-if`, or `data-shiny-island` – into
+a hidden holder in the host, and leaves `<shiny-island name="k">`, one
+global component on the root app: it moves the UI in when Vue shows it
+and back out when Vue removes it, waking a
+`<template data-shiny-vue-lazy>` the first time. A tag marked
+`data-shiny-vue-island="<name>"` is an island the component places
+itself (`<shiny-island :name>`). A host found there is not an island but
+a nested child (`<shiny-vue-host>`, above). Loose `<script>`/`<style>`
+go to the holder too.
 
 ### Pure tag API
 
@@ -443,9 +478,8 @@ descriptions from Element’s docs):
 [`el_events()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_events.md)
 prints it, every component’s `events` is checked against it, and each
 help page’s “Shiny inputs” table is generated from it
-(`` `r .el_events_md("el_x")` ``). Containers read their reported events
-from `data-el-events`. The forwarding itself, its check and `on` are the
-Vue layer’s (`R/vue_events.R`: `.vue_event_bindings()`,
+(`` `r .el_events_md("el_x")` ``). The forwarding itself, its check and
+`on` are the Vue layer’s (`R/vue_events.R`: `.vue_event_bindings()`,
 `.vue_events_check()`, `.vue_on_bindings()`), also behind
 `vue_app(events =, on =)`. Task buttons (`el_button(task = TRUE)`) speak
 bslib’s `bslib.taskbutton` protocol. Design records:
@@ -498,7 +532,7 @@ Three layers, each blind to what the next one catches — see lessons.md
 | Screenshot | `tools/article-shots.R` | layout and appearance — invisible to the other two |
 | Prop reach | `tools/prop-reach.py` + `tools/prop-reach.R` | an argument’s value arriving on Element’s component instance |
 | External props | `tools/external-props.py` + `.csv`, `test-browser-external-props.R` | a prop that arrives and does nothing for want of what it needs – a router, a locale, Day.js’s tokens, a Date or an element from text; each listed with how it is given and the test showing it work |
-| Combinations | `tools/combinations.R` + `inst/examples/combinations/` | components put together: folded into one another, in providers and overlays, drawn later, the Vue layer inside the Element layer (`vue-in-element`), state in the browser (`browser-state`) – each app driven step by step |
+| Combinations | `tools/combinations.R` + `inst/examples/combinations/` | components put together: nested in one another, in providers and overlays, drawn later, the Vue layer inside the Element layer (`vue-in-element`), state in the browser (`browser-state`) – each app driven step by step |
 | Live pages | `tools/live-pages.R` | the articles as the site serves them, with no Shiny: every host mounted, no warning on load or after each example’s first control is clicked |
 
 Browser tests run Vue’s development build (`inst/vue3/vue.global.js`,

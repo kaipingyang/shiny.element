@@ -33,7 +33,7 @@ things:
 |----|----|----|
 | `update_el_*()` | the component’s props | `update_el_select(session, "city", selected = "Beijing")` |
 | [`call_el()`](https://kaipingyang.github.io/shiny.element/dev/reference/call_el.md) | the component’s methods | `call_el(session, "tbl", "clearSelection")` |
-| [`update_vue()`](https://kaipingyang.github.io/shiny.element/dev/reference/update_vue.md) | the Vue instance’s fields directly | `update_vue(session, "tip", tipContent = "...")` |
+| [`update_vue()`](https://kaipingyang.github.io/shiny.element/dev/reference/update_vue.md) | the Vue instance’s fields directly | `update_vue(session, "tip", content = "...")` |
 
 Like Shiny’s `update*Input()`, each takes the current session by
 default, so `update_el_select(id = "city", selected = "Beijing")` is the
@@ -215,12 +215,6 @@ el_dialog(
   )
 )
 ```
-
-Tips
-
-*![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdib3g9IjAgMCAxMDI0IDEwMjQiPjxwYXRoIGZpbGw9ImN1cnJlbnRDb2xvciIgZD0iTTc2NC4yODggMjE0LjU5MiA1MTIgNDY2Ljg4IDI1OS43MTIgMjE0LjU5MmEzMS45MzYgMzEuOTM2IDAgMCAwLTQ1LjEyIDQ1LjEyTDQ2Ni43NTIgNTEyIDIxNC41MjggNzY0LjIyNGEzMS45MzYgMzEuOTM2IDAgMSAwIDQ1LjEyIDQ1LjE4NEw1MTIgNTU3LjE4NGwyNTIuMjg4IDI1Mi4yODhhMzEuOTM2IDMxLjkzNiAwIDAgMCA0NS4xMi00NS4xMkw1NTcuMTIgNTEyLjA2NGwyNTIuMjg4LTI1Mi4zNTJhMzEuOTM2IDMxLjkzNiAwIDEgMC00NS4xMi00NS4xODR6IiAvPjwvc3ZnPg==)*
-
-This is a message
 
 What can be bound, and to what:
 
@@ -522,79 +516,38 @@ value only: the page does not tick the rows.
 
 ## Nesting components
 
-Two kinds of component wrap other content, and they behave differently.
-
-**Containers are plain markup.**
-[`el_row()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_row.md),
-[`el_col()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_col.md),
-[`el_container()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_container.md),
-[`el_collapse()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_collapse.md),
-[`el_tabs()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tabs.md),
-[`el_dialog()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_dialog.md)
-and
-[`el_drawer()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_drawer.md)
-render Element’s own CSS classes and drive their state through a Shiny
-input binding. They hold anything, and what is inside keeps working as
-it would on its own.
-
-``` r
-
-el_collapse(
-  "panels",
-  value = "one",
-  items = list(
-    list(
-      name = "one",
-      title = "Settings",
-      content = tagList(
-        el_switch("dark", value = TRUE, active_text = "Dark mode"),
-        el_rate("stars", value = 4)
-      )
-    ),
-    list(name = "two", title = "About", content = tags$p("Version 0.1.0"))
-  )
-)
-```
-
-Settings
-
-About
-
-Version 0.1.0
-
-**Wrappers absorb what they are given.**
-[`el_tooltip()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tooltip.md),
-[`el_popover()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_popover.md),
-[`el_popconfirm()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_popconfirm.md)
-and
-[`el_infinite_scroll()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_infinite_scroll.md)
-compile their content into their own Vue instance, so a component handed
-to one is folded in rather than nested: the two become a single instance
-carrying both sets of markup, data and methods.
+A component given to another – a button to a tooltip, an input to a form
+item in a template, anything in a slot or a container – is rendered
+there as the outer one’s Vue child. What Vue and Element pass down a
+tree reaches it, as upstream: a tooltip’s trigger is the button itself,
+a form’s `size` and `disabled` and a config provider’s settings reach
+the controls inside.
 
 ``` r
 
 ui <- el_page(
-  el_tooltip("hint", el_button("save", "Save", type = "primary"),
-             content = "Writes to disk", placement = "right"),
+  el_tooltip(
+    "hint",
+    el_button("save", "Save", type = "primary"),
+    content = "Writes to disk",
+    placement = "right"
+  ),
   verbatimTextOutput("clicks")
 )
 
 server <- function(input, output, session) {
-  output$clicks <- renderText(paste("Saved", input$save, "times"))   # still reports
+  output$clicks <- renderText(paste("Saved", input$save, "times"))
 }
 
 shinyApp(ui, server)
 ```
 
-![The absorb example, running](../shots/shiny-absorb.png)
+![The nested example, running](../shots/shiny-nested.png)
 
-An absorbed component has no host of its own, but it keeps its id: the
-wrapper lists the components it took in, and `update_el_*()` and
-[`call_el()`](https://kaipingyang.github.io/shiny.element/dev/reference/call_el.md)
-for that id reach it through the wrapper’s instance. In the page the id
-is on the component itself, as Element hands it on – a button’s
-`<button>`, an input’s `<input>` – rather than on a host around it.
+The component inside keeps everything it has on its own: `input$<id>`,
+`update_el_*()`,
+[`call_el()`](https://kaipingyang.github.io/shiny.element/dev/reference/call_el.md),
+shinyjs’s `disable()`, `hide()` and `click()` by its id.
 
 ``` r
 
@@ -616,15 +569,51 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
-![The absorbed-update example,
-running](../shots/shiny-absorbed-update.png)
+![The nested-update example, running](../shots/shiny-nested-update.png)
 
-If two absorbed components declare the same field – most declare a
-`label`, a `type` and a `disabled` – the second one’s fields are renamed
-on the way in (`el3_label`), and the markup that names them is rewritten
-to match. Updates by the component’s id follow the renaming;
-[`update_vue()`](https://kaipingyang.github.io/shiny.element/dev/reference/update_vue.md)
-on the wrapper’s id sets the fields under the names they have there.
+In the page, the element that shows it is the component’s own – a
+button’s `<button>` – with the id `<id>_container` and the mark
+`data-shiny-vue-of="<id>"`; the element `#<id>` is its host, kept hidden
+inside the outer component, which carries Shiny’s binding. A selector
+for what you see reads `#save_container` or
+`[data-shiny-vue-of="save"]`, not `#save .el-button`.
+
+**Containers.**
+[`el_collapse()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_collapse.md),
+[`el_tabs()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tabs.md),
+[`el_dialog()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_dialog.md)
+and
+[`el_drawer()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_drawer.md)
+are Element’s own components. Their panes hold anything: components, as
+their children, and Shiny’s own UI – inputs, outputs, htmlwidgets –
+placed in as it is, so a plot in a closed panel or tab is drawn when it
+opens, and what a hidden pane holds keeps its state. Element draws a
+dialog’s body when it first opens; the components in it are bound from
+the start, and an update sent before is shown once it opens.
+[`el_row()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_row.md),
+[`el_col()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_col.md)
+and
+[`el_container()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_container.md)
+are plain markup with Element’s classes.
+
+``` r
+
+el_collapse(
+  "panels",
+  value = "one",
+  items = list(
+    list(
+      name = "one",
+      title = "Settings",
+      content = tagList(
+        el_switch("dark", value = TRUE, active_text = "Dark mode"),
+        el_rate("stars", value = 4)
+      )
+    ),
+    list(name = "two", title = "About", content = tags$p("Version 0.1.0"))
+  )
+)
+```
 
 ## Slots
 
@@ -976,10 +965,11 @@ changed.
 
 ### State shared between components
 
-Each component is a Vue application of its own, so Vue’s `provide`
-cannot reach from one to another.
+Vue’s `provide` reaches a component’s children – one placed inside
+another – but not a component beside it on the page. For state shared
+across the page,
 [`vue_store()`](https://kaipingyang.github.io/shiny.element/dev/reference/vue_store.md)
-is what Vue recommends instead, a Pinia store, read and written by every
+is what Vue recommends, a Pinia store, read and written by every
 template as `$vueStore.<id>.<field>` – at once, in the browser – with
 Pinia’s getters and actions. Give it `input` and the server sees it too;
 [`update_vue()`](https://kaipingyang.github.io/shiny.element/dev/reference/update_vue.md)

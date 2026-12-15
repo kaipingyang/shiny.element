@@ -21,7 +21,8 @@ update_el_empty(
   session = shiny::getDefaultReactiveDomain(),
   id,
   description = NULL,
-  image = NULL
+  image = NULL,
+  image_size = NULL
 )
 ```
 
@@ -34,7 +35,8 @@ update_el_empty(
 - ...:
 
   Content under the description – usually a button that fixes the
-  emptiness. A shiny.element component here is absorbed, not nested.
+  emptiness. A shiny.element component here is rendered there as a
+  component of its own.
 
 - description:
 
@@ -102,7 +104,7 @@ el_empty("none", description = "No reports yet")
 #>   <script type="text/x-template" data-shiny-vue-template><div id="none_container" style="display: contents">
 #>   <el-empty v-bind="$optional(&#39;empty&#39;)"></el-empty>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"emptyDescription":"No reports yet","emptyImage":null,"emptyImageSize":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"empty":{"description":"emptyDescription","image":"emptyImage","image-size":"emptyImageSize"}},"evals":[]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"description":"No reports yet","image":null,"imageSize":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"empty":{"description":"description","image":"image","image-size":"imageSize"}},"renamed":{"emptyDescription":"description","emptyImage":"image","emptyImageSize":"imageSize"},"evals":[]}</script>
 #> </div>
 
 el_empty(
@@ -113,10 +115,19 @@ el_empty(
 #> <div id="none" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="none_container" style="display: contents">
 #>   <el-empty v-bind="$optional(&#39;empty&#39;)">
-#>     <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :disabled="disabled" :native-type="native_type" @click="handleClick" ref="sv_create" id="create">{{label}}</el-button>
+#>     <shiny-vue-host of="create"></shiny-vue-host>
 #>   </el-empty>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Create one","circle":false,"loading":false,"disabled":false,"native_type":"button","count":0,"state":"ready","size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null,"emptyDescription":"No reports yet","emptyImage":null,"emptyImageSize":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('create:shiny.action', this.count); }"},"mounted":"function() { var self = this; var send = function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue(\"create:shiny.action\", self.count); }; if (window.Shiny && Shiny.shinyapp && typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) { send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } var prev = self._svReport; self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"empty":{"description":"emptyDescription","image":"emptyImage","image-size":"emptyImageSize"},"button":{"size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"absorbed":{"create":{"fields":{"label":"label","circle":"circle","loading":"loading","disabled":"disabled","native_type":"native_type","count":"count","state":"state","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","autoInsertSpace":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loadingIcon":"loadingIcon","tag":"tag","text":"text","handleClick":"handleClick"},"ref":"sv_create"}},"evals":["options.methods.handleClick","options.mounted"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"description":"No reports yet","image":null,"imageSize":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"empty":{"description":"description","image":"image","image-size":"imageSize"}},"renamed":{"emptyDescription":"description","emptyImage":"image","emptyImageSize":"imageSize"},"evals":[]}</script>
+#>   <div data-shiny-vue-islands style="display: none">
+#>     <div id="create" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+#>       <script type="text/x-template" data-shiny-vue-template><div id="create_container" style="display: contents">
+#>   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
+#> </div></script>
+#>       <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Create one","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"evals":["options.methods.handleClick"]}</script>
+#>       <script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
+#>     </div>
+#>   </div>
 #> </div>
 if (interactive()) {
   # inside a server function

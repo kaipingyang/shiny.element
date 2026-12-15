@@ -60,15 +60,15 @@ el_skeleton(
     )
   )
 )
-#> <div id="el_skeleton_074f8487-8648-4be1-80ce-035064e5ab4e" data-shiny-vue style="display: contents">
-#>   <script type="text/x-template" data-shiny-vue-template><div id="el_skeleton_074f8487-8648-4be1-80ce-035064e5ab4e_container" style="display: contents">
-#>   <el-skeleton v-bind="$optional(&#39;skeleton&#39;)" :loading="skLoading">
+#> <div id="el_skeleton_7ea5c545-b662-43b3-b85a-36d7e21025cc" data-shiny-vue style="display: contents">
+#>   <script type="text/x-template" data-shiny-vue-template><div id="el_skeleton_7ea5c545-b662-43b3-b85a-36d7e21025cc_container" style="display: contents">
+#>   <el-skeleton v-bind="$optional(&#39;skeleton&#39;)" :loading="loading">
 #>     <template v-slot:template>
 #>       <el-skeleton-item variant="image" style="width: 240px; height: 240px"></el-skeleton-item>
 #>       <el-skeleton-item variant="p" style="width: 50%"></el-skeleton-item>
 #>     </template>
 #>   </el-skeleton>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"skLoading":true,"skRows":null,"skAnimated":null,"skCount":null,"skThrottle":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"skeleton":{"rows":"skRows","animated":"skAnimated","count":"skCount","throttle":"skThrottle"}},"generated":true,"evals":[]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"loading":true,"rows":null,"animated":null,"count":null,"throttle":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"skeleton":{"rows":"rows","animated":"animated","count":"count","throttle":"throttle"}},"renamed":{"skLoading":"loading","skRows":"rows","skAnimated":"animated","skCount":"count","skThrottle":"throttle"},"generated":true,"evals":[]}</script>
 #> </div>
 ```

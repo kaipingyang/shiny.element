@@ -50,7 +50,21 @@ update_el_drawer(
   show_close = NULL,
   close_on_click_modal = NULL,
   close_on_press_escape = NULL,
-  lock_scroll = NULL
+  lock_scroll = NULL,
+  append_to_body = NULL,
+  destroy_on_close = NULL,
+  before_close = NULL,
+  resizable = NULL,
+  modal_penetrable = NULL,
+  modal_class = NULL,
+  header_class = NULL,
+  body_class = NULL,
+  footer_class = NULL,
+  append_to = NULL,
+  open_delay = NULL,
+  close_delay = NULL,
+  z_index = NULL,
+  header_aria_level = NULL
 )
 ```
 
@@ -179,13 +193,12 @@ update_el_drawer(
 
 ## Value
 
-An `htmltools` tag.
+A Shiny UI element.
 
 ## Details
 
-Rendered as plain markup carrying Element Plus's own classes, driven by
-a Shiny input binding rather than a Vue instance, so the body can hold
-other components from this package.
+Element Plus's own `el-drawer`. The body, the footer and a title of
+markup may hold any Shiny UI and this package's components.
 
 ## Shiny inputs
 
@@ -219,19 +232,17 @@ Every argument can follow
 [`v_bind()`](https://kaipingyang.github.io/shiny.element/dev/reference/v_bind.md)
 or
 [`v_model()`](https://kaipingyang.github.io/shiny.element/dev/reference/v_bind.md)
-except `content`, `footer` (content drawn by R); `custom_class`,
-`append_to_body`, `destroy_on_close`, `before_close`, `resizable`,
-`modal_penetrable`, `modal_class`, `header_class`, `body_class`,
-`footer_class`, `append_to`, `open_delay`, `close_delay`, `z_index`,
-`header_aria_level` (set once, as the overlay is drawn).
+except `content`, `footer` (content drawn by R); `custom_class` (a class
+on the panel, drawn by R).
 
 ## Updating from the server
 
 Server-side update for `el_drawer()`: whether it shows, its title, its
 size, the edge it slides from (`direction`), and how it behaves –
 `modal`, `with_header`, `show_close`, `close_on_click_modal`,
-`close_on_press_escape`, `lock_scroll` – as Element's props, reactive
-there.
+`close_on_press_escape`, `lock_scroll`, and every other of Element's
+props `el_drawer()` takes (`NA` for Element's default) – as Element's
+props, reactive there.
 
 `update_el_drawer()` is called for its side effect and returns `NULL`
 invisibly.
@@ -240,18 +251,13 @@ invisibly.
 
 ``` r
 el_drawer("w1", title = "Settings", content = shiny::tags$p("Body"))
-#> <div id="w1" class="el-overlay" style="display:none;" data-el-overlay="drawer" data-shiny-island data-el-events="closed" data-visible="false" data-modal="true" data-mask-close="true" data-esc-close="true" data-lock-scroll="true" data-destroy-on-close="false">
-#>   <div aria-modal="true" aria-labelledby="w1-title" aria-label="Settings" role="dialog" tabindex="-1" class="el-drawer rtl" style="width: 30%;">
-#>     <header class="el-drawer__header">
-#>       <span id="w1-title" role="heading" aria-level="2" class="el-drawer__title">Settings</span>
-#>       <button aria-label="close Settings" type="button" class="el-drawer__close-btn">
-#>         <i class="el-icon el-drawer__close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M764.288 214.592 512 466.88 259.712 214.592a31.936 31.936 0 0 0-45.12 45.12L466.752 512 214.528 764.224a31.936 31.936 0 1 0 45.12 45.184L512 557.184l252.288 252.288a31.936 31.936 0 0 0 45.12-45.12L557.12 512.064l252.288-252.352a31.936 31.936 0 1 0-45.12-45.184z"></path></svg></i>
-#>       </button>
-#>     </header>
-#>     <div class="el-drawer__body">
-#>       <p>Body</p>
-#>     </div>
-#>   </div>
+#> <div id="w1" data-shiny-vue style="display: contents">
+#>   <script type="text/x-template" data-shiny-vue-template><div id="w1_container" style="display: contents">
+#>   <el-drawer v-bind="$optional(&#39;drawer&#39;)" v-model="visible" :title="title" @opened="elShown" @closed="svEmitClosed">
+#>     <p>Body</p>
+#>   </el-drawer>
+#> </div></script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"visible":false,"title":"Settings","direction":"rtl","size":"30%","modal":true,"withHeader":true,"showClose":true,"closeOnPressEscape":true,"appendToBody":false,"destroyOnClose":false,"beforeClose":null,"resizable":false,"modalPenetrable":false,"closeOnClickModal":true,"lockScroll":true,"modalClass":null,"headerClass":null,"bodyClass":null,"footerClass":null,"appendTo":null,"openDelay":null,"closeDelay":null,"zIndex":null,"headerAriaLevel":"2"},"methods":{"svEmitClosed":"function() { window.shinyVue.emit('w1', 'closed', arguments); }","elShown":"function() { if (window.jQuery) jQuery(document.body).trigger('shown'); }"}},"input":"visible","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"drawer":{"direction":"direction","size":"size","modal":"modal","with-header":"withHeader","show-close":"showClose","close-on-press-escape":"closeOnPressEscape","append-to-body":"appendToBody","destroy-on-close":"destroyOnClose","before-close":"beforeClose","resizable":"resizable","modal-penetrable":"modalPenetrable","close-on-click-modal":"closeOnClickModal","lock-scroll":"lockScroll","modal-class":"modalClass","header-class":"headerClass","body-class":"bodyClass","footer-class":"footerClass","append-to":"appendTo","open-delay":"openDelay","close-delay":"closeDelay","z-index":"zIndex","header-aria-level":"headerAriaLevel"}},"evals":["options.methods.svEmitClosed","options.methods.elShown"]}</script>
 #> </div>
 
 # Sliding up from the bottom, holding other components
@@ -262,27 +268,28 @@ el_drawer(
   size = "40%",
   content = shiny::tagList(el_input("q"), el_switch("live"))
 )
-#> <div id="w2" class="el-overlay" style="display:none;" data-el-overlay="drawer" data-shiny-island data-el-events="closed" data-visible="false" data-modal="true" data-mask-close="true" data-esc-close="true" data-lock-scroll="true" data-destroy-on-close="false">
-#>   <div aria-modal="true" aria-labelledby="w2-title" aria-label="Filters" role="dialog" tabindex="-1" class="el-drawer btt" style="height: 40%;">
-#>     <header class="el-drawer__header">
-#>       <span id="w2-title" role="heading" aria-level="2" class="el-drawer__title">Filters</span>
-#>       <button aria-label="close Filters" type="button" class="el-drawer__close-btn">
-#>         <i class="el-icon el-drawer__close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><path fill="currentColor" d="M764.288 214.592 512 466.88 259.712 214.592a31.936 31.936 0 0 0-45.12 45.12L466.752 512 214.528 764.224a31.936 31.936 0 1 0 45.12 45.184L512 557.184l252.288 252.288a31.936 31.936 0 0 0 45.12-45.12L557.12 512.064l252.288-252.352a31.936 31.936 0 1 0-45.12-45.184z"></path></svg></i>
-#>       </button>
-#>     </header>
-#>     <div class="el-drawer__body">
-#>       <div id="q" data-shiny-vue style="display: contents">
-#>         <script type="text/x-template" data-shiny-vue-template><div id="q_container" style="display: contents">
-#>   <el-input v-bind="$optional(&#39;input&#39;)" v-model="value" :type="type" :disabled="disabled" :readonly="readonly" :clearable="clearable" :show-password="showPassword" :show-word-limit="showWordLimit" :autosize="autosize" :prefix-icon="prefixIcon" :suffix-icon="suffixIcon" @change="handleChange"></el-input>
+#> <div id="w2" data-shiny-vue style="display: contents">
+#>   <script type="text/x-template" data-shiny-vue-template><div id="w2_container" style="display: contents">
+#>   <el-drawer v-bind="$optional(&#39;drawer&#39;)" v-model="visible" :title="title" @opened="elShown" @closed="svEmitClosed">
+#>     <shiny-vue-host of="q"></shiny-vue-host>
+#>     <shiny-vue-host of="live"></shiny-vue-host>
+#>   </el-drawer>
 #> </div></script>
-#>         <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"","type":"text","disabled":false,"readonly":false,"clearable":false,"showPassword":false,"showWordLimit":false,"autosize":false,"prefixIcon":null,"suffixIcon":null,"size":null,"placeholder":null,"maxlength":null,"rows":null,"label":null,"autocomplete":null,"autofocus":null,"name":null,"form":null,"minlength":null,"max":null,"min":null,"step":null,"resize":null,"tabindex":null,"validateEvent":null,"ariaLabel":null,"clearIcon":null,"countGraphemes":null,"formatter":null,"inputStyle":null,"inputmode":null,"parser":null,"wordLimitPosition":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"input":{"size":"size","placeholder":"placeholder","maxlength":"maxlength","rows":"rows","label":"label","autocomplete":"autocomplete","autofocus":"autofocus","name":"name","form":"form","minlength":"minlength","max":"max","min":"min","step":"step","resize":"resize","tabindex":"tabindex","validate-event":"validateEvent","aria-label":"ariaLabel","clear-icon":"clearIcon","count-graphemes":"countGraphemes","formatter":"formatter","input-style":"inputStyle","inputmode":"inputmode","parser":"parser","word-limit-position":"wordLimitPosition"}},"evals":["options.methods.handleChange"]}</script>
-#>       </div>
-#>       <div id="live" data-shiny-vue style="display: contents">
-#>         <script type="text/x-template" data-shiny-vue-template><div id="live_container" style="display: contents">
-#>   <el-switch v-bind="$optional(&#39;switch&#39;)" v-model="value" :disabled="disabled" :active-text="activeText" :inactive-text="inactiveText" :style="{ &#39;--el-switch-on-color&#39;: activeColor || undefined, &#39;--el-switch-off-color&#39;: inactiveColor || undefined, &#39;--el-switch-border-color&#39;: borderColor || undefined }" :active-value="activeValue" :inactive-value="inactiveValue" @change="handleChange"></el-switch>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"visible":false,"title":"Filters","direction":"btt","size":"40%","modal":true,"withHeader":true,"showClose":true,"closeOnPressEscape":true,"appendToBody":false,"destroyOnClose":false,"beforeClose":null,"resizable":false,"modalPenetrable":false,"closeOnClickModal":true,"lockScroll":true,"modalClass":null,"headerClass":null,"bodyClass":null,"footerClass":null,"appendTo":null,"openDelay":null,"closeDelay":null,"zIndex":null,"headerAriaLevel":"2"},"methods":{"svEmitClosed":"function() { window.shinyVue.emit('w2', 'closed', arguments); }","elShown":"function() { if (window.jQuery) jQuery(document.body).trigger('shown'); }"}},"input":"visible","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"drawer":{"direction":"direction","size":"size","modal":"modal","with-header":"withHeader","show-close":"showClose","close-on-press-escape":"closeOnPressEscape","append-to-body":"appendToBody","destroy-on-close":"destroyOnClose","before-close":"beforeClose","resizable":"resizable","modal-penetrable":"modalPenetrable","close-on-click-modal":"closeOnClickModal","lock-scroll":"lockScroll","modal-class":"modalClass","header-class":"headerClass","body-class":"bodyClass","footer-class":"footerClass","append-to":"appendTo","open-delay":"openDelay","close-delay":"closeDelay","z-index":"zIndex","header-aria-level":"headerAriaLevel"}},"evals":["options.methods.svEmitClosed","options.methods.elShown"]}</script>
+#>   <div data-shiny-vue-islands style="display: none">
+#>     <div id="q" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+#>       <script type="text/x-template" data-shiny-vue-template><div id="q_container" style="display: contents">
+#>   <el-input v-bind="$optional(&#39;input&#39;)" v-model="value" :type="type" :readonly="readonly" :clearable="clearable" :show-password="showPassword" :show-word-limit="showWordLimit" :autosize="autosize" :prefix-icon="prefixIcon" :suffix-icon="suffixIcon" @change="handleChange"></el-input>
 #> </div></script>
-#>         <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":false,"disabled":false,"activeText":"","inactiveText":"","activeColor":"","inactiveColor":"","activeValue":true,"inactiveValue":false,"width":null,"name":null,"validateEvent":null,"activeActionIcon":null,"activeIcon":null,"ariaLabel":null,"beforeChange":null,"borderColor":null,"inactiveActionIcon":null,"inactiveIcon":null,"inlinePrompt":null,"loading":null,"size":null,"tabindex":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"switch":{"width":"width","name":"name","validate-event":"validateEvent","active-action-icon":"activeActionIcon","active-icon":"activeIcon","aria-label":"ariaLabel","before-change":"beforeChange","border-color":"borderColor","inactive-action-icon":"inactiveActionIcon","inactive-icon":"inactiveIcon","inline-prompt":"inlinePrompt","loading":"loading","size":"size","tabindex":"tabindex"}},"evals":["options.methods.handleChange"]}</script>
-#>       </div>
+#>       <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"","type":"text","readonly":false,"clearable":false,"showPassword":false,"showWordLimit":false,"autosize":false,"prefixIcon":null,"suffixIcon":null,"disabled":null,"size":null,"placeholder":null,"maxlength":null,"rows":null,"label":null,"autocomplete":null,"autofocus":null,"name":null,"form":null,"minlength":null,"max":null,"min":null,"step":null,"resize":null,"tabindex":null,"validateEvent":null,"ariaLabel":null,"clearIcon":null,"countGraphemes":null,"formatter":null,"inputStyle":null,"inputmode":null,"parser":null,"wordLimitPosition":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"input":{"disabled":"disabled","size":"size","placeholder":"placeholder","maxlength":"maxlength","rows":"rows","label":"label","autocomplete":"autocomplete","autofocus":"autofocus","name":"name","form":"form","minlength":"minlength","max":"max","min":"min","step":"step","resize":"resize","tabindex":"tabindex","validate-event":"validateEvent","aria-label":"ariaLabel","clear-icon":"clearIcon","count-graphemes":"countGraphemes","formatter":"formatter","input-style":"inputStyle","inputmode":"inputmode","parser":"parser","word-limit-position":"wordLimitPosition"}},"evals":["options.methods.handleChange"]}</script>
+#>       <script type="text/x-template" data-shiny-vue-bare><el-input v-bind="$optional(&#39;input&#39;)" v-model="value" :type="type" :readonly="readonly" :clearable="clearable" :show-password="showPassword" :show-word-limit="showWordLimit" :autosize="autosize" :prefix-icon="prefixIcon" :suffix-icon="suffixIcon" @change="handleChange"></el-input></script>
+#>     </div>
+#>     <div id="live" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+#>       <script type="text/x-template" data-shiny-vue-template><div id="live_container" style="display: contents">
+#>   <el-switch v-bind="$optional(&#39;switch&#39;)" v-model="value" :active-text="activeText" :inactive-text="inactiveText" :style="{ &#39;--el-switch-on-color&#39;: activeColor || undefined, &#39;--el-switch-off-color&#39;: inactiveColor || undefined, &#39;--el-switch-border-color&#39;: borderColor || undefined }" :active-value="activeValue" :inactive-value="inactiveValue" @change="handleChange"></el-switch>
+#> </div></script>
+#>       <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":false,"activeText":"","inactiveText":"","activeColor":"","inactiveColor":"","activeValue":true,"inactiveValue":false,"disabled":null,"width":null,"name":null,"validateEvent":null,"activeActionIcon":null,"activeIcon":null,"ariaLabel":null,"beforeChange":null,"borderColor":null,"inactiveActionIcon":null,"inactiveIcon":null,"inlinePrompt":null,"loading":null,"size":null,"tabindex":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"switch":{"disabled":"disabled","width":"width","name":"name","validate-event":"validateEvent","active-action-icon":"activeActionIcon","active-icon":"activeIcon","aria-label":"ariaLabel","before-change":"beforeChange","border-color":"borderColor","inactive-action-icon":"inactiveActionIcon","inactive-icon":"inactiveIcon","inline-prompt":"inlinePrompt","loading":"loading","size":"size","tabindex":"tabindex"}},"evals":["options.methods.handleChange"]}</script>
+#>       <script type="text/x-template" data-shiny-vue-bare><el-switch v-bind="$optional(&#39;switch&#39;)" v-model="value" :active-text="activeText" :inactive-text="inactiveText" :style="{ &#39;--el-switch-on-color&#39;: activeColor || undefined, &#39;--el-switch-off-color&#39;: inactiveColor || undefined, &#39;--el-switch-border-color&#39;: borderColor || undefined }" :active-value="activeValue" :inactive-value="inactiveValue" @change="handleChange"></el-switch></script>
 #>     </div>
 #>   </div>
 #> </div>

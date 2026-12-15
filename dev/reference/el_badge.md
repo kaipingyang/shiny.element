@@ -64,12 +64,8 @@ update_el_badge(
 - id:
 
   Give the badge an id and `update_el_badge()` can change it – a count
-  of unread messages, say. A component inside is then folded into the
-  badge's Vue instance, as for
-  [`el_tooltip()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_tooltip.md):
-  it keeps reporting, but is reached through
-  [`update_vue()`](https://kaipingyang.github.io/shiny.element/dev/reference/update_vue.md)
-  on the badge's id.
+  of unread messages, say. A component inside is then rendered as the
+  badge's child, keeping its own id and `update_el_*()`.
 
 - show_zero:
 
@@ -127,9 +123,9 @@ el_badge(el_button("btn1", "Messages"), value = 5)
 #> <div class="el-badge">
 #>   <div id="btn1" data-shiny-vue style="display: contents">
 #>     <script type="text/x-template" data-shiny-vue-template><div id="btn1_container" style="display: contents">
-#>   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :disabled="disabled" :native-type="native_type" @click="handleClick">{{label}}</el-button>
+#>   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
 #> </div></script>
-#>     <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Messages","circle":false,"loading":false,"disabled":false,"native_type":"button","count":0,"state":"ready","size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"evals":["options.methods.handleClick"]}</script>
+#>     <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Messages","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"evals":["options.methods.handleClick"]}</script>
 #>   </div>
 #>   <sup class="el-badge__content el-badge__content--danger is-fixed">5</sup>
 #> </div>
@@ -137,9 +133,9 @@ el_badge(el_button("btn2", "Alerts"), value = 200, max = 99)
 #> <div class="el-badge">
 #>   <div id="btn2" data-shiny-vue style="display: contents">
 #>     <script type="text/x-template" data-shiny-vue-template><div id="btn2_container" style="display: contents">
-#>   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :disabled="disabled" :native-type="native_type" @click="handleClick">{{label}}</el-button>
+#>   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
 #> </div></script>
-#>     <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Alerts","circle":false,"loading":false,"disabled":false,"native_type":"button","count":0,"state":"ready","size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"evals":["options.methods.handleClick"]}</script>
+#>     <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Alerts","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"evals":["options.methods.handleClick"]}</script>
 #>   </div>
 #>   <sup class="el-badge__content el-badge__content--danger is-fixed">99+</sup>
 #> </div>
@@ -147,9 +143,9 @@ el_badge(el_button("btn3", "Updates"), is_dot = TRUE)
 #> <div class="el-badge">
 #>   <div id="btn3" data-shiny-vue style="display: contents">
 #>     <script type="text/x-template" data-shiny-vue-template><div id="btn3_container" style="display: contents">
-#>   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :disabled="disabled" :native-type="native_type" @click="handleClick">{{label}}</el-button>
+#>   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
 #> </div></script>
-#>     <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Updates","circle":false,"loading":false,"disabled":false,"native_type":"button","count":0,"state":"ready","size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"evals":["options.methods.handleClick"]}</script>
+#>     <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Updates","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"evals":["options.methods.handleClick"]}</script>
 #>   </div>
 #>   <sup class="el-badge__content el-badge__content--danger is-fixed is-dot"></sup>
 #> </div>
@@ -158,11 +154,20 @@ el_badge(el_button("btn3", "Updates"), is_dot = TRUE)
 el_badge(el_button("inbox", "Inbox"), value = 3, id = "unread")
 #> <div id="unread" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="unread_container" style="display: contents">
-#>   <el-badge v-bind="$optional(&#39;badge&#39;)" :is-dot="badgeIsDot" :hidden="badgeHidden">
-#>     <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :disabled="disabled" :native-type="native_type" @click="handleClick" ref="sv_inbox" id="inbox">{{label}}</el-button>
+#>   <el-badge v-bind="$optional(&#39;badge&#39;)" :is-dot="isDot" :hidden="hidden">
+#>     <shiny-vue-host of="inbox"></shiny-vue-host>
 #>   </el-badge>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"badgeIsDot":false,"badgeHidden":false,"label":"Inbox","circle":false,"loading":false,"disabled":false,"native_type":"button","count":0,"state":"ready","size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null,"badgeValue":3,"badgeMax":null,"badgeType":null,"badgeShowZero":true,"badgeColor":null,"badgeOffset":null,"badgeBadgeStyle":null,"badgeBadgeClass":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; window.Shiny && Shiny.setInputValue && Shiny.setInputValue('inbox:shiny.action', this.count); }"},"mounted":"function() { var self = this; var send = function() { window.Shiny && Shiny.setInputValue && Shiny.setInputValue(\"inbox:shiny.action\", self.count); }; if (window.Shiny && Shiny.shinyapp && typeof Shiny.shinyapp.isConnected === 'function' && Shiny.shinyapp.isConnected()) { send(); } else if (window.jQuery) { jQuery(document).one('shiny:connected', send); } var prev = self._svReport; self._svReport = function() { if (prev) prev(); self.$nextTick(send); }; }"},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"badge":{"value":"badgeValue","max":"badgeMax","type":"badgeType","show-zero":"badgeShowZero","color":"badgeColor","offset":"badgeOffset","badge-style":"badgeBadgeStyle","badge-class":"badgeBadgeClass"},"button":{"size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"absorbed":{"inbox":{"fields":{"label":"label","circle":"circle","loading":"loading","disabled":"disabled","native_type":"native_type","count":"count","state":"state","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","autoInsertSpace":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loadingIcon":"loadingIcon","tag":"tag","text":"text","handleClick":"handleClick"},"ref":"sv_inbox"}},"evals":["options.methods.handleClick","options.mounted"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"isDot":false,"hidden":false,"value":3,"max":null,"type":null,"showZero":true,"color":null,"offset":null,"badgeStyle":null,"badgeClass":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"badge":{"value":"value","max":"max","type":"type","show-zero":"showZero","color":"color","offset":"offset","badge-style":"badgeStyle","badge-class":"badgeClass"}},"renamed":{"badgeIsDot":"isDot","badgeHidden":"hidden","badgeValue":"value","badgeMax":"max","badgeType":"type","badgeShowZero":"showZero","badgeColor":"color","badgeOffset":"offset","badgeBadgeStyle":"badgeStyle","badgeBadgeClass":"badgeClass"},"evals":[]}</script>
+#>   <div data-shiny-vue-islands style="display: none">
+#>     <div id="inbox" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+#>       <script type="text/x-template" data-shiny-vue-template><div id="inbox_container" style="display: contents">
+#>   <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
+#> </div></script>
+#>       <script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Inbox","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"evals":["options.methods.handleClick"]}</script>
+#>       <script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button></script>
+#>     </div>
+#>   </div>
 #> </div>
 if (interactive()) {
   # inside a server function

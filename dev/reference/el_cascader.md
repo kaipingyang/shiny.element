@@ -14,7 +14,7 @@ el_cascader(
   props = NULL,
   clearable = FALSE,
   filterable = FALSE,
-  disabled = FALSE,
+  disabled = NULL,
   size = NULL,
   show_all_levels = TRUE,
   collapse_tags = FALSE,
@@ -143,7 +143,8 @@ update_el_cascader(
 
 - disabled:
 
-  Whether disabled
+  Whether the cascader is disabled. `NULL`, the default, leaves it to
+  Element: not disabled, or the enclosing form's `disabled`.
 
 - size:
 
@@ -341,8 +342,8 @@ update_el_cascader(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - level_inputs:

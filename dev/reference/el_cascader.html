@@ -174,7 +174,7 @@ city – from a dropdown of side-by-side columns.</p>
 <span>  props <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  clearable <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  filterable <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  disabled <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  disabled <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  size <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  show_all_levels <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  collapse_tags <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -303,7 +303,8 @@ the server loads each column: see "Shiny inputs".</p></dd>
 
 
 <dt id="arg-disabled">disabled<a class="anchor" aria-label="anchor" href="#arg-disabled"></a></dt>
-<dd><p>Whether disabled</p></dd>
+<dd><p>Whether the cascader is disabled. <code>NULL</code>, the default, leaves
+it to Element: not disabled, or the enclosing form's <code>disabled</code>.</p></dd>
 
 
 <dt id="arg-size">size<a class="anchor" aria-label="anchor" href="#arg-size"></a></dt>
@@ -501,8 +502,8 @@ like the <code>width</code> argument of a Shiny input.</p></dd>
 <dt id="arg-slots">slots<a class="anchor" aria-label="anchor" href="#arg-slots"></a></dt>
 <dd><p>Named list of Element slot contents, such as
 <code>list(title = shiny::tags$b("Bold"))</code>. A shiny.element component
-given here is absorbed rather than nested. For a scoped slot, write
-the template with <code><a href="template.html">template()</a></code>.</p></dd>
+given here is rendered in the slot as a component of its own. For a
+scoped slot, write the template with <code><a href="template.html">template()</a></code>.</p></dd>
 
 
 <dt id="arg-level-inputs">level_inputs<a class="anchor" aria-label="anchor" href="#arg-level-inputs"></a></dt>

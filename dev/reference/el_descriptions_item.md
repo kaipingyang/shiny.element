@@ -113,6 +113,6 @@ el_descriptions(
 #>     <el-descriptions-item label="Address" :span="2">No.1188, Wuzhong Avenue</el-descriptions-item>
 #>   </el-descriptions>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"dTitle":null,"dExtra":null,"dColumn":null,"dDirection":null,"dBorder":null,"dSize":null,"dLabelWidth":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"descriptions":{"title":"dTitle","extra":"dExtra","column":"dColumn","direction":"dDirection","border":"dBorder","size":"dSize","label-width":"dLabelWidth"}},"evals":[]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"title":null,"extra":null,"column":null,"direction":null,"border":null,"size":null,"labelWidth":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"descriptions":{"title":"title","extra":"extra","column":"column","direction":"direction","border":"border","size":"size","label-width":"labelWidth"}},"renamed":{"dTitle":"title","dExtra":"extra","dColumn":"column","dDirection":"direction","dBorder":"border","dSize":"size","dLabelWidth":"labelWidth"},"evals":[]}</script>
 #> </div>
 ```

@@ -178,7 +178,7 @@
 <script src="tabs_files/vue-3.5.43/vue.global.prod.js"></script><link href="tabs_files/element-plus-2.14.7/theme-chalk/index.css" rel="stylesheet">
 <link href="tabs_files/element-plus-2.14.7/theme-chalk/dark/css-vars.css" rel="stylesheet">
 <link href="tabs_files/element-plus-2.14.7/theme-chalk/display.css" rel="stylesheet">
-<script src="tabs_files/element-plus-2.14.7/dist/index.full.min.js"></script><script src="tabs_files/element-plus-icons-2.3.2/icons-vue.iife.min.js"></script><script src="tabs_files/shiny-vue-1.0.0/shiny-vue.js"></script><script src="tabs_files/shiny-element-1.0.0/el-events.js"></script><script src="tabs_files/shiny-element-1.0.0/el-collapse-binding.js"></script><script src="tabs_files/shiny-element-1.0.0/el-tabs-binding.js"></script><script src="tabs_files/shiny-element-1.0.0/el-overlay-binding.js"></script><script src="tabs_files/el-feedback-handler-1.0.0/el-feedback-handler.js"></script><link href="tabs_files/el-layout-css-1.0.0/el-layout.css" rel="stylesheet">
+<script src="tabs_files/element-plus-2.14.7/dist/index.full.min.js"></script><script src="tabs_files/element-plus-icons-2.3.2/icons-vue.iife.min.js"></script><script src="tabs_files/shiny-vue-1.0.0/shiny-vue.js"></script><script src="tabs_files/shiny-element-1.0.0/el-events.js"></script><script src="tabs_files/shiny-element-1.0.0/el-table-v2.js"></script><script src="tabs_files/el-feedback-handler-1.0.0/el-feedback-handler.js"></script><link href="tabs_files/el-layout-css-1.0.0/el-layout.css" rel="stylesheet">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
@@ -212,25 +212,21 @@ is selected as active, and you can activate any tab by setting the
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
-  <div id="basic-basic" class="el-tabs el-tabs--top" data-el-tabs="true" data-shiny-island data-el-events="tab_remove tab_add" data-position="top" data-carded="false" data-closable="false">
-    <div class="el-tabs__header is-top">
-      <div class="el-tabs__nav-wrap is-top">
-        <div class="el-tabs__nav-scroll">
-          <div role="tablist" class="el-tabs__nav is-top">
-            <div class="el-tabs__active-bar is-top"></div>
-            <div id="basic-basic-tab-first" role="tab" aria-controls="basic-basic-pane-first" aria-selected="true" tabindex="0" class="el-tabs__item is-top is-active" data-el-name="first">User</div>
-            <div id="basic-basic-tab-second" role="tab" aria-controls="basic-basic-pane-second" tabindex="-1" class="el-tabs__item is-top" data-el-name="second">Config</div>
-            <div id="basic-basic-tab-third" role="tab" aria-controls="basic-basic-pane-third" tabindex="-1" class="el-tabs__item is-top" data-el-name="third">Role</div>
-            <div id="basic-basic-tab-fourth" role="tab" aria-controls="basic-basic-pane-fourth" tabindex="-1" class="el-tabs__item is-top" data-el-name="fourth">Task</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="el-tabs__content">
-      <div role="tabpanel" id="basic-basic-pane-first" aria-labelledby="basic-basic-tab-first" class="el-tab-pane" data-el-name="first">User</div>
-      <div role="tabpanel" id="basic-basic-pane-second" aria-labelledby="basic-basic-tab-second" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="second">Config</div>
-      <div role="tabpanel" id="basic-basic-pane-third" aria-labelledby="basic-basic-tab-third" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="third">Role</div>
-      <div role="tabpanel" id="basic-basic-pane-fourth" aria-labelledby="basic-basic-tab-fourth" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="fourth">Task</div>
+  <div id="basic-basic" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="basic-basic_container" style="display: contents">
+  <el-tabs v-bind="$optional(&#39;tabs&#39;)" v-model="selected" :type="type" :tab-position="tabPosition" :closable="closable" :addable="addable" :stretch="stretch" @tab-remove="(...a) =&gt; { elRemoveTab(...a); svEmitTabRemove(...a); }" @tab-add="svEmitTabAdd">
+    <el-tab-pane v-for="p in panes" :key="p.name" :name="p.name" :label="p.label || &#39;&#39;" :disabled="!!p.disabled" :closable="p.closable || undefined" :lazy="!!p.lazy">
+      <template v-if="p.labelHtml" v-slot:label>
+        <span v-html="p.labelHtml"></span>
+      </template>
+      <shiny-island :name="&#39;tab:&#39; + p.name"></shiny-island>
+    </el-tab-pane>
+  </el-tabs>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"selected":"first","type":"","tabPosition":"top","closable":false,"addable":false,"stretch":false,"panes":[{"name":"first","label":"User","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"second","label":"Config","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"third","label":"Role","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"fourth","label":"Task","labelHtml":null,"closable":false,"disabled":false,"lazy":false}],"beforeLeave":null,"addIcon":null},"methods":{"svEmitTabRemove":"function() { window.shinyVue.emit('basic-basic', 'tab_remove', arguments); }","svEmitTabAdd":"function() { window.shinyVue.emit('basic-basic', 'tab_add', arguments); }","elRemoveTab":"function(name) { this.elDropPanes([name]); }","elDropPanes":"function(names) { var self = this, host = this._shinyVueHost; this.panes = this.panes.filter(function(p) { return names.indexOf(p.name) < 0; }); if (names.indexOf(this.selected) >= 0) this.selected = this.panes.length ? this.panes[0].name : ''; this.$nextTick(function() { names.forEach(function(n) { var node = host && window.shinyVue.islandOf(host, 'tab:' + n); if (!node) return; if (window.Shiny && Shiny.unbindAll) Shiny.unbindAll(node); node.parentNode.removeChild(node); }); }); }","shinyVueEdited":"function(e) { if (e.op === 'delete' && e.field === 'panes' && e.key === 'name') this.elDropPanes([].concat(e.at)); }"},"watch":{"selected":"function() { var el = this.$el; this.$nextTick(function() { if (window.jQuery && el) jQuery(el).trigger('shown'); }); }"}},"input":"selected","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tabs":{"before-leave":"beforeLeave","add-icon":"addIcon"}},"scope":{"inputs":"basic-"},"evals":["options.methods.svEmitTabRemove","options.methods.svEmitTabAdd","options.methods.elRemoveTab","options.methods.elDropPanes","options.methods.shinyVueEdited","options.watch.selected"]}</script><div data-shiny-vue-islands style="display: none">
+      <div data-shiny-island-of="tab:first" style="display: contents">User</div>
+      <div data-shiny-island-of="tab:second" style="display: contents">Config</div>
+      <div data-shiny-island-of="tab:third" style="display: contents">Role</div>
+      <div data-shiny-island-of="tab:fourth" style="display: contents">Task</div>
     </div>
   </div>
 </div>
@@ -253,24 +249,21 @@ tab.</p>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
-  <div id="card-style-card" class="el-tabs el-tabs--top el-tabs--card" data-el-tabs="true" data-shiny-island data-el-events="tab_remove tab_add" data-position="top" data-carded="true" data-closable="false">
-    <div class="el-tabs__header is-top">
-      <div class="el-tabs__nav-wrap is-top">
-        <div class="el-tabs__nav-scroll">
-          <div role="tablist" class="el-tabs__nav is-top">
-            <div id="card-style-card-tab-first" role="tab" aria-controls="card-style-card-pane-first" aria-selected="true" tabindex="0" class="el-tabs__item is-top is-active" data-el-name="first">User</div>
-            <div id="card-style-card-tab-second" role="tab" aria-controls="card-style-card-pane-second" tabindex="-1" class="el-tabs__item is-top" data-el-name="second">Config</div>
-            <div id="card-style-card-tab-third" role="tab" aria-controls="card-style-card-pane-third" tabindex="-1" class="el-tabs__item is-top" data-el-name="third">Role</div>
-            <div id="card-style-card-tab-fourth" role="tab" aria-controls="card-style-card-pane-fourth" tabindex="-1" class="el-tabs__item is-top" data-el-name="fourth">Task</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="el-tabs__content">
-      <div role="tabpanel" id="card-style-card-pane-first" aria-labelledby="card-style-card-tab-first" class="el-tab-pane" data-el-name="first">User</div>
-      <div role="tabpanel" id="card-style-card-pane-second" aria-labelledby="card-style-card-tab-second" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="second">Config</div>
-      <div role="tabpanel" id="card-style-card-pane-third" aria-labelledby="card-style-card-tab-third" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="third">Role</div>
-      <div role="tabpanel" id="card-style-card-pane-fourth" aria-labelledby="card-style-card-tab-fourth" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="fourth">Task</div>
+  <div id="card-style-card" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="card-style-card_container" style="display: contents">
+  <el-tabs v-bind="$optional(&#39;tabs&#39;)" v-model="selected" :type="type" :tab-position="tabPosition" :closable="closable" :addable="addable" :stretch="stretch" @tab-remove="(...a) =&gt; { elRemoveTab(...a); svEmitTabRemove(...a); }" @tab-add="svEmitTabAdd">
+    <el-tab-pane v-for="p in panes" :key="p.name" :name="p.name" :label="p.label || &#39;&#39;" :disabled="!!p.disabled" :closable="p.closable || undefined" :lazy="!!p.lazy">
+      <template v-if="p.labelHtml" v-slot:label>
+        <span v-html="p.labelHtml"></span>
+      </template>
+      <shiny-island :name="&#39;tab:&#39; + p.name"></shiny-island>
+    </el-tab-pane>
+  </el-tabs>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"selected":"first","type":"card","tabPosition":"top","closable":false,"addable":false,"stretch":false,"panes":[{"name":"first","label":"User","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"second","label":"Config","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"third","label":"Role","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"fourth","label":"Task","labelHtml":null,"closable":false,"disabled":false,"lazy":false}],"beforeLeave":null,"addIcon":null},"methods":{"svEmitTabRemove":"function() { window.shinyVue.emit('card-style-card', 'tab_remove', arguments); }","svEmitTabAdd":"function() { window.shinyVue.emit('card-style-card', 'tab_add', arguments); }","elRemoveTab":"function(name) { this.elDropPanes([name]); }","elDropPanes":"function(names) { var self = this, host = this._shinyVueHost; this.panes = this.panes.filter(function(p) { return names.indexOf(p.name) < 0; }); if (names.indexOf(this.selected) >= 0) this.selected = this.panes.length ? this.panes[0].name : ''; this.$nextTick(function() { names.forEach(function(n) { var node = host && window.shinyVue.islandOf(host, 'tab:' + n); if (!node) return; if (window.Shiny && Shiny.unbindAll) Shiny.unbindAll(node); node.parentNode.removeChild(node); }); }); }","shinyVueEdited":"function(e) { if (e.op === 'delete' && e.field === 'panes' && e.key === 'name') this.elDropPanes([].concat(e.at)); }"},"watch":{"selected":"function() { var el = this.$el; this.$nextTick(function() { if (window.jQuery && el) jQuery(el).trigger('shown'); }); }"}},"input":"selected","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tabs":{"before-leave":"beforeLeave","add-icon":"addIcon"}},"scope":{"inputs":"card-style-"},"evals":["options.methods.svEmitTabRemove","options.methods.svEmitTabAdd","options.methods.elRemoveTab","options.methods.elDropPanes","options.methods.shinyVueEdited","options.watch.selected"]}</script><div data-shiny-vue-islands style="display: none">
+      <div data-shiny-island-of="tab:first" style="display: contents">User</div>
+      <div data-shiny-island-of="tab:second" style="display: contents">Config</div>
+      <div data-shiny-island-of="tab:third" style="display: contents">Role</div>
+      <div data-shiny-island-of="tab:fourth" style="display: contents">Task</div>
     </div>
   </div>
 </div>
@@ -292,24 +285,21 @@ tab.</p>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
-  <div id="border-card-bc" class="el-tabs el-tabs--top el-tabs--border-card" data-el-tabs="true" data-shiny-island data-el-events="tab_remove tab_add" data-position="top" data-carded="true" data-closable="false">
-    <div class="el-tabs__header is-top">
-      <div class="el-tabs__nav-wrap is-top">
-        <div class="el-tabs__nav-scroll">
-          <div role="tablist" class="el-tabs__nav is-top">
-            <div id="border-card-bc-tab-first" role="tab" aria-controls="border-card-bc-pane-first" aria-selected="true" tabindex="0" class="el-tabs__item is-top is-active" data-el-name="first">User</div>
-            <div id="border-card-bc-tab-second" role="tab" aria-controls="border-card-bc-pane-second" tabindex="-1" class="el-tabs__item is-top" data-el-name="second">Config</div>
-            <div id="border-card-bc-tab-third" role="tab" aria-controls="border-card-bc-pane-third" tabindex="-1" class="el-tabs__item is-top" data-el-name="third">Role</div>
-            <div id="border-card-bc-tab-fourth" role="tab" aria-controls="border-card-bc-pane-fourth" tabindex="-1" class="el-tabs__item is-top" data-el-name="fourth">Task</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="el-tabs__content">
-      <div role="tabpanel" id="border-card-bc-pane-first" aria-labelledby="border-card-bc-tab-first" class="el-tab-pane" data-el-name="first">User</div>
-      <div role="tabpanel" id="border-card-bc-pane-second" aria-labelledby="border-card-bc-tab-second" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="second">Config</div>
-      <div role="tabpanel" id="border-card-bc-pane-third" aria-labelledby="border-card-bc-tab-third" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="third">Role</div>
-      <div role="tabpanel" id="border-card-bc-pane-fourth" aria-labelledby="border-card-bc-tab-fourth" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="fourth">Task</div>
+  <div id="border-card-bc" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="border-card-bc_container" style="display: contents">
+  <el-tabs v-bind="$optional(&#39;tabs&#39;)" v-model="selected" :type="type" :tab-position="tabPosition" :closable="closable" :addable="addable" :stretch="stretch" @tab-remove="(...a) =&gt; { elRemoveTab(...a); svEmitTabRemove(...a); }" @tab-add="svEmitTabAdd">
+    <el-tab-pane v-for="p in panes" :key="p.name" :name="p.name" :label="p.label || &#39;&#39;" :disabled="!!p.disabled" :closable="p.closable || undefined" :lazy="!!p.lazy">
+      <template v-if="p.labelHtml" v-slot:label>
+        <span v-html="p.labelHtml"></span>
+      </template>
+      <shiny-island :name="&#39;tab:&#39; + p.name"></shiny-island>
+    </el-tab-pane>
+  </el-tabs>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"selected":"first","type":"border-card","tabPosition":"top","closable":false,"addable":false,"stretch":false,"panes":[{"name":"first","label":"User","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"second","label":"Config","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"third","label":"Role","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"fourth","label":"Task","labelHtml":null,"closable":false,"disabled":false,"lazy":false}],"beforeLeave":null,"addIcon":null},"methods":{"svEmitTabRemove":"function() { window.shinyVue.emit('border-card-bc', 'tab_remove', arguments); }","svEmitTabAdd":"function() { window.shinyVue.emit('border-card-bc', 'tab_add', arguments); }","elRemoveTab":"function(name) { this.elDropPanes([name]); }","elDropPanes":"function(names) { var self = this, host = this._shinyVueHost; this.panes = this.panes.filter(function(p) { return names.indexOf(p.name) < 0; }); if (names.indexOf(this.selected) >= 0) this.selected = this.panes.length ? this.panes[0].name : ''; this.$nextTick(function() { names.forEach(function(n) { var node = host && window.shinyVue.islandOf(host, 'tab:' + n); if (!node) return; if (window.Shiny && Shiny.unbindAll) Shiny.unbindAll(node); node.parentNode.removeChild(node); }); }); }","shinyVueEdited":"function(e) { if (e.op === 'delete' && e.field === 'panes' && e.key === 'name') this.elDropPanes([].concat(e.at)); }"},"watch":{"selected":"function() { var el = this.$el; this.$nextTick(function() { if (window.jQuery && el) jQuery(el).trigger('shown'); }); }"}},"input":"selected","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tabs":{"before-leave":"beforeLeave","add-icon":"addIcon"}},"scope":{"inputs":"border-card-"},"evals":["options.methods.svEmitTabRemove","options.methods.svEmitTabAdd","options.methods.elRemoveTab","options.methods.elDropPanes","options.methods.shinyVueEdited","options.watch.selected"]}</script><div data-shiny-vue-islands style="display: none">
+      <div data-shiny-island-of="tab:first" style="display: contents">User</div>
+      <div data-shiny-island-of="tab:second" style="display: contents">Config</div>
+      <div data-shiny-island-of="tab:third" style="display: contents">Role</div>
+      <div data-shiny-island-of="tab:fourth" style="display: contents">Task</div>
     </div>
   </div>
 </div>
@@ -344,31 +334,27 @@ the browser, [v_bind()].</p>
 <div class="el-demo">
   <div id="tab-position-position" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><div id="tab-position-position_container" style="display: contents">
-  <el-radio-group v-bind="$optional(&#39;radio-group&#39;)" v-model="value" :disabled="disabled" @change="handleChange">
+  <el-radio-group v-bind="$optional(&#39;radio-group&#39;)" v-model="value" @change="handleChange">
     <el-radio-button :label="opt.value" v-for="opt in options" :key="opt.value" :disabled="opt.disabled" :border="opt.border" :name="opt.name" @change="handleItemChange(opt, $event)">{{opt.label}}</el-radio-button>
   </el-radio-group>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"top","options":[{"value":"top","label":"top"},{"value":"right","label":"right"},{"value":"bottom","label":"bottom"},{"value":"left","label":"left"}],"disabled":false,"size":null,"fill":null,"textColor":null,"ariaLabel":null,"props":null,"type":null,"validateEvent":null},"methods":{"handleItemChange":"function(opt, checked) { window.shinyVue.emit('tab-position-position', 'item_change', [{value: opt.value, label: opt.label, checked: checked}]); }","handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"radio-group":{"size":"size","fill":"fill","text-color":"textColor","aria-label":"ariaLabel","props":"props","type":"type","validate-event":"validateEvent"}},"scope":{"inputs":"tab-position-"},"evals":["options.methods.handleItemChange","options.methods.handleChange"]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"top","options":[{"value":"top","label":"top"},{"value":"right","label":"right"},{"value":"bottom","label":"bottom"},{"value":"left","label":"left"}],"disabled":null,"size":null,"fill":null,"textColor":null,"ariaLabel":null,"props":null,"type":null,"validateEvent":null},"methods":{"handleItemChange":"function(opt, checked) { window.shinyVue.emit('tab-position-position', 'item_change', [{value: opt.value, label: opt.label, checked: checked}]); }","handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"radio-group":{"disabled":"disabled","size":"size","fill":"fill","text-color":"textColor","aria-label":"ariaLabel","props":"props","type":"type","validate-event":"validateEvent"}},"scope":{"inputs":"tab-position-"},"evals":["options.methods.handleItemChange","options.methods.handleChange"]}</script>
 </div>
   <div style="height: 16px"></div>
-  <div id="tab-position-tabs_pos" class="el-tabs el-tabs--top" data-el-tabs="true" data-shiny-vue-bind="{&quot;tabPosition&quot;:{&quot;expr&quot;:&quot;$inputs.position&quot;,&quot;scope&quot;:{&quot;inputs&quot;:&quot;tab-position-&quot;}}}" data-shiny-island data-el-events="tab_remove tab_add" data-position="top" data-carded="false" data-closable="false">
-    <div class="el-tabs__header is-top">
-      <div class="el-tabs__nav-wrap is-top">
-        <div class="el-tabs__nav-scroll">
-          <div role="tablist" class="el-tabs__nav is-top">
-            <div class="el-tabs__active-bar is-top"></div>
-            <div id="tab-position-tabs_pos-tab-User" role="tab" aria-controls="tab-position-tabs_pos-pane-User" aria-selected="true" tabindex="0" class="el-tabs__item is-top is-active" data-el-name="User">User</div>
-            <div id="tab-position-tabs_pos-tab-Config" role="tab" aria-controls="tab-position-tabs_pos-pane-Config" tabindex="-1" class="el-tabs__item is-top" data-el-name="Config">Config</div>
-            <div id="tab-position-tabs_pos-tab-Role" role="tab" aria-controls="tab-position-tabs_pos-pane-Role" tabindex="-1" class="el-tabs__item is-top" data-el-name="Role">Role</div>
-            <div id="tab-position-tabs_pos-tab-Task" role="tab" aria-controls="tab-position-tabs_pos-pane-Task" tabindex="-1" class="el-tabs__item is-top" data-el-name="Task">Task</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="el-tabs__content">
-      <div role="tabpanel" id="tab-position-tabs_pos-pane-User" aria-labelledby="tab-position-tabs_pos-tab-User" class="el-tab-pane" data-el-name="User">User</div>
-      <div role="tabpanel" id="tab-position-tabs_pos-pane-Config" aria-labelledby="tab-position-tabs_pos-tab-Config" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="Config">Config</div>
-      <div role="tabpanel" id="tab-position-tabs_pos-pane-Role" aria-labelledby="tab-position-tabs_pos-tab-Role" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="Role">Role</div>
-      <div role="tabpanel" id="tab-position-tabs_pos-pane-Task" aria-labelledby="tab-position-tabs_pos-tab-Task" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="Task">Task</div>
+  <div id="tab-position-tabs_pos" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="tab-position-tabs_pos_container" style="display: contents">
+  <el-tabs v-bind="$optional(&#39;tabs&#39;)" v-model="selected" :type="type" :tab-position="tabPosition" :closable="closable" :addable="addable" :stretch="stretch" @tab-remove="(...a) =&gt; { elRemoveTab(...a); svEmitTabRemove(...a); }" @tab-add="svEmitTabAdd">
+    <el-tab-pane v-for="p in panes" :key="p.name" :name="p.name" :label="p.label || &#39;&#39;" :disabled="!!p.disabled" :closable="p.closable || undefined" :lazy="!!p.lazy">
+      <template v-if="p.labelHtml" v-slot:label>
+        <span v-html="p.labelHtml"></span>
+      </template>
+      <shiny-island :name="&#39;tab:&#39; + p.name"></shiny-island>
+    </el-tab-pane>
+  </el-tabs>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"selected":"User","type":"","tabPosition":null,"closable":false,"addable":false,"stretch":false,"panes":[{"name":"User","label":"User","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"Config","label":"Config","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"Role","label":"Role","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"Task","label":"Task","labelHtml":null,"closable":false,"disabled":false,"lazy":false}],"beforeLeave":null,"addIcon":null},"methods":{"svEmitTabRemove":"function() { window.shinyVue.emit('tab-position-tabs_pos', 'tab_remove', arguments); }","svEmitTabAdd":"function() { window.shinyVue.emit('tab-position-tabs_pos', 'tab_add', arguments); }","elRemoveTab":"function(name) { this.elDropPanes([name]); }","elDropPanes":"function(names) { var self = this, host = this._shinyVueHost; this.panes = this.panes.filter(function(p) { return names.indexOf(p.name) < 0; }); if (names.indexOf(this.selected) >= 0) this.selected = this.panes.length ? this.panes[0].name : ''; this.$nextTick(function() { names.forEach(function(n) { var node = host && window.shinyVue.islandOf(host, 'tab:' + n); if (!node) return; if (window.Shiny && Shiny.unbindAll) Shiny.unbindAll(node); node.parentNode.removeChild(node); }); }); }","shinyVueEdited":"function(e) { if (e.op === 'delete' && e.field === 'panes' && e.key === 'name') this.elDropPanes([].concat(e.at)); }"},"watch":{"selected":"function() { var el = this.$el; this.$nextTick(function() { if (window.jQuery && el) jQuery(el).trigger('shown'); }); }"}},"input":"selected","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tabs":{"before-leave":"beforeLeave","add-icon":"addIcon"}},"bound":{"tabPosition":{"expr":"$inputs.position","scope":{"inputs":"tab-position-"}}},"scope":{"inputs":"tab-position-"},"evals":["options.methods.svEmitTabRemove","options.methods.svEmitTabAdd","options.methods.elRemoveTab","options.methods.elDropPanes","options.methods.shinyVueEdited","options.watch.selected"]}</script><div data-shiny-vue-islands style="display: none">
+      <div data-shiny-island-of="tab:User" style="display: contents">User</div>
+      <div data-shiny-island-of="tab:Config" style="display: contents">Config</div>
+      <div data-shiny-island-of="tab:Role" style="display: contents">Role</div>
+      <div data-shiny-island-of="tab:Task" style="display: contents">Task</div>
     </div>
   </div>
 </div>
@@ -394,27 +380,21 @@ the browser, [v_bind()].</p>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
-  <div id="custom-tab-cus" class="el-tabs el-tabs--top el-tabs--border-card" data-el-tabs="true" data-shiny-island data-el-events="tab_remove tab_add" data-position="top" data-carded="true" data-closable="false">
-    <div class="el-tabs__header is-top">
-      <div class="el-tabs__nav-wrap is-top">
-        <div class="el-tabs__nav-scroll">
-          <div role="tablist" class="el-tabs__nav is-top">
-            <div id="custom-tab-cus-tab-route" role="tab" aria-controls="custom-tab-cus-pane-route" aria-selected="true" tabindex="0" class="el-tabs__item is-top is-active" data-el-name="route">
-              <i class="el-icon" data-el-icon="Calendar" aria-hidden="true" role="img"></i>
-               Route
-            </div>
-            <div id="custom-tab-cus-tab-config" role="tab" aria-controls="custom-tab-cus-pane-config" tabindex="-1" class="el-tabs__item is-top" data-el-name="config">Config</div>
-            <div id="custom-tab-cus-tab-role" role="tab" aria-controls="custom-tab-cus-pane-role" tabindex="-1" class="el-tabs__item is-top" data-el-name="role">Role</div>
-            <div id="custom-tab-cus-tab-task" role="tab" aria-controls="custom-tab-cus-pane-task" tabindex="-1" class="el-tabs__item is-top" data-el-name="task">Task</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="el-tabs__content">
-      <div role="tabpanel" id="custom-tab-cus-pane-route" aria-labelledby="custom-tab-cus-tab-route" class="el-tab-pane" data-el-name="route">Route</div>
-      <div role="tabpanel" id="custom-tab-cus-pane-config" aria-labelledby="custom-tab-cus-tab-config" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="config">Config</div>
-      <div role="tabpanel" id="custom-tab-cus-pane-role" aria-labelledby="custom-tab-cus-tab-role" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="role">Role</div>
-      <div role="tabpanel" id="custom-tab-cus-pane-task" aria-labelledby="custom-tab-cus-tab-task" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="task">Task</div>
+  <div id="custom-tab-cus" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="custom-tab-cus_container" style="display: contents">
+  <el-tabs v-bind="$optional(&#39;tabs&#39;)" v-model="selected" :type="type" :tab-position="tabPosition" :closable="closable" :addable="addable" :stretch="stretch" @tab-remove="(...a) =&gt; { elRemoveTab(...a); svEmitTabRemove(...a); }" @tab-add="svEmitTabAdd">
+    <el-tab-pane v-for="p in panes" :key="p.name" :name="p.name" :label="p.label || &#39;&#39;" :disabled="!!p.disabled" :closable="p.closable || undefined" :lazy="!!p.lazy">
+      <template v-if="p.labelHtml" v-slot:label>
+        <span v-html="p.labelHtml"></span>
+      </template>
+      <shiny-island :name="&#39;tab:&#39; + p.name"></shiny-island>
+    </el-tab-pane>
+  </el-tabs>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"selected":"route","type":"border-card","tabPosition":"top","closable":false,"addable":false,"stretch":false,"panes":[{"name":"route","label":null,"labelHtml":"<i class=\"el-icon\" data-el-icon=\"Calendar\" aria-hidden=\"true\" role=\"img\"><\/i>\n Route","closable":false,"disabled":false,"lazy":false},{"name":"config","label":"Config","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"role","label":"Role","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"task","label":"Task","labelHtml":null,"closable":false,"disabled":false,"lazy":false}],"beforeLeave":null,"addIcon":null},"methods":{"svEmitTabRemove":"function() { window.shinyVue.emit('custom-tab-cus', 'tab_remove', arguments); }","svEmitTabAdd":"function() { window.shinyVue.emit('custom-tab-cus', 'tab_add', arguments); }","elRemoveTab":"function(name) { this.elDropPanes([name]); }","elDropPanes":"function(names) { var self = this, host = this._shinyVueHost; this.panes = this.panes.filter(function(p) { return names.indexOf(p.name) < 0; }); if (names.indexOf(this.selected) >= 0) this.selected = this.panes.length ? this.panes[0].name : ''; this.$nextTick(function() { names.forEach(function(n) { var node = host && window.shinyVue.islandOf(host, 'tab:' + n); if (!node) return; if (window.Shiny && Shiny.unbindAll) Shiny.unbindAll(node); node.parentNode.removeChild(node); }); }); }","shinyVueEdited":"function(e) { if (e.op === 'delete' && e.field === 'panes' && e.key === 'name') this.elDropPanes([].concat(e.at)); }"},"watch":{"selected":"function() { var el = this.$el; this.$nextTick(function() { if (window.jQuery && el) jQuery(el).trigger('shown'); }); }"}},"input":"selected","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tabs":{"before-leave":"beforeLeave","add-icon":"addIcon"}},"scope":{"inputs":"custom-tab-"},"evals":["options.methods.svEmitTabRemove","options.methods.svEmitTabAdd","options.methods.elRemoveTab","options.methods.elDropPanes","options.methods.shinyVueEdited","options.watch.selected"]}</script><div data-shiny-vue-islands style="display: none">
+      <div data-shiny-island-of="tab:route" style="display: contents">Route</div>
+      <div data-shiny-island-of="tab:config" style="display: contents">Config</div>
+      <div data-shiny-island-of="tab:role" style="display: contents">Role</div>
+      <div data-shiny-island-of="tab:task" style="display: contents">Task</div>
     </div>
   </div>
 </div>
@@ -508,29 +488,19 @@ follow a list; from the server it takes a tab with
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
-  <div id="customized-add-button-icon-icon" class="el-tabs el-tabs--top el-tabs--card" data-el-tabs="true" data-shiny-island data-el-events="tab_remove tab_add" data-position="top" data-carded="true" data-closable="true">
-    <div class="el-tabs__header is-top">
-      <div class="el-tabs__nav-wrap is-top">
-        <div class="el-tabs__nav-scroll">
-          <div role="tablist" class="el-tabs__nav is-top">
-            <div id="customized-add-button-icon-icon-tab-1" role="tab" aria-controls="customized-add-button-icon-icon-pane-1" aria-selected="true" tabindex="0" class="el-tabs__item is-top is-active is-closable" data-el-name="1">
-              Tab 1
-              <i class="el-icon is-icon-close" data-el-icon="Close"></i>
-            </div>
-            <div id="customized-add-button-icon-icon-tab-2" role="tab" aria-controls="customized-add-button-icon-icon-pane-2" tabindex="-1" class="el-tabs__item is-top is-closable" data-el-name="2">
-              Tab 2
-              <i class="el-icon is-icon-close" data-el-icon="Close"></i>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="el-tabs__new-tab" tabindex="0">
-        <i class="el-icon is-icon-plus" data-el-icon="CirclePlus"></i>
-      </div>
-    </div>
-    <div class="el-tabs__content">
-      <div role="tabpanel" id="customized-add-button-icon-icon-pane-1" aria-labelledby="customized-add-button-icon-icon-tab-1" class="el-tab-pane" data-el-name="1">Tab 1 content</div>
-      <div role="tabpanel" id="customized-add-button-icon-icon-pane-2" aria-labelledby="customized-add-button-icon-icon-tab-2" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="2">Tab 2 content</div>
+  <div id="customized-add-button-icon-icon" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="customized-add-button-icon-icon_container" style="display: contents">
+  <el-tabs v-bind="$optional(&#39;tabs&#39;)" v-model="selected" :type="type" :tab-position="tabPosition" :closable="closable" :addable="addable" :stretch="stretch" @tab-remove="(...a) =&gt; { elRemoveTab(...a); svEmitTabRemove(...a); }" @tab-add="svEmitTabAdd">
+    <el-tab-pane v-for="p in panes" :key="p.name" :name="p.name" :label="p.label || &#39;&#39;" :disabled="!!p.disabled" :closable="p.closable || undefined" :lazy="!!p.lazy">
+      <template v-if="p.labelHtml" v-slot:label>
+        <span v-html="p.labelHtml"></span>
+      </template>
+      <shiny-island :name="&#39;tab:&#39; + p.name"></shiny-island>
+    </el-tab-pane>
+  </el-tabs>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"selected":"1","type":"card","tabPosition":"top","closable":true,"addable":true,"stretch":false,"panes":[{"name":"1","label":"Tab 1","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"2","label":"Tab 2","labelHtml":null,"closable":false,"disabled":false,"lazy":false}],"beforeLeave":null,"addIcon":"CirclePlus"},"methods":{"svEmitTabRemove":"function() { window.shinyVue.emit('customized-add-button-icon-icon', 'tab_remove', arguments); }","svEmitTabAdd":"function() { window.shinyVue.emit('customized-add-button-icon-icon', 'tab_add', arguments); }","elRemoveTab":"function(name) { this.elDropPanes([name]); }","elDropPanes":"function(names) { var self = this, host = this._shinyVueHost; this.panes = this.panes.filter(function(p) { return names.indexOf(p.name) < 0; }); if (names.indexOf(this.selected) >= 0) this.selected = this.panes.length ? this.panes[0].name : ''; this.$nextTick(function() { names.forEach(function(n) { var node = host && window.shinyVue.islandOf(host, 'tab:' + n); if (!node) return; if (window.Shiny && Shiny.unbindAll) Shiny.unbindAll(node); node.parentNode.removeChild(node); }); }); }","shinyVueEdited":"function(e) { if (e.op === 'delete' && e.field === 'panes' && e.key === 'name') this.elDropPanes([].concat(e.at)); }"},"watch":{"selected":"function() { var el = this.$el; this.$nextTick(function() { if (window.jQuery && el) jQuery(el).trigger('shown'); }); }"}},"input":"selected","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tabs":{"before-leave":"beforeLeave","add-icon":"addIcon"}},"scope":{"inputs":"customized-add-button-icon-"},"evals":["options.methods.svEmitTabRemove","options.methods.svEmitTabAdd","options.methods.elRemoveTab","options.methods.elDropPanes","options.methods.shinyVueEdited","options.watch.selected"]}</script><div data-shiny-vue-islands style="display: none">
+      <div data-shiny-island-of="tab:1" style="display: contents">Tab 1 content</div>
+      <div data-shiny-island-of="tab:2" style="display: contents">Tab 2 content</div>
     </div>
   </div>
 </div>
@@ -637,24 +607,21 @@ one – as upstream’s, in a [vue_app()].</p>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="el-demo">
-  <div id="default-value-dv" class="el-tabs el-tabs--top el-tabs--card" data-el-tabs="true" data-shiny-island data-el-events="tab_remove tab_add" data-position="top" data-carded="true" data-closable="false">
-    <div class="el-tabs__header is-top">
-      <div class="el-tabs__nav-wrap is-top">
-        <div class="el-tabs__nav-scroll">
-          <div role="tablist" class="el-tabs__nav is-top">
-            <div id="default-value-dv-tab-first" role="tab" aria-controls="default-value-dv-pane-first" tabindex="-1" class="el-tabs__item is-top" data-el-name="first">User</div>
-            <div id="default-value-dv-tab-second" role="tab" aria-controls="default-value-dv-pane-second" tabindex="-1" class="el-tabs__item is-top" data-el-name="second">Config</div>
-            <div id="default-value-dv-tab-third" role="tab" aria-controls="default-value-dv-pane-third" aria-selected="true" tabindex="0" class="el-tabs__item is-top is-active" data-el-name="third">Role</div>
-            <div id="default-value-dv-tab-fourth" role="tab" aria-controls="default-value-dv-pane-fourth" tabindex="-1" class="el-tabs__item is-top" data-el-name="fourth">Task</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="el-tabs__content">
-      <div role="tabpanel" id="default-value-dv-pane-first" aria-labelledby="default-value-dv-tab-first" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="first">User</div>
-      <div role="tabpanel" id="default-value-dv-pane-second" aria-labelledby="default-value-dv-tab-second" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="second">Config</div>
-      <div role="tabpanel" id="default-value-dv-pane-third" aria-labelledby="default-value-dv-tab-third" class="el-tab-pane" data-el-name="third">Role</div>
-      <div role="tabpanel" id="default-value-dv-pane-fourth" aria-labelledby="default-value-dv-tab-fourth" aria-hidden="true" class="el-tab-pane" style="display:none" data-el-name="fourth">Task</div>
+  <div id="default-value-dv" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="default-value-dv_container" style="display: contents">
+  <el-tabs v-bind="$optional(&#39;tabs&#39;)" v-model="selected" :type="type" :tab-position="tabPosition" :closable="closable" :addable="addable" :stretch="stretch" @tab-remove="(...a) =&gt; { elRemoveTab(...a); svEmitTabRemove(...a); }" @tab-add="svEmitTabAdd">
+    <el-tab-pane v-for="p in panes" :key="p.name" :name="p.name" :label="p.label || &#39;&#39;" :disabled="!!p.disabled" :closable="p.closable || undefined" :lazy="!!p.lazy">
+      <template v-if="p.labelHtml" v-slot:label>
+        <span v-html="p.labelHtml"></span>
+      </template>
+      <shiny-island :name="&#39;tab:&#39; + p.name"></shiny-island>
+    </el-tab-pane>
+  </el-tabs>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"selected":"third","type":"card","tabPosition":"top","closable":false,"addable":false,"stretch":false,"panes":[{"name":"first","label":"User","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"second","label":"Config","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"third","label":"Role","labelHtml":null,"closable":false,"disabled":false,"lazy":false},{"name":"fourth","label":"Task","labelHtml":null,"closable":false,"disabled":false,"lazy":false}],"beforeLeave":null,"addIcon":null},"methods":{"svEmitTabRemove":"function() { window.shinyVue.emit('default-value-dv', 'tab_remove', arguments); }","svEmitTabAdd":"function() { window.shinyVue.emit('default-value-dv', 'tab_add', arguments); }","elRemoveTab":"function(name) { this.elDropPanes([name]); }","elDropPanes":"function(names) { var self = this, host = this._shinyVueHost; this.panes = this.panes.filter(function(p) { return names.indexOf(p.name) < 0; }); if (names.indexOf(this.selected) >= 0) this.selected = this.panes.length ? this.panes[0].name : ''; this.$nextTick(function() { names.forEach(function(n) { var node = host && window.shinyVue.islandOf(host, 'tab:' + n); if (!node) return; if (window.Shiny && Shiny.unbindAll) Shiny.unbindAll(node); node.parentNode.removeChild(node); }); }); }","shinyVueEdited":"function(e) { if (e.op === 'delete' && e.field === 'panes' && e.key === 'name') this.elDropPanes([].concat(e.at)); }"},"watch":{"selected":"function() { var el = this.$el; this.$nextTick(function() { if (window.jQuery && el) jQuery(el).trigger('shown'); }); }"}},"input":"selected","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tabs":{"before-leave":"beforeLeave","add-icon":"addIcon"}},"scope":{"inputs":"default-value-"},"evals":["options.methods.svEmitTabRemove","options.methods.svEmitTabAdd","options.methods.elRemoveTab","options.methods.elDropPanes","options.methods.shinyVueEdited","options.watch.selected"]}</script><div data-shiny-vue-islands style="display: none">
+      <div data-shiny-island-of="tab:first" style="display: contents">User</div>
+      <div data-shiny-island-of="tab:second" style="display: contents">Config</div>
+      <div data-shiny-island-of="tab:third" style="display: contents">Role</div>
+      <div data-shiny-island-of="tab:fourth" style="display: contents">Task</div>
     </div>
   </div>
 </div>

@@ -71,8 +71,8 @@ update_el_timeline(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - on:
@@ -101,8 +101,11 @@ A Shiny UI element.
 
 Entries are rendered with `v-for` from a data field, so
 `update_el_timeline()` can replace them – useful for a log that grows.
-Content given as tags – `el_card(...)` – is drawn as markup; a string is
-text unless `html = TRUE`.
+Content given as tags – `el_card(...)` – is drawn as markup in the
+entry, and may hold this package's components: they are rendered there
+as the timeline's children, with their own inputs and updates. A string
+is text unless `html = TRUE`. Entries `update_el_timeline()` sends later
+draw tags as HTML, with no components in them.
 
 ## Binding
 

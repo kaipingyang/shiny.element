@@ -39,9 +39,8 @@ update_el_infinite_scroll(
 - ...:
 
   Content of the scrolling area. Any Shiny UI, including shiny.element
-  components – those are folded into this container's Vue instance
-  rather than nested inside it, so their inputs keep reporting. Their
-  `update_el_*()` no longer reaches them, though.
+  components, rendered there as this one's children, each keeping its
+  own id and `update_el_*()`.
 
 - height:
 
@@ -74,8 +73,8 @@ update_el_infinite_scroll(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - on:

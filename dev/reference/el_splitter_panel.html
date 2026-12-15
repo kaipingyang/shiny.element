@@ -192,8 +192,8 @@
 
 
 <dl><dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Its content: any Shiny UI. Components of this package are folded
-into this one's Vue instance, as <code><a href="el_button_group.html">el_button_group()</a></code> folds its buttons.</p></dd>
+<dd><p>Its content: any Shiny UI. Components of this package are rendered
+there as its children, each keeping its own id and <code>update_el_*()</code>.</p></dd>
 
 
 <dt id="arg-id">id<a class="anchor" aria-label="anchor" href="#arg-id"></a></dt>
@@ -267,8 +267,8 @@ is called with <code>report</code> and the event's arguments; <code>report(name,
 
 
 <p><code>update_el_splitter_panel()</code> changes a panel's settings: one inside an
-<code><a href="el_splitter.html">el_splitter()</a></code> is folded into the splitter's instance and still answers
-to its own <code>id</code>. One left <code>NULL</code> stays as it is; <code>NA</code> returns it to
+<code><a href="el_splitter.html">el_splitter()</a></code> is rendered as the splitter's child and answers to its
+own <code>id</code>. One left <code>NULL</code> stays as it is; <code>NA</code> returns it to
 Element's default.</p>
 <p><code>update_el_splitter_panel()</code> is called for its side effect and returns
 <code>NULL</code> invisibly.</p>

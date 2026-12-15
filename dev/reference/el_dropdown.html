@@ -176,7 +176,7 @@ command that is reported as a Shiny input.</p>
 <span>  split_button <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  hide_on_click <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  placement <span class="op">=</span> <span class="st">"bottom-end"</span>,</span>
-<span>  disabled <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  disabled <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  show_timeout <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  hide_timeout <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  tabindex <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -295,7 +295,8 @@ Default <code>TRUE</code>.</p></dd>
 
 
 <dt id="arg-disabled">disabled<a class="anchor" aria-label="anchor" href="#arg-disabled"></a></dt>
-<dd><p>Whether the entire dropdown is disabled. Default <code>FALSE</code>.</p></dd>
+<dd><p>Whether the entire dropdown is disabled. <code>NULL</code>, the default,
+leaves it to Element: not disabled.</p></dd>
 
 
 <dt id="arg-show-timeout">show_timeout<a class="anchor" aria-label="anchor" href="#arg-show-timeout"></a></dt>
@@ -393,8 +394,8 @@ like the <code>width</code> argument of a Shiny input.</p></dd>
 <dt id="arg-slots">slots<a class="anchor" aria-label="anchor" href="#arg-slots"></a></dt>
 <dd><p>Named list of Element slot contents, such as
 <code>list(title = shiny::tags$b("Bold"))</code>. A shiny.element component
-given here is absorbed rather than nested. For a scoped slot, write
-the template with <code><a href="template.html">template()</a></code>.</p></dd>
+given here is rendered in the slot as a component of its own. For a
+scoped slot, write the template with <code><a href="template.html">template()</a></code>.</p></dd>
 
 
 <dt id="arg-events">events<a class="anchor" aria-label="anchor" href="#arg-events"></a></dt>
@@ -462,7 +463,7 @@ stays as it is; <code>NA</code> returns it to Element's default.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div id="dd1" data-shiny-vue style="display: contents"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="dd1_container" style="display: contents"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;el-dropdown v-bind="$optional(&amp;#39;dropdown&amp;#39;)" :trigger="trigger" :hide-on-click="hideOnClick" :placement="placement" :disabled="disabled" :split-button="splitButton" @command="handleCommand" @click="svEmitClick"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;el-dropdown v-bind="$optional(&amp;#39;dropdown&amp;#39;)" :trigger="trigger" :hide-on-click="hideOnClick" :placement="placement" :split-button="splitButton" @command="handleCommand" @click="svEmitClick"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;span class="el-dropdown-link"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       Actions</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;el-icon class="el-icon--right"&gt;&lt;arrow-down /&gt;&lt;/el-icon&gt;</span>
@@ -476,7 +477,7 @@ stays as it is; <code>NA</code> returns it to Element's default.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/template&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/el-dropdown&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;&lt;/script&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"trigger":"hover","hideOnClick":true,"placement":"bottom-end","disabled":false,"splitButton":false,"count":0,"type":null,"size":null,"showTimeout":null,"hideTimeout":null,"tabindex":null,"appendTo":null,"buttonProps":null,"effect":null,"maxHeight":null,"persistent":null,"popperClass":null,"popperOptions":null,"popperStyle":null,"role":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null},"methods":{"svEmitClick":"function() { window.shinyVue.emit('dd1', 'click', arguments); }","handleCommand":"function(cmd) { this.count++; window.Shiny &amp;&amp; Shiny.setInputValue &amp;&amp; Shiny.setInputValue('dd1', cmd, {priority: 'event'}); window.Shiny &amp;&amp; Shiny.setInputValue &amp;&amp; Shiny.setInputValue('dd1_count', this.count); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dropdown":{"type":"type","size":"size","show-timeout":"showTimeout","hide-timeout":"hideTimeout","tabindex":"tabindex","append-to":"appendTo","button-props":"buttonProps","effect":"effect","max-height":"maxHeight","persistent":"persistent","popper-class":"popperClass","popper-options":"popperOptions","popper-style":"popperStyle","role":"role","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering"}},"evals":["options.methods.svEmitClick","options.methods.handleCommand"]}&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"trigger":"hover","hideOnClick":true,"placement":"bottom-end","splitButton":false,"count":0,"disabled":null,"type":null,"size":null,"showTimeout":null,"hideTimeout":null,"tabindex":null,"appendTo":null,"buttonProps":null,"effect":null,"maxHeight":null,"persistent":null,"popperClass":null,"popperOptions":null,"popperStyle":null,"role":null,"showArrow":null,"teleported":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null},"methods":{"svEmitClick":"function() { window.shinyVue.emit('dd1', 'click', arguments); }","handleCommand":"function(cmd) { this.count++; window.Shiny &amp;&amp; Shiny.setInputValue &amp;&amp; Shiny.setInputValue('dd1', cmd, {priority: 'event'}); window.Shiny &amp;&amp; Shiny.setInputValue &amp;&amp; Shiny.setInputValue('dd1_count', this.count); }"}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dropdown":{"disabled":"disabled","type":"type","size":"size","show-timeout":"showTimeout","hide-timeout":"hideTimeout","tabindex":"tabindex","append-to":"appendTo","button-props":"buttonProps","effect":"effect","max-height":"maxHeight","persistent":"persistent","popper-class":"popperClass","popper-options":"popperOptions","popper-style":"popperStyle","role":"role","show-arrow":"showArrow","teleported":"teleported","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering"}},"evals":["options.methods.svEmitClick","options.methods.handleCommand"]}&lt;/script&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;</span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
 <span class="r-in"><span>  <span class="co"># inside a server function</span></span></span>

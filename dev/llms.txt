@@ -262,7 +262,7 @@ change.
 - [`el_form_field()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_form_field.md)
   : Declare a form field
 - [`el_form_item()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_form_item.md)
-  : Several form fields under one label
+  : A form item: components, or several fields, under one label
 - [`el_rule()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_rule.md)
   : Declare a validation rule
 - [`el_form_validate()`](https://kaipingyang.github.io/shiny.element/dev/reference/el_form_validate.md)

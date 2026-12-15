@@ -178,7 +178,7 @@
 <script src="shiny_files/vue-3.5.43/vue.global.prod.js"></script><link href="shiny_files/element-plus-2.14.7/theme-chalk/index.css" rel="stylesheet">
 <link href="shiny_files/element-plus-2.14.7/theme-chalk/dark/css-vars.css" rel="stylesheet">
 <link href="shiny_files/element-plus-2.14.7/theme-chalk/display.css" rel="stylesheet">
-<script src="shiny_files/element-plus-2.14.7/dist/index.full.min.js"></script><script src="shiny_files/element-plus-icons-2.3.2/icons-vue.iife.min.js"></script><script src="shiny_files/shiny-vue-1.0.0/shiny-vue.js"></script><script src="shiny_files/shiny-element-1.0.0/el-events.js"></script><script src="shiny_files/shiny-element-1.0.0/el-collapse-binding.js"></script><script src="shiny_files/shiny-element-1.0.0/el-tabs-binding.js"></script><script src="shiny_files/shiny-element-1.0.0/el-overlay-binding.js"></script><script src="shiny_files/el-feedback-handler-1.0.0/el-feedback-handler.js"></script><link href="shiny_files/el-layout-css-1.0.0/el-layout.css" rel="stylesheet">
+<script src="shiny_files/element-plus-2.14.7/dist/index.full.min.js"></script><script src="shiny_files/element-plus-icons-2.3.2/icons-vue.iife.min.js"></script><script src="shiny_files/shiny-vue-1.0.0/shiny-vue.js"></script><script src="shiny_files/shiny-element-1.0.0/el-events.js"></script><script src="shiny_files/shiny-element-1.0.0/el-table-v2.js"></script><script src="shiny_files/el-feedback-handler-1.0.0/el-feedback-handler.js"></script><link href="shiny_files/el-layout-css-1.0.0/el-layout.css" rel="stylesheet">
 <script src="shiny_files/pinia-4.1.0/pinia.iife.prod.js"></script><style>.el-calendar-cell { height: 100%; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
 .el-calendar-cell.is-selecting { background-color: var(--el-color-primary-light-9); }
 .el-calendar-cell__events { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
@@ -261,7 +261,7 @@ things:</p>
 <tr class="odd">
 <td><code><a href="../reference/update_vue.html">update_vue()</a></code></td>
 <td>the Vue instance’s fields directly</td>
-<td><code>update_vue(session, "tip", tipContent = "...")</code></td>
+<td><code>update_vue(session, "tip", content = "...")</code></td>
 </tr>
 </tbody>
 </table>
@@ -389,13 +389,13 @@ components, with Vue’s own two bindings: an argument given
 <div class="el-demo">
   <div id="bind-input-size" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><div id="bind-input-size_container" style="display: contents">
-  <el-radio-group v-bind="$optional(&#39;radio-group&#39;)" v-model="value" :disabled="disabled" @change="handleChange">
+  <el-radio-group v-bind="$optional(&#39;radio-group&#39;)" v-model="value" @change="handleChange">
     <el-radio :label="opt.value" v-for="opt in options" :key="opt.value" :disabled="opt.disabled" :border="opt.border" :name="opt.name" @change="handleItemChange(opt, $event)">{{opt.label}}</el-radio>
   </el-radio-group>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"default","options":[{"value":"large","label":"large"},{"value":"default","label":"default"},{"value":"small","label":"small"}],"disabled":false,"size":null,"fill":null,"textColor":null,"ariaLabel":null,"props":null,"type":null,"validateEvent":null},"methods":{"handleItemChange":"function(opt, checked) { window.shinyVue.emit('bind-input-size', 'item_change', [{value: opt.value, label: opt.label, checked: checked}]); }","handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"radio-group":{"size":"size","fill":"fill","text-color":"textColor","aria-label":"ariaLabel","props":"props","type":"type","validate-event":"validateEvent"}},"scope":{"inputs":"bind-input-"},"evals":["options.methods.handleItemChange","options.methods.handleChange"]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"default","options":[{"value":"large","label":"large"},{"value":"default","label":"default"},{"value":"small","label":"small"}],"disabled":null,"size":null,"fill":null,"textColor":null,"ariaLabel":null,"props":null,"type":null,"validateEvent":null},"methods":{"handleItemChange":"function(opt, checked) { window.shinyVue.emit('bind-input-size', 'item_change', [{value: opt.value, label: opt.label, checked: checked}]); }","handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"radio-group":{"disabled":"disabled","size":"size","fill":"fill","text-color":"textColor","aria-label":"ariaLabel","props":"props","type":"type","validate-event":"validateEvent"}},"scope":{"inputs":"bind-input-"},"evals":["options.methods.handleItemChange","options.methods.handleChange"]}</script>
 </div>
-  <div id="bind-input-el_space_4f722c1b-ae22-49c8-9f56-667b9470d762" data-shiny-vue style="display: contents">
-    <script type="text/x-template" data-shiny-vue-template><div id="bind-input-el_space_4f722c1b-ae22-49c8-9f56-667b9470d762_container" style="display: contents">
+  <div id="bind-input-el_space_ad96620e-f76b-471d-b53d-ae14b13c9d58" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="bind-input-el_space_ad96620e-f76b-471d-b53d-ae14b13c9d58_container" style="display: contents">
   <el-space v-bind="$optional(&#39;space&#39;)">
     <div class="el-card is-always-shadow" data-el-shadow-default="true">
       <div class="el-card__body">One</div>
@@ -407,7 +407,7 @@ components, with Vue’s own two bindings: an argument given
       <div class="el-card__body">Three</div>
     </div>
   </el-space>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"alignment":null,"direction":null,"spacer":null,"size":null,"wrap":null,"fill":null,"fillRatio":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"space":{"alignment":"alignment","direction":"direction","spacer":"spacer","size":"size","wrap":"wrap","fill":"fill","fill-ratio":"fillRatio"}},"generated":true,"bound":{"size":{"expr":"$inputs.size","scope":{"inputs":"bind-input-"}}},"scope":{"inputs":"bind-input-"},"evals":[]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"alignment":null,"direction":null,"spacer":null,"size":null,"wrap":null,"fill":null,"fillRatio":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"space":{"alignment":"alignment","direction":"direction","spacer":"spacer","size":"size","wrap":"wrap","fill":"fill","fill-ratio":"fillRatio"}},"generated":true,"bound":{"size":{"expr":"$inputs.size","scope":{"inputs":"bind-input-"}}},"scope":{"inputs":"bind-input-"},"evals":[]}</script>
 </div>
 </div>
 <p><code>$inputs.&lt;id&gt;</code> is another component’s value; the
@@ -446,25 +446,22 @@ Element Plus’s services, <code>$message()</code> and the rest:</p>
 </div>
   <div id="bind-store-open" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><div id="bind-store-open_container" style="display: contents">
-  <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :disabled="disabled" :native-type="native_type" @click="(...a) =&gt; { handleClick(...a); ((...a) =&gt; { const $event = a[0]; $vueStore.tips_ui.open = true; })(...a); }">{{label}}</el-button>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Open the dialog","circle":false,"loading":false,"disabled":false,"native_type":"button","count":0,"state":"ready","size":null,"icon":null,"autofocus":false,"type":null,"plain":true,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"scope":{"inputs":"bind-store-"},"evals":["options.methods.handleClick"]}</script>
+  <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="(...a) =&gt; { handleClick(...a); ((...a) =&gt; { const $event = a[0]; $vueStore.tips_ui.open = true; })(...a); }">{{label}}</el-button>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Open the dialog","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":true,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"scope":{"inputs":"bind-store-"},"evals":["options.methods.handleClick"]}</script>
 </div>
-  <div id="bind-store-tips" class="el-overlay" style="display:none;" data-el-overlay="dialog" data-shiny-island data-el-events="closed" data-visible="false" data-shiny-vue-bind="{&quot;visible&quot;:{&quot;expr&quot;:&quot;$vueStore.tips_ui.open&quot;,&quot;model&quot;:true,&quot;scope&quot;:{&quot;inputs&quot;:&quot;bind-store-&quot;}}}" data-modal="true" data-mask-close="true" data-esc-close="true" data-lock-scroll="true" data-el-dialog-defaults="alignCenter draggable overflow" data-destroy-on-close="false">
-    <div class="el-overlay-dialog" role="dialog" aria-modal="true" aria-label="Tips">
-      <div class="el-dialog" tabindex="-1" style="--el-dialog-width: 500px; --el-dialog-margin-top: 15vh;">
-        <header class="el-dialog__header show-close"><span role="heading" aria-level="2" class="el-dialog__title">Tips</span>
-          <button type="button" aria-label="Close" class="el-dialog__headerbtn">
-            <i class="el-icon el-dialog__close"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 1024 1024"><path fill="currentColor" d="M764.288 214.592 512 466.88 259.712 214.592a31.936 31.936 0 0 0-45.12 45.12L466.752 512 214.528 764.224a31.936 31.936 0 1 0 45.12 45.184L512 557.184l252.288 252.288a31.936 31.936 0 0 0 45.12-45.12L557.12 512.064l252.288-252.352a31.936 31.936 0 1 0-45.12-45.184z"></path></svg></i>
-          </button>
-        </header><div class="el-dialog__body">
-          <span>This is a message</span>
-        </div>
-        <footer class="el-dialog__footer"><div id="bind-store-done" data-shiny-vue style="display: contents">
-            <script type="text/x-template" data-shiny-vue-template><div id="bind-store-done_container" style="display: contents">
-  <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :disabled="disabled" :native-type="native_type" @click="(...a) =&gt; { handleClick(...a); ((...a) =&gt; { const $event = a[0]; $vueStore.tips_ui.open = false; $message(&#39;Done&#39;); })(...a); }">{{label}}</el-button>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Done","circle":false,"loading":false,"disabled":false,"native_type":"button","count":0,"state":"ready","size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"scope":{"inputs":"bind-store-"},"evals":["options.methods.handleClick"]}</script>
-</div>
-        </footer>
+  <div id="bind-store-tips" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="bind-store-tips_container" style="display: contents">
+  <el-dialog v-bind="$optional(&#39;dialog&#39;)" v-model="visible" :title="title" @opened="elShown" @closed="svEmitClosed">
+    <span>This is a message</span>
+    <template v-slot:footer>
+      <shiny-vue-host of="bind-store-done"></shiny-vue-host>
+    </template>
+  </el-dialog>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"visible":null,"title":"Tips","width":"500px","top":"15vh","fullscreen":false,"modal":true,"closeOnClickModal":true,"closeOnPressEscape":true,"showClose":true,"center":false,"lockScroll":true,"appendToBody":false,"destroyOnClose":false,"beforeClose":null,"modalPenetrable":false,"closeIcon":null,"alignCenter":null,"draggable":null,"overflow":null,"modalClass":null,"headerClass":null,"bodyClass":null,"footerClass":null,"appendTo":null,"openDelay":null,"closeDelay":null,"zIndex":null,"headerAriaLevel":"2","transition":null},"methods":{"svEmitClosed":"function() { window.shinyVue.emit('bind-store-tips', 'closed', arguments); }","elShown":"function() { if (window.jQuery) jQuery(document.body).trigger('shown'); }"}},"input":"visible","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dialog":{"width":"width","top":"top","fullscreen":"fullscreen","modal":"modal","close-on-click-modal":"closeOnClickModal","close-on-press-escape":"closeOnPressEscape","show-close":"showClose","center":"center","lock-scroll":"lockScroll","append-to-body":"appendToBody","destroy-on-close":"destroyOnClose","before-close":"beforeClose","modal-penetrable":"modalPenetrable","close-icon":"closeIcon","align-center":"alignCenter","draggable":"draggable","overflow":"overflow","modal-class":"modalClass","header-class":"headerClass","body-class":"bodyClass","footer-class":"footerClass","append-to":"appendTo","open-delay":"openDelay","close-delay":"closeDelay","z-index":"zIndex","header-aria-level":"headerAriaLevel","transition":"transition"}},"bound":{"visible":{"expr":"$vueStore.tips_ui.open","model":true,"scope":{"inputs":"bind-store-"}}},"scope":{"inputs":"bind-store-"},"evals":["options.methods.svEmitClosed","options.methods.elShown"]}</script><div data-shiny-vue-islands style="display: none">
+      <div id="bind-store-done" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+        <script type="text/x-template" data-shiny-vue-template><div id="bind-store-done_container" style="display: contents">
+  <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="(...a) =&gt; { handleClick(...a); ((...a) =&gt; { const $event = a[0]; $vueStore.tips_ui.open = false; $message(&#39;Done&#39;); })(...a); }">{{label}}</el-button>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"Done","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"scope":{"inputs":"bind-store-"},"evals":["options.methods.handleClick"]}</script><script type="text/x-template" data-shiny-vue-bare><el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="(...a) =&gt; { handleClick(...a); ((...a) =&gt; { const $event = a[0]; $vueStore.tips_ui.open = false; $message(&#39;Done&#39;); })(...a); }">{{label}}</el-button></script>
 </div>
     </div>
   </div>
@@ -743,92 +740,33 @@ server’s value only: the page does not tick the rows.</p>
 <div class="section level2">
 <h2 id="nesting-components">Nesting components<a class="anchor" aria-label="anchor" href="#nesting-components"></a>
 </h2>
-<p>Two kinds of component wrap other content, and they behave
-differently.</p>
-<p><strong>Containers are plain markup.</strong> <code><a href="../reference/el_row.html">el_row()</a></code>,
-<code><a href="../reference/el_col.html">el_col()</a></code>, <code><a href="../reference/el_container.html">el_container()</a></code>,
-<code><a href="../reference/el_collapse.html">el_collapse()</a></code>, <code><a href="../reference/el_tabs.html">el_tabs()</a></code>,
-<code><a href="../reference/el_dialog.html">el_dialog()</a></code> and <code><a href="../reference/el_drawer.html">el_drawer()</a></code> render Element’s
-own CSS classes and drive their state through a Shiny input binding.
-They hold anything, and what is inside keeps working as it would on its
-own.</p>
+<p>A component given to another – a button to a tooltip, an input to a
+form item in a template, anything in a slot or a container – is rendered
+there as the outer one’s Vue child. What Vue and Element pass down a
+tree reaches it, as upstream: a tooltip’s trigger is the button itself,
+a form’s <code>size</code> and <code>disabled</code> and a config
+provider’s settings reach the controls inside.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/el_collapse.html">el_collapse</a></span><span class="op">(</span></span>
-<span>  <span class="st">"panels"</span>,</span>
-<span>  value <span class="op">=</span> <span class="st">"one"</span>,</span>
-<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>      name <span class="op">=</span> <span class="st">"one"</span>,</span>
-<span>      title <span class="op">=</span> <span class="st">"Settings"</span>,</span>
-<span>      content <span class="op">=</span> <span class="fu"><a href="https://rstudio.github.io/htmltools/reference/tagList.html" class="external-link">tagList</a></span><span class="op">(</span></span>
-<span>        <span class="fu"><a href="../reference/el_switch.html">el_switch</a></span><span class="op">(</span><span class="st">"dark"</span>, value <span class="op">=</span> <span class="cn">TRUE</span>, active_text <span class="op">=</span> <span class="st">"Dark mode"</span><span class="op">)</span>,</span>
-<span>        <span class="fu"><a href="../reference/el_rate.html">el_rate</a></span><span class="op">(</span><span class="st">"stars"</span>, value <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
-<span>      <span class="op">)</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"two"</span>, title <span class="op">=</span> <span class="st">"About"</span>, content <span class="op">=</span> <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span><span class="st">"Version 0.1.0"</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<div class="el-demo">
-  <div id="container-panels" class="el-collapse el-collapse-icon-position-right" data-el-collapse="true" data-shiny-island data-accordion="false">
-    <div class="el-collapse-item is-active" data-el-name="one">
-      <div id="container-panels-head-one" role="button" tabindex="0" aria-expanded="true" aria-controls="container-panels-content-one" aria-describedby="container-panels-content-one" class="el-collapse-item__header is-active">
-        <span class="el-collapse-item__title">Settings</span>
-        <i class="el-icon el-collapse-item__arrow is-active" data-el-icon="ArrowRight"></i>
-      </div>
-      <div id="container-panels-content-one" role="region" aria-hidden="false" aria-labelledby="container-panels-head-one" class="el-collapse-item__wrap">
-        <div class="el-collapse-item__content">
-          <div id="container-dark" data-shiny-vue style="display: contents">
-            <script type="text/x-template" data-shiny-vue-template><div id="container-dark_container" style="display: contents">
-  <el-switch v-bind="$optional(&#39;switch&#39;)" v-model="value" :disabled="disabled" :active-text="activeText" :inactive-text="inactiveText" :style="{ &#39;--el-switch-on-color&#39;: activeColor || undefined, &#39;--el-switch-off-color&#39;: inactiveColor || undefined, &#39;--el-switch-border-color&#39;: borderColor || undefined }" :active-value="activeValue" :inactive-value="inactiveValue" @change="handleChange"></el-switch>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":true,"disabled":false,"activeText":"Dark mode","inactiveText":"","activeColor":"","inactiveColor":"","activeValue":true,"inactiveValue":false,"width":null,"name":null,"validateEvent":null,"activeActionIcon":null,"activeIcon":null,"ariaLabel":null,"beforeChange":null,"borderColor":null,"inactiveActionIcon":null,"inactiveIcon":null,"inlinePrompt":null,"loading":null,"size":null,"tabindex":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"switch":{"width":"width","name":"name","validate-event":"validateEvent","active-action-icon":"activeActionIcon","active-icon":"activeIcon","aria-label":"ariaLabel","before-change":"beforeChange","border-color":"borderColor","inactive-action-icon":"inactiveActionIcon","inactive-icon":"inactiveIcon","inline-prompt":"inlinePrompt","loading":"loading","size":"size","tabindex":"tabindex"}},"scope":{"inputs":"container-"},"evals":["options.methods.handleChange"]}</script>
-</div>
-          <div id="container-stars" data-shiny-vue style="display: contents">
-            <script type="text/x-template" data-shiny-vue-template><div id="container-stars_container" style="display: contents">
-  <el-rate v-bind="$optional(&#39;rate&#39;)" v-model="value" :max="max" :disabled="disabled" :allow-half="allowHalf" :show-text="showText" :show-score="showScore" :score-template="scoreTemplate" @change="handleChange"></el-rate>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":4,"max":5,"disabled":false,"allowHalf":false,"showText":false,"showScore":false,"scoreTemplate":"{value}","texts":null,"colors":null,"voidColor":null,"disabledVoidColor":null,"lowThreshold":null,"highThreshold":null,"textColor":null,"ariaLabel":null,"clearable":null,"disabledVoidIcon":null,"icons":null,"size":null,"voidIcon":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"rate":{"texts":"texts","colors":"colors","void-color":"voidColor","disabled-void-color":"disabledVoidColor","low-threshold":"lowThreshold","high-threshold":"highThreshold","text-color":"textColor","aria-label":"ariaLabel","clearable":"clearable","disabled-void-icon":"disabledVoidIcon","icons":"icons","size":"size","void-icon":"voidIcon"}},"scope":{"inputs":"container-"},"evals":["options.methods.handleChange"]}</script>
-</div>
-        </div>
-      </div>
-    </div>
-    <div class="el-collapse-item" data-el-name="two">
-      <div id="container-panels-head-two" role="button" tabindex="0" aria-expanded="false" aria-controls="container-panels-content-two" aria-describedby="container-panels-content-two" class="el-collapse-item__header">
-        <span class="el-collapse-item__title">About</span>
-        <i class="el-icon el-collapse-item__arrow" data-el-icon="ArrowRight"></i>
-      </div>
-      <div id="container-panels-content-two" role="region" aria-hidden="true" aria-labelledby="container-panels-head-two" class="el-collapse-item__wrap" style="display:none">
-        <div class="el-collapse-item__content">
-          <p>Version 0.1.0</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<p><strong>Wrappers absorb what they are given.</strong>
-<code><a href="../reference/el_tooltip.html">el_tooltip()</a></code>, <code><a href="../reference/el_popover.html">el_popover()</a></code>,
-<code><a href="../reference/el_popconfirm.html">el_popconfirm()</a></code> and <code><a href="../reference/el_infinite_scroll.html">el_infinite_scroll()</a></code>
-compile their content into their own Vue instance, so a component handed
-to one is folded in rather than nested: the two become a single instance
-carrying both sets of markup, data and methods.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/el_page.html">el_page</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="../reference/el_tooltip.html">el_tooltip</a></span><span class="op">(</span><span class="st">"hint"</span>, <span class="fu"><a href="../reference/el_button.html">el_button</a></span><span class="op">(</span><span class="st">"save"</span>, <span class="st">"Save"</span>, type <span class="op">=</span> <span class="st">"primary"</span><span class="op">)</span>,</span>
-<span>             content <span class="op">=</span> <span class="st">"Writes to disk"</span>, placement <span class="op">=</span> <span class="st">"right"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../reference/el_tooltip.html">el_tooltip</a></span><span class="op">(</span></span>
+<span>    <span class="st">"hint"</span>,</span>
+<span>    <span class="fu"><a href="../reference/el_button.html">el_button</a></span><span class="op">(</span><span class="st">"save"</span>, <span class="st">"Save"</span>, type <span class="op">=</span> <span class="st">"primary"</span><span class="op">)</span>,</span>
+<span>    content <span class="op">=</span> <span class="st">"Writes to disk"</span>,</span>
+<span>    placement <span class="op">=</span> <span class="st">"right"</span></span>
+<span>  <span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/textOutput.html" class="external-link">verbatimTextOutput</a></span><span class="op">(</span><span class="st">"clicks"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">output</span><span class="op">$</span><span class="va">clicks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/renderPrint.html" class="external-link">renderText</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Saved"</span>, <span class="va">input</span><span class="op">$</span><span class="va">save</span>, <span class="st">"times"</span><span class="op">)</span><span class="op">)</span>   <span class="co"># still reports</span></span>
+<span>  <span class="va">output</span><span class="op">$</span><span class="va">clicks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/renderPrint.html" class="external-link">renderText</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Saved"</span>, <span class="va">input</span><span class="op">$</span><span class="va">save</span>, <span class="st">"times"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>, <span class="va">server</span><span class="op">)</span></span></code></pre></div>
-<img src="../shots/shiny-absorb.png" alt="The absorb example, running" style="max-width: 100%"><p>An absorbed component has no host of its own, but it keeps its id:
-the wrapper lists the components it took in, and
-<code>update_el_*()</code> and <code><a href="../reference/call_el.html">call_el()</a></code> for that id reach
-it through the wrapper’s instance. In the page the id is on the
-component itself, as Element hands it on – a button’s
-<code>&lt;button&gt;</code>, an input’s <code>&lt;input&gt;</code> –
-rather than on a host around it.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<img src="../shots/shiny-nested.png" alt="The nested example, running" style="max-width: 100%"><p>The component inside keeps everything it has on its own:
+<code>input$&lt;id&gt;</code>, <code>update_el_*()</code>,
+<code><a href="../reference/call_el.html">call_el()</a></code>, shinyjs’s <code>disable()</code>,
+<code>hide()</code> and <code>click()</code> by its id.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/el_page.html">el_page</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/el_tooltip.html">el_tooltip</a></span><span class="op">(</span></span>
 <span>    <span class="st">"hint"</span>,</span>
@@ -845,13 +783,67 @@ rather than on a host around it.</p>
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>, <span class="va">server</span><span class="op">)</span></span></code></pre></div>
-<img src="../shots/shiny-absorbed-update.png" alt="The absorbed-update example, running" style="max-width: 100%"><p>If two absorbed components declare the same field – most declare a
-<code>label</code>, a <code>type</code> and a <code>disabled</code> –
-the second one’s fields are renamed on the way in
-(<code>el3_label</code>), and the markup that names them is rewritten to
-match. Updates by the component’s id follow the renaming;
-<code><a href="../reference/update_vue.html">update_vue()</a></code> on the wrapper’s id sets the fields under the
-names they have there.</p>
+<img src="../shots/shiny-nested-update.png" alt="The nested-update example, running" style="max-width: 100%"><p>In the page, the element that shows it is the component’s own – a
+button’s <code>&lt;button&gt;</code> – with the id
+<code>&lt;id&gt;_container</code> and the mark
+<code>data-shiny-vue-of="&lt;id&gt;"</code>; the element
+<code>#&lt;id&gt;</code> is its host, kept hidden inside the outer
+component, which carries Shiny’s binding. A selector for what you see
+reads <code>#save_container</code> or
+<code>[data-shiny-vue-of="save"]</code>, not
+<code>#save .el-button</code>.</p>
+<p><strong>Containers.</strong> <code><a href="../reference/el_collapse.html">el_collapse()</a></code>,
+<code><a href="../reference/el_tabs.html">el_tabs()</a></code>, <code><a href="../reference/el_dialog.html">el_dialog()</a></code> and
+<code><a href="../reference/el_drawer.html">el_drawer()</a></code> are Element’s own components. Their panes hold
+anything: components, as their children, and Shiny’s own UI – inputs,
+outputs, htmlwidgets – placed in as it is, so a plot in a closed panel
+or tab is drawn when it opens, and what a hidden pane holds keeps its
+state. Element draws a dialog’s body when it first opens; the components
+in it are bound from the start, and an update sent before is shown once
+it opens. <code><a href="../reference/el_row.html">el_row()</a></code>, <code><a href="../reference/el_col.html">el_col()</a></code> and
+<code><a href="../reference/el_container.html">el_container()</a></code> are plain markup with Element’s classes.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/el_collapse.html">el_collapse</a></span><span class="op">(</span></span>
+<span>  <span class="st">"panels"</span>,</span>
+<span>  value <span class="op">=</span> <span class="st">"one"</span>,</span>
+<span>  items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>      name <span class="op">=</span> <span class="st">"one"</span>,</span>
+<span>      title <span class="op">=</span> <span class="st">"Settings"</span>,</span>
+<span>      content <span class="op">=</span> <span class="fu"><a href="https://rstudio.github.io/htmltools/reference/tagList.html" class="external-link">tagList</a></span><span class="op">(</span></span>
+<span>        <span class="fu"><a href="../reference/el_switch.html">el_switch</a></span><span class="op">(</span><span class="st">"dark"</span>, value <span class="op">=</span> <span class="cn">TRUE</span>, active_text <span class="op">=</span> <span class="st">"Dark mode"</span><span class="op">)</span>,</span>
+<span>        <span class="fu"><a href="../reference/el_rate.html">el_rate</a></span><span class="op">(</span><span class="st">"stars"</span>, value <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
+<span>      <span class="op">)</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"two"</span>, title <span class="op">=</span> <span class="st">"About"</span>, content <span class="op">=</span> <span class="va">tags</span><span class="op">$</span><span class="fu">p</span><span class="op">(</span><span class="st">"Version 0.1.0"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<div class="el-demo">
+  <div id="container-panels" data-shiny-vue style="display: contents">
+    <script type="text/x-template" data-shiny-vue-template><div id="container-panels_container" style="display: contents">
+  <el-collapse v-bind="$optional(&#39;collapse&#39;)" v-model="value" :accordion="accordion" :expand-icon-position="expandIconPosition" @change="handleChange">
+    <el-collapse-item name="one" title="Settings">
+      <shiny-vue-host of="container-dark"></shiny-vue-host>
+      <shiny-vue-host of="container-stars"></shiny-vue-host>
+    </el-collapse-item>
+    <el-collapse-item name="two" title="About">
+      <p>Version 0.1.0</p>
+    </el-collapse-item>
+  </el-collapse>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":["one"],"accordion":false,"expandIconPosition":"right","beforeCollapse":null},"methods":{"handleChange":"function() { var el = this.$el; this.$nextTick(function() { if (window.jQuery && el) jQuery(el).trigger('shown'); }); }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"collapse":{"before-collapse":"beforeCollapse"}},"scope":{"inputs":"container-"},"evals":["options.methods.handleChange"]}</script><div data-shiny-vue-islands style="display: none">
+      <div id="container-dark" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+        <script type="text/x-template" data-shiny-vue-template><div id="container-dark_container" style="display: contents">
+  <el-switch v-bind="$optional(&#39;switch&#39;)" v-model="value" :active-text="activeText" :inactive-text="inactiveText" :style="{ &#39;--el-switch-on-color&#39;: activeColor || undefined, &#39;--el-switch-off-color&#39;: inactiveColor || undefined, &#39;--el-switch-border-color&#39;: borderColor || undefined }" :active-value="activeValue" :inactive-value="inactiveValue" @change="handleChange"></el-switch>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":true,"activeText":"Dark mode","inactiveText":"","activeColor":"","inactiveColor":"","activeValue":true,"inactiveValue":false,"disabled":null,"width":null,"name":null,"validateEvent":null,"activeActionIcon":null,"activeIcon":null,"ariaLabel":null,"beforeChange":null,"borderColor":null,"inactiveActionIcon":null,"inactiveIcon":null,"inlinePrompt":null,"loading":null,"size":null,"tabindex":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"switch":{"disabled":"disabled","width":"width","name":"name","validate-event":"validateEvent","active-action-icon":"activeActionIcon","active-icon":"activeIcon","aria-label":"ariaLabel","before-change":"beforeChange","border-color":"borderColor","inactive-action-icon":"inactiveActionIcon","inactive-icon":"inactiveIcon","inline-prompt":"inlinePrompt","loading":"loading","size":"size","tabindex":"tabindex"}},"scope":{"inputs":"container-"},"evals":["options.methods.handleChange"]}</script><script type="text/x-template" data-shiny-vue-bare><el-switch v-bind="$optional(&#39;switch&#39;)" v-model="value" :active-text="activeText" :inactive-text="inactiveText" :style="{ &#39;--el-switch-on-color&#39;: activeColor || undefined, &#39;--el-switch-off-color&#39;: inactiveColor || undefined, &#39;--el-switch-border-color&#39;: borderColor || undefined }" :active-value="activeValue" :inactive-value="inactiveValue" @change="handleChange"></el-switch></script>
+</div>
+      <div id="container-stars" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+        <script type="text/x-template" data-shiny-vue-template><div id="container-stars_container" style="display: contents">
+  <el-rate v-bind="$optional(&#39;rate&#39;)" v-model="value" :max="max" :allow-half="allowHalf" :show-text="showText" :show-score="showScore" :score-template="scoreTemplate" @change="handleChange"></el-rate>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":4,"max":5,"allowHalf":false,"showText":false,"showScore":false,"scoreTemplate":"{value}","disabled":null,"texts":null,"colors":null,"voidColor":null,"disabledVoidColor":null,"lowThreshold":null,"highThreshold":null,"textColor":null,"ariaLabel":null,"clearable":null,"disabledVoidIcon":null,"icons":null,"size":null,"voidIcon":null},"methods":{"handleChange":"function(val) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"rate":{"disabled":"disabled","texts":"texts","colors":"colors","void-color":"voidColor","disabled-void-color":"disabledVoidColor","low-threshold":"lowThreshold","high-threshold":"highThreshold","text-color":"textColor","aria-label":"ariaLabel","clearable":"clearable","disabled-void-icon":"disabledVoidIcon","icons":"icons","size":"size","void-icon":"voidIcon"}},"scope":{"inputs":"container-"},"evals":["options.methods.handleChange"]}</script><script type="text/x-template" data-shiny-vue-bare><el-rate v-bind="$optional(&#39;rate&#39;)" v-model="value" :max="max" :allow-half="allowHalf" :show-text="showText" :show-score="showScore" :score-template="scoreTemplate" @change="handleChange"></el-rate></script>
+</div>
+    </div>
+  </div>
+</div>
 </div>
 <div class="section level2">
 <h2 id="slots">Slots<a class="anchor" aria-label="anchor" href="#slots"></a>
@@ -977,12 +969,12 @@ trigger.</p>
   <el-tooltip v-bind="$optional(&#39;tooltip&#39;)">
     <el-button type="primary">Markup only</el-button>
   </el-tooltip>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"tipContent":"No input","tipPlacement":null,"tipEffect":null,"tipDisabled":null,"tipOffset":null,"tipHideAfter":null,"tipEnterable":null,"tipTransition":null,"tipPopperClass":null,"tipPopperOptions":null,"tipAppendTo":null,"tipAriaLabel":null,"tipArrowOffset":null,"tipAutoClose":null,"tipFallbackPlacements":null,"tipFocusOnTarget":null,"tipPersistent":null,"tipPopperStyle":null,"tipRawContent":null,"tipShowAfter":null,"tipShowArrow":null,"tipTeleported":null,"tipTrigger":null,"tipTriggerKeys":null,"tipVirtualRef":null,"tipVirtualTriggering":null,"tipVisible":null}},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tooltip":{"content":"tipContent","placement":"tipPlacement","effect":"tipEffect","disabled":"tipDisabled","offset":"tipOffset","hide-after":"tipHideAfter","enterable":"tipEnterable","transition":"tipTransition","popper-class":"tipPopperClass","popper-options":"tipPopperOptions","append-to":"tipAppendTo","aria-label":"tipAriaLabel","arrow-offset":"tipArrowOffset","auto-close":"tipAutoClose","fallback-placements":"tipFallbackPlacements","focus-on-target":"tipFocusOnTarget","persistent":"tipPersistent","popper-style":"tipPopperStyle","raw-content":"tipRawContent","show-after":"tipShowAfter","show-arrow":"tipShowArrow","teleported":"tipTeleported","trigger":"tipTrigger","trigger-keys":"tipTriggerKeys","virtual-ref":{"field":"tipVirtualRef","wrap":"elRef"},"virtual-triggering":"tipVirtualTriggering","visible":"tipVisible"}},"scope":{"inputs":"raw-tags-"},"evals":[]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"content":"No input","placement":null,"effect":null,"disabled":null,"offset":null,"hideAfter":null,"enterable":null,"transition":null,"popperClass":null,"popperOptions":null,"appendTo":null,"ariaLabel":null,"arrowOffset":null,"autoClose":null,"fallbackPlacements":null,"focusOnTarget":null,"persistent":null,"popperStyle":null,"rawContent":null,"showAfter":null,"showArrow":null,"teleported":null,"trigger":null,"triggerKeys":null,"virtualRef":null,"virtualTriggering":null,"visible":null},"methods":[]},"input":null,"rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"tooltip":{"content":"content","placement":"placement","effect":"effect","disabled":"disabled","offset":"offset","hide-after":"hideAfter","enterable":"enterable","transition":"transition","popper-class":"popperClass","popper-options":"popperOptions","append-to":"appendTo","aria-label":"ariaLabel","arrow-offset":"arrowOffset","auto-close":"autoClose","fallback-placements":"fallbackPlacements","focus-on-target":"focusOnTarget","persistent":"persistent","popper-style":"popperStyle","raw-content":"rawContent","show-after":"showAfter","show-arrow":"showArrow","teleported":"teleported","trigger":"trigger","trigger-keys":"triggerKeys","virtual-ref":{"field":"virtualRef","wrap":"elRef"},"virtual-triggering":"virtualTriggering","visible":"visible"}},"renamed":{"tipContent":"content","tipPlacement":"placement","tipEffect":"effect","tipDisabled":"disabled","tipOffset":"offset","tipHideAfter":"hideAfter","tipEnterable":"enterable","tipTransition":"transition","tipPopperClass":"popperClass","tipPopperOptions":"popperOptions","tipAppendTo":"appendTo","tipAriaLabel":"ariaLabel","tipArrowOffset":"arrowOffset","tipAutoClose":"autoClose","tipFallbackPlacements":"fallbackPlacements","tipFocusOnTarget":"focusOnTarget","tipPersistent":"persistent","tipPopperStyle":"popperStyle","tipRawContent":"rawContent","tipShowAfter":"showAfter","tipShowArrow":"showArrow","tipTeleported":"teleported","tipTrigger":"trigger","tipTriggerKeys":"triggerKeys","tipVirtualRef":"virtualRef","tipVirtualTriggering":"virtualTriggering","tipVisible":"visible"},"scope":{"inputs":"raw-tags-"},"evals":[]}</script>
 </div>
   <div id="raw-tags-save" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><div id="raw-tags-save_container" style="display: contents">
-  <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :disabled="disabled" :native-type="native_type" @click="handleClick">{{label}}</el-button>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"A component","circle":false,"loading":false,"disabled":false,"native_type":"button","count":0,"state":"ready","size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"scope":{"inputs":"raw-tags-"},"evals":["options.methods.handleClick"]}</script>
+  <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick">{{label}}</el-button>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"A component","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"scope":{"inputs":"raw-tags-"},"evals":["options.methods.handleClick"]}</script>
 </div>
 </div>
 <p>Placed at the top level of a page, the same <code>el$button()</code>
@@ -1432,10 +1424,10 @@ the page gets only what changed.</p>
 <div class="section level3">
 <h3 id="state-shared-between-components">State shared between components<a class="anchor" aria-label="anchor" href="#state-shared-between-components"></a>
 </h3>
-<p>Each component is a Vue application of its own, so Vue’s
-<code>provide</code> cannot reach from one to another.
-<code><a href="../reference/vue_store.html">vue_store()</a></code> is what Vue recommends instead, a Pinia store,
-read and written by every template as
+<p>Vue’s <code>provide</code> reaches a component’s children – one
+placed inside another – but not a component beside it on the page. For
+state shared across the page, <code><a href="../reference/vue_store.html">vue_store()</a></code> is what Vue
+recommends, a Pinia store, read and written by every template as
 <code>$vueStore.&lt;id&gt;.&lt;field&gt;</code> – at once, in the
 browser – with Pinia’s getters and actions. Give it <code>input</code>
 and the server sees it too; <code><a href="../reference/update_vue.html">update_vue()</a></code> sets its state and
@@ -1552,13 +1544,13 @@ name after the function:</p>
   <div id="big" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><span hidden></span></script><script type="application/json" data-shiny-vue-options>{"options":{"data":[]},"scope":{"inputs":"vue-reactivity-"},"state":{"kind":"computed","expr":{"expr":"$vueRef.count >= 3","scope":{"inputs":"vue-reactivity-"}}},"evals":[]}</script>
 </div>
-  <div id="vue_watch_0339a7a8-6f5d-4f08-b71e-4a11eea76cb3" data-shiny-vue style="display: contents">
+  <div id="vue_watch_69572089-6a30-4894-8f7b-2fccfc09e472" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><span hidden></span></script><script type="application/json" data-shiny-vue-options>{"options":{"data":[]},"scope":{"inputs":"vue-reactivity-"},"use":["shinyElement.plugin"],"state":{"kind":"watch","source":{"expr":"$vueComputed.big","scope":{"inputs":"vue-reactivity-"}},"handler":"if ($value) $message('Three or more')","statement":true,"immediate":false,"deep":false},"evals":[]}</script>
 </div>
   <div id="vue-reactivity-plus" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><div id="vue-reactivity-plus_container" style="display: contents">
-  <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :disabled="disabled" :native-type="native_type" @click="(...a) =&gt; { handleClick(...a); ((...a) =&gt; { const $event = a[0]; $vueRef.count++; })(...a); }">{{label}}</el-button>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"+1","circle":false,"loading":false,"disabled":false,"native_type":"button","count":0,"state":"ready","size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"scope":{"inputs":"vue-reactivity-"},"evals":["options.methods.handleClick"]}</script>
+  <el-button v-bind="$optional(&#39;button&#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="(...a) =&gt; { handleClick(...a); ((...a) =&gt; { const $event = a[0]; $vueRef.count++; })(...a); }">{{label}}</el-button>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"label":"+1","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":null,"plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"scope":{"inputs":"vue-reactivity-"},"evals":["options.methods.handleClick"]}</script>
 </div>
   <div id="vue-reactivity-shown" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><div id="vue-reactivity-shown_container" style="display: contents">
@@ -1602,8 +1594,8 @@ the browser, <code>$find(id)</code> is the component itself – Vue’s
 <div class="el-demo">
   <div id="find-q" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><div id="find-q_container" style="display: contents">
-  <el-input v-bind="$optional(&#39;input&#39;)" v-model="value" :type="type" :disabled="disabled" :readonly="readonly" :clearable="clearable" :show-password="showPassword" :show-word-limit="showWordLimit" :autosize="autosize" :prefix-icon="prefixIcon" :suffix-icon="suffixIcon" @change="handleChange" @input="svOn1"></el-input>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"","type":"text","disabled":false,"readonly":false,"clearable":false,"showPassword":false,"showWordLimit":false,"autosize":false,"prefixIcon":null,"suffixIcon":null,"size":null,"placeholder":"Filter","maxlength":null,"rows":null,"label":null,"autocomplete":null,"autofocus":null,"name":null,"form":null,"minlength":null,"max":null,"min":null,"step":null,"resize":null,"tabindex":null,"validateEvent":null,"ariaLabel":null,"clearIcon":null,"countGraphemes":null,"formatter":null,"inputStyle":null,"inputmode":null,"parser":null,"wordLimitPosition":null},"methods":{"svOn1":"function() { var report = function(name, value) { window.shinyVue.emit('find-q', String(name), [value === undefined ? true : value]); }; return (function(report) { return window.shinyVue.run(this, \"$find('fruit').filter($event)\", {\"inputs\":\"find-\"}, Array.prototype.slice.call(arguments, 1)); }).apply(this, [report].concat(Array.prototype.slice.call(arguments))); }","handleChange":"function(value) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"input":{"size":"size","placeholder":"placeholder","maxlength":"maxlength","rows":"rows","label":"label","autocomplete":"autocomplete","autofocus":"autofocus","name":"name","form":"form","minlength":"minlength","max":"max","min":"min","step":"step","resize":"resize","tabindex":"tabindex","validate-event":"validateEvent","aria-label":"ariaLabel","clear-icon":"clearIcon","count-graphemes":"countGraphemes","formatter":"formatter","input-style":"inputStyle","inputmode":"inputmode","parser":"parser","word-limit-position":"wordLimitPosition"}},"scope":{"inputs":"find-"},"evals":["options.methods.svOn1","options.methods.handleChange"]}</script>
+  <el-input v-bind="$optional(&#39;input&#39;)" v-model="value" :type="type" :readonly="readonly" :clearable="clearable" :show-password="showPassword" :show-word-limit="showWordLimit" :autosize="autosize" :prefix-icon="prefixIcon" :suffix-icon="suffixIcon" @change="handleChange" @input="svOn1"></el-input>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"","type":"text","readonly":false,"clearable":false,"showPassword":false,"showWordLimit":false,"autosize":false,"prefixIcon":null,"suffixIcon":null,"disabled":null,"size":null,"placeholder":"Filter","maxlength":null,"rows":null,"label":null,"autocomplete":null,"autofocus":null,"name":null,"form":null,"minlength":null,"max":null,"min":null,"step":null,"resize":null,"tabindex":null,"validateEvent":null,"ariaLabel":null,"clearIcon":null,"countGraphemes":null,"formatter":null,"inputStyle":null,"inputmode":null,"parser":null,"wordLimitPosition":null},"methods":{"svOn1":"function() { var report = function(name, value) { window.shinyVue.emit('find-q', String(name), [value === undefined ? true : value]); }; return (function(report) { return window.shinyVue.run(this, \"$find('fruit').filter($event)\", {\"inputs\":\"find-\"}, Array.prototype.slice.call(arguments, 1)); }).apply(this, [report].concat(Array.prototype.slice.call(arguments))); }","handleChange":"function(value) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"input":{"disabled":"disabled","size":"size","placeholder":"placeholder","maxlength":"maxlength","rows":"rows","label":"label","autocomplete":"autocomplete","autofocus":"autofocus","name":"name","form":"form","minlength":"minlength","max":"max","min":"min","step":"step","resize":"resize","tabindex":"tabindex","validate-event":"validateEvent","aria-label":"ariaLabel","clear-icon":"clearIcon","count-graphemes":"countGraphemes","formatter":"formatter","input-style":"inputStyle","inputmode":"inputmode","parser":"parser","word-limit-position":"wordLimitPosition"}},"scope":{"inputs":"find-"},"evals":["options.methods.svOn1","options.methods.handleChange"]}</script>
 </div>
   <div id="find-fruit" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><div id="find-fruit_container" style="display: contents">

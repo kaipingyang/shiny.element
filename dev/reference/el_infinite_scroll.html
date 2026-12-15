@@ -202,9 +202,8 @@ the area is a container you put content into.</p>
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Content of the scrolling area. Any Shiny UI, including
-shiny.element components – those are folded into this container's Vue
-instance rather than nested inside it, so their inputs keep reporting.
-Their <code>update_el_*()</code> no longer reaches them, though.</p></dd>
+shiny.element components, rendered there as this one's children, each
+keeping its own id and <code>update_el_*()</code>.</p></dd>
 
 
 <dt id="arg-height">height<a class="anchor" aria-label="anchor" href="#arg-height"></a></dt>
@@ -238,8 +237,8 @@ fill the area. Default <code>TRUE</code>.</p></dd>
 <dt id="arg-slots">slots<a class="anchor" aria-label="anchor" href="#arg-slots"></a></dt>
 <dd><p>Named list of Element slot contents, such as
 <code>list(title = shiny::tags$b("Bold"))</code>. A shiny.element component
-given here is absorbed rather than nested. For a scoped slot, write
-the template with <code><a href="template.html">template()</a></code>.</p></dd>
+given here is rendered in the slot as a component of its own. For a
+scoped slot, write the template with <code><a href="template.html">template()</a></code>.</p></dd>
 
 
 <dt id="arg-on">on<a class="anchor" aria-label="anchor" href="#arg-on"></a></dt>

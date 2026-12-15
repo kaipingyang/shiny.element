@@ -10,7 +10,7 @@ el_checkbox_group(
   id = NULL,
   choices = NULL,
   selected = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   size = NULL,
   min = NULL,
   max = NULL,
@@ -86,7 +86,8 @@ update_el_checkbox_group(
 
 - disabled:
 
-  Whether the entire group is disabled. Default `FALSE`.
+  Whether the entire group is disabled. `NULL`, the default, leaves it
+  to Element: not disabled, or the enclosing form's `disabled`.
 
 - size:
 
@@ -164,8 +165,8 @@ update_el_checkbox_group(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - aria_label:
@@ -257,11 +258,11 @@ el_checkbox_group(
 )
 #> <div id="cb1" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="cb1_container" style="display: contents">
-#>   <el-checkbox-group v-bind="$optional(&#39;checkbox-group&#39;)" v-model="value" :disabled="disabled" @change="handleChange">
+#>   <el-checkbox-group v-bind="$optional(&#39;checkbox-group&#39;)" v-model="value" @change="handleChange">
 #>     <el-checkbox :label="opt.value" v-for="opt in options" :key="opt.value" :disabled="opt.disabled" :border="opt.border" :name="opt.name" @change="handleItemChange(opt, $event)" :checked="opt.checked" :indeterminate="opt.indeterminate" :true-label="opt.trueLabel" :false-label="opt.falseLabel">{{opt.label}}</el-checkbox>
 #>   </el-checkbox-group>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":[],"options":[{"value":"a","label":"Option A"},{"value":"b","label":"Option B"}],"disabled":false,"min":null,"max":null,"size":null,"fill":null,"textColor":null,"ariaLabel":null,"props":null,"tag":null,"type":null,"validateEvent":null},"methods":{"handleItemChange":"function(opt, checked) { window.shinyVue.emit('cb1', 'item_change', [{value: opt.value, label: opt.label, checked: checked}]); }","handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"checkbox-group":{"min":"min","max":"max","size":"size","fill":"fill","text-color":"textColor","aria-label":"ariaLabel","props":"props","tag":"tag","type":"type","validate-event":"validateEvent"}},"evals":["options.methods.handleItemChange","options.methods.handleChange"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":[],"options":[{"value":"a","label":"Option A"},{"value":"b","label":"Option B"}],"disabled":null,"min":null,"max":null,"size":null,"fill":null,"textColor":null,"ariaLabel":null,"props":null,"tag":null,"type":null,"validateEvent":null},"methods":{"handleItemChange":"function(opt, checked) { window.shinyVue.emit('cb1', 'item_change', [{value: opt.value, label: opt.label, checked: checked}]); }","handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"checkbox-group":{"disabled":"disabled","min":"min","max":"max","size":"size","fill":"fill","text-color":"textColor","aria-label":"ariaLabel","props":"props","tag":"tag","type":"type","validate-event":"validateEvent"}},"evals":["options.methods.handleItemChange","options.methods.handleChange"]}</script>
 #> </div>
 
 if (interactive()) {

@@ -254,7 +254,7 @@ the server.</p>
     <div class="arch-layer l-vue">
       <b>Vue layer — <code>R/vue_*.R</code>, <code>inst/js/shiny-vue.js</code></b>
       Any Vue 3 component as a Shiny input, output or both, knowing no component library
-      — to become the shiny.vue package.
+      — to become the shinyvue package.
       <div class="chips">
         <span class="arch-chip">vue_app()</span><span class="arch-chip">vue_component()</span>
         <span class="arch-chip">vue_store()</span><span class="arch-chip">render_vue()</span>
@@ -308,8 +308,11 @@ the server.</p>
       <ul>
 <li>
 <code>&lt;script type="text/x-template"&gt;</code>, options JSON, the islands' holder</li>
-        <li>
-<code>Vue.createApp()</code> on its own box; <code>app.use()</code> each plugin</li>
+        <li>one root app for the page; each host rendered on its own box with
+          <code>Vue.render()</code> in a context made from the root's (as Element
+          mounts its message boxes), its plugins installed there</li>
+        <li>a component placed in another rendered as its child
+          (<code>&lt;shiny-vue-host&gt;</code>), its host kept hidden for its id</li>
         <li>globals: <code>$setInput</code> <code>$vueStore</code> <code>$inputs</code>
           <code>$errors</code> <code>$busy</code> <code>$recalculating</code>;
           <code>&lt;shiny-island&gt;</code> moves Shiny UI in and out</li>
@@ -368,7 +371,8 @@ the server.</p>
 <code>sv.update()</code>, <code>sv.call()</code>
 </h5>
       <ul>
-<li>host by id, bound or not; a component folded into another through its wrapper</li>
+<li>host by id, bound or not, nested or not; a nested one not shown yet
+          keeps the update for when it is</li>
         <li>
 <code>.edit</code> / <code>.set</code>, hooks, <code>shinyVueReceive()</code>,
           then declared fields; a method's result as <code>input$&lt;id&gt;_&lt;method&gt;</code>
@@ -430,7 +434,7 @@ reports, its containers, its theme and locale.</p>
   <div class="arch-legend">
     <span class="k-r">R</span>
     <span class="k-shiny">Shiny's channel</span>
-    <span class="k-js">The browser: <code>el-events.js</code>, the containers' bindings</span>
+    <span class="k-js">The browser: <code>shiny-vue.js</code>, <code>el-events.js</code></span>
   </div>
 
   <div class="arch-kinds">
@@ -446,20 +450,19 @@ reports, its containers, its theme and locale.</p>
       </ul>
 </div>
     <div class="arch-box r">
-      <h5>Wrappers, folding others in</h5>
-      <code><a href="../reference/el_space.html">el_space()</a></code>, <code><a href="../reference/el_tooltip.html">el_tooltip()</a></code>, <code><a href="../reference/el_card.html">el_card()</a></code>, ...
+      <h5>Wrappers, holding others</h5>
+      <code><a href="../reference/el_space.html">el_space()</a></code>, <code><a href="../reference/el_tooltip.html">el_tooltip()</a></code>, <code><a href="../reference/el_form.html">el_form()</a></code>, ...
       <ul>
-<li>
-<code>.el_absorb()</code>: the components inside join the wrapper's Vue instance,
-          their fields renamed, their ids kept in a registry</li>
+<li>a component inside is rendered as the wrapper's Vue child
+          (<code>&lt;shiny-vue-host&gt;</code>), its host kept for its id, binding and updates</li>
       </ul>
 </div>
     <div class="arch-box r">
       <h5>Containers</h5>
       <code><a href="../reference/el_tabs.html">el_tabs()</a></code>, <code><a href="../reference/el_collapse.html">el_collapse()</a></code>, <code><a href="../reference/el_dialog.html">el_dialog()</a></code>, <code><a href="../reference/el_drawer.html">el_drawer()</a></code>
       <ul>
-<li>Element's markup and classes, a Shiny binding of their own, no Vue instance
-          — the components inside stay theirs</li>
+<li>Element's own components; what they hold is their children, Shiny UI
+          islands placed while shown</li>
       </ul>
 </div>
     <div class="arch-box r">
@@ -510,7 +513,6 @@ reports, its containers, its theme and locale.</p>
       <ul>
 <li>
 <code>@&lt;event&gt;="svEmit..."</code> on Element's tag</li>
-        <li>containers report what <code>data-el-events</code> lists</li>
         <li>task buttons speak bslib's <code>bslib.taskbutton</code>
 </li>
       </ul>
@@ -537,7 +539,8 @@ reports, its containers, its theme and locale.</p>
       <h5>
 <code>shinyElement.plugin</code> (<code>el-events.js</code>)</h5>
       <ul>
-<li>installs Element Plus and its icons on each app; <code>$elRef</code>, <code>$elDate</code>
+<li>installs Element Plus on each host's context, its components and icons
+          registered once on the root; <code>$elRef</code>, <code>$elDate</code>
 </li>
         <li>labels and errors (<code>.label</code>, <code>.error</code>, shinyvalidate)</li>
         <li>config providers, nested, for components drawn later too</li>
@@ -547,19 +550,20 @@ reports, its containers, its theme and locale.</p>
     <div class="arch-row-label">Containers</div>
     <div class="arch-box r">
       <h5>
-<code>el_tabs()</code> · <code>insert_el_tab()</code> · <code>update_el_dialog()</code>
+<code>el_tabs()</code> · <code>el_collapse()</code> · <code>el_dialog()</code> · <code>el_drawer()</code>
 </h5>
-      <ul><li>markup with <code>data-el-*</code>; Shiny's input messages</li></ul>
+      <ul><li>Element's own components, built with <code><a href="../reference/el_widget.html">el_widget()</a></code>
+</li></ul>
 </div>
     <div class="arch-wire">
-<code>sendInputMessage</code><div class="line right"></div>
+<code>shinyVueUpdate</code><div class="line right"></div>
 </div>
     <div class="arch-box js">
       <h5>
-<code>el-tabs-binding.js</code>, <code>el-collapse-binding.js</code>, <code>el-overlay-binding.js</code>
+<code>&lt;shiny-vue-host&gt;</code> · <code>&lt;shiny-island&gt;</code>
 </h5>
-      <ul><li>Element's behaviour in plain markup: the active bar, focus trap, Escape,
-        Element's z-index counter</li></ul>
+      <ul><li>what they hold: components as their children, Shiny UI as islands
+        moved in while shown</li></ul>
 </div>
   </div>
 </div>

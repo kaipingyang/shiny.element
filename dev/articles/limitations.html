@@ -178,7 +178,7 @@
 <script src="limitations_files/vue-3.5.43/vue.global.prod.js"></script><link href="limitations_files/element-plus-2.14.7/theme-chalk/index.css" rel="stylesheet">
 <link href="limitations_files/element-plus-2.14.7/theme-chalk/dark/css-vars.css" rel="stylesheet">
 <link href="limitations_files/element-plus-2.14.7/theme-chalk/display.css" rel="stylesheet">
-<script src="limitations_files/element-plus-2.14.7/dist/index.full.min.js"></script><script src="limitations_files/element-plus-icons-2.3.2/icons-vue.iife.min.js"></script><script src="limitations_files/shiny-vue-1.0.0/shiny-vue.js"></script><script src="limitations_files/shiny-element-1.0.0/el-events.js"></script><script src="limitations_files/shiny-element-1.0.0/el-collapse-binding.js"></script><script src="limitations_files/shiny-element-1.0.0/el-tabs-binding.js"></script><script src="limitations_files/shiny-element-1.0.0/el-overlay-binding.js"></script><script src="limitations_files/el-feedback-handler-1.0.0/el-feedback-handler.js"></script><link href="limitations_files/el-layout-css-1.0.0/el-layout.css" rel="stylesheet">
+<script src="limitations_files/element-plus-2.14.7/dist/index.full.min.js"></script><script src="limitations_files/element-plus-icons-2.3.2/icons-vue.iife.min.js"></script><script src="limitations_files/shiny-vue-1.0.0/shiny-vue.js"></script><script src="limitations_files/shiny-element-1.0.0/el-events.js"></script><script src="limitations_files/shiny-element-1.0.0/el-table-v2.js"></script><script src="limitations_files/el-feedback-handler-1.0.0/el-feedback-handler.js"></script><link href="limitations_files/el-layout-css-1.0.0/el-layout.css" rel="stylesheet">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
@@ -267,14 +267,6 @@ popover</td>
 </td>
 <td>As for the popover</td>
 </tr>
-<tr class="even">
-<td>a prop named like a child’s field</td>
-<td>prefixed: <code>tip_</code>, <code>pop_</code>,
-<code>pc_</code>
-</td>
-<td>A component that absorbs its children keeps their data apart from
-its own</td>
-</tr>
 </tbody>
 </table>
 <div class="section level3">
@@ -357,7 +349,7 @@ from either side:</p>
 <div class="el-demo">
   <div id="two-names-city_shiny" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><div id="two-names-city_shiny_container" style="display: contents">
-  <el-select v-bind="$optional(&#39;select&#39;)" v-model="value" :multiple="multiple" :disabled="disabled" :clearable="clearable" :filterable="filterable" :multiple-limit="multipleLimit" :collapse-tags="collapseTags" @change="handleChange" :remote-method="remoteMethod === null ? elRemoteQuery : remoteMethod" @end-reached="svEmitEndReached">
+  <el-select v-bind="$optional(&#39;select&#39;)" v-model="value" :multiple="multiple" :clearable="clearable" :filterable="filterable" :multiple-limit="multipleLimit" :collapse-tags="collapseTags" @change="handleChange" :remote-method="remoteMethod === null ? elRemoteQuery : remoteMethod" @end-reached="svEmitEndReached">
     <template v-for="o in options" :key="o.options ? &#39;group:&#39; + o.label : o.value">
       <el-option-group v-if="o.options" :label="o.label" :disabled="o.disabled">
         <el-option v-for="opt in o.options" :key="opt.value" :value="opt.value" :label="opt.label" :disabled="opt.disabled"></el-option>
@@ -367,11 +359,11 @@ from either side:</p>
       </template>
     </template>
   </el-select>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"sh","options":[{"value":"bj","label":"Beijing"},{"value":"sh","label":"Shanghai"}],"multiple":false,"disabled":false,"clearable":false,"filterable":false,"multipleLimit":0,"collapseTags":false,"remoteMethod":null,"placeholder":null,"size":null,"valueKey":null,"name":null,"autocomplete":null,"automaticDropdown":null,"allowCreate":null,"loading":null,"loadingText":null,"noMatchText":null,"noDataText":null,"popperClass":null,"reserveKeyword":null,"defaultFirstOption":null,"remote":null,"filterMethod":null,"appendTo":null,"ariaLabel":null,"clearIcon":null,"collapseTagsTooltip":null,"debounce":null,"effect":null,"emptyValues":null,"fallbackPlacements":null,"fitInputWidth":null,"maxCollapseTags":null,"offset":null,"persistent":null,"placement":null,"popperOptions":null,"popperStyle":null,"remoteShowSuffix":null,"showArrow":null,"suffixIcon":null,"suffixTransition":null,"tabindex":null,"tagEffect":null,"tagType":null,"tagTooltip":null,"teleported":null,"validateEvent":null,"valueOnClear":null},"methods":{"svEmitEndReached":"function() { window.shinyVue.emit('two-names-city_shiny', 'end_reached', arguments); }","elRemoteQuery":"function(query) {\n  if (!(window.Shiny && Shiny.setInputValue)) return;\n  var self = this, n = this._elQueryN = (this._elQueryN || 0) + 1;\n  this.loading = true;\n  clearTimeout(this._elQueryTimer);\n  this._elQueryTimer = setTimeout(function() {\n    if (self._elQueryN !== n || !self.loading) return;\n    self.loading = false;\n    console.warn('[shiny.element] no answer to input$two-names-city_shiny_query within ' + window.shinyVue.askTimeout / 1000 + ' s');\n  }, window.shinyVue.askTimeout);\n  window.Shiny && Shiny.setInputValue && Shiny.setInputValue('two-names-city_shiny_query', query, {priority: 'event'});\n}","handleChange":"function(value) { }","shinyVueReceive":"function(d) { var multiple = 'multiple' in d ? d.multiple : this.multiple; if ('value' in d && multiple && d.value !== null && !Array.isArray(d.value)) d.value = [d.value]; return d; }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"select":{"placeholder":"placeholder","size":"size","value-key":"valueKey","name":"name","autocomplete":"autocomplete","automatic-dropdown":"automaticDropdown","allow-create":"allowCreate","loading":"loading","loading-text":"loadingText","no-match-text":"noMatchText","no-data-text":"noDataText","popper-class":"popperClass","reserve-keyword":"reserveKeyword","default-first-option":"defaultFirstOption","remote":"remote","filter-method":"filterMethod","append-to":"appendTo","aria-label":"ariaLabel","clear-icon":"clearIcon","collapse-tags-tooltip":"collapseTagsTooltip","debounce":"debounce","effect":"effect","empty-values":"emptyValues","fallback-placements":"fallbackPlacements","fit-input-width":"fitInputWidth","max-collapse-tags":"maxCollapseTags","offset":"offset","persistent":"persistent","placement":"placement","popper-options":"popperOptions","popper-style":"popperStyle","remote-show-suffix":"remoteShowSuffix","show-arrow":"showArrow","suffix-icon":"suffixIcon","suffix-transition":"suffixTransition","tabindex":"tabindex","tag-effect":"tagEffect","tag-type":"tagType","tag-tooltip":"tagTooltip","teleported":"teleported","validate-event":"validateEvent","value-on-clear":"valueOnClear"}},"scope":{"inputs":"two-names-"},"evals":["options.methods.svEmitEndReached","options.methods.elRemoteQuery","options.methods.handleChange","options.methods.shinyVueReceive"]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"sh","options":[{"value":"bj","label":"Beijing"},{"value":"sh","label":"Shanghai"}],"multiple":false,"clearable":false,"filterable":false,"multipleLimit":0,"collapseTags":false,"remoteMethod":null,"disabled":null,"placeholder":null,"size":null,"valueKey":null,"name":null,"autocomplete":null,"automaticDropdown":null,"allowCreate":null,"loading":null,"loadingText":null,"noMatchText":null,"noDataText":null,"popperClass":null,"reserveKeyword":null,"defaultFirstOption":null,"remote":null,"filterMethod":null,"appendTo":null,"ariaLabel":null,"clearIcon":null,"collapseTagsTooltip":null,"debounce":null,"effect":null,"emptyValues":null,"fallbackPlacements":null,"fitInputWidth":null,"maxCollapseTags":null,"offset":null,"persistent":null,"placement":null,"popperOptions":null,"popperStyle":null,"remoteShowSuffix":null,"showArrow":null,"suffixIcon":null,"suffixTransition":null,"tabindex":null,"tagEffect":null,"tagType":null,"tagTooltip":null,"teleported":null,"validateEvent":null,"valueOnClear":null},"methods":{"svEmitEndReached":"function() { window.shinyVue.emit('two-names-city_shiny', 'end_reached', arguments); }","elRemoteQuery":"function(query) {\n  if (!(window.Shiny && Shiny.setInputValue)) return;\n  var self = this, n = this._elQueryN = (this._elQueryN || 0) + 1;\n  this.loading = true;\n  clearTimeout(this._elQueryTimer);\n  this._elQueryTimer = setTimeout(function() {\n    if (self._elQueryN !== n || !self.loading) return;\n    self.loading = false;\n    console.warn('[shiny.element] no answer to input$two-names-city_shiny_query within ' + window.shinyVue.askTimeout / 1000 + ' s');\n  }, window.shinyVue.askTimeout);\n  window.Shiny && Shiny.setInputValue && Shiny.setInputValue('two-names-city_shiny_query', query, {priority: 'event'});\n}","handleChange":"function(value) { }","shinyVueReceive":"function(d) { var multiple = 'multiple' in d ? d.multiple : this.multiple; if ('value' in d && multiple && d.value !== null && !Array.isArray(d.value)) d.value = [d.value]; return d; }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"select":{"disabled":"disabled","placeholder":"placeholder","size":"size","value-key":"valueKey","name":"name","autocomplete":"autocomplete","automatic-dropdown":"automaticDropdown","allow-create":"allowCreate","loading":"loading","loading-text":"loadingText","no-match-text":"noMatchText","no-data-text":"noDataText","popper-class":"popperClass","reserve-keyword":"reserveKeyword","default-first-option":"defaultFirstOption","remote":"remote","filter-method":"filterMethod","append-to":"appendTo","aria-label":"ariaLabel","clear-icon":"clearIcon","collapse-tags-tooltip":"collapseTagsTooltip","debounce":"debounce","effect":"effect","empty-values":"emptyValues","fallback-placements":"fallbackPlacements","fit-input-width":"fitInputWidth","max-collapse-tags":"maxCollapseTags","offset":"offset","persistent":"persistent","placement":"placement","popper-options":"popperOptions","popper-style":"popperStyle","remote-show-suffix":"remoteShowSuffix","show-arrow":"showArrow","suffix-icon":"suffixIcon","suffix-transition":"suffixTransition","tabindex":"tabindex","tag-effect":"tagEffect","tag-type":"tagType","tag-tooltip":"tagTooltip","teleported":"teleported","validate-event":"validateEvent","value-on-clear":"valueOnClear"}},"scope":{"inputs":"two-names-"},"evals":["options.methods.svEmitEndReached","options.methods.elRemoteQuery","options.methods.handleChange","options.methods.shinyVueReceive"]}</script>
 </div>
   <div id="two-names-city_element" data-shiny-vue style="display: contents">
     <script type="text/x-template" data-shiny-vue-template><div id="two-names-city_element_container" style="display: contents">
-  <el-select v-bind="$optional(&#39;select&#39;)" v-model="value" :multiple="multiple" :disabled="disabled" :clearable="clearable" :filterable="filterable" :multiple-limit="multipleLimit" :collapse-tags="collapseTags" @change="handleChange" :remote-method="remoteMethod === null ? elRemoteQuery : remoteMethod" @end-reached="svEmitEndReached">
+  <el-select v-bind="$optional(&#39;select&#39;)" v-model="value" :multiple="multiple" :clearable="clearable" :filterable="filterable" :multiple-limit="multipleLimit" :collapse-tags="collapseTags" @change="handleChange" :remote-method="remoteMethod === null ? elRemoteQuery : remoteMethod" @end-reached="svEmitEndReached">
     <template v-for="o in options" :key="o.options ? &#39;group:&#39; + o.label : o.value">
       <el-option-group v-if="o.options" :label="o.label" :disabled="o.disabled">
         <el-option v-for="opt in o.options" :key="opt.value" :value="opt.value" :label="opt.label" :disabled="opt.disabled"></el-option>
@@ -381,7 +373,7 @@ from either side:</p>
       </template>
     </template>
   </el-select>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"sh","options":[{"value":"bj","label":"Beijing"},{"value":"sh","label":"Shanghai"}],"multiple":false,"disabled":false,"clearable":false,"filterable":false,"multipleLimit":0,"collapseTags":false,"remoteMethod":null,"placeholder":null,"size":null,"valueKey":null,"name":null,"autocomplete":null,"automaticDropdown":null,"allowCreate":null,"loading":null,"loadingText":null,"noMatchText":null,"noDataText":null,"popperClass":null,"reserveKeyword":null,"defaultFirstOption":null,"remote":null,"filterMethod":null,"appendTo":null,"ariaLabel":null,"clearIcon":null,"collapseTagsTooltip":null,"debounce":null,"effect":null,"emptyValues":null,"fallbackPlacements":null,"fitInputWidth":null,"maxCollapseTags":null,"offset":null,"persistent":null,"placement":null,"popperOptions":null,"popperStyle":null,"remoteShowSuffix":null,"showArrow":null,"suffixIcon":null,"suffixTransition":null,"tabindex":null,"tagEffect":null,"tagType":null,"tagTooltip":null,"teleported":null,"validateEvent":null,"valueOnClear":null},"methods":{"svEmitEndReached":"function() { window.shinyVue.emit('two-names-city_element', 'end_reached', arguments); }","elRemoteQuery":"function(query) {\n  if (!(window.Shiny && Shiny.setInputValue)) return;\n  var self = this, n = this._elQueryN = (this._elQueryN || 0) + 1;\n  this.loading = true;\n  clearTimeout(this._elQueryTimer);\n  this._elQueryTimer = setTimeout(function() {\n    if (self._elQueryN !== n || !self.loading) return;\n    self.loading = false;\n    console.warn('[shiny.element] no answer to input$two-names-city_element_query within ' + window.shinyVue.askTimeout / 1000 + ' s');\n  }, window.shinyVue.askTimeout);\n  window.Shiny && Shiny.setInputValue && Shiny.setInputValue('two-names-city_element_query', query, {priority: 'event'});\n}","handleChange":"function(value) { }","shinyVueReceive":"function(d) { var multiple = 'multiple' in d ? d.multiple : this.multiple; if ('value' in d && multiple && d.value !== null && !Array.isArray(d.value)) d.value = [d.value]; return d; }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"select":{"placeholder":"placeholder","size":"size","value-key":"valueKey","name":"name","autocomplete":"autocomplete","automatic-dropdown":"automaticDropdown","allow-create":"allowCreate","loading":"loading","loading-text":"loadingText","no-match-text":"noMatchText","no-data-text":"noDataText","popper-class":"popperClass","reserve-keyword":"reserveKeyword","default-first-option":"defaultFirstOption","remote":"remote","filter-method":"filterMethod","append-to":"appendTo","aria-label":"ariaLabel","clear-icon":"clearIcon","collapse-tags-tooltip":"collapseTagsTooltip","debounce":"debounce","effect":"effect","empty-values":"emptyValues","fallback-placements":"fallbackPlacements","fit-input-width":"fitInputWidth","max-collapse-tags":"maxCollapseTags","offset":"offset","persistent":"persistent","placement":"placement","popper-options":"popperOptions","popper-style":"popperStyle","remote-show-suffix":"remoteShowSuffix","show-arrow":"showArrow","suffix-icon":"suffixIcon","suffix-transition":"suffixTransition","tabindex":"tabindex","tag-effect":"tagEffect","tag-type":"tagType","tag-tooltip":"tagTooltip","teleported":"teleported","validate-event":"validateEvent","value-on-clear":"valueOnClear"}},"scope":{"inputs":"two-names-"},"evals":["options.methods.svEmitEndReached","options.methods.elRemoteQuery","options.methods.handleChange","options.methods.shinyVueReceive"]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"sh","options":[{"value":"bj","label":"Beijing"},{"value":"sh","label":"Shanghai"}],"multiple":false,"clearable":false,"filterable":false,"multipleLimit":0,"collapseTags":false,"remoteMethod":null,"disabled":null,"placeholder":null,"size":null,"valueKey":null,"name":null,"autocomplete":null,"automaticDropdown":null,"allowCreate":null,"loading":null,"loadingText":null,"noMatchText":null,"noDataText":null,"popperClass":null,"reserveKeyword":null,"defaultFirstOption":null,"remote":null,"filterMethod":null,"appendTo":null,"ariaLabel":null,"clearIcon":null,"collapseTagsTooltip":null,"debounce":null,"effect":null,"emptyValues":null,"fallbackPlacements":null,"fitInputWidth":null,"maxCollapseTags":null,"offset":null,"persistent":null,"placement":null,"popperOptions":null,"popperStyle":null,"remoteShowSuffix":null,"showArrow":null,"suffixIcon":null,"suffixTransition":null,"tabindex":null,"tagEffect":null,"tagType":null,"tagTooltip":null,"teleported":null,"validateEvent":null,"valueOnClear":null},"methods":{"svEmitEndReached":"function() { window.shinyVue.emit('two-names-city_element', 'end_reached', arguments); }","elRemoteQuery":"function(query) {\n  if (!(window.Shiny && Shiny.setInputValue)) return;\n  var self = this, n = this._elQueryN = (this._elQueryN || 0) + 1;\n  this.loading = true;\n  clearTimeout(this._elQueryTimer);\n  this._elQueryTimer = setTimeout(function() {\n    if (self._elQueryN !== n || !self.loading) return;\n    self.loading = false;\n    console.warn('[shiny.element] no answer to input$two-names-city_element_query within ' + window.shinyVue.askTimeout / 1000 + ' s');\n  }, window.shinyVue.askTimeout);\n  window.Shiny && Shiny.setInputValue && Shiny.setInputValue('two-names-city_element_query', query, {priority: 'event'});\n}","handleChange":"function(value) { }","shinyVueReceive":"function(d) { var multiple = 'multiple' in d ? d.multiple : this.multiple; if ('value' in d && multiple && d.value !== null && !Array.isArray(d.value)) d.value = [d.value]; return d; }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"select":{"disabled":"disabled","placeholder":"placeholder","size":"size","value-key":"valueKey","name":"name","autocomplete":"autocomplete","automatic-dropdown":"automaticDropdown","allow-create":"allowCreate","loading":"loading","loading-text":"loadingText","no-match-text":"noMatchText","no-data-text":"noDataText","popper-class":"popperClass","reserve-keyword":"reserveKeyword","default-first-option":"defaultFirstOption","remote":"remote","filter-method":"filterMethod","append-to":"appendTo","aria-label":"ariaLabel","clear-icon":"clearIcon","collapse-tags-tooltip":"collapseTagsTooltip","debounce":"debounce","effect":"effect","empty-values":"emptyValues","fallback-placements":"fallbackPlacements","fit-input-width":"fitInputWidth","max-collapse-tags":"maxCollapseTags","offset":"offset","persistent":"persistent","placement":"placement","popper-options":"popperOptions","popper-style":"popperStyle","remote-show-suffix":"remoteShowSuffix","show-arrow":"showArrow","suffix-icon":"suffixIcon","suffix-transition":"suffixTransition","tabindex":"tabindex","tag-effect":"tagEffect","tag-type":"tagType","tag-tooltip":"tagTooltip","teleported":"teleported","validate-event":"validateEvent","value-on-clear":"valueOnClear"}},"scope":{"inputs":"two-names-"},"evals":["options.methods.svEmitEndReached","options.methods.elRemoteQuery","options.methods.handleChange","options.methods.shinyVueReceive"]}</script>
 </div>
 </div>
 <p>The same holds in the server:
@@ -424,50 +416,33 @@ here. Matching is exact: <code>"prim"</code> is not taken for
 <code>"primary"</code>.</p>
 </div>
 <div class="section level2">
-<h2 id="containers-reimplemented-as-markup">Containers reimplemented as markup<a class="anchor" aria-label="anchor" href="#containers-reimplemented-as-markup"></a>
+<h2 id="containers">Containers<a class="anchor" aria-label="anchor" href="#containers"></a>
 </h2>
-<p>Tabs, collapse, dialog and drawer are not Element’s Vue components
-here but their markup and classes, driven by a Shiny input binding – a
-Vue instance over them would recompile the components placed inside and
-disconnect them. They follow Element closely:</p>
-<ul>
-<li>stacking, the backdrop, scroll lock, Escape and a click on the
-backdrop go through Element’s own popup manager, so a dialog shares one
-z-index counter with every select, popover and message box, and starts
-where <code>el_page(z_index =)</code> says;</li>
-<li>
-<code>opened</code> and <code>closed</code> follow the end of
-Element’s own transitions, and a drawer gives focus back to what had
-it;</li>
-<li>focus stays inside the topmost open dialog or drawer – one opened
-over another included – as Element Plus’s focus trap keeps it: Tab and
-Shift+Tab go round its controls, and focus that lands on the page
-underneath is brought back. Element’s own popups – a select’s dropdown,
-a date picker’s panel – are left alone;</li>
-<li>closed straight after opening, a dialog never reports
-<code>opened</code>: the closing cancels the opening, as Vue’s
-transitions do;</li>
-<li>tabs take the arrow keys and Delete, passing over disabled tabs,
-scroll when they outgrow the bar, and carry Element’s ARIA; a disabled
-tab cannot be closed, and Enter on the “+” adds one; collapse headers
-take Enter and Space, animate open and closed, and carry Element’s
-ARIA.</li>
-</ul>
-<p>What remains different: a dialog’s or drawer’s props other than
-<code>visible</code>, <code>title</code>, <code>width</code> and
-<code>size</code> are set when the page is built – there is no reactive
-data behind them for an update to change – and anything that reaches
-into Element’s own component instance, <code>$refs</code> on a dialog
-say, has no instance to reach.</p>
+<p>Tabs, collapse, dialog and drawer are Element’s own components. What
+they hold is placed in them as it is: this package’s components as their
+Vue children, Shiny’s own UI – inputs, outputs, htmlwidgets – moved into
+the pane that shows it, so a plot in a closed tab or panel is drawn when
+it opens and what a hidden pane holds keeps its state. A dialog’s or
+drawer’s body is drawn when it first opens, as Element’s is; the
+components in it are bound from the start, and an update sent before is
+shown once it opens. Stacking, focus, Escape and the keyboard are
+Element’s.</p>
+<p>What differs in the page: the element <code>#&lt;id&gt;</code> is the
+component’s host, which has no box (<code>display: contents</code>); a
+dialog’s or drawer’s overlay is <code>#&lt;id&gt; .el-overlay</code>, a
+component placed in another is <code>#&lt;id&gt;_container</code>,
+marked <code>[data-shiny-vue-of="&lt;id&gt;"]</code>, and a tab and a
+pane have Element’s ids, <code>tab-&lt;name&gt;</code> and
+<code>pane-&lt;name&gt;</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="browsers-csp-and-the-road-ahead">Browsers, CSP and the road ahead<a class="anchor" aria-label="anchor" href="#browsers-csp-and-the-road-ahead"></a>
 </h2>
 <p>Element Plus 2.14.7 on Vue 3.5 is bundled – both under active
-development upstream. Each component is its own Vue application, made
-with <code>Vue.createApp()</code>, so one that fails to mount leaves the
-rest of the page working, and a component removed by Shiny unmounts
-cleanly.</p>
+development upstream. The page has one Vue application, and each
+component Shiny places is mounted in its context on its own, so one that
+fails to mount leaves the rest of the page working, and a component
+removed by Shiny unmounts cleanly.</p>
 <p>The bridge needs a browser that supports
 <code>display: contents</code>, <code>:scope</code> selectors and
 regular-expression lookbehind – every current Chrome, Edge, Firefox and
@@ -517,17 +492,12 @@ pages show each of these on Element Plus’s own examples.</p>
 <div class="section level2">
 <h2 id="what-r-cannot-do">What R cannot do<a class="anchor" aria-label="anchor" href="#what-r-cannot-do"></a>
 </h2>
-<p>Out of every example in Element Plus’s documentation, one has no R
-version:</p>
-<ul>
-<li>
-<strong><code>v-popover</code>, the directive.</strong> A directive
-is template syntax on another component’s element, and each component
-here is an application of its own. <code>virtual_ref</code> does what
-the directive does: it attaches a popover to an element drawn
-elsewhere.</li>
-</ul>
-<p>And a few things are different by construction:</p>
+<p>Every example in Element Plus’s documentation has an R version. A
+directive, such as <code>v-popover</code>, is template syntax on another
+element, so it is written in a <code><a href="../reference/vue_app.html">vue_app()</a></code> template, as
+upstream writes it; <code>virtual_ref</code> does the same with no
+template.</p>
+<p>A few things are different by construction:</p>
 <ul>
 <li>
 <strong>A component’s own instance stays in the browser.</strong> Of
@@ -544,13 +514,13 @@ Element’s promise form, where it has one, is what <code><a href="../reference/
 uses. The rest are each run in a browser test
 (<code>test-browser-methods.R</code>).</li>
 <li>
-<strong><code><a href="../reference/el_config_provider.html">el_config_provider()</a></code>’s <code>locale</code>,
-<code>z-index</code> and <code>namespace</code> are the page’s:</strong>
-<code>el_page(locale =, z_index =)</code>. Every component is an
-application of its own, so a locale cannot be scoped to part of the
-page; and the bundled stylesheet is built for the <code>el-</code>
-namespace. Its other settings – <code>message</code> included, which
-reaches <code><a href="../reference/el_message.html">el_message()</a></code> – work as upstream’s do.</li>
+<strong><code><a href="../reference/el_config_provider.html">el_config_provider()</a></code>’s <code>z-index</code> and
+<code>namespace</code> are the page’s:</strong>
+<code>el_page(z_index =)</code>, and the bundled stylesheet is built for
+the <code>el-</code> namespace. Its <code>locale</code> and other
+settings – <code>message</code> included, which reaches
+<code><a href="../reference/el_message.html">el_message()</a></code> – work as upstream’s do, for the components
+inside it.</li>
 <li>
 <strong><code><a href="../reference/el_upload.html">el_upload()</a></code>’s <code>on-success</code>,
 <code>on-error</code> and <code>http-request</code></strong> are how
@@ -595,8 +565,8 @@ popover and popconfirm the tooltip’s (<code>...</code> likewise).</li>
 rather than through the prop; a select’s <code>props</code>, which
 renames the fields of its choices in R for the same reason.</li>
 <li>
-<strong>The page’s.</strong> ConfigProvider’s <code>locale</code>,
-<code>z-index</code> and <code>namespace</code>, as above.</li>
+<strong>The page’s.</strong> ConfigProvider’s <code>z-index</code>
+and <code>namespace</code>, as above.</li>
 </ul>
 </div>
 <div class="section level2">

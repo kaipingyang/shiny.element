@@ -217,7 +217,22 @@
 <span>  lock_scroll <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  draggable <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  overflow <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  align_center <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  align_center <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  append_to_body <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  destroy_on_close <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  before_close <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  modal_penetrable <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  close_icon <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  modal_class <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  header_class <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  body_class <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  footer_class <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  append_to <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  open_delay <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  close_delay <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  z_index <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  header_aria_level <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  transition <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -371,20 +386,17 @@ current one by default, as for <code><a href="https://rdrr.io/pkg/shiny/man/upda
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An <code>htmltools</code> tag.</p>
+    <p>A Shiny UI element.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Rendered as plain markup carrying Element Plus's own classes, driven by a
-Shiny input binding rather than a Vue instance, so the body can hold other
-components from this package.</p>
+    <p>Element Plus's own <code>el-dialog</code>. The body, the footer and a title of
+markup may hold any Shiny UI and this package's components.</p>
     </div>
     <div class="section level2">
     <h2 id="shiny-inputs">Shiny inputs<a class="anchor" aria-label="anchor" href="#shiny-inputs"></a></h2>
 
 <table class="table table"><tr><td>Input</td><td>Reported</td><td>Value</td></tr><tr><td><code>input$&lt;id&gt;</code></td><td>unasked</td><td><code>TRUE</code> while it is open</td></tr><tr><td><code>input$&lt;id&gt;_open</code></td><td><code>events = "open"</code></td><td>triggers when the Dialog opens</td></tr><tr><td><code>input$&lt;id&gt;_opened</code></td><td><code>events = "opened"</code></td><td>triggers when the Dialog opening animation ends</td></tr><tr><td><code>input$&lt;id&gt;_close</code></td><td><code>events = "close"</code></td><td>triggers when the Dialog closes</td></tr><tr><td><code>input$&lt;id&gt;_closed</code></td><td>unasked</td><td>triggers when the Dialog closing animation ends</td></tr><tr><td><code>input$&lt;id&gt;_open_auto_focus</code></td><td><code>events = "open_auto_focus"</code></td><td>triggers after Dialog opens and content focused</td></tr><tr><td><code>input$&lt;id&gt;_close_auto_focus</code></td><td><code>events = "close_auto_focus"</code></td><td>triggers after Dialog closed and content focused</td></tr></table><p>The same list as <code>el_events("el_dialog")</code>, which says how an event's arguments travel.</p>
-<p>Shiny routes an input binding's messages by element id, so the value is
-<code>input$&lt;id&gt;</code> itself, as for <code><a href="el_tabs.html">el_tabs()</a></code> and <code><a href="el_collapse.html">el_collapse()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="element-methods">Element methods<a class="anchor" aria-label="anchor" href="#element-methods"></a></h2>
@@ -396,7 +408,7 @@ components from this package.</p>
     <h2 id="binding">Binding<a class="anchor" aria-label="anchor" href="#binding"></a></h2>
 
 
-<p>Every argument can follow <code><a href="v_bind.html">v_bind()</a></code> or <code><a href="v_bind.html">v_model()</a></code> except <code>content</code>, <code>footer</code> (content drawn by R); <code>custom_class</code>, <code>append_to_body</code>, <code>destroy_on_close</code>, <code>before_close</code>, <code>modal_penetrable</code>, <code>close_icon</code>, <code>modal_class</code>, <code>header_class</code>, <code>body_class</code>, <code>footer_class</code>, <code>append_to</code>, <code>open_delay</code>, <code>close_delay</code>, <code>z_index</code>, <code>header_aria_level</code>, <code>transition</code> (set once, as the overlay is drawn).</p>
+<p>Every argument can follow <code><a href="v_bind.html">v_bind()</a></code> or <code><a href="v_bind.html">v_model()</a></code> except <code>content</code>, <code>footer</code> (content drawn by R); <code>custom_class</code> (a class on the panel, drawn by R).</p>
     </div>
     <div class="section level2">
     <h2 id="updating-from-the-server">Updating from the server<a class="anchor" aria-label="anchor" href="#updating-from-the-server"></a></h2>
@@ -405,8 +417,9 @@ components from this package.</p>
 <p>Server-side update for <code>el_dialog()</code>: whether it shows, its title and
 width, and how it looks and behaves – <code>top</code>, <code>fullscreen</code>, <code>modal</code>,
 <code>close_on_click_modal</code>, <code>close_on_press_escape</code>, <code>show_close</code>, <code>center</code>,
-<code>lock_scroll</code>, <code>draggable</code>, <code>overflow</code>, <code>align_center</code> – as Element's
-props, reactive there.</p>
+<code>lock_scroll</code>, <code>draggable</code>, <code>overflow</code>, <code>align_center</code>, and every other
+of Element's props <code>el_dialog()</code> takes (<code>NA</code> for Element's default) –
+as Element's props, reactive there.</p>
 <p><code>update_el_dialog()</code> is called for its side effect and returns <code>NULL</code> invisibly.</p>
     </div>
 
@@ -418,26 +431,23 @@ props, reactive there.</p>
 <span class="r-in"><span>  content <span class="op">=</span> <span class="fu">shiny</span><span class="fu">::</span><span class="va"><a href="https://rstudio.github.io/htmltools/reference/builder.html" class="external-link">tags</a></span><span class="op">$</span><span class="fu">p</span><span class="op">(</span><span class="st">"Are you sure?"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  footer <span class="op">=</span> <span class="fu"><a href="el_button.html">el_button</a></span><span class="op">(</span><span class="st">"ok"</span>, <span class="st">"OK"</span>, type <span class="op">=</span> <span class="st">"primary"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div id="d1" class="el-overlay" style="display:none;" data-el-overlay="dialog" data-shiny-island data-el-events="closed" data-visible="false" data-modal="true" data-mask-close="true" data-esc-close="true" data-lock-scroll="true" data-el-dialog-defaults="alignCenter draggable overflow" data-destroy-on-close="false"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;div class="el-overlay-dialog" role="dialog" aria-modal="true" aria-label="Confirm"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="el-dialog" tabindex="-1" style="--el-dialog-width: 50%; --el-dialog-margin-top: 15vh;"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;header class="el-dialog__header show-close"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;span role="heading" aria-level="2" class="el-dialog__title"&gt;Confirm&lt;/span&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;button type="button" aria-label="Close" class="el-dialog__headerbtn"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;i class="el-icon el-dialog__close"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"&gt;&lt;path fill="currentColor" d="M764.288 214.592 512 466.88 259.712 214.592a31.936 31.936 0 0 0-45.12 45.12L466.752 512 214.528 764.224a31.936 31.936 0 1 0 45.12 45.184L512 557.184l252.288 252.288a31.936 31.936 0 0 0 45.12-45.12L557.12 512.064l252.288-252.352a31.936 31.936 0 1 0-45.12-45.184z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/i&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;/button&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/header&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="el-dialog__body"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;p&gt;Are you sure?&lt;/p&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;footer class="el-dialog__footer"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div id="ok" data-shiny-vue style="display: contents"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="ok_container" style="display: contents"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;el-button v-bind="$optional(&amp;#39;button&amp;#39;)" :circle="circle" :loading="loading" :disabled="disabled" :native-type="native_type" @click="handleClick"&gt;{{label}}&lt;/el-button&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div id="d1" data-shiny-vue style="display: contents"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="d1_container" style="display: contents"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;el-dialog v-bind="$optional(&amp;#39;dialog&amp;#39;)" v-model="visible" :title="title" @opened="elShown" @closed="svEmitClosed"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;p&gt;Are you sure?&lt;/p&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;template v-slot:footer&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;shiny-vue-host of="ok"&gt;&lt;/shiny-vue-host&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/template&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/el-dialog&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;&lt;/script&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"label":"OK","circle":false,"loading":false,"disabled":false,"native_type":"button","count":0,"state":"ready","size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"evals":["options.methods.handleClick"]}&lt;/script&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;/div&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/footer&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"visible":false,"title":"Confirm","width":"50%","top":"15vh","fullscreen":false,"modal":true,"closeOnClickModal":true,"closeOnPressEscape":true,"showClose":true,"center":false,"lockScroll":true,"appendToBody":false,"destroyOnClose":false,"beforeClose":null,"modalPenetrable":false,"closeIcon":null,"alignCenter":null,"draggable":null,"overflow":null,"modalClass":null,"headerClass":null,"bodyClass":null,"footerClass":null,"appendTo":null,"openDelay":null,"closeDelay":null,"zIndex":null,"headerAriaLevel":"2","transition":null},"methods":{"svEmitClosed":"function() { window.shinyVue.emit('d1', 'closed', arguments); }","elShown":"function() { if (window.jQuery) jQuery(document.body).trigger('shown'); }"}},"input":"visible","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dialog":{"width":"width","top":"top","fullscreen":"fullscreen","modal":"modal","close-on-click-modal":"closeOnClickModal","close-on-press-escape":"closeOnPressEscape","show-close":"showClose","center":"center","lock-scroll":"lockScroll","append-to-body":"appendToBody","destroy-on-close":"destroyOnClose","before-close":"beforeClose","modal-penetrable":"modalPenetrable","close-icon":"closeIcon","align-center":"alignCenter","draggable":"draggable","overflow":"overflow","modal-class":"modalClass","header-class":"headerClass","body-class":"bodyClass","footer-class":"footerClass","append-to":"appendTo","open-delay":"openDelay","close-delay":"closeDelay","z-index":"zIndex","header-aria-level":"headerAriaLevel","transition":"transition"}},"evals":["options.methods.svEmitClosed","options.methods.elShown"]}&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;div data-shiny-vue-islands style="display: none"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div id="ok" data-shiny-vue style="display: contents" data-shiny-vue-nested&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="ok_container" style="display: contents"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;el-button v-bind="$optional(&amp;#39;button&amp;#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick"&gt;{{label}}&lt;/el-button&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"label":"OK","circle":false,"loading":false,"native_type":"button","count":0,"state":"ready","disabled":null,"size":null,"icon":null,"autofocus":false,"type":"primary","plain":null,"round":null,"autoInsertSpace":null,"bg":null,"color":null,"dark":null,"dashed":null,"link":null,"loadingIcon":null,"tag":null,"text":null},"methods":{"handleClick":"function() { if (this.disabled || this.loading || this.state === 'busy') return; this.count++; }"}},"input":"count","rate":null,"type":"shiny.action","use":["shinyElement.plugin"],"optional":{"button":{"disabled":"disabled","size":"size","icon":"icon","autofocus":"autofocus","type":"type","plain":"plain","round":"round","auto-insert-space":"autoInsertSpace","bg":"bg","color":"color","dark":"dark","dashed":"dashed","link":"link","loading-icon":"loadingIcon","tag":"tag","text":"text"}},"evals":["options.methods.handleClick"]}&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;script type="text/x-template" data-shiny-vue-bare&gt;&lt;el-button v-bind="$optional(&amp;#39;button&amp;#39;)" :circle="circle" :loading="loading" :native-type="native_type" @click="handleClick"&gt;{{label}}&lt;/el-button&gt;&lt;/script&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/div&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;</span>
@@ -449,29 +459,28 @@ props, reactive there.</p>
 <span class="r-in"><span>  draggable <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>  content <span class="op">=</span> <span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/tagList.html" class="external-link">tagList</a></span><span class="op">(</span><span class="fu"><a href="el_input.html">el_input</a></span><span class="op">(</span><span class="st">"q"</span><span class="op">)</span>, <span class="fu"><a href="el_switch.html">el_switch</a></span><span class="op">(</span><span class="st">"live"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div id="d2" class="el-overlay" style="display:none;" data-el-overlay="dialog" data-shiny-island data-el-events="closed" data-visible="false" data-modal="true" data-mask-close="true" data-esc-close="true" data-lock-scroll="true" data-draggable="true" data-el-dialog-defaults="alignCenter overflow" data-destroy-on-close="false"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;div class="el-overlay-dialog" role="dialog" aria-modal="true" aria-label="Filters"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="el-dialog is-draggable" tabindex="-1" style="--el-dialog-width: 50%; --el-dialog-margin-top: 15vh;"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;header class="el-dialog__header show-close"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;span role="heading" aria-level="2" class="el-dialog__title"&gt;Filters&lt;/span&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;button type="button" aria-label="Close" class="el-dialog__headerbtn"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;i class="el-icon el-dialog__close"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"&gt;&lt;path fill="currentColor" d="M764.288 214.592 512 466.88 259.712 214.592a31.936 31.936 0 0 0-45.12 45.12L466.752 512 214.528 764.224a31.936 31.936 0 1 0 45.12 45.184L512 557.184l252.288 252.288a31.936 31.936 0 0 0 45.12-45.12L557.12 512.064l252.288-252.352a31.936 31.936 0 1 0-45.12-45.184z"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/i&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;/button&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/header&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;div class="el-dialog__body"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div id="q" data-shiny-vue style="display: contents"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="q_container" style="display: contents"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;el-input v-bind="$optional(&amp;#39;input&amp;#39;)" v-model="value" :type="type" :disabled="disabled" :readonly="readonly" :clearable="clearable" :show-password="showPassword" :show-word-limit="showWordLimit" :autosize="autosize" :prefix-icon="prefixIcon" :suffix-icon="suffixIcon" @change="handleChange"&gt;&lt;/el-input&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div id="d2" data-shiny-vue style="display: contents"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="d2_container" style="display: contents"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;el-dialog v-bind="$optional(&amp;#39;dialog&amp;#39;)" v-model="visible" :title="title" @opened="elShown" @closed="svEmitClosed"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;shiny-vue-host of="q"&gt;&lt;/shiny-vue-host&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;shiny-vue-host of="live"&gt;&lt;/shiny-vue-host&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/el-dialog&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;&lt;/script&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"value":"","type":"text","disabled":false,"readonly":false,"clearable":false,"showPassword":false,"showWordLimit":false,"autosize":false,"prefixIcon":null,"suffixIcon":null,"size":null,"placeholder":null,"maxlength":null,"rows":null,"label":null,"autocomplete":null,"autofocus":null,"name":null,"form":null,"minlength":null,"max":null,"min":null,"step":null,"resize":null,"tabindex":null,"validateEvent":null,"ariaLabel":null,"clearIcon":null,"countGraphemes":null,"formatter":null,"inputStyle":null,"inputmode":null,"parser":null,"wordLimitPosition":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"input":{"size":"size","placeholder":"placeholder","maxlength":"maxlength","rows":"rows","label":"label","autocomplete":"autocomplete","autofocus":"autofocus","name":"name","form":"form","minlength":"minlength","max":"max","min":"min","step":"step","resize":"resize","tabindex":"tabindex","validate-event":"validateEvent","aria-label":"ariaLabel","clear-icon":"clearIcon","count-graphemes":"countGraphemes","formatter":"formatter","input-style":"inputStyle","inputmode":"inputmode","parser":"parser","word-limit-position":"wordLimitPosition"}},"evals":["options.methods.handleChange"]}&lt;/script&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;/div&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;div id="live" data-shiny-vue style="display: contents"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="live_container" style="display: contents"&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;el-switch v-bind="$optional(&amp;#39;switch&amp;#39;)" v-model="value" :disabled="disabled" :active-text="activeText" :inactive-text="inactiveText" :style="{ &amp;#39;--el-switch-on-color&amp;#39;: activeColor || undefined, &amp;#39;--el-switch-off-color&amp;#39;: inactiveColor || undefined, &amp;#39;--el-switch-border-color&amp;#39;: borderColor || undefined }" :active-value="activeValue" :inactive-value="inactiveValue" @change="handleChange"&gt;&lt;/el-switch&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"visible":false,"title":"Filters","width":"50%","top":"15vh","fullscreen":false,"modal":true,"closeOnClickModal":true,"closeOnPressEscape":true,"showClose":true,"center":false,"lockScroll":true,"appendToBody":false,"destroyOnClose":false,"beforeClose":null,"modalPenetrable":false,"closeIcon":null,"alignCenter":null,"draggable":true,"overflow":null,"modalClass":null,"headerClass":null,"bodyClass":null,"footerClass":null,"appendTo":null,"openDelay":null,"closeDelay":null,"zIndex":null,"headerAriaLevel":"2","transition":null},"methods":{"svEmitClosed":"function() { window.shinyVue.emit('d2', 'closed', arguments); }","elShown":"function() { if (window.jQuery) jQuery(document.body).trigger('shown'); }"}},"input":"visible","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"dialog":{"width":"width","top":"top","fullscreen":"fullscreen","modal":"modal","close-on-click-modal":"closeOnClickModal","close-on-press-escape":"closeOnPressEscape","show-close":"showClose","center":"center","lock-scroll":"lockScroll","append-to-body":"appendToBody","destroy-on-close":"destroyOnClose","before-close":"beforeClose","modal-penetrable":"modalPenetrable","close-icon":"closeIcon","align-center":"alignCenter","draggable":"draggable","overflow":"overflow","modal-class":"modalClass","header-class":"headerClass","body-class":"bodyClass","footer-class":"footerClass","append-to":"appendTo","open-delay":"openDelay","close-delay":"closeDelay","z-index":"zIndex","header-aria-level":"headerAriaLevel","transition":"transition"}},"evals":["options.methods.svEmitClosed","options.methods.elShown"]}&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;div data-shiny-vue-islands style="display: none"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div id="q" data-shiny-vue style="display: contents" data-shiny-vue-nested&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="q_container" style="display: contents"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;el-input v-bind="$optional(&amp;#39;input&amp;#39;)" v-model="value" :type="type" :readonly="readonly" :clearable="clearable" :show-password="showPassword" :show-word-limit="showWordLimit" :autosize="autosize" :prefix-icon="prefixIcon" :suffix-icon="suffixIcon" @change="handleChange"&gt;&lt;/el-input&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;&lt;/script&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"value":false,"disabled":false,"activeText":"","inactiveText":"","activeColor":"","inactiveColor":"","activeValue":true,"inactiveValue":false,"width":null,"name":null,"validateEvent":null,"activeActionIcon":null,"activeIcon":null,"ariaLabel":null,"beforeChange":null,"borderColor":null,"inactiveActionIcon":null,"inactiveIcon":null,"inlinePrompt":null,"loading":null,"size":null,"tabindex":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"switch":{"width":"width","name":"name","validate-event":"validateEvent","active-action-icon":"activeActionIcon","active-icon":"activeIcon","aria-label":"ariaLabel","before-change":"beforeChange","border-color":"borderColor","inactive-action-icon":"inactiveActionIcon","inactive-icon":"inactiveIcon","inline-prompt":"inlinePrompt","loading":"loading","size":"size","tabindex":"tabindex"}},"evals":["options.methods.handleChange"]}&lt;/script&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;/div&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"value":"","type":"text","readonly":false,"clearable":false,"showPassword":false,"showWordLimit":false,"autosize":false,"prefixIcon":null,"suffixIcon":null,"disabled":null,"size":null,"placeholder":null,"maxlength":null,"rows":null,"label":null,"autocomplete":null,"autofocus":null,"name":null,"form":null,"minlength":null,"max":null,"min":null,"step":null,"resize":null,"tabindex":null,"validateEvent":null,"ariaLabel":null,"clearIcon":null,"countGraphemes":null,"formatter":null,"inputStyle":null,"inputmode":null,"parser":null,"wordLimitPosition":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"input":{"disabled":"disabled","size":"size","placeholder":"placeholder","maxlength":"maxlength","rows":"rows","label":"label","autocomplete":"autocomplete","autofocus":"autofocus","name":"name","form":"form","minlength":"minlength","max":"max","min":"min","step":"step","resize":"resize","tabindex":"tabindex","validate-event":"validateEvent","aria-label":"ariaLabel","clear-icon":"clearIcon","count-graphemes":"countGraphemes","formatter":"formatter","input-style":"inputStyle","inputmode":"inputmode","parser":"parser","word-limit-position":"wordLimitPosition"}},"evals":["options.methods.handleChange"]}&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;script type="text/x-template" data-shiny-vue-bare&gt;&lt;el-input v-bind="$optional(&amp;#39;input&amp;#39;)" v-model="value" :type="type" :readonly="readonly" :clearable="clearable" :show-password="showPassword" :show-word-limit="showWordLimit" :autosize="autosize" :prefix-icon="prefixIcon" :suffix-icon="suffixIcon" @change="handleChange"&gt;&lt;/el-input&gt;&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div id="live" data-shiny-vue style="display: contents" data-shiny-vue-nested&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;script type="text/x-template" data-shiny-vue-template&gt;&lt;div id="live_container" style="display: contents"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;el-switch v-bind="$optional(&amp;#39;switch&amp;#39;)" v-model="value" :active-text="activeText" :inactive-text="inactiveText" :style="{ &amp;#39;--el-switch-on-color&amp;#39;: activeColor || undefined, &amp;#39;--el-switch-off-color&amp;#39;: inactiveColor || undefined, &amp;#39;--el-switch-border-color&amp;#39;: borderColor || undefined }" :active-value="activeValue" :inactive-value="inactiveValue" @change="handleChange"&gt;&lt;/el-switch&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;script type="application/json" data-shiny-vue-options&gt;{"options":{"data":{"value":false,"activeText":"","inactiveText":"","activeColor":"","inactiveColor":"","activeValue":true,"inactiveValue":false,"disabled":null,"width":null,"name":null,"validateEvent":null,"activeActionIcon":null,"activeIcon":null,"ariaLabel":null,"beforeChange":null,"borderColor":null,"inactiveActionIcon":null,"inactiveIcon":null,"inlinePrompt":null,"loading":null,"size":null,"tabindex":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"switch":{"disabled":"disabled","width":"width","name":"name","validate-event":"validateEvent","active-action-icon":"activeActionIcon","active-icon":"activeIcon","aria-label":"ariaLabel","before-change":"beforeChange","border-color":"borderColor","inactive-action-icon":"inactiveActionIcon","inactive-icon":"inactiveIcon","inline-prompt":"inlinePrompt","loading":"loading","size":"size","tabindex":"tabindex"}},"evals":["options.methods.handleChange"]}&lt;/script&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;script type="text/x-template" data-shiny-vue-bare&gt;&lt;el-switch v-bind="$optional(&amp;#39;switch&amp;#39;)" v-model="value" :active-text="activeText" :inactive-text="inactiveText" :style="{ &amp;#39;--el-switch-on-color&amp;#39;: activeColor || undefined, &amp;#39;--el-switch-off-color&amp;#39;: inactiveColor || undefined, &amp;#39;--el-switch-border-color&amp;#39;: borderColor || undefined }" :active-value="activeValue" :inactive-value="inactiveValue" @change="handleChange"&gt;&lt;/el-switch&gt;&lt;/script&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;/div&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;/div&gt;</span>

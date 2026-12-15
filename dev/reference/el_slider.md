@@ -14,7 +14,7 @@ el_slider(
   max = 100,
   step = 1,
   range = FALSE,
-  disabled = FALSE,
+  disabled = NULL,
   show_input = FALSE,
   show_stops = FALSE,
   show_tooltip = TRUE,
@@ -109,7 +109,8 @@ update_el_slider(
 
 - disabled:
 
-  Whether the slider is disabled. Default `FALSE`.
+  Whether the slider is disabled. `NULL`, the default, leaves it to
+  Element: not disabled, or the enclosing form's `disabled`.
 
 - show_input:
 
@@ -245,8 +246,8 @@ update_el_slider(
 
   Named list of Element slot contents, such as
   `list(title = shiny::tags$b("Bold"))`. A shiny.element component given
-  here is absorbed rather than nested. For a scoped slot, write the
-  template with
+  here is rendered in the slot as a component of its own. For a scoped
+  slot, write the template with
   [`template()`](https://kaipingyang.github.io/shiny.element/dev/reference/template.md).
 
 - events:
@@ -321,18 +322,18 @@ invisibly.
 el_slider("slider1", value = 30, min = 0, max = 100)
 #> <div id="slider1" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="slider1_container" style="display: contents">
-#>   <el-slider v-bind="$optional(&#39;slider&#39;)" v-model="value" :min="min" :max="max" :step="step" :range="range" :disabled="disabled" :show-input="showInput" :show-stops="showStops" :show-tooltip="showTooltip" :vertical="vertical" @change="handleChange"></el-slider>
+#>   <el-slider v-bind="$optional(&#39;slider&#39;)" v-model="value" :min="min" :max="max" :step="step" :range="range" :show-input="showInput" :show-stops="showStops" :show-tooltip="showTooltip" :vertical="vertical" @change="handleChange"></el-slider>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":30,"min":0,"max":100,"step":1,"range":false,"disabled":false,"showInput":false,"showStops":false,"showTooltip":true,"vertical":false,"height":null,"marks":null,"label":null,"inputSize":null,"showInputControls":null,"tooltipClass":null,"formatTooltip":null,"ariaLabel":null,"formatValueText":null,"persistent":null,"placement":null,"rangeEndLabel":null,"rangeStartLabel":null,"size":null,"validateEvent":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"slider":{"height":"height","marks":"marks","label":"label","input-size":"inputSize","show-input-controls":"showInputControls","tooltip-class":"tooltipClass","format-tooltip":"formatTooltip","aria-label":"ariaLabel","format-value-text":"formatValueText","persistent":"persistent","placement":"placement","range-end-label":"rangeEndLabel","range-start-label":"rangeStartLabel","size":"size","validate-event":"validateEvent"}},"evals":["options.methods.handleChange"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":30,"min":0,"max":100,"step":1,"range":false,"showInput":false,"showStops":false,"showTooltip":true,"vertical":false,"disabled":null,"height":null,"marks":null,"label":null,"inputSize":null,"showInputControls":null,"tooltipClass":null,"formatTooltip":null,"ariaLabel":null,"formatValueText":null,"persistent":null,"placement":null,"rangeEndLabel":null,"rangeStartLabel":null,"size":null,"validateEvent":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"slider":{"disabled":"disabled","height":"height","marks":"marks","label":"label","input-size":"inputSize","show-input-controls":"showInputControls","tooltip-class":"tooltipClass","format-tooltip":"formatTooltip","aria-label":"ariaLabel","format-value-text":"formatValueText","persistent":"persistent","placement":"placement","range-end-label":"rangeEndLabel","range-start-label":"rangeStartLabel","size":"size","validate-event":"validateEvent"}},"evals":["options.methods.handleChange"]}</script>
 #> </div>
 
 # Range slider
 el_slider("slider2", value = c(20, 80), range = TRUE)
 #> <div id="slider2" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="slider2_container" style="display: contents">
-#>   <el-slider v-bind="$optional(&#39;slider&#39;)" v-model="value" :min="min" :max="max" :step="step" :range="range" :disabled="disabled" :show-input="showInput" :show-stops="showStops" :show-tooltip="showTooltip" :vertical="vertical" @change="handleChange"></el-slider>
+#>   <el-slider v-bind="$optional(&#39;slider&#39;)" v-model="value" :min="min" :max="max" :step="step" :range="range" :show-input="showInput" :show-stops="showStops" :show-tooltip="showTooltip" :vertical="vertical" @change="handleChange"></el-slider>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":[20,80],"min":0,"max":100,"step":1,"range":true,"disabled":false,"showInput":false,"showStops":false,"showTooltip":true,"vertical":false,"height":null,"marks":null,"label":null,"inputSize":null,"showInputControls":null,"tooltipClass":null,"formatTooltip":null,"ariaLabel":null,"formatValueText":null,"persistent":null,"placement":null,"rangeEndLabel":null,"rangeStartLabel":null,"size":null,"validateEvent":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"slider":{"height":"height","marks":"marks","label":"label","input-size":"inputSize","show-input-controls":"showInputControls","tooltip-class":"tooltipClass","format-tooltip":"formatTooltip","aria-label":"ariaLabel","format-value-text":"formatValueText","persistent":"persistent","placement":"placement","range-end-label":"rangeEndLabel","range-start-label":"rangeStartLabel","size":"size","validate-event":"validateEvent"}},"evals":["options.methods.handleChange"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":[20,80],"min":0,"max":100,"step":1,"range":true,"showInput":false,"showStops":false,"showTooltip":true,"vertical":false,"disabled":null,"height":null,"marks":null,"label":null,"inputSize":null,"showInputControls":null,"tooltipClass":null,"formatTooltip":null,"ariaLabel":null,"formatValueText":null,"persistent":null,"placement":null,"rangeEndLabel":null,"rangeStartLabel":null,"size":null,"validateEvent":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"slider":{"disabled":"disabled","height":"height","marks":"marks","label":"label","input-size":"inputSize","show-input-controls":"showInputControls","tooltip-class":"tooltipClass","format-tooltip":"formatTooltip","aria-label":"ariaLabel","format-value-text":"formatValueText","persistent":"persistent","placement":"placement","range-end-label":"rangeEndLabel","range-start-label":"rangeStartLabel","size":"size","validate-event":"validateEvent"}},"evals":["options.methods.handleChange"]}</script>
 #> </div>
 
 # Vertical slider with marks
@@ -345,9 +346,9 @@ el_slider(
 )
 #> <div id="slider3" data-shiny-vue style="display: contents">
 #>   <script type="text/x-template" data-shiny-vue-template><div id="slider3_container" style="display: contents">
-#>   <el-slider v-bind="$optional(&#39;slider&#39;)" v-model="value" :min="min" :max="max" :step="step" :range="range" :disabled="disabled" :show-input="showInput" :show-stops="showStops" :show-tooltip="showTooltip" :vertical="vertical" @change="handleChange"></el-slider>
+#>   <el-slider v-bind="$optional(&#39;slider&#39;)" v-model="value" :min="min" :max="max" :step="step" :range="range" :show-input="showInput" :show-stops="showStops" :show-tooltip="showTooltip" :vertical="vertical" @change="handleChange"></el-slider>
 #> </div></script>
-#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":50,"min":0,"max":100,"step":1,"range":false,"disabled":false,"showInput":false,"showStops":false,"showTooltip":true,"vertical":true,"height":"200px","marks":{"0":"0km","50":"50km","100":"100km"},"label":null,"inputSize":null,"showInputControls":null,"tooltipClass":null,"formatTooltip":null,"ariaLabel":null,"formatValueText":null,"persistent":null,"placement":null,"rangeEndLabel":null,"rangeStartLabel":null,"size":null,"validateEvent":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"slider":{"height":"height","marks":"marks","label":"label","input-size":"inputSize","show-input-controls":"showInputControls","tooltip-class":"tooltipClass","format-tooltip":"formatTooltip","aria-label":"ariaLabel","format-value-text":"formatValueText","persistent":"persistent","placement":"placement","range-end-label":"rangeEndLabel","range-start-label":"rangeStartLabel","size":"size","validate-event":"validateEvent"}},"evals":["options.methods.handleChange"]}</script>
+#>   <script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":50,"min":0,"max":100,"step":1,"range":false,"showInput":false,"showStops":false,"showTooltip":true,"vertical":true,"disabled":null,"height":"200px","marks":{"0":"0km","50":"50km","100":"100km"},"label":null,"inputSize":null,"showInputControls":null,"tooltipClass":null,"formatTooltip":null,"ariaLabel":null,"formatValueText":null,"persistent":null,"placement":null,"rangeEndLabel":null,"rangeStartLabel":null,"size":null,"validateEvent":null},"methods":{"handleChange":"function(value) { }"}},"input":"value","rate":{"policy":"debounce","delay":250},"type":null,"use":["shinyElement.plugin"],"optional":{"slider":{"disabled":"disabled","height":"height","marks":"marks","label":"label","input-size":"inputSize","show-input-controls":"showInputControls","tooltip-class":"tooltipClass","format-tooltip":"formatTooltip","aria-label":"ariaLabel","format-value-text":"formatValueText","persistent":"persistent","placement":"placement","range-end-label":"rangeEndLabel","range-start-label":"rangeStartLabel","size":"size","validate-event":"validateEvent"}},"evals":["options.methods.handleChange"]}</script>
 #> </div>
 
 # Shiny app example

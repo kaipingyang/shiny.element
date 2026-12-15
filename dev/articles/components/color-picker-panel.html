@@ -178,7 +178,7 @@
 <script src="color-picker-panel_files/vue-3.5.43/vue.global.prod.js"></script><link href="color-picker-panel_files/element-plus-2.14.7/theme-chalk/index.css" rel="stylesheet">
 <link href="color-picker-panel_files/element-plus-2.14.7/theme-chalk/dark/css-vars.css" rel="stylesheet">
 <link href="color-picker-panel_files/element-plus-2.14.7/theme-chalk/display.css" rel="stylesheet">
-<script src="color-picker-panel_files/element-plus-2.14.7/dist/index.full.min.js"></script><script src="color-picker-panel_files/element-plus-icons-2.3.2/icons-vue.iife.min.js"></script><script src="color-picker-panel_files/shiny-vue-1.0.0/shiny-vue.js"></script><script src="color-picker-panel_files/shiny-element-1.0.0/el-events.js"></script><script src="color-picker-panel_files/shiny-element-1.0.0/el-collapse-binding.js"></script><script src="color-picker-panel_files/shiny-element-1.0.0/el-tabs-binding.js"></script><script src="color-picker-panel_files/shiny-element-1.0.0/el-overlay-binding.js"></script><script src="color-picker-panel_files/el-feedback-handler-1.0.0/el-feedback-handler.js"></script><link href="color-picker-panel_files/el-layout-css-1.0.0/el-layout.css" rel="stylesheet">
+<script src="color-picker-panel_files/element-plus-2.14.7/dist/index.full.min.js"></script><script src="color-picker-panel_files/element-plus-icons-2.3.2/icons-vue.iife.min.js"></script><script src="color-picker-panel_files/shiny-vue-1.0.0/shiny-vue.js"></script><script src="color-picker-panel_files/shiny-element-1.0.0/el-events.js"></script><script src="color-picker-panel_files/shiny-element-1.0.0/el-table-v2.js"></script><script src="color-picker-panel_files/el-feedback-handler-1.0.0/el-feedback-handler.js"></script><link href="color-picker-panel_files/el-layout-css-1.0.0/el-layout.css" rel="stylesheet">
 <script src="color-picker-panel_files/vueuse-shared-15.0.0/shared.iife.min.js"></script><script src="color-picker-panel_files/vueuse-core-15.0.0/core.iife.min.js"></script><div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
@@ -312,30 +312,26 @@ is a [vue_app()] measuring its own box.</p>
   <el-divider></el-divider>
   <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center">
     <div style="padding: 20px">
-      <shiny-island name="1"></shiny-island>
+      <shiny-vue-host of="border-cpp_border1"></shiny-vue-host>
     </div>
     <el-divider style="height: auto" :direction="isNarrow ? &#39;horizontal&#39; : &#39;vertical&#39;"></el-divider>
     <div class="el-card is-always-shadow" data-el-shadow-default="true">
       <div class="el-card__body">
-        <shiny-island name="2"></shiny-island>
+        <shiny-vue-host of="border-cpp_border2"></shiny-vue-host>
       </div>
     </div>
   </div>
 </div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":[],"setup":"function() {\n  var containerRef = Vue.ref(null);\n  var size = VueUse.useElementSize(containerRef);\n  var isNarrow = Vue.computed(function() { return size.width.value < 815; });\n  return { containerRef: containerRef, isNarrow: isNarrow };\n}"},"scope":{"inputs":"border-"},"use":["shinyElement.plugin"],"evals":["options.setup"]}</script><div data-shiny-vue-islands style="display: none">
-      <div data-shiny-island-of="1" style="display: contents">
-        <div id="border-cpp_border1" data-shiny-vue style="display: contents">
-          <script type="text/x-template" data-shiny-vue-template><div id="border-cpp_border1_container" style="display: contents">
+      <div id="border-cpp_border1" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+        <script type="text/x-template" data-shiny-vue-template><div id="border-cpp_border1_container" style="display: contents">
   <el-color-picker-panel v-bind="$optional(&#39;color-picker-panel&#39;)" v-model="value"></el-color-picker-panel>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"#409EFF","border":false,"disabled":null,"showAlpha":false,"colorFormat":null,"predefine":null,"validateEvent":null,"hueSliderClass":null,"hueSliderStyle":null},"methods":[],"watch":{"value":"function(v) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"color-picker-panel":{"border":"border","disabled":"disabled","show-alpha":"showAlpha","color-format":"colorFormat","predefine":"predefine","validate-event":"validateEvent","hue-slider-class":"hueSliderClass","hue-slider-style":"hueSliderStyle"}},"scope":{"inputs":"border-"},"evals":["options.watch.value"]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"#409EFF","border":false,"disabled":null,"showAlpha":false,"colorFormat":null,"predefine":null,"validateEvent":null,"hueSliderClass":null,"hueSliderStyle":null},"methods":[],"watch":{"value":"function(v) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"color-picker-panel":{"border":"border","disabled":"disabled","show-alpha":"showAlpha","color-format":"colorFormat","predefine":"predefine","validate-event":"validateEvent","hue-slider-class":"hueSliderClass","hue-slider-style":"hueSliderStyle"}},"scope":{"inputs":"border-"},"evals":["options.watch.value"]}</script><script type="text/x-template" data-shiny-vue-bare><el-color-picker-panel v-bind="$optional(&#39;color-picker-panel&#39;)" v-model="value"></el-color-picker-panel></script>
 </div>
-      </div>
-      <div data-shiny-island-of="2" style="display: contents">
-        <div id="border-cpp_border2" data-shiny-vue style="display: contents">
-          <script type="text/x-template" data-shiny-vue-template><div id="border-cpp_border2_container" style="display: contents">
+      <div id="border-cpp_border2" data-shiny-vue style="display: contents" data-shiny-vue-nested>
+        <script type="text/x-template" data-shiny-vue-template><div id="border-cpp_border2_container" style="display: contents">
   <el-color-picker-panel v-bind="$optional(&#39;color-picker-panel&#39;)" v-model="value"></el-color-picker-panel>
-</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"#409EFF","border":false,"disabled":null,"showAlpha":false,"colorFormat":null,"predefine":null,"validateEvent":null,"hueSliderClass":null,"hueSliderStyle":null},"methods":[],"watch":{"value":"function(v) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"color-picker-panel":{"border":"border","disabled":"disabled","show-alpha":"showAlpha","color-format":"colorFormat","predefine":"predefine","validate-event":"validateEvent","hue-slider-class":"hueSliderClass","hue-slider-style":"hueSliderStyle"}},"scope":{"inputs":"border-"},"evals":["options.watch.value"]}</script>
+</div></script><script type="application/json" data-shiny-vue-options>{"options":{"data":{"value":"#409EFF","border":false,"disabled":null,"showAlpha":false,"colorFormat":null,"predefine":null,"validateEvent":null,"hueSliderClass":null,"hueSliderStyle":null},"methods":[],"watch":{"value":"function(v) { }"}},"input":"value","rate":null,"type":null,"use":["shinyElement.plugin"],"optional":{"color-picker-panel":{"border":"border","disabled":"disabled","show-alpha":"showAlpha","color-format":"colorFormat","predefine":"predefine","validate-event":"validateEvent","hue-slider-class":"hueSliderClass","hue-slider-style":"hueSliderStyle"}},"scope":{"inputs":"border-"},"evals":["options.watch.value"]}</script><script type="text/x-template" data-shiny-vue-bare><el-color-picker-panel v-bind="$optional(&#39;color-picker-panel&#39;)" v-model="value"></el-color-picker-panel></script>
 </div>
-      </div>
     </div>
   </div>
 </div>
