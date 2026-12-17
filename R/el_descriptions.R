@@ -83,6 +83,24 @@ el_descriptions <- function(
   }
   ns_id <- .vue_ui_id(id, session)
 
+  # children written one by one: an item, or a map of labels and contents
+  # (`c(Name = "Ada")`), each made items before they are read as one list
+  if (is.list(items) && is.null(names(items))) {
+    items <- unlist(
+      lapply(items, function(x) {
+        if (
+          is.list(x) &&
+            !inherits(x, c("shiny.tag", "shiny.tag.list")) &&
+            !is.null(x$label)
+        ) {
+          list(x)
+        } else {
+          .el_descriptions_items(x)
+        }
+      }),
+      recursive = FALSE
+    )
+  }
   items <- .el_descriptions_items(items)
 
   # Items are markup rather than v-for, because each one's content is

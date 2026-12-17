@@ -14,6 +14,11 @@
   no id may start with its children. What breaks is a call giving the
   arguments after the list by position, and a misspelt argument, now an
   error rather than ignored. `update_el_*()` keep their `items =`.
+  The children are read as htmltools reads a tag's: `NULL` is dropped
+  (`if (cond) el_step(...)`), and a list among them -- what `lapply()`
+  makes -- is spliced, so `el_menu("m", el_menu_item(...), lapply(...))`
+  draws every item; a map of labels and contents may stand beside
+  `el_descriptions_item()`s.
 
 * The fields of `el_tooltip()`, `el_popover()`, `el_popconfirm()`,
   `el_badge()`, `el_button_group()`, `el_carousel()`, `el_descriptions()`,

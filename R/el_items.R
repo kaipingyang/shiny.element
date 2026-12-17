@@ -1041,6 +1041,20 @@ el_skeleton_item <- function(variant = NULL, ...) {
       logical(1)
     ))
   if (!ok) {
+    # what is wrong: the whole, or the first item that is not one
+    bad <- x
+    if (
+      is.list(x) &&
+        !is.data.frame(x) &&
+        !inherits(x, c("shiny.tag", "shiny.tag.list"))
+    ) {
+      for (i in x) {
+        if (!is.list(i) || inherits(i, "shiny.tag")) {
+          bad <- i
+          break
+        }
+      }
+    }
     stop(
       "`",
       arg,
@@ -1048,7 +1062,11 @@ el_skeleton_item <- function(variant = NULL, ...) {
       "list(",
       paste0(fields, " = ...", collapse = ", "),
       "), not ",
-      if (inherits(x, "shiny.tag")) "a tag" else class(x)[1],
+      if (inherits(bad, c("shiny.tag", "shiny.tag.list"))) {
+        "a tag"
+      } else {
+        class(bad)[1]
+      },
       ".",
       call. = FALSE
     )
@@ -1100,7 +1118,11 @@ el_skeleton_item <- function(variant = NULL, ...) {
   }
   moved <- list()
   for (k in seq_along(lead)) {
-    if (is_child(lead[[k]])) {
+    # a v_bind() where the id goes is the children (an id cannot follow
+    # one); another argument given one is that argument's
+    if (
+      is_child(lead[[k]]) || (k == 1L && inherits(lead[[k]], "vue_binding"))
+    ) {
       moved <- lead[k:length(lead)]
       moved <- moved[!vapply(moved, is.null, logical(1))]
       lead[k:length(lead)] <- list(NULL)
@@ -1123,23 +1145,50 @@ el_skeleton_item <- function(variant = NULL, ...) {
       "0.4.0",
       sprintf("%s(%s)", fn, arg),
       sprintf("%s(...)", fn),
-      details = "Give the children as they are nested in Element: unnamed, after the id.",
+      details = sprintf(
+        "Give the children as they are nested in Element: unnamed, after the id. `%s` goes in 0.5.0.",
+        arg
+      ),
       env = parent.frame(),
       user_env = parent.frame(2)
     )
     children <- old
-  } else if (
-    length(dots) == 1L &&
-      !inherits(dots[[1]], "el_item") &&
-      # one child as a plain named list is a child; but a named list is
-      # el_descriptions()'s whole list, its names the labels
-      !(is.list(dots[[1]]) &&
-        !is.null(names(dots[[1]])) &&
-        fn != "el_descriptions")
-  ) {
-    children <- dots[[1]]
   } else {
-    children <- dots
+    # as htmltools reads a tag's children: NULL is nothing (`if (x) child`),
+    # and a list of children -- what lapply() makes -- is its children
+    dots <- dots[!vapply(dots, is.null, logical(1))]
+    plain <- function(x) {
+      is.list(x) &&
+        !is.object(x) &&
+        (is.null(names(x)) || !any(nzchar(names(x))))
+    }
+    whole <- length(dots) == 1L &&
+      !inherits(dots[[1]], "el_item") &&
+      (!is.list(dots[[1]]) ||
+        inherits(dots[[1]], c("vue_binding", "shiny.tag", "shiny.tag.list")) ||
+        # a named list is el_descriptions()'s labels and contents
+        (fn == "el_descriptions" && !is.null(names(dots[[1]]))))
+    if (whole) {
+      # one list, read as the old argument read it -- the old argument's
+      # messages then name what is wrong with it
+      children <- dots[[1]]
+    } else {
+      splice <- function(x) {
+        out <- list()
+        for (el in x) {
+          if (is.null(el)) {
+            next
+          }
+          if (plain(el)) {
+            out <- c(out, splice(el))
+          } else {
+            out[[length(out) + 1L]] <- el
+          }
+        }
+        out
+      }
+      children <- splice(dots)
+    }
   }
   c(list(children = children), lead)
 }

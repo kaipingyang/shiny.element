@@ -61,3 +61,65 @@ test_that("one plain named list is one child, but descriptions' labels", {
   expect_match(d, "Ann", fixed = TRUE)
   expect_match(d, "Age", fixed = TRUE)
 })
+
+test_that("children read as htmltools reads a tag's: NULL dropped, lists spliced", {
+  count <- function(x, tag) {
+    h <- paste(as.character(x), collapse = "")
+    lengths(regmatches(h, gregexpr(tag, h)))
+  }
+  # a child, then the children lapply() made
+  expect_equal(
+    count(
+      el_menu(
+        "m",
+        el_menu_item("A", "a"),
+        lapply(1:2, function(i) el_menu_item(paste(i), paste(i)))
+      ),
+      "<el-menu-item "
+    ),
+    3
+  )
+  # the same in a collapse, which drew an empty panel and lost the rest
+  expect_equal(
+    count(
+      el_collapse(
+        "c",
+        el_collapse_item("T", "x", name = "a"),
+        lapply(1:2, function(i) {
+          el_collapse_item(paste(i), "y", name = paste(i))
+        })
+      ),
+      "<el-collapse-item "
+    ),
+    3
+  )
+  # a child left out by a condition
+  expect_equal(
+    count(el_steps("s", el_step("A"), if (FALSE) el_step("B")), "<el-step "),
+    1
+  )
+  # labels and contents beside an item
+  expect_equal(
+    count(
+      el_descriptions("d", c(Name = "Ada"), el_descriptions_item("Age", "3")),
+      "<el-descriptions-item"
+    ),
+    2
+  )
+  # a binding where the id goes is the children
+  expect_no_error(el_timeline(v_bind("$vueStore.s.log")))
+  # a tag is not a child, and the message says so
+  expect_error(el_menu("m", el_menu_item("A", "a"), tags$div()), "not a tag")
+})
+
+test_that("the deprecation says when the old argument goes", {
+  w <- tryCatch(
+    {
+      withr::local_options(lifecycle_verbosity = "warning")
+      el_menu("m", items = list(el_menu_item("A", "a")))
+      NULL
+    },
+    warning = function(w) conditionMessage(w)
+  )
+  expect_match(w, "goes in 0.5.0", fixed = TRUE)
+})
